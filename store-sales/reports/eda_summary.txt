@@ -1,0 +1,205 @@
+=== 1. FILE INVENTORY & EXPLICIT NA AUDIT ===
+  train.csv               | 121,800,373 B | 3,000,888 rows | cols=['id', 'date', 'store_nbr', 'family', 'sales', 'onpromotion'] | dates=2013-01-01..2017-08-15 (1684 unique) | NA_tokens={}
+  test.csv                |  1,022,269 B |    28,512 rows | cols=['id', 'date', 'store_nbr', 'family', 'onpromotion'] | dates=2017-08-16..2017-08-31 (16 unique) | NA_tokens={}
+  sample_submission.csv   |    342,153 B |    28,512 rows | cols=['id', 'sales'] | NA_tokens={}
+  stores.csv              |      1,387 B |        54 rows | cols=['store_nbr', 'city', 'state', 'type', 'cluster'] | NA_tokens={}
+  oil.csv                 |     20,580 B |     1,218 rows | cols=['date', 'dcoilwtico'] | dates=2013-01-01..2017-08-31 (1218 unique) | NA_tokens={'dcoilwtico': {'<EMPTY>': 43}}
+  holidays_events.csv     |     22,309 B |       350 rows | cols=['date', 'type', 'locale', 'locale_name', 'description', 'transferred'] | dates=2012-03-02..2017-12-26 (312 unique) | NA_tokens={}
+  transactions.csv        |  1,552,637 B |    83,488 rows | cols=['date', 'store_nbr', 'transactions'] | dates=2013-01-01..2017-08-15 (1682 unique) | NA_tokens={}
+
+=== 2. SUBMISSION CONTRACT ===
+  {'sample_submission_rows': 28512, 'sample_submission_cols': ['id', 'sales'], 'id_min': 3000888, 'id_max': 3029399, 'ids_equal_test_ids': True, 'sample_sales_unique_values': [0.0], 'test_date_min': '2017-08-16', 'test_date_max': '2017-08-31', 'n_test_dates': 16, 'n_test_stores': 54, 'n_test_families': 33, 'grid_product_matches_rows': True}
+
+=== 3. PANEL COMPLETENESS, CLOSURES & ZERO-SALES SERIES ===
+  train dates=1684, missing calendar dates=['2013-12-25', '2014-12-25', '2015-12-25', '2016-12-25'], rows/date=[1782, 1782], dup_keys=(train=0, test=0)
+  Late-opening / closure-span stores (54):
+    store  1: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=5, spans=[]
+    store  2: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  3: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  4: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  5: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  6: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  7: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  8: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store  9: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 10: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 11: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 12: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=64, spans=['2015-03-30..2015-05-28 (60d)']
+    store 13: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 14: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=42, spans=['2014-08-04..2014-09-10 (38d)']
+    store 15: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 16: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 17: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=6, spans=['2016-03-22..2016-03-23 (2d)']
+    store 18: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=114, spans=['2016-08-15..2016-12-02 (110d)']
+    store 19: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 20: first_pos=2015-02-13, last_pos=2017-08-15, post_zero_days=2, spans=[]
+    store 21: first_pos=2015-07-24, last_pos=2017-08-15, post_zero_days=2, spans=[]
+    store 22: first_pos=2015-10-09, last_pos=2017-08-15, post_zero_days=2, spans=[]
+    store 23: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 24: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=105, spans=['2014-04-14..2014-07-23 (101d)']
+    store 25: first_pos=2013-01-01, last_pos=2017-08-15, post_zero_days=66, spans=['2016-08-22..2016-10-26 (66d)']
+    store 26: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 27: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 28: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 29: first_pos=2015-03-20, last_pos=2017-08-15, post_zero_days=2, spans=[]
+    store 30: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=27, spans=['2013-07-08..2013-07-30 (23d)']
+    store 31: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 32: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 33: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 34: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 35: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 36: first_pos=2013-05-09, last_pos=2017-08-15, post_zero_days=3, spans=[]
+    store 37: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 38: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 39: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 40: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 41: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 42: first_pos=2015-08-21, last_pos=2017-08-15, post_zero_days=2, spans=[]
+    store 43: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=8, spans=['2016-11-14..2016-11-17 (4d)']
+    store 44: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 45: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 46: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 47: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 48: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 49: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 50: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 51: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+    store 52: first_pos=2017-04-20, last_pos=2017-08-15, post_zero_days=0, spans=[]
+    store 53: first_pos=2014-05-29, last_pos=2017-08-15, post_zero_days=3, spans=[]
+    store 54: first_pos=2013-01-02, last_pos=2017-08-15, post_zero_days=4, spans=[]
+  Store-family all-zero pairs (out of 1,782):
+    full_train (2013-01-01..2017-08-15):  53 zero pairs (test onpromotion>0: 3)
+    year_2017  (2017-01-01..2017-08-15):  67 zero pairs (test onpromotion>0: 14)
+    last_180d  (2017-02-17..2017-08-15):  70 zero pairs (test onpromotion>0: 15)
+    last_90d   (2017-05-18..2017-08-15):  84 zero pairs (test onpromotion>0: 18)
+    last_60d   (2017-06-17..2017-08-15):  96 zero pairs (test onpromotion>0: 24)
+    last_30d   (2017-07-17..2017-08-15): 111 zero pairs (test onpromotion>0: 25)
+    last_16d   (2017-07-31..2017-08-15): 129 zero pairs (test onpromotion>0: 25)
+
+=== 4. TARGET (sales) DISTRIBUTION & ANOMALIES ===
+  All sales: min=0.0, neg=0, zero_rate=0.31295, max=124717.0, log_mean=2.92637
+  2017 sales: zero_rate=0.15089, max=38422.625, log_mean=3.57609
+  Top negative daily anomalies (causal vs prior 28d med): [{'date': '2017-01-01', 'mean_log_sales': 0.0669, 'residual': -3.6217}, {'date': '2016-01-01', 'mean_log_sales': 0.0721, 'residual': -3.4588}, {'date': '2015-01-01', 'mean_log_sales': 0.0603, 'residual': -3.1249}, {'date': '2014-01-01', 'mean_log_sales': 0.1028, 'residual': -2.2193}, {'date': '2015-01-13', 'mean_log_sales': 2.382, 'residual': -0.7715}, {'date': '2014-04-14', 'mean_log_sales': 2.1355, 'residual': -0.7271}]
+  Top positive daily anomalies (causal vs prior 28d med): [{'date': '2014-03-01', 'mean_log_sales': 3.3048, 'residual': 1.0948}, {'date': '2014-09-06', 'mean_log_sales': 3.271, 'residual': 1.0085}, {'date': '2014-07-05', 'mean_log_sales': 3.1931, 'residual': 0.9754}, {'date': '2014-09-07', 'mean_log_sales': 3.1712, 'residual': 0.9087}, {'date': '2014-09-01', 'mean_log_sales': 3.1428, 'residual': 0.9032}, {'date': '2014-03-08', 'mean_log_sales': 3.1235, 'residual': 0.8993}]
+
+=== 5. EXOGENOUS & AUXILIARY TABLES ===
+  onpromotion: first_nonzero=2014-04-01, last16_mean=5.9248, test_mean=6.9654, within_series_corr_2016_17=0.2494
+  oil.csv: 1218 rows, 43 NaN in csv, max_consec_cal_gap=4d, 2013-01-01=None, 2013-01-02=93.14, na_after_ffill=1
+  holidays_events.csv: 350 rows across 312 unique dates (31 multi-event dates); unmatched_local=[], unmatched_regional=[]
+  Holiday effects (2015-2017 vs causal 4w DOW mean): [{'type': 'Additional', 'transferred': False, 'n_event_rows': 20, 'n_store_days': 870, 'mean_log_resid': 0.2562}, {'type': 'Bridge', 'transferred': False, 'n_event_rows': 2, 'n_store_days': 108, 'mean_log_resid': -0.1256}, {'type': 'Event', 'transferred': False, 'n_event_rows': 38, 'n_store_days': 2052, 'mean_log_resid': 0.0266}, {'type': 'Holiday', 'transferred': False, 'n_event_rows': 92, 'n_store_days': 1336, 'mean_log_resid': -0.1359}, {'type': 'Holiday', 'transferred': True, 'n_event_rows': 7, 'n_store_days': 281, 'mean_log_resid': -0.7387}, {'type': 'Transfer', 'transferred': False, 'n_event_rows': 7, 'n_store_days': 281, 'mean_log_resid': 0.1634}, {'type': 'Work Day', 'transferred': False, 'n_event_rows': 2, 'n_store_days': 108, 'mean_log_resid': -0.2372}]
+  transactions.csv: {'rows': 83488, 'date_min': '2013-01-01', 'date_max': '2017-08-15', 'overlaps_test': False, 'store_days_with_sales_gt0_missing_tx': 118, 'tx_rows_without_train_date': 0, 'tx_rows_with_zero_store_sales': 0, 'corr_log_tx_vs_store_mean_log_sales_2016_2017': 0.9103}
+  stores.csv: 54 stores, 22 cities, 16 states, types={'A': 9, 'B': 8, 'C': 15, 'D': 18, 'E': 4}
+
+=== 6. TEMPORAL DYNAMICS, SHOCKS & DIAGNOSTIC BASELINE ===
+  DOW profile (2016-17): [{'dow': 'Mon', 'all_mean_log': 3.4393, 'liquor_mean_log': 3.4861, 'grocery1_mean_log': 8.0993}, {'dow': 'Tue', 'all_mean_log': 3.4065, 'liquor_mean_log': 3.6017, 'grocery1_mean_log': 8.0302}, {'dow': 'Wed', 'all_mean_log': 3.4061, 'liquor_mean_log': 3.7648, 'grocery1_mean_log': 8.0141}, {'dow': 'Thu', 'all_mean_log': 3.3551, 'liquor_mean_log': 3.9435, 'grocery1_mean_log': 7.9198}, {'dow': 'Fri', 'all_mean_log': 3.4362, 'liquor_mean_log': 4.3948, 'grocery1_mean_log': 7.9257}, {'dow': 'Sat', 'all_mean_log': 3.7018, 'liquor_mean_log': 4.7397, 'grocery1_mean_log': 8.2838}, {'dow': 'Sun', 'all_mean_log': 3.606, 'liquor_mean_log': 2.9607, 'grocery1_mean_log': 8.2133}]
+  Payday DOM (2016-17): dom1=3.268, dom15=3.4834, dom16=3.5096, month_end=3.519 vs non_month_end=3.4775
+  SCHOOL AND OFFICE SUPPLIES Aug vs Jun-Jul: [{'year': 2014, 'jun_jul_mean_log': 0.2411, 'aug_mean_log': 0.0, 'aug_lift': -0.2411}, {'year': 2015, 'jun_jul_mean_log': 0.4215, 'aug_mean_log': 0.9142, 'aug_lift': 0.4927}, {'year': 2016, 'jun_jul_mean_log': 0.5133, 'aug_mean_log': 1.0994, 'aug_lift': 0.5861}, {'year': 2017, 'jun_jul_mean_log': 0.5994, 'aug_mean_log': 1.5141, 'aug_lift': 0.9147}]
+  Diagnostic naive benchmark (2017-07-31..08-15): lag16 RMSLE=0.69667, causal 4w same-DOW RMSLE=0.53977
+
+=== APPENDIX A: ALL 33 FAMILIES SUMMARY ===
+  GROCERY I                    | zero_all=0.0806 | zero_17=0.0131 | int_frac=0.8495 | mean17=8.1919 | ss17_share=0.0056
+  BEVERAGES                    | zero_all=0.0806 | zero_17=0.0131 | int_frac=1.0000 | mean17=7.8770 | ss17_share=0.0058
+  PRODUCE                      | zero_all=0.2836 | zero_17=0.0131 | int_frac=0.2338 | mean17=7.2422 | ss17_share=0.0078
+  CLEANING                     | zero_all=0.0806 | zero_17=0.0131 | int_frac=1.0000 | mean17=6.9073 | ss17_share=0.0044
+  DAIRY                        | zero_all=0.0806 | zero_17=0.0131 | int_frac=1.0000 | mean17=6.5161 | ss17_share=0.0050
+  BREAD/BAKERY                 | zero_all=0.0806 | zero_17=0.0131 | int_frac=0.5338 | mean17=5.9878 | ss17_share=0.0050
+  PERSONAL CARE                | zero_all=0.0807 | zero_17=0.0131 | int_frac=1.0000 | mean17=5.5373 | ss17_share=0.0037
+  DELI                         | zero_all=0.0806 | zero_17=0.0131 | int_frac=0.3097 | mean17=5.5164 | ss17_share=0.0035
+  MEATS                        | zero_all=0.0806 | zero_17=0.0131 | int_frac=0.0075 | mean17=5.5137 | ss17_share=0.0051
+  POULTRY                      | zero_all=0.0808 | zero_17=0.0131 | int_frac=0.0075 | mean17=5.4930 | ss17_share=0.0057
+  HOME CARE                    | zero_all=0.4091 | zero_17=0.0133 | int_frac=1.0000 | mean17=5.4923 | ss17_share=0.0035
+  EGGS                         | zero_all=0.0806 | zero_17=0.0131 | int_frac=1.0000 | mean17=4.9383 | ss17_share=0.0044
+  FROZEN FOODS                 | zero_all=0.0809 | zero_17=0.0131 | int_frac=0.4943 | mean17=4.5486 | ss17_share=0.0042
+  PREPARED FOODS               | zero_all=0.0808 | zero_17=0.0134 | int_frac=0.4250 | mean17=4.2605 | ss17_share=0.0042
+  LIQUOR,WINE,BEER             | zero_all=0.1787 | zero_17=0.0312 | int_frac=1.0000 | mean17=3.9508 | ss17_share=0.0070
+  HOME AND KITCHEN I           | zero_all=0.3465 | zero_17=0.0139 | int_frac=1.0000 | mean17=3.2241 | ss17_share=0.0032
+  HOME AND KITCHEN II          | zero_all=0.3471 | zero_17=0.0144 | int_frac=1.0000 | mean17=3.0943 | ss17_share=0.0034
+  GROCERY II                   | zero_all=0.1211 | zero_17=0.0534 | int_frac=1.0000 | mean17=2.7028 | ss17_share=0.0066
+  SEAFOOD                      | zero_all=0.1936 | zero_17=0.0932 | int_frac=0.4408 | mean17=2.3554 | ss17_share=0.0082
+  CELEBRATION                  | zero_all=0.4363 | zero_17=0.0339 | int_frac=1.0000 | mean17=2.3244 | ss17_share=0.0037
+  PLAYERS AND ELECTRONICS      | zero_all=0.4489 | zero_17=0.0400 | int_frac=1.0000 | mean17=2.1744 | ss17_share=0.0037
+  LAWN AND GARDEN              | zero_all=0.4678 | zero_17=0.3159 | int_frac=1.0000 | mean17=1.9138 | ss17_share=0.0110
+  AUTOMOTIVE                   | zero_all=0.1278 | zero_17=0.0413 | int_frac=1.0000 | mean17=1.8852 | ss17_share=0.0026
+  PET SUPPLIES                 | zero_all=0.5462 | zero_17=0.1245 | int_frac=1.0000 | mean17=1.7647 | ss17_share=0.0051
+  LADIESWEAR                   | zero_all=0.5985 | zero_17=0.3114 | int_frac=1.0000 | mean17=1.7566 | ss17_share=0.0091
+  LINGERIE                     | zero_all=0.1605 | zero_17=0.1059 | int_frac=1.0000 | mean17=1.7198 | ss17_share=0.0037
+  MAGAZINES                    | zero_all=0.5654 | zero_17=0.1597 | int_frac=1.0000 | mean17=1.5309 | ss17_share=0.0047
+  BEAUTY                       | zero_all=0.2628 | zero_17=0.1449 | int_frac=1.0000 | mean17=1.4859 | ss17_share=0.0037
+  SCHOOL AND OFFICE SUPPLIES   | zero_all=0.7408 | zero_17=0.5002 | int_frac=1.0000 | mean17=0.8999 | ss17_share=0.0069
+  HARDWARE                     | zero_all=0.4786 | zero_17=0.3961 | int_frac=1.0000 | mean17=0.6650 | ss17_share=0.0019
+  HOME APPLIANCES              | zero_all=0.7352 | zero_17=0.6644 | int_frac=1.0000 | mean17=0.3117 | ss17_share=0.0011
+  BABY CARE                    | zero_all=0.9413 | zero_17=0.8638 | int_frac=1.0000 | mean17=0.1241 | ss17_share=0.0005
+  BOOKS                        | zero_all=0.9696 | zero_17=0.8869 | int_frac=1.0000 | mean17=0.1045 | ss17_share=0.0005
+
+=== APPENDIX B: AUGUST & AUG-SEP 2017 HOLIDAYS/EVENTS ===
+  2012-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2012-08-10 | Holiday    | National | Ecuador            | trans=False | Primer Grito de Independencia
+  2012-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2012-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+  2013-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2013-08-10 | Holiday    | National | Ecuador            | trans=False | Primer Grito de Independencia
+  2013-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2013-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+  2014-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2014-08-10 | Holiday    | National | Ecuador            | trans=False | Primer Grito de Independencia
+  2014-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2014-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+  2015-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2015-08-10 | Holiday    | National | Ecuador            | trans=False | Primer Grito de Independencia
+  2015-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2015-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+  2016-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2016-08-10 | Holiday    | National | Ecuador            | trans=True  | Primer Grito de Independencia
+  2016-08-12 | Transfer   | National | Ecuador            | trans=False | Traslado Primer Grito de Independencia
+  2016-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2016-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+  2017-08-05 | Holiday    | Local    | Esmeraldas         | trans=False | Fundacion de Esmeraldas
+  2017-08-10 | Holiday    | National | Ecuador            | trans=True  | Primer Grito de Independencia
+  2017-08-11 | Transfer   | National | Ecuador            | trans=False | Traslado Primer Grito de Independencia
+  2017-08-15 | Holiday    | Local    | Riobamba           | trans=False | Fundacion de Riobamba
+  2017-08-24 | Holiday    | Local    | Ambato             | trans=False | Fundacion de Ambato
+
+=== APPENDIX C: OIL AUG 2017 ===
+  2017-08-01 | 49.19
+  2017-08-02 | 49.6
+  2017-08-03 | 49.03
+  2017-08-04 | 49.57
+  2017-08-05 | None
+  2017-08-06 | None
+  2017-08-07 | 49.37
+  2017-08-08 | 49.07
+  2017-08-09 | 49.59
+  2017-08-10 | 48.54
+  2017-08-11 | 48.81
+  2017-08-12 | None
+  2017-08-13 | None
+  2017-08-14 | 47.59
+  2017-08-15 | 47.57
+  2017-08-16 | 46.8
+  2017-08-17 | 47.07
+  2017-08-18 | 48.59
+  2017-08-19 | None
+  2017-08-20 | None
+  2017-08-21 | 47.39
+  2017-08-22 | 47.65
+  2017-08-23 | 48.45
+  2017-08-24 | 47.24
+  2017-08-25 | 47.65
+  2017-08-26 | None
+  2017-08-27 | None
+  2017-08-28 | 46.4
+  2017-08-29 | 46.46
+  2017-08-30 | 45.96
+  2017-08-31 | 47.26
+
+=== APPENDIX D: TOP 10 DIAGNOSTIC NAIVE ERROR FAMILIES (2017-07-31..08-15) ===
+  SCHOOL AND OFFICE SUPPLIES   | sq_err_share=0.3853 | rmsle=1.9248
+  LINGERIE                     | sq_err_share=0.0556 | rmsle=0.7311
+  GROCERY II                   | sq_err_share=0.0454 | rmsle=0.6606
+  BEAUTY                       | sq_err_share=0.0361 | rmsle=0.5890
+  AUTOMOTIVE                   | sq_err_share=0.0360 | rmsle=0.5880
+  HARDWARE                     | sq_err_share=0.0359 | rmsle=0.5873
+  CELEBRATION                  | sq_err_share=0.0353 | rmsle=0.5823
+  MAGAZINES                    | sq_err_share=0.0351 | rmsle=0.5808
+  SEAFOOD                      | sq_err_share=0.0315 | rmsle=0.5507
+  PET SUPPLIES                 | sq_err_share=0.0282 | rmsle=0.5205

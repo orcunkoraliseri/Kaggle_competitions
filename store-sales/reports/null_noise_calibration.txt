@@ -1,0 +1,10 @@
+=== STEP 0: NULL NOISE CALIBRATION REPORT ===
+Logged xgb_v0 [101,202,303] vs re-run [101,202,303] delta: -0.00000
+Null repeat xgb_v0_null [404,505,606] conf_clean: 0.38520 (delta vs xgb_v0: +0.00019, wins=1/4)
+5-seed anchor xgb_v0_5seed [101..505] conf_clean: 0.38493, conf_2017: 0.38760 (delta vs 3s xgb_v0: -0.00007)
+Single-seed conf_clean means (6 seeds): {101: 0.38599, 202: 0.38548, 303: 0.38601, 404: 0.38614, 505: 0.38599, 606: 0.38584}
+Average single-seed conf_clean: 0.38591 (5-seed avg gain: -0.00098)
+Single-seed per-fold stds: {'conf_01': 0.00053, 'conf_02': 0.00069, 'conf_03': 0.00061, 'conf_04': 0.00119}
+Single-seed 4-fold-mean sigma: 0.00023
+Implied 3-seed diff sigma: 0.00019 | 5-seed diff sigma: 0.00015
+Calibrated Phase 3B promotion gate: >= 0.00080 (paired 5-seed conf_clean, >=3/4 conf wins, neither conf_01/04 worsens > 0.0015)

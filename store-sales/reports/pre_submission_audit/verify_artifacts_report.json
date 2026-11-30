@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "hygiene_and_raw": "PASS",
+    "tier_separation": "PASS (43 archives checked, 0 audit rows/seeds)",
+    "leakage_canaries": "PASS (causal_v0 + v2b eval + v2b train panel bit-identical)",
+    "arithmetic_repro": {
+      "sub_a_float32_max_abs_diff": 0.0,
+      "sub_b_float32_max_abs_diff": 0.0,
+      "sub_a_float64_max_abs_diff": 0.005891713808523491,
+      "sub_b_float64_max_abs_diff": 0.005891713808523491
+    },
+    "sub_a_verify": {
+      "source": "C:\\Users\\o_iseri\\Desktop\\kaggle\\store-sales\\submissions\\submission_a_primary.csv",
+      "rows": 28512,
+      "mean": 439.7588,
+      "std": 1177.1744,
+      "zero_rate": 0.00032,
+      "log_mean": 3.6191,
+      "log_std": 2.46227,
+      "min": 0.0,
+      "q50": 28.1758,
+      "q90": 1147.9903,
+      "q99": 6231.7733,
+      "max": 14108.4996,
+      "recent_16d_train_log_mean": 3.62736,
+      "recent_16d_train_zero_rate": 0.14576,
+      "recent_16d_train_mean": 467.1429
+    },
+    "sub_b_verify": {
+      "source": "C:\\Users\\o_iseri\\Desktop\\kaggle\\store-sales\\submissions\\submission_b_hedge.csv",
+      "rows": 28512,
+      "mean": 440.0724,
+      "std": 1177.1392,
+      "zero_rate": 0.00032,
+      "log_mean": 3.62009,
+      "log_std": 2.46367,
+      "min": 0.0,
+      "q50": 28.3434,
+      "q90": 1147.9903,
+      "q99": 6231.7733,
+      "max": 14108.4996,
+      "recent_16d_train_log_mean": 3.62736,
+      "recent_16d_train_zero_rate": 0.14576,
+      "recent_16d_train_mean": 467.1429
+    }
+  },
+  "verdict": "PASS",
+  "edge_cases": {
+    "ambato_0824_mean_log_a": 3.7095,
+    "ambato_thurs_ctrl_mean_log_a": 3.6383,
+    "ambato_diff_in_diff_log_a": 0.1223,
+    "aug31_payday_mean_log_a": 3.526,
+    "aug24_mean_log_a": 3.4733,
+    "store18_mean_sales_a": 290.21,
+    "store25_mean_sales_a": 248.05,
+    "store52_mean_sales_a": 660.13,
+    "books_mean_log_a": 0.02679,
+    "school_16d_total_a": 38406.0,
+    "school_16d_total_b": 47349.3,
+    "non_school_max_diff_a_vs_b": 0.0
+  }
+}

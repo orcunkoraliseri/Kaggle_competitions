@@ -1,0 +1,205 @@
+================================================================================
+KAGGLE HOUSE PRICES - REPRODUCIBLE EDA SUMMARY
+================================================================================
+
+1. FILES & DATASET SHAPES
+  - train.csv: 460,676 bytes, 1,461 lines, cols=81
+  - test.csv: 451,405 bytes, 1,460 lines, cols=80
+  - data_description.txt: 13,370 bytes, 523 lines
+  - sample_submission.csv: 31,939 bytes, 1,460 lines, cols=2
+  - Train shape: [1460, 81], Test shape: [1459, 80]
+  - Columns only in train: ['SalePrice']
+  - Columns only in test: []
+  - Train IDs: 1..1460 (dups=0); Test IDs: 1461..2919 (dups=0); Overlap=0
+  - Sample submission: 1459 rows, cols=['Id', 'SalePrice'], IDs=1461..2919, exact_match_test=True, pred_range=[135751.32, 281643.98]
+
+2. TARGET DISTRIBUTION (SalePrice)
+  - Raw: min=34,900, median=163,000, mean=180,921.20, std=79,442.50, max=755,000, skew=1.8829, kurt=6.5363
+    quantiles: {'p01': 61815.97, 'p05': 88000.0, 'p10': 106475.0, 'p25': 129975.0, 'p50': 163000.0, 'p75': 214000.0, 'p90': 278000.0, 'p95': 326099.9999999999, 'p99': 442567.01000000053}
+  - log1p: min=10.4603, median=12.0015, mean=12.0241, std=0.3994, max=13.5345, skew=0.1213, kurt=0.8095
+  - Max |log1p(y) - log(y)| across train SalePrice = 0.00002865
+  - Houses with GrLivArea > 4000 SF:
+    Id=1299: SalePrice=$160,000, GrLivArea=5642, TotalBsmtSF=6110, Qual=10, Cond=Partial, Nbhd=Edwards
+    Id=524: SalePrice=$184,750, GrLivArea=4676, TotalBsmtSF=3138, Qual=10, Cond=Partial, Nbhd=Edwards
+    Id=1183: SalePrice=$745,000, GrLivArea=4476, TotalBsmtSF=2396, Qual=10, Cond=Abnorml, Nbhd=NoRidge
+    Id=692: SalePrice=$755,000, GrLivArea=4316, TotalBsmtSF=2444, Qual=10, Cond=Normal, Nbhd=NoRidge
+  - Top 8 Cook's distance leverage/outlier points (OLS on log1p(SalePrice)):
+    Id=1299: SalePrice=$160,000, GrLivArea=5642, Qual=10, Cond=Partial, std_resid=-9.91, cooks_d=0.2977
+    Id=524: SalePrice=$184,750, GrLivArea=4676, Qual=10, Cond=Partial, std_resid=-7.33, cooks_d=0.0925
+    Id=1454: SalePrice=$84,500, GrLivArea=1140, Qual=5, Cond=Abnorml, std_resid=-3.52, cooks_d=0.0238
+    Id=1062: SalePrice=$81,000, GrLivArea=894, Qual=3, Cond=Normal, std_resid=-2.20, cooks_d=0.0224
+    Id=496: SalePrice=$34,900, GrLivArea=720, Qual=4, Cond=Abnorml, std_resid=-4.99, cooks_d=0.0218
+    Id=917: SalePrice=$35,311, GrLivArea=480, Qual=2, Cond=Abnorml, std_resid=-3.59, cooks_d=0.0215
+    Id=31: SalePrice=$40,000, GrLivArea=1317, Qual=4, Cond=Normal, std_resid=-5.91, cooks_d=0.0170
+    Id=1217: SalePrice=$112,000, GrLivArea=1902, Qual=6, Cond=Normal, std_resid=-1.98, cooks_d=0.0165
+
+3. MISSING-VALUE AUDIT (RAW 'NA' vs LITERAL 'None'; STRUCTURAL vs GENUINE)
+  - Columns missing ONLY in test: ['BsmtFinSF1', 'BsmtFinSF2', 'BsmtFullBath', 'BsmtHalfBath', 'BsmtUnfSF', 'Exterior1st', 'Exterior2nd', 'Functional', 'GarageArea', 'GarageCars', 'KitchenQual', 'MSZoning', 'SaleType', 'TotalBsmtSF', 'Utilities']
+  - Columns missing ONLY in train: ['Electrical']
+  --- TRAIN ---
+    PoolQC        : total_na=1453 ( 99.52%) | struct=1453, genuine=  0 | structural_NA
+    MiscFeature   : total_na=1406 ( 96.30%) | struct=1406, genuine=  0 | structural_NA
+    Alley         : total_na=1369 ( 93.77%) | struct=1369, genuine=  0 | structural_NA
+    Fence         : total_na=1179 ( 80.75%) | struct=1179, genuine=  0 | structural_NA
+    FireplaceQu   : total_na= 690 ( 47.26%) | struct= 690, genuine=  0 | structural_NA
+    LotFrontage   : total_na= 259 ( 17.74%) | struct=   0, genuine=259 | true_missing
+    GarageCond    : total_na=  81 (  5.55%) | struct=  81, genuine=  0 | structural_NA
+    GarageFinish  : total_na=  81 (  5.55%) | struct=  81, genuine=  0 | structural_NA
+    GarageQual    : total_na=  81 (  5.55%) | struct=  81, genuine=  0 | structural_NA
+    GarageType    : total_na=  81 (  5.55%) | struct=  81, genuine=  0 | structural_NA
+    GarageYrBlt   : total_na=  81 (  5.55%) | struct=  81, genuine=  0 | structural_NA
+    BsmtExposure  : total_na=  38 (  2.60%) | struct=  37, genuine=  1 | mixed_structural_and_true | Ids with TotalBsmtSF>0 but BsmtExposure==NA: [949]
+    BsmtFinType2  : total_na=  38 (  2.60%) | struct=  37, genuine=  1 | mixed_structural_and_true | Ids with TotalBsmtSF>0 but BsmtFinType2==NA: [333]
+    BsmtCond      : total_na=  37 (  2.53%) | struct=  37, genuine=  0 | structural_NA
+    BsmtFinType1  : total_na=  37 (  2.53%) | struct=  37, genuine=  0 | structural_NA
+    BsmtQual      : total_na=  37 (  2.53%) | struct=  37, genuine=  0 | structural_NA
+    MasVnrArea    : total_na=   8 (  0.55%) | struct=   0, genuine=  8 | true_missing
+    MasVnrType    : total_na=   8 (  0.55%) | struct=   0, genuine=  8 | true_missing_with_literal_None_trap | Literal 'None' rows=864 (pandas default read_csv wrongly coerces these to NaN!)
+    Electrical    : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing
+  --- TEST ---
+    PoolQC        : total_na=1456 ( 99.79%) | struct=1453, genuine=  3 | mixed_structural_and_true | Ids with PoolArea>0 but PoolQC==NA: [2421, 2504, 2600]
+    MiscFeature   : total_na=1408 ( 96.50%) | struct=1407, genuine=  1 | mixed_structural_and_true | Ids with MiscVal>0 but MiscFeature==NA: [2550]
+    Alley         : total_na=1352 ( 92.67%) | struct=1352, genuine=  0 | structural_NA
+    Fence         : total_na=1169 ( 80.12%) | struct=1169, genuine=  0 | structural_NA
+    FireplaceQu   : total_na= 730 ( 50.03%) | struct= 730, genuine=  0 | structural_NA
+    LotFrontage   : total_na= 227 ( 15.56%) | struct=   0, genuine=227 | true_missing
+    GarageCond    : total_na=  78 (  5.35%) | struct=  76, genuine=  2 | mixed_structural_and_true | Ids with Garage present but GarageCond==NA: [2127, 2577]
+    GarageFinish  : total_na=  78 (  5.35%) | struct=  76, genuine=  2 | mixed_structural_and_true | Ids with Garage present but GarageFinish==NA: [2127, 2577]
+    GarageQual    : total_na=  78 (  5.35%) | struct=  76, genuine=  2 | mixed_structural_and_true | Ids with Garage present but GarageQual==NA: [2127, 2577]
+    GarageYrBlt   : total_na=  78 (  5.35%) | struct=  76, genuine=  2 | mixed_structural_and_true | Ids with Garage present but GarageYrBlt==NA: [2127, 2577]
+    GarageType    : total_na=  76 (  5.21%) | struct=  76, genuine=  0 | structural_NA
+    BsmtCond      : total_na=  45 (  3.08%) | struct=  42, genuine=  3 | mixed_structural_and_true | Ids with TotalBsmtSF>0 but BsmtCond==NA: [2041, 2186, 2525]
+    BsmtExposure  : total_na=  44 (  3.02%) | struct=  42, genuine=  2 | mixed_structural_and_true | Ids with TotalBsmtSF>0 but BsmtExposure==NA: [1488, 2349]
+    BsmtQual      : total_na=  44 (  3.02%) | struct=  42, genuine=  2 | mixed_structural_and_true | Ids with TotalBsmtSF>0 but BsmtQual==NA: [2218, 2219]
+    BsmtFinType1  : total_na=  42 (  2.88%) | struct=  42, genuine=  0 | structural_NA
+    BsmtFinType2  : total_na=  42 (  2.88%) | struct=  42, genuine=  0 | structural_NA
+    MasVnrType    : total_na=  16 (  1.10%) | struct=   0, genuine= 16 | true_missing_with_literal_None_trap | Literal 'None' rows=878 (pandas default read_csv wrongly coerces these to NaN!)
+    MasVnrArea    : total_na=  15 (  1.03%) | struct=   0, genuine= 15 | true_missing
+    MSZoning      : total_na=   4 (  0.27%) | struct=   0, genuine=  4 | true_missing
+    BsmtFullBath  : total_na=   2 (  0.14%) | struct=   2, genuine=  0 | structural_numeric_NA | Ids: [2121, 2189]
+    BsmtHalfBath  : total_na=   2 (  0.14%) | struct=   2, genuine=  0 | structural_numeric_NA | Ids: [2121, 2189]
+    Functional    : total_na=   2 (  0.14%) | struct=   0, genuine=  2 | true_missing
+    Utilities     : total_na=   2 (  0.14%) | struct=   0, genuine=  2 | true_missing
+    BsmtFinSF1    : total_na=   1 (  0.07%) | struct=   1, genuine=  0 | structural_numeric_NA | Ids: [2121]
+    BsmtFinSF2    : total_na=   1 (  0.07%) | struct=   1, genuine=  0 | structural_numeric_NA | Ids: [2121]
+    BsmtUnfSF     : total_na=   1 (  0.07%) | struct=   1, genuine=  0 | structural_numeric_NA | Ids: [2121]
+    Exterior1st   : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing
+    Exterior2nd   : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing
+    GarageArea    : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing | Ids: [2577] (GarageType=['Detchd'])
+    GarageCars    : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing | Ids: [2577] (GarageType=['Detchd'])
+    KitchenQual   : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing
+    SaleType      : total_na=   1 (  0.07%) | struct=   0, genuine=  1 | true_missing
+    TotalBsmtSF   : total_na=   1 (  0.07%) | struct=   1, genuine=  0 | structural_numeric_NA | Ids: [2121]
+
+4. CATEGORICAL AUDIT
+  - Levels present in TEST but UNSEEN in TRAIN:
+    MSSubClass: {'150': 1}
+  - Near-zero-variance categoricals (dominant level >= 95% in train):
+    Street        : 'Pave' train=99.59%, test=99.59%
+    Utilities     : 'AllPub' train=99.93%, test=99.86%
+    Condition2    : 'Norm' train=98.97%, test=98.97%
+    RoofMatl      : 'CompShg' train=98.22%, test=98.83%
+    Heating       : 'GasA' train=97.81%, test=99.11%
+    PoolQC        : 'NA' train=99.52%, test=99.79%
+    MiscFeature   : 'NA' train=96.30%, test=96.50%
+  - CSV vs data_description.txt code spelling mismatches:
+    MSZoning      : csv_only=['C (all)'], doc_only=['A', 'C', 'I', 'RP']
+    Utilities     : csv_only=[], doc_only=['ELO', 'NoSewr']
+    Neighborhood  : csv_only=['NAmes'], doc_only=['Names']
+    Condition2    : csv_only=[], doc_only=['RRNe']
+    BldgType      : csv_only=['2fmCon', 'Duplex', 'Twnhs'], doc_only=['2FmCon', 'Duplx', 'TwnhsI']
+    Exterior1st   : csv_only=[], doc_only=['Other', 'PreCast']
+    Exterior2nd   : csv_only=['Brk Cmn', 'CmentBd', 'Wd Shng'], doc_only=['BrkComm', 'CemntBd', 'PreCast', 'WdShing']
+    MasVnrType    : csv_only=[], doc_only=['CBlock']
+    ExterQual     : csv_only=[], doc_only=['Po']
+    BsmtQual      : csv_only=[], doc_only=['Po']
+    BsmtCond      : csv_only=[], doc_only=['Ex']
+    KitchenQual   : csv_only=[], doc_only=['Po']
+    Functional    : csv_only=[], doc_only=['Sal']
+    PoolQC        : csv_only=[], doc_only=['TA']
+    MiscFeature   : csv_only=[], doc_only=['Elev']
+    SaleType      : csv_only=[], doc_only=['VWD']
+
+5. NUMERIC AUDIT & ANOMALIES
+  - Zero-inflated numerics (>=50% zeros in train): 13 columns
+    PoolArea       : zero_tr= 99.52%, zero_te= 99.59%, skew_tr= 14.83
+    3SsnPorch      : zero_tr= 98.36%, zero_te= 99.11%, skew_tr= 10.30
+    LowQualFinSF   : zero_tr= 98.22%, zero_te= 99.04%, skew_tr=  9.01
+    MiscVal        : zero_tr= 96.44%, zero_te= 96.50%, skew_tr= 24.48
+    BsmtHalfBath   : zero_tr= 94.38%, zero_te= 93.62%, skew_tr=  4.10
+    ScreenPorch    : zero_tr= 92.05%, zero_te= 90.40%, skew_tr=  4.12
+    BsmtFinSF2     : zero_tr= 88.56%, zero_te= 87.65%, skew_tr=  4.25
+    EnclosedPorch  : zero_tr= 85.75%, zero_te= 82.80%, skew_tr=  3.09
+    HalfBath       : zero_tr= 62.53%, zero_te= 63.13%, skew_tr=  0.68
+    MasVnrArea     : zero_tr= 59.30%, zero_te= 60.73%, skew_tr=  2.67
+    BsmtFullBath   : zero_tr= 58.63%, zero_te= 58.27%, skew_tr=  0.60
+    2ndFlrSF       : zero_tr= 56.78%, zero_te= 57.51%, skew_tr=  0.81
+    WoodDeckSF     : zero_tr= 52.12%, zero_te= 52.23%, skew_tr=  1.54
+  - Train anomalies:
+    yr_sold_lt_year_remod: count=1 | examples=[{'Id': 524, 'YearBuilt': 2007, 'YearRemodAdd': 2008, 'YrSold': 2007}]
+    garage_yr_lt_year_built: count=9 | examples=[{'Id': 30, 'YearBuilt': 1927, 'GarageYrBlt': 1920.0, 'GarageType': 'Detchd'}, {'Id': 94, 'YearBuilt': 1910, 'GarageYrBlt': 1900.0, 'GarageType': 'Detchd'}, {'Id': 325, 'YearBuilt': 1967, 'GarageYrBlt': 1961.0, 'GarageType': 'BuiltIn'}]
+    masvnr_area_pos_but_type_none_or_na: count=5 | examples=[{'Id': 625, 'MasVnrType': 'None', 'MasVnrArea': 288.0}, {'Id': 774, 'MasVnrType': 'None', 'MasVnrArea': 1.0}, {'Id': 1231, 'MasVnrType': 'None', 'MasVnrArea': 1.0}]
+    masvnr_area_zero_but_type_present: count=2 | examples=[{'Id': 689, 'MasVnrType': 'BrkFace', 'MasVnrArea': 0.0}, {'Id': 1242, 'MasVnrType': 'Stone', 'MasVnrArea': 0.0}]
+    bsmt_present_with_partial_na: count=2 | examples=[{'Id': 333, 'TotalBsmtSF': 3206, 'BsmtFinSF1': 1124, 'BsmtFinSF2': 479, 'BsmtQual': 'Gd', 'BsmtCond': 'TA', 'BsmtExposure': 'No', 'BsmtFinType1': 'GLQ', 'BsmtFinType2': nan}, {'Id': 949, 'TotalBsmtSF': 936, 'BsmtFinSF1': 0, 'BsmtFinSF2': 0, 'BsmtQual': 'Gd', 'BsmtCond': 'TA', 'BsmtExposure': nan, 'BsmtFinType1': 'Unf', 'BsmtFinType2': 'Unf'}]
+    kitchen_abv_gr_zero: count=1 | examples=[{'Id': 955, 'KitchenAbvGr': 0, 'KitchenQual': 'TA', 'MSSubClass': 90, 'BldgType': 'Duplex'}]
+    bedroom_abv_gr_zero: count=6 | examples=[{'Id': 54, 'BedroomAbvGr': 0, 'TotRmsAbvGrd': 5, 'GrLivArea': 1842}, {'Id': 190, 'BedroomAbvGr': 0, 'TotRmsAbvGrd': 5, 'GrLivArea': 1593}, {'Id': 635, 'BedroomAbvGr': 0, 'TotRmsAbvGrd': 4, 'GrLivArea': 1056}]
+    full_bath_zero: count=9 | examples=[{'Id': 54, 'FullBath': 0, 'HalfBath': 1, 'BsmtFullBath': 2, 'BsmtHalfBath': 0}, {'Id': 189, 'FullBath': 0, 'HalfBath': 2, 'BsmtFullBath': 2, 'BsmtHalfBath': 0}, {'Id': 376, 'FullBath': 0, 'HalfBath': 1, 'BsmtFullBath': 1, 'BsmtHalfBath': 0}]
+    misc_feature_present_but_misc_val_zero: count=2 | examples=[{'Id': 874, 'MiscFeature': 'Othr', 'MiscVal': 0}, {'Id': 1201, 'MiscFeature': 'Shed', 'MiscVal': 0}]
+  - Test anomalies:
+    year_remod_lt_year_built: count=1 | examples=[{'Id': 1877, 'YearBuilt': 2002, 'YearRemodAdd': 2001, 'YrSold': 2009}]
+    yr_sold_lt_year_built: count=1 | examples=[{'Id': 2550, 'YearBuilt': 2008, 'YearRemodAdd': 2009, 'YrSold': 2007}]
+    yr_sold_lt_year_remod: count=2 | examples=[{'Id': 2296, 'YearBuilt': 2007, 'YearRemodAdd': 2008, 'YrSold': 2007}, {'Id': 2550, 'YearBuilt': 2008, 'YearRemodAdd': 2009, 'YrSold': 2007}]
+    garage_yr_gt_2010: count=1 | examples=[{'Id': 2593, 'YearBuilt': 2006, 'GarageYrBlt': 2207.0, 'YrSold': 2007}]
+    garage_yr_gt_yr_sold: count=2 | examples=[{'Id': 2550, 'YearBuilt': 2008, 'GarageYrBlt': 2008.0, 'YrSold': 2007}, {'Id': 2593, 'YearBuilt': 2006, 'GarageYrBlt': 2207.0, 'YrSold': 2007}]
+    garage_yr_lt_year_built: count=9 | examples=[{'Id': 1522, 'YearBuilt': 1959, 'GarageYrBlt': 1956.0, 'GarageType': 'Attchd'}, {'Id': 1577, 'YearBuilt': 2010, 'GarageYrBlt': 2009.0, 'GarageType': 'Attchd'}, {'Id': 1806, 'YearBuilt': 1935, 'GarageYrBlt': 1920.0, 'GarageType': 'Detchd'}]
+    pool_area_pos_but_poolqc_na: count=3 | examples=[{'Id': 2421, 'PoolArea': 368, 'PoolQC': nan}, {'Id': 2504, 'PoolArea': 444, 'PoolQC': nan}, {'Id': 2600, 'PoolArea': 561, 'PoolQC': nan}]
+    masvnr_area_pos_but_type_none_or_na: count=3 | examples=[{'Id': 1670, 'MasVnrType': 'None', 'MasVnrArea': 285.0}, {'Id': 2453, 'MasVnrType': 'None', 'MasVnrArea': 1.0}, {'Id': 2611, 'MasVnrType': nan, 'MasVnrArea': 198.0}]
+    masvnr_area_zero_but_type_present: count=1 | examples=[{'Id': 2320, 'MasVnrType': 'BrkFace', 'MasVnrArea': 0.0}]
+    garage_type_present_but_area_zero_or_na: count=1 | examples=[{'Id': 2577, 'GarageType': 'Detchd', 'GarageYrBlt': nan, 'GarageFinish': nan, 'GarageCars': nan, 'GarageArea': nan, 'GarageQual': nan, 'GarageCond': nan}]
+    bsmt_present_with_partial_na: count=7 | examples=[{'Id': 1488, 'TotalBsmtSF': 1595.0, 'BsmtFinSF1': 0.0, 'BsmtFinSF2': 0.0, 'BsmtQual': 'Gd', 'BsmtCond': 'TA', 'BsmtExposure': nan, 'BsmtFinType1': 'Unf', 'BsmtFinType2': 'Unf'}, {'Id': 2041, 'TotalBsmtSF': 1426.0, 'BsmtFinSF1': 1044.0, 'BsmtFinSF2': 382.0, 'BsmtQual': 'Gd', 'BsmtCond': nan, 'BsmtExposure': 'Mn', 'BsmtFinType1': 'GLQ', 'BsmtFinType2': 'Rec'}, {'Id': 2186, 'TotalBsmtSF': 1127.0, 'BsmtFinSF1': 1033.0, 'BsmtFinSF2': 0.0, 'BsmtQual': 'TA', 'BsmtCond': nan, 'BsmtExposure': 'No', 'BsmtFinType1': 'BLQ', 'BsmtFinType2': 'Unf'}]
+    kitchen_abv_gr_zero: count=2 | examples=[{'Id': 2588, 'KitchenAbvGr': 0, 'KitchenQual': 'TA', 'MSSubClass': 80, 'BldgType': '1Fam'}, {'Id': 2860, 'KitchenAbvGr': 0, 'KitchenQual': 'TA', 'MSSubClass': 90, 'BldgType': 'Duplex'}]
+    bedroom_abv_gr_zero: count=2 | examples=[{'Id': 2514, 'BedroomAbvGr': 0, 'TotRmsAbvGrd': 5, 'GrLivArea': 1743}, {'Id': 2601, 'BedroomAbvGr': 0, 'TotRmsAbvGrd': 3, 'GrLivArea': 936}]
+    full_bath_zero: count=3 | examples=[{'Id': 1860, 'FullBath': 0, 'HalfBath': 2, 'BsmtFullBath': 2.0, 'BsmtHalfBath': 0.0}, {'Id': 2514, 'FullBath': 0, 'HalfBath': 1, 'BsmtFullBath': 2.0, 'BsmtHalfBath': 0.0}, {'Id': 2601, 'FullBath': 0, 'HalfBath': 1, 'BsmtFullBath': 2.0, 'BsmtHalfBath': 0.0}]
+    misc_val_pos_but_misc_feature_na: count=1 | examples=[{'Id': 2550, 'MiscFeature': nan, 'MiscVal': 17000}]
+    misc_feature_present_but_misc_val_zero: count=1 | examples=[{'Id': 2432, 'MiscFeature': 'Shed', 'MiscVal': 0}]
+
+6. ASSOCIATIONS & COLLINEARITY
+  - Top 15 Pearson correlations with log1p(SalePrice):
+    OverallQual       : pearson=+0.8172, spearman=+0.8098
+    GrLivArea         : pearson=+0.7009, spearman=+0.7313
+    GarageCars        : pearson=+0.6806, spearman=+0.6907
+    ExterQual_ord     : pearson=+0.6788, spearman=+0.6840
+    KitchenQual_ord   : pearson=+0.6679, spearman=+0.6728
+    GarageArea        : pearson=+0.6509, spearman=+0.6494
+    BsmtQual_ord      : pearson=+0.6158, spearman=+0.6780
+    TotalBsmtSF       : pearson=+0.6121, spearman=+0.6027
+    GarageFinish_ord  : pearson=+0.6049, spearman=+0.6340
+    1stFlrSF          : pearson=+0.5970, spearman=+0.5754
+    FullBath          : pearson=+0.5948, spearman=+0.6360
+    YearBuilt         : pearson=+0.5866, spearman=+0.6527
+    YearRemodAdd      : pearson=+0.5656, spearman=+0.5712
+    FireplaceQu_ord   : pearson=+0.5464, spearman=+0.5376
+    GarageYrBlt       : pearson=+0.5411, spearman=+0.5938
+  - High collinearity numeric pairs (|r| > 0.8):
+    GarageCars <-> GarageArea: r=+0.8825
+    YearBuilt <-> GarageYrBlt: r=+0.8257
+    GrLivArea <-> TotRmsAbvGrd: r=+0.8255
+    TotalBsmtSF <-> 1stFlrSF: r=+0.8195
+
+7. TRAIN VS TEST DISTRIBUTION SHIFT
+  - Adversarial 5-fold ROC-AUC (excluding Id): LogReg=0.5124, RF=0.5096
+  - YrSold train={2006: 314, 2007: 329, 2008: 304, 2009: 338, 2010: 175} vs test={2006: 305, 2007: 363, 2008: 318, 2009: 309, 2010: 164}
+  - Numeric features with KS p < 0.05:
+  - Categorical features with Chi2 p < 0.05:
+    MoSold         : TVD=0.0598, chi2_p=0.03542
+    PavedDrive     : TVD=0.0261, chi2_p=0.03615
+    HouseStyle     : TVD=0.0251, chi2_p=0.04827
+    LandSlope      : TVD=0.0102, chi2_p=0.03838
+
+8. TEST EXTREME HOMES & SPARSE MISSING CONTEXT
+  - Test houses with GrLivArea > 4000 SF:
+    Id=2550: GrLivArea=5095, TotalBsmtSF=5095.0, Qual=10, YearBuilt=2008, Cond=Partial, Nbhd=Edwards, MiscVal=17000
+  - Test Garage partial-NA rows: [{'Id': 2127, 'GarageType': 'Detchd', 'GarageYrBlt': nan, 'GarageFinish': nan, 'GarageCars': 1.0, 'GarageArea': 360.0, 'GarageQual': nan, 'GarageCond': nan}, {'Id': 2577, 'GarageType': 'Detchd', 'GarageYrBlt': nan, 'GarageFinish': nan, 'GarageCars': nan, 'GarageArea': nan, 'GarageQual': nan, 'GarageCond': nan}]
+  - Test MSZoning NA rows: [{'Id': 1916, 'MSSubClass': 30, 'Neighborhood': 'IDOTRR', 'LotArea': 21780, 'BldgType': '1Fam'}, {'Id': 2217, 'MSSubClass': 20, 'Neighborhood': 'IDOTRR', 'LotArea': 14584, 'BldgType': '1Fam'}, {'Id': 2251, 'MSSubClass': 70, 'Neighborhood': 'IDOTRR', 'LotArea': 56600, 'BldgType': '1Fam'}, {'Id': 2905, 'MSSubClass': 20, 'Neighborhood': 'Mitchel', 'LotArea': 31250, 'BldgType': '1Fam'}]
+  - Test sparse genuine NA IDs: {'Utilities': [1916, 1946], 'Functional': [2217, 2474], 'Exterior1st': [2152], 'Exterior2nd': [2152], 'KitchenQual': [1556], 'SaleType': [2490]}
+  - Train Electrical NA rows: [{'Id': 1380, 'YearBuilt': 2006, 'Neighborhood': 'Timber', 'OverallQual': 5, 'SalePrice': 167500}]

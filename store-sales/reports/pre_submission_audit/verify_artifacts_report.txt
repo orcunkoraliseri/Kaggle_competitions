@@ -1,0 +1,18 @@
+=== PHASE 5 TECHNICAL ARTIFACT VERIFICATION ===
+[PASS] 1. Workspace hygiene: 0 catboost_info dirs, all 7 raw CSVs loaded cleanly
+[PASS] 2. Tier separation: 43 Phase 3/4 .npz archives verified (0 audit rows, 0 audit seeds)
+[PASS] 3. Live causal leakage canaries: causal_v0 (101) & v2b (149) eval + train panel bit-identical under future mutation
+[PASS] 4. Bit-exact float32 repro: Sub A diff=0.0e+00 (f64=0.005892), Sub B diff=0.0e+00 (f64=0.005892)
+[PASS] 5. Schema & edge-case assertions:
+       ambato_0824_mean_log_a: 3.7095
+       ambato_thurs_ctrl_mean_log_a: 3.6383
+       ambato_diff_in_diff_log_a: 0.1223
+       aug31_payday_mean_log_a: 3.526
+       aug24_mean_log_a: 3.4733
+       store18_mean_sales_a: 290.21
+       store25_mean_sales_a: 248.05
+       store52_mean_sales_a: 660.13
+       books_mean_log_a: 0.02679
+       school_16d_total_a: 38406.0
+       school_16d_total_b: 47349.3
+       non_school_max_diff_a_vs_b: 0.0

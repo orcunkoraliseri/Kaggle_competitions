@@ -1,0 +1,2271 @@
+{
+  "inventory": {
+    "train.csv": {
+      "size_bytes": 121800373,
+      "rows": 3000888,
+      "columns": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "sales",
+        "onpromotion"
+      ],
+      "literal_na_tokens": {},
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-15",
+      "unique_dates": 1684
+    },
+    "test.csv": {
+      "size_bytes": 1022269,
+      "rows": 28512,
+      "columns": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "onpromotion"
+      ],
+      "literal_na_tokens": {},
+      "date_min": "2017-08-16",
+      "date_max": "2017-08-31",
+      "unique_dates": 16
+    },
+    "sample_submission.csv": {
+      "size_bytes": 342153,
+      "rows": 28512,
+      "columns": [
+        "id",
+        "sales"
+      ],
+      "literal_na_tokens": {}
+    },
+    "stores.csv": {
+      "size_bytes": 1387,
+      "rows": 54,
+      "columns": [
+        "store_nbr",
+        "city",
+        "state",
+        "type",
+        "cluster"
+      ],
+      "literal_na_tokens": {}
+    },
+    "oil.csv": {
+      "size_bytes": 20580,
+      "rows": 1218,
+      "columns": [
+        "date",
+        "dcoilwtico"
+      ],
+      "literal_na_tokens": {
+        "dcoilwtico": {
+          "<EMPTY>": 43
+        }
+      },
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-31",
+      "unique_dates": 1218
+    },
+    "holidays_events.csv": {
+      "size_bytes": 22309,
+      "rows": 350,
+      "columns": [
+        "date",
+        "type",
+        "locale",
+        "locale_name",
+        "description",
+        "transferred"
+      ],
+      "literal_na_tokens": {},
+      "date_min": "2012-03-02",
+      "date_max": "2017-12-26",
+      "unique_dates": 312
+    },
+    "transactions.csv": {
+      "size_bytes": 1552637,
+      "rows": 83488,
+      "columns": [
+        "date",
+        "store_nbr",
+        "transactions"
+      ],
+      "literal_na_tokens": {},
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-15",
+      "unique_dates": 1682
+    }
+  },
+  "submission_contract": {
+    "sample_submission_rows": 28512,
+    "sample_submission_cols": [
+      "id",
+      "sales"
+    ],
+    "id_min": 3000888,
+    "id_max": 3029399,
+    "ids_equal_test_ids": true,
+    "sample_sales_unique_values": [
+      0.0
+    ],
+    "test_date_min": "2017-08-16",
+    "test_date_max": "2017-08-31",
+    "n_test_dates": 16,
+    "n_test_stores": 54,
+    "n_test_families": 33,
+    "grid_product_matches_rows": true
+  },
+  "panel": {
+    "n_train_dates": 1684,
+    "n_train_stores": 54,
+    "n_train_families": 33,
+    "stores_match_test": true,
+    "families_match_test": true,
+    "duplicate_keys_train": 0,
+    "duplicate_keys_test": 0,
+    "missing_calendar_dates_in_train": [
+      "2013-12-25",
+      "2014-12-25",
+      "2015-12-25",
+      "2016-12-25"
+    ],
+    "rows_per_observed_date_min": 1782,
+    "rows_per_observed_date_max": 1782,
+    "store_lifecycle_anomalies": [
+      {
+        "store_nbr": 1,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 5,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 2,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 3,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 4,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 5,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 6,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 7,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 8,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 9,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 10,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 11,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 12,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 64,
+        "contiguous_zero_spans_ge2d": [
+          "2015-03-30..2015-05-28 (60d)"
+        ]
+      },
+      {
+        "store_nbr": 13,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 14,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 42,
+        "contiguous_zero_spans_ge2d": [
+          "2014-08-04..2014-09-10 (38d)"
+        ]
+      },
+      {
+        "store_nbr": 15,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 16,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 17,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 6,
+        "contiguous_zero_spans_ge2d": [
+          "2016-03-22..2016-03-23 (2d)"
+        ]
+      },
+      {
+        "store_nbr": 18,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 114,
+        "contiguous_zero_spans_ge2d": [
+          "2016-08-15..2016-12-02 (110d)"
+        ]
+      },
+      {
+        "store_nbr": 19,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 20,
+        "first_pos_date": "2015-02-13",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 2,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 21,
+        "first_pos_date": "2015-07-24",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 2,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 22,
+        "first_pos_date": "2015-10-09",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 2,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 23,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 24,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 105,
+        "contiguous_zero_spans_ge2d": [
+          "2014-04-14..2014-07-23 (101d)"
+        ]
+      },
+      {
+        "store_nbr": 25,
+        "first_pos_date": "2013-01-01",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 66,
+        "contiguous_zero_spans_ge2d": [
+          "2016-08-22..2016-10-26 (66d)"
+        ]
+      },
+      {
+        "store_nbr": 26,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 27,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 28,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 29,
+        "first_pos_date": "2015-03-20",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 2,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 30,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 27,
+        "contiguous_zero_spans_ge2d": [
+          "2013-07-08..2013-07-30 (23d)"
+        ]
+      },
+      {
+        "store_nbr": 31,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 32,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 33,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 34,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 35,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 36,
+        "first_pos_date": "2013-05-09",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 3,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 37,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 38,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 39,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 40,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 41,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 42,
+        "first_pos_date": "2015-08-21",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 2,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 43,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 8,
+        "contiguous_zero_spans_ge2d": [
+          "2016-11-14..2016-11-17 (4d)"
+        ]
+      },
+      {
+        "store_nbr": 44,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 45,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 46,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 47,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 48,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 49,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 50,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 51,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 52,
+        "first_pos_date": "2017-04-20",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 0,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 53,
+        "first_pos_date": "2014-05-29",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 3,
+        "contiguous_zero_spans_ge2d": []
+      },
+      {
+        "store_nbr": 54,
+        "first_pos_date": "2013-01-02",
+        "last_pos_date": "2017-08-15",
+        "post_open_zero_days": 4,
+        "contiguous_zero_spans_ge2d": []
+      }
+    ],
+    "zero_series_counts": {
+      "full_train": {
+        "start_date": "2013-01-01",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 53,
+        "all_zero_with_test_promo_gt0": 3
+      },
+      "year_2017": {
+        "start_date": "2017-01-01",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 67,
+        "all_zero_with_test_promo_gt0": 14
+      },
+      "last_180d": {
+        "start_date": "2017-02-17",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 70,
+        "all_zero_with_test_promo_gt0": 15
+      },
+      "last_90d": {
+        "start_date": "2017-05-18",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 84,
+        "all_zero_with_test_promo_gt0": 18
+      },
+      "last_60d": {
+        "start_date": "2017-06-17",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 96,
+        "all_zero_with_test_promo_gt0": 24
+      },
+      "last_30d": {
+        "start_date": "2017-07-17",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 111,
+        "all_zero_with_test_promo_gt0": 25
+      },
+      "last_16d": {
+        "start_date": "2017-07-31",
+        "end_date": "2017-08-15",
+        "all_zero_pairs": 129,
+        "all_zero_with_test_promo_gt0": 25
+      }
+    },
+    "family_summary": [
+      {
+        "family": "GROCERY I",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.8495,
+        "mean_log_2017": 8.1919,
+        "std_log_2017": 1.0937,
+        "share_2017_within_ss": 0.0056
+      },
+      {
+        "family": "BEVERAGES",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 7.877,
+        "std_log_2017": 1.1112,
+        "share_2017_within_ss": 0.0058
+      },
+      {
+        "family": "PRODUCE",
+        "zero_rate_all": 0.2836,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.2338,
+        "mean_log_2017": 7.2422,
+        "std_log_2017": 1.2948,
+        "share_2017_within_ss": 0.0078
+      },
+      {
+        "family": "CLEANING",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 6.9073,
+        "std_log_2017": 0.9697,
+        "share_2017_within_ss": 0.0044
+      },
+      {
+        "family": "DAIRY",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 6.5161,
+        "std_log_2017": 1.0335,
+        "share_2017_within_ss": 0.005
+      },
+      {
+        "family": "BREAD/BAKERY",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.5338,
+        "mean_log_2017": 5.9878,
+        "std_log_2017": 1.0384,
+        "share_2017_within_ss": 0.005
+      },
+      {
+        "family": "PERSONAL CARE",
+        "zero_rate_all": 0.0807,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 5.5373,
+        "std_log_2017": 0.8898,
+        "share_2017_within_ss": 0.0037
+      },
+      {
+        "family": "DELI",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.3097,
+        "mean_log_2017": 5.5164,
+        "std_log_2017": 0.8727,
+        "share_2017_within_ss": 0.0035
+      },
+      {
+        "family": "MEATS",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.0075,
+        "mean_log_2017": 5.5137,
+        "std_log_2017": 1.0466,
+        "share_2017_within_ss": 0.0051
+      },
+      {
+        "family": "POULTRY",
+        "zero_rate_all": 0.0808,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.0075,
+        "mean_log_2017": 5.493,
+        "std_log_2017": 1.103,
+        "share_2017_within_ss": 0.0057
+      },
+      {
+        "family": "HOME CARE",
+        "zero_rate_all": 0.4091,
+        "zero_rate_2017": 0.0133,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 5.4923,
+        "std_log_2017": 0.8663,
+        "share_2017_within_ss": 0.0035
+      },
+      {
+        "family": "EGGS",
+        "zero_rate_all": 0.0806,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 4.9383,
+        "std_log_2017": 0.9751,
+        "share_2017_within_ss": 0.0044
+      },
+      {
+        "family": "FROZEN FOODS",
+        "zero_rate_all": 0.0809,
+        "zero_rate_2017": 0.0131,
+        "nonzero_int_frac": 0.4943,
+        "mean_log_2017": 4.5486,
+        "std_log_2017": 0.9499,
+        "share_2017_within_ss": 0.0042
+      },
+      {
+        "family": "PREPARED FOODS",
+        "zero_rate_all": 0.0808,
+        "zero_rate_2017": 0.0134,
+        "nonzero_int_frac": 0.425,
+        "mean_log_2017": 4.2605,
+        "std_log_2017": 0.9481,
+        "share_2017_within_ss": 0.0042
+      },
+      {
+        "family": "LIQUOR,WINE,BEER",
+        "zero_rate_all": 0.1787,
+        "zero_rate_2017": 0.0312,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 3.9508,
+        "std_log_2017": 1.2294,
+        "share_2017_within_ss": 0.007
+      },
+      {
+        "family": "HOME AND KITCHEN I",
+        "zero_rate_all": 0.3465,
+        "zero_rate_2017": 0.0139,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 3.2241,
+        "std_log_2017": 0.8351,
+        "share_2017_within_ss": 0.0032
+      },
+      {
+        "family": "HOME AND KITCHEN II",
+        "zero_rate_all": 0.3471,
+        "zero_rate_2017": 0.0144,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 3.0943,
+        "std_log_2017": 0.8493,
+        "share_2017_within_ss": 0.0034
+      },
+      {
+        "family": "GROCERY II",
+        "zero_rate_all": 0.1211,
+        "zero_rate_2017": 0.0534,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 2.7028,
+        "std_log_2017": 1.1916,
+        "share_2017_within_ss": 0.0066
+      },
+      {
+        "family": "SEAFOOD",
+        "zero_rate_all": 0.1936,
+        "zero_rate_2017": 0.0932,
+        "nonzero_int_frac": 0.4408,
+        "mean_log_2017": 2.3554,
+        "std_log_2017": 1.3267,
+        "share_2017_within_ss": 0.0082
+      },
+      {
+        "family": "CELEBRATION",
+        "zero_rate_all": 0.4363,
+        "zero_rate_2017": 0.0339,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 2.3244,
+        "std_log_2017": 0.8858,
+        "share_2017_within_ss": 0.0037
+      },
+      {
+        "family": "PLAYERS AND ELECTRONICS",
+        "zero_rate_all": 0.4489,
+        "zero_rate_2017": 0.04,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 2.1744,
+        "std_log_2017": 0.8912,
+        "share_2017_within_ss": 0.0037
+      },
+      {
+        "family": "LAWN AND GARDEN",
+        "zero_rate_all": 0.4678,
+        "zero_rate_2017": 0.3159,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.9138,
+        "std_log_2017": 1.5376,
+        "share_2017_within_ss": 0.011
+      },
+      {
+        "family": "AUTOMOTIVE",
+        "zero_rate_all": 0.1278,
+        "zero_rate_2017": 0.0413,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.8852,
+        "std_log_2017": 0.7405,
+        "share_2017_within_ss": 0.0026
+      },
+      {
+        "family": "PET SUPPLIES",
+        "zero_rate_all": 0.5462,
+        "zero_rate_2017": 0.1245,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.7647,
+        "std_log_2017": 1.0471,
+        "share_2017_within_ss": 0.0051
+      },
+      {
+        "family": "LADIESWEAR",
+        "zero_rate_all": 0.5985,
+        "zero_rate_2017": 0.3114,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.7566,
+        "std_log_2017": 1.3963,
+        "share_2017_within_ss": 0.0091
+      },
+      {
+        "family": "LINGERIE",
+        "zero_rate_all": 0.1605,
+        "zero_rate_2017": 0.1059,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.7198,
+        "std_log_2017": 0.8957,
+        "share_2017_within_ss": 0.0037
+      },
+      {
+        "family": "MAGAZINES",
+        "zero_rate_all": 0.5654,
+        "zero_rate_2017": 0.1597,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.5309,
+        "std_log_2017": 1.0007,
+        "share_2017_within_ss": 0.0047
+      },
+      {
+        "family": "BEAUTY",
+        "zero_rate_all": 0.2628,
+        "zero_rate_2017": 0.1449,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 1.4859,
+        "std_log_2017": 0.892,
+        "share_2017_within_ss": 0.0037
+      },
+      {
+        "family": "SCHOOL AND OFFICE SUPPLIES",
+        "zero_rate_all": 0.7408,
+        "zero_rate_2017": 0.5002,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 0.8999,
+        "std_log_2017": 1.2159,
+        "share_2017_within_ss": 0.0069
+      },
+      {
+        "family": "HARDWARE",
+        "zero_rate_all": 0.4786,
+        "zero_rate_2017": 0.3961,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 0.665,
+        "std_log_2017": 0.6359,
+        "share_2017_within_ss": 0.0019
+      },
+      {
+        "family": "HOME APPLIANCES",
+        "zero_rate_all": 0.7352,
+        "zero_rate_2017": 0.6644,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 0.3117,
+        "std_log_2017": 0.4794,
+        "share_2017_within_ss": 0.0011
+      },
+      {
+        "family": "BABY CARE",
+        "zero_rate_all": 0.9413,
+        "zero_rate_2017": 0.8638,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 0.1241,
+        "std_log_2017": 0.3339,
+        "share_2017_within_ss": 0.0005
+      },
+      {
+        "family": "BOOKS",
+        "zero_rate_all": 0.9696,
+        "zero_rate_2017": 0.8869,
+        "nonzero_int_frac": 1.0,
+        "mean_log_2017": 0.1045,
+        "std_log_2017": 0.3121,
+        "share_2017_within_ss": 0.0005
+      }
+    ]
+  },
+  "target": {
+    "all": {
+      "min": 0.0,
+      "negative_count": 0,
+      "zero_rate": 0.31295,
+      "sales_quantiles": {
+        "0.1": 0.0,
+        "0.25": 0.0,
+        "0.5": 11.0,
+        "0.75": 195.8473,
+        "0.9": 867.0,
+        "0.99": 5507.0,
+        "0.999": 12076.2255
+      },
+      "sales_max": 124717.0,
+      "log_sales_mean": 2.92637,
+      "log_sales_std": 2.69512,
+      "log_sales_quantiles": {
+        "0.1": 0.0,
+        "0.25": 0.0,
+        "0.5": 2.4849,
+        "0.75": 5.2824,
+        "0.9": 6.7662,
+        "0.99": 8.614,
+        "0.999": 9.3991
+      },
+      "log_sales_max": 11.73381
+    },
+    "year_2017": {
+      "zero_rate": 0.15089,
+      "sales_quantiles": {
+        "0.1": 0.0,
+        "0.25": 3.0,
+        "0.5": 27.5055,
+        "0.75": 272.3012,
+        "0.9": 1232.0,
+        "0.99": 7043.4272,
+        "0.999": 14154.6126
+      },
+      "sales_max": 38422.625,
+      "log_sales_mean": 3.57609,
+      "log_sales_std": 2.55049
+    }
+  },
+  "top10_sales_spikes": [
+    {
+      "date": "2016-05-02",
+      "store_nbr": 2,
+      "family": "GROCERY I",
+      "sales": 124717.0,
+      "onpromotion": 59
+    },
+    {
+      "date": "2016-10-07",
+      "store_nbr": 39,
+      "family": "MEATS",
+      "sales": 89576.36,
+      "onpromotion": 0
+    },
+    {
+      "date": "2016-04-21",
+      "store_nbr": 20,
+      "family": "GROCERY I",
+      "sales": 87438.516,
+      "onpromotion": 53
+    },
+    {
+      "date": "2016-04-18",
+      "store_nbr": 45,
+      "family": "GROCERY I",
+      "sales": 76090.0,
+      "onpromotion": 38
+    },
+    {
+      "date": "2016-04-26",
+      "store_nbr": 2,
+      "family": "GROCERY I",
+      "sales": 63434.0,
+      "onpromotion": 30
+    },
+    {
+      "date": "2016-04-21",
+      "store_nbr": 45,
+      "family": "GROCERY I",
+      "sales": 53874.0,
+      "onpromotion": 44
+    },
+    {
+      "date": "2013-11-12",
+      "store_nbr": 44,
+      "family": "GROCERY I",
+      "sales": 46271.0,
+      "onpromotion": 0
+    },
+    {
+      "date": "2014-12-08",
+      "store_nbr": 35,
+      "family": "GROCERY I",
+      "sales": 45361.0,
+      "onpromotion": 3
+    },
+    {
+      "date": "2015-12-14",
+      "store_nbr": 35,
+      "family": "GROCERY I",
+      "sales": 40351.46,
+      "onpromotion": 7
+    },
+    {
+      "date": "2017-04-02",
+      "store_nbr": 9,
+      "family": "GROCERY I",
+      "sales": 38422.625,
+      "onpromotion": 73
+    }
+  ],
+  "top15_pos_anomaly_days": [
+    {
+      "date": "2014-03-01",
+      "mean_log_sales": 3.3048,
+      "residual": 1.0948
+    },
+    {
+      "date": "2014-09-06",
+      "mean_log_sales": 3.271,
+      "residual": 1.0085
+    },
+    {
+      "date": "2014-07-05",
+      "mean_log_sales": 3.1931,
+      "residual": 0.9754
+    },
+    {
+      "date": "2014-09-07",
+      "mean_log_sales": 3.1712,
+      "residual": 0.9087
+    },
+    {
+      "date": "2014-09-01",
+      "mean_log_sales": 3.1428,
+      "residual": 0.9032
+    },
+    {
+      "date": "2014-03-08",
+      "mean_log_sales": 3.1235,
+      "residual": 0.8993
+    },
+    {
+      "date": "2014-01-04",
+      "mean_log_sales": 3.2349,
+      "residual": 0.8966
+    },
+    {
+      "date": "2014-07-06",
+      "mean_log_sales": 3.1013,
+      "residual": 0.8836
+    },
+    {
+      "date": "2014-09-13",
+      "mean_log_sales": 3.2839,
+      "residual": 0.8791
+    },
+    {
+      "date": "2014-09-02",
+      "mean_log_sales": 3.0841,
+      "residual": 0.8445
+    },
+    {
+      "date": "2014-03-09",
+      "mean_log_sales": 3.0664,
+      "residual": 0.8422
+    },
+    {
+      "date": "2014-07-01",
+      "mean_log_sales": 3.0449,
+      "residual": 0.8304
+    },
+    {
+      "date": "2014-07-02",
+      "mean_log_sales": 3.0442,
+      "residual": 0.8298
+    },
+    {
+      "date": "2014-03-02",
+      "mean_log_sales": 3.0361,
+      "residual": 0.8262
+    },
+    {
+      "date": "2014-09-03",
+      "mean_log_sales": 3.0555,
+      "residual": 0.8159
+    }
+  ],
+  "top15_neg_anomaly_days": [
+    {
+      "date": "2017-01-01",
+      "mean_log_sales": 0.0669,
+      "residual": -3.6217
+    },
+    {
+      "date": "2016-01-01",
+      "mean_log_sales": 0.0721,
+      "residual": -3.4588
+    },
+    {
+      "date": "2015-01-01",
+      "mean_log_sales": 0.0603,
+      "residual": -3.1249
+    },
+    {
+      "date": "2014-01-01",
+      "mean_log_sales": 0.1028,
+      "residual": -2.2193
+    },
+    {
+      "date": "2015-01-13",
+      "mean_log_sales": 2.382,
+      "residual": -0.7715
+    },
+    {
+      "date": "2014-04-14",
+      "mean_log_sales": 2.1355,
+      "residual": -0.7271
+    },
+    {
+      "date": "2014-04-10",
+      "mean_log_sales": 2.1633,
+      "residual": -0.7225
+    },
+    {
+      "date": "2014-08-12",
+      "mean_log_sales": 2.1726,
+      "residual": -0.7195
+    },
+    {
+      "date": "2015-01-14",
+      "mean_log_sales": 2.4021,
+      "residual": -0.718
+    },
+    {
+      "date": "2015-01-12",
+      "mean_log_sales": 2.4528,
+      "residual": -0.7084
+    },
+    {
+      "date": "2014-04-09",
+      "mean_log_sales": 2.1774,
+      "residual": -0.7083
+    },
+    {
+      "date": "2015-01-08",
+      "mean_log_sales": 2.4579,
+      "residual": -0.7075
+    },
+    {
+      "date": "2014-04-08",
+      "mean_log_sales": 2.183,
+      "residual": -0.7028
+    },
+    {
+      "date": "2014-08-07",
+      "mean_log_sales": 2.2093,
+      "residual": -0.7009
+    },
+    {
+      "date": "2014-08-14",
+      "mean_log_sales": 2.1773,
+      "residual": -0.6951
+    }
+  ],
+  "onpromotion": {
+    "train_min": 0,
+    "train_max": 741,
+    "train_zero_rate": 0.79628,
+    "first_nonzero_date": "2014-04-01",
+    "by_year": [
+      {
+        "year": 2013,
+        "mean": 0.0,
+        "zero_rate": 1.0,
+        "max": 0
+      },
+      {
+        "year": 2014,
+        "mean": 0.7078,
+        "zero_rate": 0.8998,
+        "max": 205
+      },
+      {
+        "year": 2015,
+        "mean": 1.6762,
+        "zero_rate": 0.7914,
+        "max": 235
+      },
+      {
+        "year": 2016,
+        "mean": 5.4035,
+        "zero_rate": 0.6495,
+        "max": 741
+      },
+      {
+        "year": 2017,
+        "mean": 6.7974,
+        "zero_rate": 0.5474,
+        "max": 697
+      }
+    ],
+    "last_16d_train_mean": 5.9248,
+    "last_16d_train_zero_rate": 0.5623,
+    "test_min": 0,
+    "test_max": 646,
+    "test_mean": 6.9654,
+    "test_zero_rate": 0.5592,
+    "within_series_log_corr_2016_2017": 0.2494,
+    "top_family_shifts_last16_vs_test": [
+      {
+        "family": "GROCERY I",
+        "train_last16_mean": 48.065,
+        "test_mean": 56.913,
+        "diff": 8.848
+      },
+      {
+        "family": "BEVERAGES",
+        "train_last16_mean": 19.062,
+        "test_mean": 25.904,
+        "diff": 6.841
+      },
+      {
+        "family": "PRODUCE",
+        "train_last16_mean": 28.696,
+        "test_mean": 35.134,
+        "diff": 6.439
+      },
+      {
+        "family": "PERSONAL CARE",
+        "train_last16_mean": 8.862,
+        "test_mean": 11.318,
+        "diff": 2.456
+      },
+      {
+        "family": "DAIRY",
+        "train_last16_mean": 21.59,
+        "test_mean": 23.677,
+        "diff": 2.087
+      },
+      {
+        "family": "DELI",
+        "train_last16_mean": 12.45,
+        "test_mean": 14.293,
+        "diff": 1.843
+      },
+      {
+        "family": "CLEANING",
+        "train_last16_mean": 15.942,
+        "test_mean": 17.169,
+        "diff": 1.227
+      },
+      {
+        "family": "SCHOOL AND OFFICE SUPPLIES",
+        "train_last16_mean": 2.297,
+        "test_mean": 3.399,
+        "diff": 1.102
+      }
+    ]
+  },
+  "oil": {
+    "rows_in_csv": 1218,
+    "date_min": "2013-01-01",
+    "date_max": "2017-08-31",
+    "missing_values_in_csv": 43,
+    "absent_calendar_dates_in_train_plus_test": 486,
+    "total_na_after_calendar_join": 529,
+    "max_consecutive_missing_calendar_days": 4,
+    "val_2013_01_01": null,
+    "val_2013_01_02": 93.14,
+    "na_after_causal_ffill_only": 1,
+    "aug_2017_daily": [
+      {
+        "date": "2017-08-01",
+        "dcoilwtico": 49.19
+      },
+      {
+        "date": "2017-08-02",
+        "dcoilwtico": 49.6
+      },
+      {
+        "date": "2017-08-03",
+        "dcoilwtico": 49.03
+      },
+      {
+        "date": "2017-08-04",
+        "dcoilwtico": 49.57
+      },
+      {
+        "date": "2017-08-05",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-06",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-07",
+        "dcoilwtico": 49.37
+      },
+      {
+        "date": "2017-08-08",
+        "dcoilwtico": 49.07
+      },
+      {
+        "date": "2017-08-09",
+        "dcoilwtico": 49.59
+      },
+      {
+        "date": "2017-08-10",
+        "dcoilwtico": 48.54
+      },
+      {
+        "date": "2017-08-11",
+        "dcoilwtico": 48.81
+      },
+      {
+        "date": "2017-08-12",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-13",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-14",
+        "dcoilwtico": 47.59
+      },
+      {
+        "date": "2017-08-15",
+        "dcoilwtico": 47.57
+      },
+      {
+        "date": "2017-08-16",
+        "dcoilwtico": 46.8
+      },
+      {
+        "date": "2017-08-17",
+        "dcoilwtico": 47.07
+      },
+      {
+        "date": "2017-08-18",
+        "dcoilwtico": 48.59
+      },
+      {
+        "date": "2017-08-19",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-20",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-21",
+        "dcoilwtico": 47.39
+      },
+      {
+        "date": "2017-08-22",
+        "dcoilwtico": 47.65
+      },
+      {
+        "date": "2017-08-23",
+        "dcoilwtico": 48.45
+      },
+      {
+        "date": "2017-08-24",
+        "dcoilwtico": 47.24
+      },
+      {
+        "date": "2017-08-25",
+        "dcoilwtico": 47.65
+      },
+      {
+        "date": "2017-08-26",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-27",
+        "dcoilwtico": null
+      },
+      {
+        "date": "2017-08-28",
+        "dcoilwtico": 46.4
+      },
+      {
+        "date": "2017-08-29",
+        "dcoilwtico": 46.46
+      },
+      {
+        "date": "2017-08-30",
+        "dcoilwtico": 45.96
+      },
+      {
+        "date": "2017-08-31",
+        "dcoilwtico": 47.26
+      }
+    ]
+  },
+  "holidays_events": {
+    "rows": 350,
+    "unique_dates": 312,
+    "dates_with_gt1_event": 31,
+    "type_x_transferred": {
+      "false": {
+        "Additional": 51,
+        "Bridge": 5,
+        "Event": 56,
+        "Holiday": 209,
+        "Transfer": 12,
+        "Work Day": 5
+      },
+      "true": {
+        "Additional": 0,
+        "Bridge": 0,
+        "Event": 0,
+        "Holiday": 12,
+        "Transfer": 0,
+        "Work Day": 0
+      }
+    },
+    "locale_x_type": {
+      "Additional": {
+        "Local": 11,
+        "National": 40,
+        "Regional": 0
+      },
+      "Bridge": {
+        "Local": 0,
+        "National": 5,
+        "Regional": 0
+      },
+      "Event": {
+        "Local": 0,
+        "National": 56,
+        "Regional": 0
+      },
+      "Holiday": {
+        "Local": 137,
+        "National": 60,
+        "Regional": 24
+      },
+      "Transfer": {
+        "Local": 4,
+        "National": 8,
+        "Regional": 0
+      },
+      "Work Day": {
+        "Local": 0,
+        "National": 5,
+        "Regional": 0
+      }
+    },
+    "unmatched_local_cities": [],
+    "unmatched_regional_states": [],
+    "august_and_aug_sep2017_events": [
+      {
+        "date": "2012-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2012-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2012-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2012-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      },
+      {
+        "date": "2013-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2013-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2013-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2013-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      },
+      {
+        "date": "2014-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2014-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2014-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2014-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      },
+      {
+        "date": "2015-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2015-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2015-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2015-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      },
+      {
+        "date": "2016-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2016-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": true
+      },
+      {
+        "date": "2016-08-12",
+        "type": "Transfer",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Traslado Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2016-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2016-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      },
+      {
+        "date": "2017-08-05",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Esmeraldas",
+        "description": "Fundacion de Esmeraldas",
+        "transferred": false
+      },
+      {
+        "date": "2017-08-10",
+        "type": "Holiday",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Primer Grito de Independencia",
+        "transferred": true
+      },
+      {
+        "date": "2017-08-11",
+        "type": "Transfer",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "description": "Traslado Primer Grito de Independencia",
+        "transferred": false
+      },
+      {
+        "date": "2017-08-15",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Riobamba",
+        "description": "Fundacion de Riobamba",
+        "transferred": false
+      },
+      {
+        "date": "2017-08-24",
+        "type": "Holiday",
+        "locale": "Local",
+        "locale_name": "Ambato",
+        "description": "Fundacion de Ambato",
+        "transferred": false
+      }
+    ],
+    "holiday_log_residuals_2015_2017": [
+      {
+        "type": "Additional",
+        "transferred": false,
+        "n_event_rows": 20,
+        "n_store_days": 870,
+        "mean_log_resid": 0.2562
+      },
+      {
+        "type": "Bridge",
+        "transferred": false,
+        "n_event_rows": 2,
+        "n_store_days": 108,
+        "mean_log_resid": -0.1256
+      },
+      {
+        "type": "Event",
+        "transferred": false,
+        "n_event_rows": 38,
+        "n_store_days": 2052,
+        "mean_log_resid": 0.0266
+      },
+      {
+        "type": "Holiday",
+        "transferred": false,
+        "n_event_rows": 92,
+        "n_store_days": 1336,
+        "mean_log_resid": -0.1359
+      },
+      {
+        "type": "Holiday",
+        "transferred": true,
+        "n_event_rows": 7,
+        "n_store_days": 281,
+        "mean_log_resid": -0.7387
+      },
+      {
+        "type": "Transfer",
+        "transferred": false,
+        "n_event_rows": 7,
+        "n_store_days": 281,
+        "mean_log_resid": 0.1634
+      },
+      {
+        "type": "Work Day",
+        "transferred": false,
+        "n_event_rows": 2,
+        "n_store_days": 108,
+        "mean_log_resid": -0.2372
+      }
+    ]
+  },
+  "transactions": {
+    "rows": 83488,
+    "date_min": "2013-01-01",
+    "date_max": "2017-08-15",
+    "overlaps_test": false,
+    "store_days_with_sales_gt0_missing_tx": 118,
+    "tx_rows_without_train_date": 0,
+    "tx_rows_with_zero_store_sales": 0,
+    "corr_log_tx_vs_store_mean_log_sales_2016_2017": 0.9103
+  },
+  "stores": {
+    "n_stores": 54,
+    "n_cities": 22,
+    "n_states": 16,
+    "type_counts": {
+      "A": 9,
+      "B": 8,
+      "C": 15,
+      "D": 18,
+      "E": 4
+    },
+    "cluster_counts": {
+      "1": 3,
+      "2": 2,
+      "3": 7,
+      "4": 3,
+      "5": 1,
+      "6": 6,
+      "7": 2,
+      "8": 3,
+      "9": 2,
+      "10": 6,
+      "11": 3,
+      "12": 1,
+      "13": 4,
+      "14": 4,
+      "15": 5,
+      "16": 1,
+      "17": 1
+    },
+    "join_matches_train_stores": true,
+    "join_matches_test_stores": true,
+    "stores_by_type": {
+      "A": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "B": [
+        9,
+        11,
+        18,
+        20,
+        21,
+        31,
+        34,
+        39
+      ],
+      "C": [
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        22,
+        30,
+        32,
+        33,
+        35,
+        40,
+        54
+      ],
+      "D": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        23,
+        24,
+        25,
+        26,
+        27,
+        37,
+        38,
+        41,
+        42,
+        53
+      ],
+      "E": [
+        28,
+        29,
+        36,
+        43
+      ]
+    }
+  },
+  "dow_profile_2016_2017": [
+    {
+      "dow": "Mon",
+      "all_mean_log": 3.4393,
+      "liquor_mean_log": 3.4861,
+      "grocery1_mean_log": 8.0993
+    },
+    {
+      "dow": "Tue",
+      "all_mean_log": 3.4065,
+      "liquor_mean_log": 3.6017,
+      "grocery1_mean_log": 8.0302
+    },
+    {
+      "dow": "Wed",
+      "all_mean_log": 3.4061,
+      "liquor_mean_log": 3.7648,
+      "grocery1_mean_log": 8.0141
+    },
+    {
+      "dow": "Thu",
+      "all_mean_log": 3.3551,
+      "liquor_mean_log": 3.9435,
+      "grocery1_mean_log": 7.9198
+    },
+    {
+      "dow": "Fri",
+      "all_mean_log": 3.4362,
+      "liquor_mean_log": 4.3948,
+      "grocery1_mean_log": 7.9257
+    },
+    {
+      "dow": "Sat",
+      "all_mean_log": 3.7018,
+      "liquor_mean_log": 4.7397,
+      "grocery1_mean_log": 8.2838
+    },
+    {
+      "dow": "Sun",
+      "all_mean_log": 3.606,
+      "liquor_mean_log": 2.9607,
+      "grocery1_mean_log": 8.2133
+    }
+  ],
+  "payday_dom_profile_2016_2017": {
+    "by_dom": {
+      "1": 3.268,
+      "2": 3.6101,
+      "3": 3.5737,
+      "4": 3.572,
+      "5": 3.5361,
+      "6": 3.5093,
+      "7": 3.4805,
+      "8": 3.4633,
+      "9": 3.4792,
+      "10": 3.4669,
+      "11": 3.4827,
+      "12": 3.4736,
+      "13": 3.4561,
+      "14": 3.4297,
+      "15": 3.4834,
+      "16": 3.5096,
+      "17": 3.4803,
+      "18": 3.4736,
+      "19": 3.4472,
+      "20": 3.4778,
+      "21": 3.4768,
+      "22": 3.4669,
+      "23": 3.4965,
+      "24": 3.4693,
+      "25": 3.4381,
+      "26": 3.4476,
+      "27": 3.4374,
+      "28": 3.4498,
+      "29": 3.4648,
+      "30": 3.515,
+      "31": 3.5215
+    },
+    "month_end_mean_log": 3.519,
+    "non_month_end_mean_log": 3.4775
+  },
+  "earthquake_2016_04_16": {
+    "pre_baseline_2016_03_15_to_04_14_mean_log": 3.3945,
+    "daily_series": [
+      {
+        "date": "2016-04-10",
+        "total_sales": 1008876.74,
+        "mean_log_sales": 3.4855,
+        "diff_vs_pre": 0.091
+      },
+      {
+        "date": "2016-04-11",
+        "total_sales": 665348.96,
+        "mean_log_sales": 3.3155,
+        "diff_vs_pre": -0.079
+      },
+      {
+        "date": "2016-04-12",
+        "total_sales": 651657.03,
+        "mean_log_sales": 3.324,
+        "diff_vs_pre": -0.0705
+      },
+      {
+        "date": "2016-04-13",
+        "total_sales": 672611.48,
+        "mean_log_sales": 3.3051,
+        "diff_vs_pre": -0.0894
+      },
+      {
+        "date": "2016-04-14",
+        "total_sales": 546785.21,
+        "mean_log_sales": 3.2413,
+        "diff_vs_pre": -0.1532
+      },
+      {
+        "date": "2016-04-15",
+        "total_sales": 667606.3,
+        "mean_log_sales": 3.4158,
+        "diff_vs_pre": 0.0213
+      },
+      {
+        "date": "2016-04-16",
+        "total_sales": 862121.49,
+        "mean_log_sales": 3.6295,
+        "diff_vs_pre": 0.235
+      },
+      {
+        "date": "2016-04-17",
+        "total_sales": 1271833.74,
+        "mean_log_sales": 3.5427,
+        "diff_vs_pre": 0.1482
+      },
+      {
+        "date": "2016-04-18",
+        "total_sales": 1345920.6,
+        "mean_log_sales": 3.5462,
+        "diff_vs_pre": 0.1517
+      },
+      {
+        "date": "2016-04-19",
+        "total_sales": 1152089.21,
+        "mean_log_sales": 3.5161,
+        "diff_vs_pre": 0.1216
+      },
+      {
+        "date": "2016-04-20",
+        "total_sales": 1062426.29,
+        "mean_log_sales": 3.5034,
+        "diff_vs_pre": 0.1089
+      },
+      {
+        "date": "2016-04-21",
+        "total_sales": 1001079.78,
+        "mean_log_sales": 3.4024,
+        "diff_vs_pre": 0.0079
+      },
+      {
+        "date": "2016-04-22",
+        "total_sales": 857059.24,
+        "mean_log_sales": 3.4594,
+        "diff_vs_pre": 0.0649
+      },
+      {
+        "date": "2016-04-23",
+        "total_sales": 1022143.13,
+        "mean_log_sales": 3.6922,
+        "diff_vs_pre": 0.2977
+      },
+      {
+        "date": "2016-04-24",
+        "total_sales": 1039369.93,
+        "mean_log_sales": 3.5573,
+        "diff_vs_pre": 0.1627
+      },
+      {
+        "date": "2016-04-25",
+        "total_sales": 680000.75,
+        "mean_log_sales": 3.3556,
+        "diff_vs_pre": -0.0389
+      },
+      {
+        "date": "2016-04-26",
+        "total_sales": 704799.42,
+        "mean_log_sales": 3.3267,
+        "diff_vs_pre": -0.0678
+      },
+      {
+        "date": "2016-04-27",
+        "total_sales": 670288.1,
+        "mean_log_sales": 3.319,
+        "diff_vs_pre": -0.0755
+      },
+      {
+        "date": "2016-04-28",
+        "total_sales": 543339.85,
+        "mean_log_sales": 3.2561,
+        "diff_vs_pre": -0.1384
+      },
+      {
+        "date": "2016-04-29",
+        "total_sales": 708711.43,
+        "mean_log_sales": 3.4275,
+        "diff_vs_pre": 0.033
+      },
+      {
+        "date": "2016-04-30",
+        "total_sales": 1067335.77,
+        "mean_log_sales": 3.7936,
+        "diff_vs_pre": 0.3991
+      },
+      {
+        "date": "2016-05-01",
+        "total_sales": 1270121.21,
+        "mean_log_sales": 3.7197,
+        "diff_vs_pre": 0.3252
+      },
+      {
+        "date": "2016-05-02",
+        "total_sales": 973985.67,
+        "mean_log_sales": 3.5065,
+        "diff_vs_pre": 0.112
+      },
+      {
+        "date": "2016-05-03",
+        "total_sales": 792205.55,
+        "mean_log_sales": 3.4823,
+        "diff_vs_pre": 0.0878
+      },
+      {
+        "date": "2016-05-04",
+        "total_sales": 798654.45,
+        "mean_log_sales": 3.4552,
+        "diff_vs_pre": 0.0607
+      },
+      {
+        "date": "2016-05-05",
+        "total_sales": 648701.6,
+        "mean_log_sales": 3.3975,
+        "diff_vs_pre": 0.003
+      },
+      {
+        "date": "2016-05-06",
+        "total_sales": 761422.52,
+        "mean_log_sales": 3.5196,
+        "diff_vs_pre": 0.1251
+      },
+      {
+        "date": "2016-05-07",
+        "total_sales": 1071192.78,
+        "mean_log_sales": 3.8032,
+        "diff_vs_pre": 0.4087
+      },
+      {
+        "date": "2016-05-08",
+        "total_sales": 820824.64,
+        "mean_log_sales": 3.4585,
+        "diff_vs_pre": 0.064
+      },
+      {
+        "date": "2016-05-09",
+        "total_sales": 771767.65,
+        "mean_log_sales": 3.44,
+        "diff_vs_pre": 0.0455
+      },
+      {
+        "date": "2016-05-10",
+        "total_sales": 693010.49,
+        "mean_log_sales": 3.3922,
+        "diff_vs_pre": -0.0023
+      },
+      {
+        "date": "2016-05-11",
+        "total_sales": 727543.46,
+        "mean_log_sales": 3.367,
+        "diff_vs_pre": -0.0275
+      },
+      {
+        "date": "2016-05-12",
+        "total_sales": 603394.21,
+        "mean_log_sales": 3.2912,
+        "diff_vs_pre": -0.1033
+      },
+      {
+        "date": "2016-05-13",
+        "total_sales": 666833.9,
+        "mean_log_sales": 3.3844,
+        "diff_vs_pre": -0.0101
+      },
+      {
+        "date": "2016-05-14",
+        "total_sales": 932869.52,
+        "mean_log_sales": 3.6904,
+        "diff_vs_pre": 0.2959
+      },
+      {
+        "date": "2016-05-15",
+        "total_sales": 1070331.67,
+        "mean_log_sales": 3.6794,
+        "diff_vs_pre": 0.2849
+      }
+    ],
+    "top5_boosted_families_apr16_30": {
+      "SCHOOL AND OFFICE SUPPLIES": 0.6766,
+      "MAGAZINES": 0.4452,
+      "PERSONAL CARE": 0.3163,
+      "GROCERY I": 0.2953,
+      "PLAYERS AND ELECTRONICS": 0.2827
+    },
+    "top5_boosted_stores_apr16_30": {
+      "17": 0.359,
+      "28": 0.2369,
+      "51": 0.236,
+      "27": 0.1859,
+      "40": 0.1816
+    },
+    "top5_dropped_stores_apr16_30": {
+      "38": -0.0023,
+      "15": -0.005,
+      "37": -0.0122,
+      "5": -0.0469,
+      "25": -0.2671
+    }
+  },
+  "monthly_mean_log_sales": {
+    "2013-01": 2.014,
+    "2013-02": 2.0822,
+    "2013-03": 2.1249,
+    "2013-04": 2.1347,
+    "2013-05": 2.1784,
+    "2013-06": 2.185,
+    "2013-07": 2.1326,
+    "2013-08": 2.1736,
+    "2013-09": 2.1727,
+    "2013-10": 2.1563,
+    "2013-11": 2.2046,
+    "2013-12": 2.3272,
+    "2014-01": 2.8619,
+    "2014-02": 2.2396,
+    "2014-03": 2.9818,
+    "2014-04": 2.2122,
+    "2014-05": 2.1972,
+    "2014-06": 2.2388,
+    "2014-07": 2.97,
+    "2014-08": 2.2737,
+    "2014-09": 3.0445,
+    "2014-10": 3.0322,
+    "2014-11": 3.0387,
+    "2014-12": 3.1917,
+    "2015-01": 2.4178,
+    "2015-02": 2.5304,
+    "2015-03": 2.5664,
+    "2015-04": 2.5709,
+    "2015-05": 2.7438,
+    "2015-06": 3.2136,
+    "2015-07": 3.2211,
+    "2015-08": 3.3324,
+    "2015-09": 3.3602,
+    "2015-10": 3.4317,
+    "2015-11": 3.4015,
+    "2015-12": 3.556,
+    "2016-01": 3.3151,
+    "2016-02": 3.4209,
+    "2016-03": 3.3962,
+    "2016-04": 3.4659,
+    "2016-05": 3.4618,
+    "2016-06": 3.3974,
+    "2016-07": 3.4252,
+    "2016-08": 3.3841,
+    "2016-09": 3.3345,
+    "2016-10": 3.3553,
+    "2016-11": 3.4143,
+    "2016-12": 3.655,
+    "2017-01": 3.4461,
+    "2017-02": 3.5364,
+    "2017-03": 3.5526,
+    "2017-04": 3.5946,
+    "2017-05": 3.647,
+    "2017-06": 3.6046,
+    "2017-07": 3.6236,
+    "2017-08": 3.6291
+  },
+  "school_office_august_effect": [
+    {
+      "year": 2014,
+      "jun_jul_mean_log": 0.2411,
+      "aug_mean_log": 0.0,
+      "aug_lift": -0.2411
+    },
+    {
+      "year": 2015,
+      "jun_jul_mean_log": 0.4215,
+      "aug_mean_log": 0.9142,
+      "aug_lift": 0.4927
+    },
+    {
+      "year": 2016,
+      "jun_jul_mean_log": 0.5133,
+      "aug_mean_log": 1.0994,
+      "aug_lift": 0.5861
+    },
+    {
+      "year": 2017,
+      "jun_jul_mean_log": 0.5994,
+      "aug_mean_log": 1.5141,
+      "aug_lift": 0.9147
+    }
+  ],
+  "diagnostic_naive_benchmark": {
+    "val_window": "2017-07-31..2017-08-15",
+    "n_rows": 28512,
+    "rmsle_lag16_persistence": 0.69667,
+    "rmsle_causal_4w_same_dow_log_mean": 0.53977,
+    "top10_families_sq_err_share_dow4": [
+      {
+        "family": "SCHOOL AND OFFICE SUPPLIES",
+        "sq_err_share": 0.3853,
+        "rmsle": 1.9248
+      },
+      {
+        "family": "LINGERIE",
+        "sq_err_share": 0.0556,
+        "rmsle": 0.7311
+      },
+      {
+        "family": "GROCERY II",
+        "sq_err_share": 0.0454,
+        "rmsle": 0.6606
+      },
+      {
+        "family": "BEAUTY",
+        "sq_err_share": 0.0361,
+        "rmsle": 0.589
+      },
+      {
+        "family": "AUTOMOTIVE",
+        "sq_err_share": 0.036,
+        "rmsle": 0.588
+      },
+      {
+        "family": "HARDWARE",
+        "sq_err_share": 0.0359,
+        "rmsle": 0.5873
+      },
+      {
+        "family": "CELEBRATION",
+        "sq_err_share": 0.0353,
+        "rmsle": 0.5823
+      },
+      {
+        "family": "MAGAZINES",
+        "sq_err_share": 0.0351,
+        "rmsle": 0.5808
+      },
+      {
+        "family": "SEAFOOD",
+        "sq_err_share": 0.0315,
+        "rmsle": 0.5507
+      },
+      {
+        "family": "PET SUPPLIES",
+        "sq_err_share": 0.0282,
+        "rmsle": 0.5205
+      }
+    ]
+  }
+}

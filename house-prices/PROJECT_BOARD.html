@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Prices — One-Page Project Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .board {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 128px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Top Row: Aim + Strategy */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 16px;
+    }
+
+    .aim-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .aim-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aim-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .aim-chip strong {
+      color: var(--text);
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .pillar.wide {
+      grid-column: span 2;
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .pillar h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar.wide h3 {
+      color: var(--amber);
+    }
+
+    .pillar p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Execution Pipeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .step h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Outputs */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .output-box {
+      background: var(--teal-soft);
+      border: 1px solid #ccfbf1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .output-box h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .output-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-box li {
+      font-size: 0.8rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .output-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .outputs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .strategy-grid { grid-template-columns: 1fr; }
+      .pillar.wide { grid-column: span 1; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .board { gap: 10px; max-width: 100%; }
+      .card, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          House Prices — Project Board
+          <span class="status-pill"><span class="status-dot"></span>Plan Finalized</span>
+        </h1>
+        <p>Kaggle: House Prices — Advanced Regression Techniques &middot; Ames, Iowa Residential Dataset</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Dataset</span>
+          <span class="kpi-value">1,460 train / 1,459 test</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Features</span>
+          <span class="kpi-value">79 property attributes</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Metric</span>
+          <span class="kpi-value">RMSLE (log1p RMSE)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Untuned Blend CV</span>
+          <span class="kpi-value">0.1069 (cv_clean)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Aim & How We Solve It -->
+    <section class="top-grid">
+      <div class="card">
+        <div class="section-label"><span class="section-num">1</span> Aim of the Project</div>
+        <p class="aim-text">
+          Predict sale prices for 1,459 Ames, Iowa homes with minimal percentage error across all price tiers using a clean, leak-free pipeline built for small-data generalization.
+        </p>
+        <div class="aim-highlights">
+          <div class="aim-chip"><strong>Target transform:</strong> Train on <span class="code">log1p(SalePrice)</span> and invert with <span class="code">expm1</span> so percentage errors weigh equally.</div>
+          <div class="aim-chip"><strong>Core guardrails:</strong> Zero target leakage, no leaderboard overfitting, and every change proven by paired cross-validation.</div>
+          <div class="aim-chip"><strong>Right-sized scope:</strong> Focused feature set and 3 diverse model families suited to 1,460 rows.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label"><span class="section-num">2</span> How We Solve It (Strategy)</div>
+        <div class="strategy-grid">
+          <div class="pillar">
+            <h3>Strict Validation Discipline</h3>
+            <p>Select every feature and model on 1,458 regular homes (<span class="code">cv_clean</span>). Tune on seed <span class="code">42</span>; confirm on disjoint seeds <span class="code">100–104</span> (keep only if mean gain &ge; 1e-4 and &ge; 4/5 wins).</p>
+          </div>
+          <div class="pillar">
+            <h3>Data Integrity &amp; Domain Fixes</h3>
+            <p>Load with <span class="code">keep_default_na=False</span> to keep literal <span class="code">"None"</span>; fix garage year <span class="code">2207 &rarr; 2007</span>; handle the <span class="code">1950</span> remodel floor; unify exterior spellings; map <span class="code">MSSubClass 150 &rarr; 160</span>.</p>
+          </div>
+          <div class="pillar">
+            <h3>Targeted Feature Engineering</h3>
+            <p>Apply <span class="code">log1p</span> + <span class="code">StandardScaler</span> to 22 skewed area/value columns (keeping sparse columns); one-hot 9 non-monotone ratings; add ratios, quality &times; size interactions, and <span class="code">BsmtGLQ_SF</span>.</p>
+          </div>
+          <div class="pillar">
+            <h3>Diverse 3-Family Blend</h3>
+            <p>Combine regularized linear (<span class="code">Lasso</span> / <span class="code">ElasticNet</span>), kernel (<span class="code">SVR</span> RBF), and gradient-boosted trees (<span class="code">XGBoost</span> / <span class="code">LightGBM</span>) with equal weights, verified once against nested NNLS.</p>
+          </div>
+          <div class="pillar wide">
+            <h3>Outlier &amp; Test-Twin Policy (Id 2550)</h3>
+            <p>Drop the 2 extreme partial-sale training outliers (<span class="code">Id 1299</span>, <span class="code">Id 524</span>) from training folds only. Handle their test-set twin (<span class="code">Id 2550</span>) explicitly across our 2 allowed final submissions: <strong>Submission A</strong> applies the twin-price rule (~$172k) and <strong>Submission B</strong> applies a log-midpoint hedge (~$356k).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Execution Steps -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">3</span> Execution Steps</div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-badge">Phase 0</span>
+          <h3>Setup &amp; Frozen CV</h3>
+          <p>Create <span class="code">pyproject.toml</span>, strict loader (<span class="code">io.py</span>), and frozen stratified folds (<span class="code">reports/folds.csv</span>) with data assertions.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 1</span>
+          <h3>Clean Baselines</h3>
+          <p>Run untuned linear, kernel, and boosted-tree baselines on <span class="code">drop2</span> folds to establish reference <span class="code">cv_clean</span> scores.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 2</span>
+          <h3>Feature Ablations</h3>
+          <p>Build curated feature blocks (<span class="code">features.py</span>) and test each on confirmation seeds <span class="code">100–104</span>, keeping only validated gains.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 3</span>
+          <h3>Model Tuning</h3>
+          <p>Tune <span class="code">Lasso</span>/<span class="code">ElasticNet</span>, <span class="code">SVR(RBF)</span>, and primary GBDT on seed <span class="code">42</span>, then confirm generalization on seeds <span class="code">100–104</span>.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 4</span>
+          <h3>3-Family Blend</h3>
+          <p>Combine the 3 model families with equal weights, run a single nested-NNLS sanity check, and audit out-of-fold residuals.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 5</span>
+          <h3>Final Submissions</h3>
+          <p>Generate and verify both Kaggle CSVs (twin rule vs. midpoint hedge for <span class="code">Id 2550</span>), checking IDs, counts, and distributions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Expected Outputs -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">4</span> Expected Outputs</div>
+      <div class="outputs-grid">
+        <div class="output-box">
+          <h3>Reproducible Codebase</h3>
+          <ul>
+            <li><span class="code">pyproject.toml</span> pinned environment via <span class="code">uv</span></li>
+            <li><span class="code">src/house_prices/{io,features,cv}.py</span></li>
+            <li><span class="code">scripts/train_baselines.py</span></li>
+            <li><span class="code">scripts/run_experiments.py</span> &amp; <span class="code">build_ensemble.py</span></li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Validation &amp; Audit Trail</h3>
+          <ul>
+            <li><span class="code">reports/folds.csv</span> frozen stratified CV splits</li>
+            <li><span class="code">reports/experiment_log.csv</span> paired ablation log</li>
+            <li><span class="code">reports/preds/</span> out-of-fold &amp; test predictions</li>
+            <li><span class="code">reports/id2550_decision.md</span> pre-registered policy</li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Final Kaggle Deliverables</h3>
+          <ul>
+            <li><strong>Submission A:</strong> <span class="code">submissions/</span> CSV with twin-rule adjustment for <span class="code">Id 2550</span> (~$172k)</li>
+            <li><strong>Submission B:</strong> <span class="code">submissions/</span> CSV with log-midpoint hedge for <span class="code">Id 2550</span> (~$356k)</li>
+            <li>Verified: 1,459 rows, exact IDs, all positive prices</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Source plan: house-prices/IMPLEMENTATION_PLAN.md (v2) &middot; Ready for Phase 0 execution</div>
+  </main>
+</body>
+</html>

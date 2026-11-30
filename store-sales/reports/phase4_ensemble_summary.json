@@ -1,0 +1,38 @@
+{
+  "best_single": "xgb_v2b_all_hl180",
+  "best_single_conf_clean": 0.38347463695582606,
+  "selected_members": [
+    "xgb_v2b_all_hl180",
+    "xgb_v2c_notime_fin_raw",
+    "lgb_v2b_fin_hl180",
+    "xgb_res_sd4w",
+    "ridge_v2b_hl180",
+    "wavenet_1dcnn"
+  ],
+  "weights": {
+    "xgb_v2b_all_hl180": 0.19558937258702042,
+    "xgb_v2c_notime_fin_raw": 0.19709958405208086,
+    "lgb_v2b_fin_hl180": 0.16725090661742445,
+    "xgb_res_sd4w": 0.18750245215373895,
+    "ridge_v2b_hl180": 0.12141650077540682,
+    "wavenet_1dcnn": 0.1311411838143286
+  },
+  "l2_reg": 0.01,
+  "nested_loo_conf_clean": 0.38242666635828465,
+  "nested_loo_conf_2017": 0.3853564723121034,
+  "nested_loo_folds": {
+    "conf_01": 0.3736372484968284,
+    "conf_02": 0.3913183965700251,
+    "conf_03": 0.3785854544532941,
+    "conf_04": 0.38616556591299095
+  },
+  "equal_weight_conf_clean": 0.38238552413155785,
+  "hedge_run": "0.50*ridge_v2b_hl180+0.50*xgb_res_sd4w",
+  "hedge_school_weights": {
+    "ridge_v2b_hl180": 0.5,
+    "xgb_res_sd4w": 0.5
+  },
+  "hedge_school_blend_alpha": 0.75,
+  "sub_a_school_16d_sum": 38405.9921875,
+  "sub_b_school_16d_sum": 47349.33984375
+}

@@ -1,0 +1,20 @@
+{
+  "linear_cfg": {
+    "core_mode": "full",
+    "lotfrontage_mode": "drop",
+    "cond_multihot": false,
+    "tree_block_f": false
+  },
+  "xgb_cfg": {
+    "core_mode": "totals_only",
+    "lotfrontage_mode": "drop",
+    "cond_multihot": false,
+    "tree_block_f": false
+  },
+  "lgb_cfg": {
+    "core_mode": "totals_only",
+    "lotfrontage_mode": "drop",
+    "cond_multihot": false,
+    "tree_block_f": false
+  }
+}

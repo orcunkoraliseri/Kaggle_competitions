@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Sales — One-Page Project Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .board {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 128px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Top Row: Aim + Strategy */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 16px;
+    }
+
+    .aim-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .aim-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aim-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .aim-chip strong {
+      color: var(--text);
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .pillar.wide {
+      grid-column: span 2;
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .pillar h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar.wide h3 {
+      color: var(--amber);
+    }
+
+    .pillar p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Execution Pipeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step.done {
+      border-top-color: var(--teal);
+    }
+
+    .step.done .step-badge {
+      color: var(--teal);
+    }
+
+    .step.active {
+      border-top-color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      border-top-width: 3px;
+    }
+
+    .step.active .step-badge {
+      color: var(--amber);
+    }
+
+    .step-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .step h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Outputs */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .output-box {
+      background: var(--teal-soft);
+      border: 1px solid #ccfbf1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .output-box h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .output-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-box li {
+      font-size: 0.8rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .output-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .outputs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .strategy-grid { grid-template-columns: 1fr; }
+      .pillar.wide { grid-column: span 1; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .board { gap: 10px; max-width: 100%; }
+      .card, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          Store Sales — Project Board
+          <span class="status-pill"><span class="status-dot"></span>Submitted &middot; Public LB 0.39301</span>
+        </h1>
+        <p>Kaggle: Store Sales — Time Series Forecasting &middot; Corporaci&oacute;n Favorita Ecuador Grocery Panel</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Dataset</span>
+          <span class="kpi-value">3.00M train / 28,512 test</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Panel</span>
+          <span class="kpi-value">54 stores &times; 33 families (16d)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Logged Runs</span>
+          <span class="kpi-value">43 runs / 43 .npz (synced)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Audit / Public LB RMSLE</span>
+          <span class="kpi-value">0.37677 Audit / 0.39301 LB</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Aim & How We Solve It -->
+    <section class="top-grid">
+      <div class="card">
+        <div class="section-label"><span class="section-num">1</span> Aim of the Project</div>
+        <p class="aim-text">
+          Forecast 16 days of daily unit sales (<span class="code">2017-08-16</span> to <span class="code">2017-08-31</span>) across 54 Ecuadorian Favorita stores and 33 product families with minimal percentage error using a strictly causal, leak-free multi-horizon pipeline.
+        </p>
+        <div class="aim-highlights">
+          <div class="aim-chip"><strong>Target transform:</strong> Train on <span class="code">log1p(sales)</span>, invert with <span class="code">expm1</span>, and clip <span class="code">&ge; 0</span> so percentage errors weigh equally across volumes.</div>
+          <div class="aim-chip"><strong>Core guardrails:</strong> 3-part leakage canary verified, no early-stopping leakage, and a locked 3-origin audit tier reserved for Phase 5.</div>
+          <div class="aim-chip"><strong>Panel scale:</strong> 1,782 daily series over 4.6 years combining promotions, holidays, oil prices, transactions, and store metadata.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label"><span class="section-num">2</span> How We Solve It (Strategy)</div>
+        <div class="strategy-grid">
+          <div class="pillar">
+            <h3>3-Tier Rolling CV &amp; Noise Gate</h3>
+            <p>10 disjoint 16d origins: <span class="code">tune_01..03</span> (<span class="code">42</span>), <span class="code">conf_01..04</span> (5 seeds <span class="code">101..505</span>), locked <span class="code">audit_01..03</span> (<span class="code">701..703</span>). Gate <span class="code">&ge; 0.00080</span> calibrated vs <span class="code">xgb_v0_5seed = 0.38493</span>.</p>
+          </div>
+          <div class="pillar">
+            <h3>Data Integrity &amp; Causal Masking</h3>
+            <p>Strict CSV parsing (<span class="code">keep_default_na=False</span>), Dec 25 calendar reindex, causal <span class="code">Store 18/25/52</span> masking, zero <span class="code">catboost_info/</span>, and live bit-exact canary PASS (<span class="code">101</span> &amp; <span class="code">149</span> feats).</p>
+          </div>
+          <div class="pillar">
+            <h3>Causal Features (<span class="code">v2b</span> / <span class="code">v2c</span>)</h3>
+            <p>Pooled 13w/26w weekday profiles, month-demeaned causal promo uplift/slope (<span class="code">149</span> feats), pruned <span class="code">v2c_notime</span> (<span class="code">131</span> feats), plus <span class="code">hl=180d</span> recency weighting.</p>
+          </div>
+          <div class="pillar">
+            <h3>Frozen 4-Family 6-Model Stack</h3>
+            <p>Regularized simplex (<span class="code">l2=0.01</span>) blending raw &amp; residual <span class="code">XGBoost</span>, <span class="code">LightGBM</span>, 33-family <span class="code">Ridge</span>, and PyTorch <span class="code">WaveNet 1D-CNN</span>: <span class="code">0.38243</span> nested LOO (<span class="code">4/4</span> wins vs anchor).</p>
+          </div>
+          <div class="pillar wide">
+            <h3>Dual Portfolio &amp; <span class="code">SCHOOL AND OFFICE SUPPLIES</span> Hedge</h3>
+            <p>Aug 1–15 jumped <span class="code">13&times;</span> YoY (<span class="code">50,169</span> units, <span class="code">~150 promos/day</span> through Aug 31). <strong>Submission A</strong> (<span class="code">38.4k</span> SCHOOL) uses the frozen 4-family stack; <strong>Submission B</strong> (<span class="code">47.3k</span> SCHOOL) blends <span class="code">0.5&middot;ridge_v2b + 0.5&middot;xgb_res_sd4w</span> (<span class="code">&alpha;=0.75</span>) on <span class="code">SCHOOL</span> only (<span class="code">0.0</span> diff on 32 other families).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Execution Steps -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">3</span> Execution Steps</div>
+      <div class="steps-grid">
+        <div class="step done">
+          <span class="step-badge">Phase 0 &middot; Done</span>
+          <h3>Setup &amp; Reproducible EDA</h3>
+          <p><span class="code">uv</span> Python 3.11 environment, verified 7 CSVs, <span class="code">scripts/eda.py</span>, and <span class="code">COMPETITION_BRIEF.md</span>.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phases 1–2 &middot; Done</span>
+          <h3>Plan &amp; Adversarial Gate</h3>
+          <p>Frozen 10-origin CV in <span class="code">IMPLEMENTATION_PLAN.md</span>; <span class="code">IMP_REVIEW.md</span> closed 16 findings.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 3A &middot; Done</span>
+          <h3>Core Pipeline &amp; 4 Families</h3>
+          <p>Canary PASS; <span class="code">XGB</span> <span class="code">0.38501</span>, <span class="code">LGB</span> <span class="code">0.38623</span>, <span class="code">CB</span> <span class="code">0.38988</span>, <span class="code">Ridge</span> <span class="code">0.40135</span> (vs <span class="code">0.48075</span> ref) + smoke CSV PASS.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 3B &middot; Done</span>
+          <h3>v2b/v2c &amp; WaveNet 1D-CNN</h3>
+          <p>43 logged runs: <span class="code">xgb_v2b_all_hl180</span> <span class="code">0.38347</span>, <span class="code">lgb_v2b_fin_hl180</span> <span class="code">0.38410</span>, <span class="code">ridge_v2b</span> <span class="code">0.39270</span>, <span class="code">wavenet</span> <span class="code">0.39410</span>.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 4 &middot; Done</span>
+          <h3>Frozen Ensemble &amp; Dual CSVs</h3>
+          <p><span class="code">0.38243</span> nested LOO (<span class="code">4/4</span> wins); <span class="code">submission_a_primary.csv</span> &amp; <span class="code">submission_b_hedge.csv</span> locked in <span class="code">submission_decision.md</span>.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phases 5–6 &middot; Done (GO)</span>
+          <h3>Audit &amp; Final Package</h3>
+          <p><span class="code">audit_01..03</span> fresh seeds <span class="code">0.37677</span> (<span class="code">3/3</span> wins); <span class="code">PRE_SUBMISSION_REVIEW.md</span> <strong>GO</strong>; <span class="code">final_submission_package.zip</span> ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Expected Outputs -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">4</span> Key Artifacts &amp; Deliverables</div>
+      <div class="outputs-grid">
+        <div class="output-box">
+          <h3>Reproducible Codebase</h3>
+          <ul>
+            <li><span class="code">src/store_sales/{io,cv,features,features_v2,features_v2b,experiment}.py</span></li>
+            <li><span class="code">scripts/run_phase3b_{batch1,v2b}.py</span>, <span class="code">train_{ridge_v2b,wavenet_nn}.py</span></li>
+            <li><span class="code">scripts/build_ensemble.py</span></li>
+            <li><span class="code">scripts/audit/{verify_artifacts,run_audit_tier}.py</span></li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Validation &amp; Audit Trail</h3>
+          <ul>
+            <li><span class="code">reports/folds.csv</span> &amp; <span class="code">experiment_log.csv</span> (43 runs / 43 <span class="code">.npz</span>)</li>
+            <li><span class="code">reports/submission_decision.md</span> &amp; <span class="code">phase4_ensemble_summary.json</span></li>
+            <li><span class="code">reports/pre_submission_audit/verify_artifacts.txt</span> (PASS)</li>
+            <li><span class="code">PRE_SUBMISSION_REVIEW.md</span> (<strong>GO</strong>) &amp; <span class="code">IMP/EXTERNAL_EVAL_REVIEW.md</span> (<strong>GO</strong>)</li>
+            <li><span class="code">reports/pre_submission_audit/audit_results.json</span></li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Final Kaggle Deliverables</h3>
+          <ul>
+            <li><strong>Submission A:</strong> <span class="code">submissions/submission_a_primary.csv</span> (28,512 rows, PASS)</li>
+            <li><strong>Submission B:</strong> <span class="code">submissions/submission_b_hedge.csv</span> (SCHOOL hedge, PASS)</li>
+            <li><strong>Bundle:</strong> <span class="code">submissions/final_submission_package.zip</span> &amp; <span class="code">DESCRIPTION.md</span></li>
+            <li><strong>Prediction Prompt:</strong> <span class="code">Prompt/store_sales_prediction_prompt.md</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Source plan: store-sales/IMPLEMENTATION_PLAN.md + SECOND_OPINION_REVIEW.md &middot; Phases 0–6 Complete &middot; SUBMITTED 2026-11-29 (Public LB: 0.39301; Audit GO: Sub A 0.37677 / Sub B 0.37700)</div>
+  </main>
+</body>
+</html>

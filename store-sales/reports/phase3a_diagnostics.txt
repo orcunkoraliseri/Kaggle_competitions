@@ -1,0 +1,47 @@
+=== PHASE 3A MODEL SUMMARY (CONF TIER: conf_01..conf_04) ===
+  baseline_dow4_causal   | tune=0.49421 | conf_clean=0.48075 | conf_active=0.48301 | conf_raw=0.57251 | [01=0.46384, 02=0.4828, 03=0.4366, 04=0.53977] | s52=0.39362 | delta=0.0 | wins=0
+  ridge_v0               | tune=0.44907 | conf_clean=0.40135 | conf_active=0.40326 | conf_raw=0.49734 | [01=0.38751, 02=0.41589, 03=0.40313, 04=0.39886] | s52=0.36123 | delta=-0.0794 | wins=4
+  lgb_v0                 | tune=0.4308 | conf_clean=0.38623 | conf_active=0.38807 | conf_raw=0.48321 | [01=0.37885, 02=0.39424, 03=0.38278, 04=0.38907] | s52=0.34189 | delta=-0.09452 | wins=4
+  xgb_v0                 | tune=0.43099 | conf_clean=0.38501 | conf_active=0.38684 | conf_raw=0.48456 | [01=0.37705, 02=0.39255, 03=0.38256, 04=0.38787] | s52=0.33979 | delta=-0.09575 | wins=4
+  catboost_v0            | tune=0.43243 | conf_clean=0.38988 | conf_active=0.39174 | conf_raw=0.48706 | [01=0.38214, 02=0.39641, 03=0.38466, 04=0.39632] | s52=0.35092 | delta=-0.09087 | wins=4
+
+=== OOF LOG-SPACE RESIDUAL CORRELATION MATRIX (conf clean rows) ===
+                      baseline_dow4_causal  ridge_v0  lgb_v0  xgb_v0  catboost_v0
+baseline_dow4_causal                1.0000    0.8008  0.8193  0.8202       0.8369
+ridge_v0                            0.8008    1.0000  0.9416  0.9412       0.9430
+lgb_v0                              0.8193    0.9416  1.0000  0.9943       0.9837
+xgb_v0                              0.8202    0.9412  0.9943  1.0000       0.9814
+catboost_v0                         0.8369    0.9430  0.9837  0.9814       1.0000
+
+=== EQUAL-WEIGHT BLEND (ridge_v0 + lgb_v0 + xgb_v0 + catboost_v0) ===
+  mean_conf_clean=0.38527 (pooled=0.38540) | per_fold={'conf_01': 0.37608, 'conf_02': 0.39441, 'conf_03': 0.38291, 'conf_04': 0.38768}
+
+=== TOP 10 ERROR FAMILIES ON BEST SINGLE MODEL (xgb_v0, conf clean) ===
+                            sq_err_share   rmsle
+family                                          
+LINGERIE                          0.0785  0.6200
+SCHOOL AND OFFICE SUPPLIES        0.0774  0.6155
+GROCERY II                        0.0646  0.5621
+CELEBRATION                       0.0591  0.5378
+HARDWARE                          0.0582  0.5336
+LIQUOR,WINE,BEER                  0.0542  0.5149
+HOME AND KITCHEN I                0.0515  0.5021
+AUTOMOTIVE                        0.0511  0.5001
+MAGAZINES                         0.0474  0.4816
+SEAFOOD                           0.0451  0.4698
+
+=== ERROR BY HORIZON h=1..16 (xgb_v0, conf clean) ===
+  h01=0.3845, h02=0.3789, h03=0.3756, h04=0.3765, h05=0.3791, h06=0.3659, h07=0.3765, h08=0.3887, h09=0.3826, h10=0.3746, h11=0.3838, h12=0.3892, h13=0.3814, h14=0.3907, h15=0.4124, h16=0.4181
+
+=== TOP 10 ERROR STORES (xgb_v0, conf clean) ===
+store_nbr
+36    0.4564
+34    0.4537
+32    0.4510
+13    0.4410
+26    0.4409
+19    0.4396
+14    0.4339
+31    0.4272
+21    0.4268
+43    0.4258

@@ -1,0 +1,101 @@
+=== folds.csv ===
+PASS folds.csv Id order == train Id order
+PASS y_bin == qcut(log1p(SalePrice),10)
+  seed 42: fold sizes 146-146, per-bin 14-15, fold(1299)=9, fold(524)=8
+PASS seed 42: 10 folds covering 1460 rows
+  seed 100: fold sizes 146-146, per-bin 14-15, fold(1299)=2, fold(524)=8
+PASS seed 100: 10 folds covering 1460 rows
+  seed 101: fold sizes 146-146, per-bin 14-15, fold(1299)=8, fold(524)=4
+PASS seed 101: 10 folds covering 1460 rows
+  seed 102: fold sizes 146-146, per-bin 14-15, fold(1299)=8, fold(524)=3
+PASS seed 102: 10 folds covering 1460 rows
+  seed 103: fold sizes 146-146, per-bin 14-15, fold(1299)=1, fold(524)=7
+PASS seed 103: 10 folds covering 1460 rows
+  seed 104: fold sizes 146-146, per-bin 14-15, fold(1299)=1, fold(524)=0
+PASS seed 104: 10 folds covering 1460 rows
+PASS seed 100 partition differs from seed 42 (max fold overlap 25 rows of ~146)
+PASS seed 101 partition differs from seed 42 (max fold overlap 22 rows of ~146)
+PASS seed 102 partition differs from seed 42 (max fold overlap 24 rows of ~146)
+PASS seed 103 partition differs from seed 42 (max fold overlap 26 rows of ~146)
+PASS seed 104 partition differs from seed 42 (max fold overlap 24 rows of ~146)
+
+=== reports/preds/*.npz ===
+  baseline_lasso         oof(5, 1460) test(5, 1459) oof[min,max]=[10.493,13.703] test[min,max]=[10.649,13.505] meta_keys=['feature_set', 'phase']
+PASS baseline_lasso: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  baseline_lgbm          oof(5, 1460) test(5, 1459) oof[min,max]=[10.861,13.294] test[min,max]=[10.755,13.197] meta_keys=['feature_set', 'phase']
+PASS baseline_lgbm: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  baseline_xgb           oof(5, 1460) test(5, 1459) oof[min,max]=[10.825,13.294] test[min,max]=[10.598,13.209] meta_keys=['feature_set', 'phase']
+PASS baseline_xgb: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  diag_lgbm_keep_all     oof(5, 1460) test(5, 1459) oof[min,max]=[10.873,13.186] test[min,max]=[10.774,13.238] meta_keys=['model', 'params']
+PASS diag_lgbm_keep_all: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  diag_xgb_keep_all      oof(5, 1460) test(5, 1459) oof[min,max]=[10.814,13.280] test[min,max]=[10.574,13.221] meta_keys=['model', 'params']
+PASS diag_xgb_keep_all: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  final_blend_drop2      oof(5, 1460) test(5, 1459) oof[min,max]=[10.759,13.680] test[min,max]=[10.666,13.589] meta_keys=['method', 'models', 'weights']
+PASS final_blend_drop2: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  lgbm_tuned             oof(5, 1460) test(5, 1459) oof[min,max]=[10.875,13.313] test[min,max]=[10.770,13.249] meta_keys=['cfg', 'model', 'params', 'seed42_5f']
+PASS lgbm_tuned: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  linear_enet            oof(5, 1460) test(5, 1459) oof[min,max]=[10.571,13.895] test[min,max]=[10.624,13.677] meta_keys=['cfg', 'model']
+PASS linear_enet: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  linear_lasso           oof(5, 1460) test(5, 1459) oof[min,max]=[10.569,13.894] test[min,max]=[10.625,13.677] meta_keys=['cfg', 'model']
+PASS linear_lasso: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  svr_rbf                oof(5, 1460) test(5, 1459) oof[min,max]=[10.729,13.939] test[min,max]=[10.800,13.880] meta_keys=['cfg', 'model', 'params', 'seed42_cv_clean']
+PASS svr_rbf: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+  xgb_tuned              oof(5, 1460) test(5, 1459) oof[min,max]=[10.816,13.337] test[min,max]=[10.564,13.275] meta_keys=['cfg', 'model', 'params', 'seed42_5f']
+PASS xgb_tuned: shapes (5,1460)/(5,1459), seeds 100..104, means consistent, finite, log1p scale
+
+=== experiment_log.csv recomputation (from saved OOF arrays) ===
+  baseline_lasso       cv_clean recomputed=0.111719 logged=0.111719 | cv_full=0.124200 logged=0.124200 | err1299=+1.6905 err524=+1.2105 | 2550=$731,424
+PASS baseline_lasso: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  baseline_xgb         cv_clean recomputed=0.115999 logged=0.115999 | cv_full=0.122996 logged=0.122996 | err1299=+1.1398 err524=+1.0805 | 2550=$518,451
+PASS baseline_xgb: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  baseline_lgbm        cv_clean recomputed=0.116624 logged=0.116624 | cv_full=0.123457 logged=0.123457 | err1299=+1.1392 err524=+1.0598 | 2550=$518,856
+PASS baseline_lgbm: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  linear_lasso         cv_clean recomputed=0.109275 logged=0.109275 | cv_full=0.124552 logged=0.124552 | err1299=+1.8754 err524=+1.3119 | 2550=$869,895
+PASS linear_lasso: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  linear_enet          cv_clean recomputed=0.109258 logged=0.109258 | cv_full=0.124533 logged=0.124533 | err1299=+1.8756 err524=+1.3111 | 2550=$869,638
+PASS linear_enet: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  svr_rbf              cv_clean recomputed=0.108721 logged=0.108721 | cv_full=0.126039 logged=0.126039 | err1299=+1.9096 err524=+1.5196 | 2550=$1,058,023
+PASS svr_rbf: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  xgb_tuned            cv_clean recomputed=0.109862 logged=0.109862 | cv_full=0.118183 logged=0.118183 | err1299=+1.2239 err524=+1.1384 | 2550=$549,537
+PASS xgb_tuned: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  lgbm_tuned           cv_clean recomputed=0.112759 logged=0.112759 | cv_full=0.120849 logged=0.120849 | err1299=+1.2268 err524=+1.1307 | 2550=$557,263
+PASS lgbm_tuned: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  diag_xgb_keep_all    cv_clean recomputed=0.111293 logged=0.111293 | cv_full=0.115770 logged=0.115770 | err1299=+0.8653 err524=+0.8708 | 2550=$253,845
+PASS diag_xgb_keep_all: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  diag_lgbm_keep_all   cv_clean recomputed=0.114405 logged=0.114405 | cv_full=0.118544 logged=0.118544 | err1299=+0.9105 err524=+0.7771 | 2550=$289,189
+PASS diag_lgbm_keep_all: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+  blend_equal_weight   cv_clean recomputed=0.105014 logged=0.105014 | cv_full=0.118835 logged=0.118835 | err1299=+1.6697 err524=+1.3231 | 2550=$796,667
+PASS blend_equal_weight: recomputed cv_clean/cv_full/err/pred2550 match experiment_log
+
+=== final_blend_drop2 == mean(linear_enet, svr_rbf, xgb_tuned) in log space ===
+  max|oof diff|=0.000e+00 max|test diff|=0.000e+00
+  meta={'method': 'equal_weight', 'models': ['linear_enet', 'svr_rbf', 'xgb_tuned'], 'weights': {'linear_enet': 0.3333, 'svr_rbf': 0.3333, 'xgb_tuned': 0.3333}}
+PASS final_blend_drop2 is exactly the equal-weight log-space mean of enet/svr/xgb (per repeat)
+  (for contrast) max|log-space - price-space blend| on test = 0.0370
+
+=== submissions ===
+PASS twin mask matches exactly {524,1299} / {2550}
+  z_twin=12.054850 -> $171,930.22; z_blend2550=13.588194 -> $796,667.18; z_mid=12.821522 -> $370,096.46; gap=1.5333
+PASS final_blend_twin: columns/shape
+PASS final_blend_twin: Id order == sample_submission
+PASS final_blend_twin: no NaN/inf/non-positive
+  final_blend_twin: max|log diff| on 1,458 non-2550 rows = 0.00e+00 (max rel price diff 0.00e+00); 2550=$171,930.22
+PASS final_blend_twin: matches final_blend_drop2 on all 1,458 non-2550 rows
+PASS final_blend_midpoint: columns/shape
+PASS final_blend_midpoint: Id order == sample_submission
+PASS final_blend_midpoint: no NaN/inf/non-positive
+  final_blend_midpoint: max|log diff| on 1,458 non-2550 rows = 0.00e+00 (max rel price diff 0.00e+00); 2550=$370,096.46
+PASS final_blend_midpoint: matches final_blend_drop2 on all 1,458 non-2550 rows
+PASS baseline_lasso: columns/shape
+PASS baseline_lasso: Id order == sample_submission
+PASS baseline_lasso: no NaN/inf/non-positive
+PASS twin vs midpoint differ only on Id 2550 (differing ids: [np.int64(2550)])
+PASS twin CSV 2550 == expm1(z_twin) = $171,930
+PASS midpoint CSV 2550 == expm1(z_mid) = $370,096
+  CSV round-trip precision: twin max|log1p(csv)-z| = 0.00e+00
+
+=== Id 2550 leverage (base cv_clean 0.10501) ===
+  n=1459: miss by full gap 1.533 -> +0.00738; miss by half gap -> +0.00187
+  n=730: miss by full gap 1.533 -> +0.01429; miss by half gap -> +0.00370
+
+FAILURES: none

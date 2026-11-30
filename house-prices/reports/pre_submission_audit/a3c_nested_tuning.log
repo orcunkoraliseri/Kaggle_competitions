@@ -1,0 +1,17 @@
+outer fold 0: SVR {'C': 30.0, 'gamma': 0.0001, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0188, "n_estimators": 1600, "colsample_bytree": 0.2957, "reg_lambda": 1.0011} [403s]
+outer fold 1: SVR {'C': 10.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0124, "n_estimators": 3200, "colsample_bytree": 0.2568, "reg_lambda": 0.9107} [781s]
+outer fold 2: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0211, "n_estimators": 3000, "colsample_bytree": 0.2664, "reg_lambda": 0.6623} [1029s]
+outer fold 3: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0122, "n_estimators": 2400, "colsample_bytree": 0.2758, "reg_lambda": 0.6939} [1185s]
+outer fold 4: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0101, "n_estimators": 3200, "colsample_bytree": 0.2794, "reg_lambda": 1.6067} [1341s]
+outer fold 5: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0234, "n_estimators": 1800, "colsample_bytree": 0.2719, "reg_lambda": 0.8172} [1488s]
+outer fold 6: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0102, "n_estimators": 2400, "colsample_bytree": 0.2543, "reg_lambda": 1.2289} [1645s]
+outer fold 7: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0185, "n_estimators": 800, "colsample_bytree": 0.2735, "reg_lambda": 0.6043} [1766s]
+outer fold 8: SVR {'C': 30.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0171, "n_estimators": 1000, "colsample_bytree": 0.2619, "reg_lambda": 0.6142} [1886s]
+outer fold 9: SVR {'C': 10.0, 'gamma': 0.0003, 'epsilon': 0.015} | XGB {"max_depth": 3, "learning_rate": 0.0108, "n_estimators": 2200, "colsample_bytree": 0.2507, "reg_lambda": 0.5606} [2016s]
+
+=== seed-100 cv_clean: nested re-tuning vs saved (tuned on all 1,460 rows) ===
+  svr_rbf    nested=0.10970 saved=0.10912 optimism(saved-nested)=-5.77e-4
+  xgb_tuned  nested=0.11084 saved=0.11108 optimism(saved-nested)=+2.37e-4
+  BLEND      nested=0.10597 saved=0.10588 optimism(saved-nested)=-0.87e-4
+  enet (already nested via ElasticNetCV): 0.10989
+done in 2016s

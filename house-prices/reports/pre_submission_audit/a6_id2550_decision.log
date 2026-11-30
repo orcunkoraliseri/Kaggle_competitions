@@ -1,0 +1,51 @@
+=== Twin profiles ===
+  Id Neighborhood MSZoning SaleType SaleCondition  YrSold  MoSold  YearBuilt  OverallQual  GrLivArea  TotalBsmtSF  BsmtFinSF1  LotArea  GarageCars  MiscVal MiscFeature  PoolArea  Fireplaces  TotRmsAbvGrd  SalePrice
+ 524      Edwards       RL      New       Partial    2007      10       2007           10       4676       3138.0      2260.0    40094         3.0        0         NaN         0           1            11   184750.0
+1299      Edwards       RL      New       Partial    2008       1       2008           10       5642       6110.0      5644.0    63887         2.0        0         NaN       480           3            12   160000.0
+2550      Edwards       RL      New       Partial    2007      10       2008           10       5095       5095.0      4010.0    39290         3.0    17000         NaN         0           2            15        NaN
+
+z_twin = mean log1p(160000, 184750) = 12.054850 -> $171,930
+z_blend(2550) = 13.588194 -> $796,667;  z_mid = 12.821522 -> $370,096
+  linear_enet          2550 = $869,638
+  svr_rbf              2550 = $1,058,023
+  xgb_tuned            2550 = $549,537
+  lgbm_tuned           2550 = $557,263
+  diag_xgb_keep_all    2550 = $253,845
+  diag_lgbm_keep_all   2550 = $289,189
+  sensitivity: midpoint if SVR were excluded from the 2550 anchor = $344,755; if anchored on xgb drop2 = $307,379
+
+Twin variants: $/GrLivArea-scaled $170,546; $/TotalSF-scaled $182,824; min/max twin $160,000/$184,750; leave-one-twin-out error +/-0.144
+
+Candidate slot values: {'twin $172k': '$171,930', 'keep_all GBDT ~$270k': '$270,941', 'midpoint $370k (current B)': '$370,096', 'minimax-pair (twin+2*blend)/3': '$477,862', 'xgb drop2 $550k': '$549,537', 'blend $797k': '$796,667'}
+
+=== S1 best-of-two: full-test RMSLE penalty (x1e-4, n=1459) for pair (twin, B) vs true 2550 price ===
+                       slot B  $150k  $172k  $200k  $250k  $300k  $370k  $450k  $550k  $650k  $800k  $1000k
+         keep_all GBDT ~$270k    0.2   -0.4    0.4   -0.1   -0.0    2.8    8.0   15.9   24.3   37.2    53.9
+   midpoint $370k (current B)    0.2   -0.4    0.4    4.2    1.1   -0.4    0.9    4.8    9.9   18.9    31.4
+minimax-pair (twin+2*blend)/3    0.2   -0.4    0.4    4.2    6.7    1.8   -0.2    0.3    2.7    8.3    17.3
+              xgb drop2 $550k    0.2   -0.4    0.4    4.2    9.7    4.7    0.9   -0.4    0.6    4.2    11.3
+                  blend $797k    0.2   -0.4    0.4    4.2    9.7   18.6   10.2    4.1    1.0   -0.4     1.3
+  worst case over T in [twin, blend]:  {'keep_all GBDT ~$270k': '37.0e-4', 'midpoint $370k (current B)': '18.7e-4', 'minimax-pair (twin+2*blend)/3': '8.1e-4', 'xgb drop2 $550k': '10.6e-4', 'blend $797k': '18.7e-4'}
+  worst case over T in [twin, SVR $1.06M]: {'keep_all GBDT ~$270k': '58.6e-4', 'midpoint $370k (current B)': '35.1e-4', 'minimax-pair (twin+2*blend)/3': '20.1e-4', 'xgb drop2 $550k': '13.6e-4', 'blend $797k': '18.7e-4'}
+
+=== S2 single submission: penalty (x1e-4) of each value on its own ===
+                        value  $150k  $172k  $200k  $250k  $300k  $370k  $450k  $550k  $650k  $800k  $1000k
+                   twin $172k    0.2   -0.4    0.4    4.2    9.7   18.6   29.4   42.9   55.9   74.2    96.4
+         keep_all GBDT ~$270k   11.0    6.4    2.6   -0.1   -0.0    2.8    8.0   15.9   24.3   37.2    53.9
+   midpoint $370k (current B)   25.9   18.6   11.9    4.7    1.1   -0.4    0.9    4.8    9.9   18.9    31.4
+minimax-pair (twin+2*blend)/3   42.6   33.2   24.1   13.3    6.7    1.8   -0.2    0.3    2.7    8.3    17.3
+              xgb drop2 $550k   53.3   42.8   32.5   19.7   11.5    4.7    0.9   -0.4    0.6    4.2    11.3
+                  blend $797k   87.0   73.7   60.3   42.6   30.3   18.7   10.2    4.1    1.0   -0.4     1.3
+
+=== Expected penalty (x1e-4) under a two-regime prior, S1 best-of-two with slot A = twin ===
+    regime 'twin': log T ~ N(z_twin, 0.12); regime 'market': log T ~ U[ln 450k, ln 800k] + N(0, 0.15)
+  P(twin)=0.50: {'keep_all GBDT ~$270k': 10.82, 'midpoint $370k (current B)': 4.46, 'minimax-pair (twin+2*blend)/3': 1.53, 'xgb drop2 $550k': 0.81, 'blend $797k': 1.96} | optimal B ~ $601,737 (0.69e-4)
+  P(twin)=0.70: {'keep_all GBDT ~$270k': 6.5, 'midpoint $370k (current B)': 2.71, 'minimax-pair (twin+2*blend)/3': 0.95, 'xgb drop2 $550k': 0.53, 'blend $797k': 1.21} | optimal B ~ $601,737 (0.45e-4)
+  P(twin)=0.85: {'keep_all GBDT ~$270k': 3.29, 'midpoint $370k (current B)': 1.41, 'minimax-pair (twin+2*blend)/3': 0.54, 'xgb drop2 $550k': 0.32, 'blend $797k': 0.66} | optimal B ~ $601,737 (0.28e-4)
+  P(twin)=0.95: {'keep_all GBDT ~$270k': 1.15, 'midpoint $370k (current B)': 0.54, 'minimax-pair (twin+2*blend)/3': 0.25, 'xgb drop2 $550k': 0.18, 'blend $797k': 0.29} | optimal B ~ $601,737 (0.17e-4)
+
+  For reference S2 (single submission) Bayes-optimal point under the same prior = mean of log T:
+   P(twin)=0.50: $321,182
+   P(twin)=0.70: $250,145
+   P(twin)=0.85: $207,383
+   P(twin)=0.95: $183,017

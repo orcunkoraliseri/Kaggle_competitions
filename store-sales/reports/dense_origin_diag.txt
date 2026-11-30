@@ -1,0 +1,17 @@
+=== DENSE-ORIGIN DIAGNOSTIC (cutoff=2017-06-30, 31 origins x 16h = 496 origin-date cells, 61.8s) ===
+Horizon effects (controlling for date fixed effects, relative to h=1):
+  h01:+0.0000, h02:+0.0020, h03:+0.0029, h04:+0.0045, h05:+0.0055, h06:+0.0065, h07:+0.0077, h08:+0.0100, h09:+0.0113, h10:+0.0122, h11:+0.0132, h12:+0.0140, h13:+0.0147, h14:+0.0159, h15:+0.0172, h16:+0.0181
+Raw mean RMSE by horizon:
+  h01:0.3726, h02:0.3759, h03:0.3786, h04:0.3811, h05:0.3833, h06:0.3850, h07:0.3865, h08:0.3900, h09:0.3933, h10:0.3946, h11:0.3957, h12:0.3969, h13:0.3979, h14:0.3989, h15:0.4009, h16:0.4028
+Payday/month-end zone (dom in 30,31,1,2,15,16) mean RMSE: 0.39081 vs other dates: 0.38934 (diff=+0.00147)
+Top 10 hardest dates (averaged across all horizons appearing on that date):
+  2017-07-27 (dom=27, payday_zone=0) rmse=0.41848 bias=-0.07305
+  2017-08-04 (dom=04, payday_zone=0) rmse=0.41186 bias=+0.01260
+  2017-07-25 (dom=25, payday_zone=0) rmse=0.41150 bias=-0.04587
+  2017-07-24 (dom=24, payday_zone=0) rmse=0.41105 bias=-0.08711
+  2017-08-08 (dom=08, payday_zone=0) rmse=0.40979 bias=-0.00476
+  2017-07-30 (dom=30, payday_zone=1) rmse=0.40853 bias=-0.04113
+  2017-08-02 (dom=02, payday_zone=1) rmse=0.40848 bias=-0.03957
+  2017-08-14 (dom=14, payday_zone=0) rmse=0.40824 bias=+0.01880
+  2017-07-28 (dom=28, payday_zone=0) rmse=0.40586 bias=-0.09657
+  2017-07-31 (dom=31, payday_zone=1) rmse=0.40494 bias=-0.00991

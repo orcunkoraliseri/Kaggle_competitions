@@ -1,0 +1,69 @@
+=== 1. OOF residual correlation (1,458 clean rows) ===
+  on oof_mean (as build_ensemble.py):
+              linear_lasso  linear_enet  svr_rbf  xgb_tuned  lgbm_tuned
+linear_lasso        1.0000       1.0000   0.9203     0.8781      0.8613
+linear_enet         1.0000       1.0000   0.9204     0.8781      0.8612
+svr_rbf             0.9203       0.9204   1.0000     0.8844      0.8790
+xgb_tuned           0.8781       0.8781   0.8844     1.0000      0.9739
+lgbm_tuned          0.8613       0.8612   0.8790     0.9739      1.0000
+  mean of per-repeat correlations (single-model OOF, the quantity that matters for a blend of fold models):
+              linear_lasso  linear_enet  svr_rbf  xgb_tuned  lgbm_tuned
+linear_lasso        1.0000       0.9999   0.9144     0.8696      0.8523
+linear_enet         0.9999       1.0000   0.9146     0.8697      0.8522
+svr_rbf             0.9144       0.9146   1.0000     0.8744      0.8685
+xgb_tuned           0.8696       0.8697   0.8744     1.0000      0.9656
+lgbm_tuned          0.8523       0.8522   0.8685     0.9656      1.0000
+
+=== 2. Paired alternatives vs FINAL equal blend enet+svr+xgb (cv_clean 0.10501) on seeds 100..104 ===
+  lasso instead of enet                    cv_clean=0.10502 delta=+0.03e-4 (sd 0.11) wins=3/5 fail
+  +lgbm equal 4-way                        cv_clean=0.10552 delta=+5.03e-4 (sd 1.64) wins=0/5 fail
+  +lasso equal 4-way                       cv_clean=0.10537 delta=+3.55e-4 (sd 0.49) wins=0/5 fail
+  lgbm instead of xgb                      cv_clean=0.10563 delta=+6.14e-4 (sd 1.73) wins=0/5 fail
+  drop svr (enet+xgb)                      cv_clean=0.10593 delta=+9.18e-4 (sd 2.52) wins=0/5 fail
+  drop xgb (enet+svr)                      cv_clean=0.10659 delta=+15.80e-4 (sd 2.17) wins=0/5 fail
+  drop enet (svr+xgb)                      cv_clean=0.10576 delta=+7.49e-4 (sd 0.84) wins=0/5 fail
+  median of 3 (log)                        cv_clean=0.10528 delta=+2.65e-4 (sd 2.04) wins=1/5 fail
+  price-space arithmetic mean              cv_clean=0.10507 delta=+0.59e-4 (sd 0.26) wins=0/5 fail
+  GBDT slot split xgb 0.283 / lgbm 0.05    cv_clean=0.10505 delta=+0.34e-4 (sd 0.26) wins=1/5 fail
+  GBDT slot split xgb 0.233 / lgbm 0.10    cv_clean=0.10510 delta=+0.89e-4 (sd 0.53) wins=0/5 fail
+  GBDT slot split xgb 0.183 / lgbm 0.15    cv_clean=0.10518 delta=+1.64e-4 (sd 0.79) wins=0/5 fail
+  GBDT slot split xgb 0.133 / lgbm 0.20    cv_clean=0.10527 delta=+2.60e-4 (sd 1.05) wins=0/5 fail
+  lgbm 4th at 0.10 (others scaled)         cv_clean=0.10510 delta=+0.81e-4 (sd 0.65) wins=1/5 fail
+  lgbm 4th at 0.20 (others scaled)         cv_clean=0.10534 delta=+3.23e-4 (sd 1.31) wins=0/5 fail
+
+=== 3. Simplex weight surface for (enet, svr, xgb) on confirmation seeds (in-sample => optimistic) ===
+ enet  svr  xgb     cv
+ 0.30 0.35 0.35 0.1050
+ 0.30 0.30 0.40 0.1050
+ 0.35 0.30 0.35 0.1050
+ 0.25 0.35 0.40 0.1050
+ 0.25 0.40 0.35 0.1050
+ 0.35 0.35 0.30 0.1051
+ 0.30 0.40 0.30 0.1051
+ 0.35 0.25 0.40 0.1051
+  equal weights: 0.10501; best grid point is 0.12e-4 better IN-SAMPLE; grid points within 1e-4 of best: 12
+  4-model in-sample best: [{'enet': 0.3, 'svr': 0.35, 'xgb': 0.35, 'lgbm': 0.0, 'cv': 0.105}, {'enet': 0.3, 'svr': 0.3, 'xgb': 0.4, 'lgbm': 0.0, 'cv': 0.105}, {'enet': 0.35, 'svr': 0.3, 'xgb': 0.35, 'lgbm': 0.0, 'cv': 0.105}]
+
+=== 4. Nested NNLS (recomputed) ===
+  linear_enet+svr_rbf+xgb_tuned                 weights=[0.294 0.347 0.36 ] cv_clean=0.10525 delta=+2.41e-4 (sd 1.09) wins=0/5 fail
+  linear_enet+svr_rbf+xgb_tuned+lgbm_tuned      weights=[0.294 0.345 0.346 0.016] cv_clean=0.10534 delta=+3.26e-4 (sd 0.87) wins=0/5 fail
+  in-sample NNLS weights on oof_mean (enet, svr, xgb): [0.28  0.348 0.372] (sum before norm 0.9998)
+
+=== 5. Bagging / seed-averaging: per-repeat vs 5-repeat-averaged OOF (valid OOF of a 5-model bag) ===
+  linear_lasso   per-repeat mean=0.10927  5-bag OOF=0.10871  bagging gain=+5.6e-4
+  linear_enet    per-repeat mean=0.10926  5-bag OOF=0.10869  bagging gain=+5.6e-4
+  svr_rbf        per-repeat mean=0.10872  5-bag OOF=0.10798  bagging gain=+7.4e-4
+  xgb_tuned      per-repeat mean=0.10986  5-bag OOF=0.10882  bagging gain=+10.4e-4
+  lgbm_tuned     per-repeat mean=0.11276  5-bag OOF=0.11171  bagging gain=+10.5e-4
+  final_blend    per-repeat mean=0.10501  5-bag OOF=0.10456  bagging gain=+4.5e-4
+  linear_enet  test: across-repeat sd of 10-fold-bag preds: median 0.0008, max 0.0041 -> s.e. of 5-repeat mean ~0.0003
+  svr_rbf      test: across-repeat sd of 10-fold-bag preds: median 0.0012, max 0.0060 -> s.e. of 5-repeat mean ~0.0005
+  xgb_tuned    test: across-repeat sd of 10-fold-bag preds: median 0.0024, max 0.0109 -> s.e. of 5-repeat mean ~0.0011
+  => the submitted test predictions are already 50-model bags (5 seeds x 10 folds, distinct random_state per fit); extra XGB seed-averaging can only move test preds by ~the s.e. above.
+
+=== 6. Same alternatives on FRESH seeds 200..204 (base 0.10508) ===
+  +lgbm equal 4-way                        cv_clean=0.10574 delta=+6.68e-4 (sd 1.63) wins=0/5 fail
+  lgbm instead of xgb                      cv_clean=0.10591 delta=+8.35e-4 (sd 0.83) wins=0/5 fail
+  GBDT slot split xgb 0.183 / lgbm 0.15    cv_clean=0.10534 delta=+2.63e-4 (sd 0.38) wins=0/5 fail
+  price-space arithmetic mean              cv_clean=0.10514 delta=+0.67e-4 (sd 0.18) wins=0/5 fail
+  in-sample-best weights [0.3  0.35 0.35] transferred to fresh seeds: cv_clean=0.10506 delta=-0.11e-4 (sd 0.22) wins=3/5 fail

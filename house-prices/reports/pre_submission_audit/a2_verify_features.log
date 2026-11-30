@@ -1,0 +1,247 @@
+selected: {'linear_cfg': {'core_mode': 'full', 'lotfrontage_mode': 'drop', 'cond_multihot': False, 'tree_block_f': False}, 'xgb_cfg': {'core_mode': 'totals_only', 'lotfrontage_mode': 'drop', 'cond_multihot': False, 'tree_block_f': False}, 'lgb_cfg': {'core_mode': 'totals_only', 'lotfrontage_mode': 'drop', 'cond_multihot': False, 'tree_block_f': False}}
+PASS linear_enet.npz metadata cfg == selected_features.json
+PASS svr_rbf.npz metadata cfg == selected_features.json
+PASS xgb_tuned.npz metadata cfg == selected_features.json
+PASS lgbm_tuned.npz metadata cfg == selected_features.json
+
+linear frame: (1460, 106), cont=60, bin=12, cat=34, logged=21; tree frame: (1460, 93), cats=23
+
+[1] YearRemodAdd 1950 floor
+  train: RemodFloor=166 (expected 166), IsRemodeled=530 (raw rule 696), rows with raw YearRemodAdd<YearBuilt=0
+PASS train: RemodFloor count matches 166/173
+PASS train: floor rows have effective remodel year == YearBuilt (IsRemodeled=0, YearsSinceRemod=AgeAtSale)
+PASS train: floor rows IsRemodeled=0
+  test: RemodFloor=173 (expected 173), IsRemodeled=489 (raw rule 662), rows with raw YearRemodAdd<YearBuilt=1
+PASS test: RemodFloor count matches 166/173
+PASS test: floor rows have effective remodel year == YearBuilt (IsRemodeled=0, YearsSinceRemod=AgeAtSale)
+PASS test: floor rows IsRemodeled=0
+PASS linear: RemodFloor binary + effective YearRemodAdd continuous
+
+[2] Ordinal handling (linear branch)
+PASS linear: ExterCond one-hot, ExterCond_ord absent
+PASS linear: BsmtCond one-hot, BsmtCond_ord absent
+PASS linear: GarageQual one-hot, GarageQual_ord absent
+PASS linear: GarageCond one-hot, GarageCond_ord absent
+PASS linear: BsmtFinType1 one-hot, BsmtFinType1_ord absent
+PASS linear: BsmtFinType2 one-hot, BsmtFinType2_ord absent
+PASS linear: Fence one-hot, Fence_ord absent
+PASS linear: LotShape one-hot, LotShape_ord absent
+PASS linear: LandSlope one-hot, LandSlope_ord absent
+PASS linear: ExterQual as numeric ordinal ExterQual_ord
+PASS linear: KitchenQual as numeric ordinal KitchenQual_ord
+PASS linear: HeatingQC as numeric ordinal HeatingQC_ord
+PASS linear: BsmtQual as numeric ordinal BsmtQual_ord
+PASS linear: FireplaceQu as numeric ordinal FireplaceQu_ord
+PASS linear: GarageFinish as numeric ordinal GarageFinish_ord
+PASS linear: BsmtExposure as numeric ordinal BsmtExposure_ord
+PASS linear: Functional as numeric ordinal Functional_ord
+PASS linear: PavedDrive as numeric ordinal PavedDrive_ord
+PASS linear: CentralAir as numeric ordinal CentralAir_ord
+PASS linear: PoolQC as numeric ordinal PoolQC_ord
+  NOTE: ExterScore/BsmtScore/GarageScore are sums that include ExterCond_ord/BsmtCond_ord/GarageQual_ord/GarageCond_ord (plan-sanctioned 'internal ordinal helpers'); present in linear frame: ['ExterScore', 'BsmtScore', 'GarageScore', 'TotalQualSum']
+  MONO columns non-monotone in train (levels n>=10): [('FireplaceQu', {'None': 11.813, 'Po': 11.787, 'Fa': 11.97, 'TA': 12.142, 'Gd': 12.24, 'Ex': 12.658}), ('Functional', {'Maj1': 11.854, 'Mod': 11.834, 'Min2': 11.849, 'Min1': 11.842, 'Typ': 12.017})]
+
+[3] BsmtGLQ_SF
+PASS train BsmtGLQ_SF == manual GLQ-graded finished SF (Type1 + Type2)
+  rows with GLQ in Type2: train 14, test 20; corr(log1p GLQ_SF, logy)=0.454
+PASS BsmtGLQ_SF logged in linear branch and present in tree branch
+PASS TotalFinSF not present
+
+[4] Block G replacement
+PASS no PowerTransformer/RobustScaler/Yeo-Johnson/Box-Cox in pipeline code
+  logged_cols: ['LotArea', 'MasVnrArea', 'BsmtFinSF1', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', '1stFlrSF', '2ndFlrSF', 'LowQualFinSF', 'GrLivArea', 'GarageArea', 'WoodDeckSF', 'OpenPorchSF', 'EnclosedPorch', '3SsnPorch', 'ScreenPorch', 'PoolArea', 'MiscVal', 'TotalSF', 'TotalPorchSF', 'BsmtGLQ_SF']
+  whitelist cols not logged (absent from frame): ['LotFrontage']
+  continuous but NOT logged (39; standardized only): ['OverallQual', 'OverallCond', 'YearBuilt', 'YearRemodAdd', 'BsmtFullBath', 'BsmtHalfBath', 'FullBath', 'HalfBath', 'BedroomAbvGr', 'KitchenAbvGr', 'TotRmsAbvGrd', 'Fireplaces', 'GarageCars', 'ExterQual_ord', 'KitchenQual_ord', 'HeatingQC_ord', 'BsmtQual_ord', 'FireplaceQu_ord', 'GarageFinish_ord', 'BsmtExposure_ord', 'Functional_ord', 'PavedDrive_ord', 'PoolQC_ord', 'TotalBath', 'AgeAtSale', 'YearsSinceRemod', 'FinishedBsmtRatio', 'SecondFlrRatio', 'LotCoverage', 'AvgRoomSF', 'BathPerBedroom', 'GarageSFPerCar', 'Qual_x_LogTotalSF', 'Qual_x_LogGrLivArea', 'OverallGrade', 'ExterScore', 'BsmtScore', 'GarageScore', 'TotalQualSum']
+PASS binary passthrough columns stay {0,1} in test 
+
+[5] GarageYrBlt
+  test 2593 raw GarageYrBlt=2207.0, cleaned=2007.0, YearBuilt=2006
+PASS 2207 -> 2007 fixed
+PASS train: 81 NA GarageYrBlt filled with YearBuilt
+PASS test: 78 NA GarageYrBlt filled with YearBuilt
+PASS GarageYrBlt dropped from linear branch, kept for trees
+PASS GarageAgeGap absent
+PASS tree GarageYrBlt within [1800, 2010]
+  NOTE: test rows with GarageYrBlt > YrSold: 1; GarageYrBlt < YearBuilt: train 9, test 9
+
+[6] LotFrontage + core_mode
+PASS linear: LotFrontage family absent
+PASS tree: LotFrontage family absent
+PASS linear (full): all ratio/score + totals features present
+PASS tree (totals_only): totals present, ratios/scores absent
+  tree columns: ['MSSubClass', 'MSZoning', 'LotArea', 'Street', 'Alley', 'LandContour', 'LotConfig', 'Neighborhood', 'Condition1', 'Condition2', 'BldgType', 'HouseStyle', 'OverallQual', 'OverallCond', 'YearBuilt', 'YearRemodAdd', 'RoofStyle', 'RoofMatl', 'Exterior1st', 'Exterior2nd', 'MasVnrType', 'MasVnrArea', 'Foundation', 'BsmtFinSF1', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', 'Heating', 'Electrical', '1stFlrSF', '2ndFlrSF', 'LowQualFinSF', 'GrLivArea', 'BsmtFullBath', 'BsmtHalfBath', 'FullBath', 'HalfBath', 'BedroomAbvGr', 'KitchenAbvGr', 'TotRmsAbvGrd', 'Fireplaces', 'GarageType', 'GarageYrBlt', 'GarageCars', 'GarageArea', 'WoodDeckSF', 'OpenPorchSF', 'EnclosedPorch', '3SsnPorch', 'ScreenPorch', 'PoolArea', 'MiscFeature', 'MiscVal', 'MoSold', 'YrSold', 'SaleType', 'SaleCondition', 'RemodFloor', 'HasGarage', 'ExterQual_ord', 'KitchenQual_ord', 'HeatingQC_ord', 'BsmtQual_ord', 'FireplaceQu_ord', 'GarageFinish_ord', 'BsmtExposure_ord', 'Functional_ord', 'PavedDrive_ord', 'CentralAir_ord', 'PoolQC_ord', 'ExterCond_ord', 'BsmtCond_ord', 'GarageQual_ord', 'GarageCond_ord', 'BsmtFinType1_ord', 'BsmtFinType2_ord', 'Fence_ord', 'LotShape_ord', 'LandSlope_ord', 'TotalSF', 'TotalBath', 'TotalPorchSF', 'BsmtGLQ_SF', 'AgeAtSale', 'YearsSinceRemod', 'IsRemodeled', 'Has2ndFlr', 'HasBsmt', 'HasFireplace', 'HasMasVnr', 'HasWoodDeck', 'HasOpenPorch', 'HasPool']
+
+[7] Cleaning edge rows & unseen categories
+PASS linear frames NaN-free
+  tree test NaNs (unseen categories -> NaN): none
+  linear cat columns with unseen/rare test levels: {
+ "Neighborhood": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Blueste": [
+    2,
+    8
+   ]
+  }
+ },
+ "Condition1": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "RRNe": [
+    2,
+    4
+   ]
+  }
+ },
+ "Condition2": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "PosA": [
+    1,
+    3
+   ],
+   "Artery": [
+    2,
+    3
+   ],
+   "PosN": [
+    2,
+    2
+   ]
+  }
+ },
+ "RoofStyle": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Shed": [
+    2,
+    3
+   ]
+  }
+ },
+ "Exterior1st": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "BrkComm": [
+    2,
+    4
+   ],
+   "AsphShn": [
+    1,
+    1
+   ],
+   "CBlock": [
+    1,
+    1
+   ]
+  }
+ },
+ "Exterior2nd": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "CBlock": [
+    1,
+    2
+   ]
+  }
+ },
+ "MiscFeature": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Gar2": [
+    2,
+    3
+   ],
+   "Othr": [
+    2,
+    3
+   ]
+  }
+ },
+ "SaleType": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Con": [
+    2,
+    3
+   ]
+  }
+ },
+ "ExterCond": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Po": [
+    1,
+    2
+   ]
+  }
+ },
+ "BsmtCond": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Po": [
+    2,
+    3
+   ]
+  }
+ },
+ "GarageCond": {
+  "unseen_in_train": {},
+  "train<3 (->infrequent)": {
+   "Ex": [
+    2,
+    1
+   ]
+  }
+ }
+}
+  MSZoning NA: [1916, 2217, 2251, 2905]
+  TotalBsmtSF NA: [2121]
+  BsmtFullBath NA: [2121, 2189]
+  GarageCars NA: [2577]
+  KitchenQual NA: [1556]
+  SaleType NA: [2490]
+  Functional NA: [2217, 2474]
+  Exterior1st NA: [2152]
+  MasVnrType NA & Area>0: [2611]
+  GarageType set, GarageYrBlt NA: [2127, 2577]
+  Bsmt partial-NA (TotalBsmtSF>0 & some Bsmt cat NA): [1488, 2041, 2186, 2218, 2219, 2349, 2525]
+  PoolArea>0 & PoolQC NA: [2421, 2504, 2600]
+  MiscVal>0 & MiscFeature NA: [2550]
+  MSSubClass 150: [2819]
+     MSZoning Neighborhood  TotalBsmtSF  BsmtFullBath GarageType  GarageCars  GarageArea  GarageYrBlt GarageFinish KitchenQual SaleType Functional Exterior1st Exterior2nd MasVnrType  MasVnrArea BsmtQual BsmtCond BsmtExposure BsmtFinType2 PoolQC MiscFeature  MSSubClass
+Id                                                                                                                                                                                                                                                                          
+1488       RL      Somerst       1595.0           0.0     Attchd         3.0       880.0       2005.0          RFn          Gd       WD        Typ     VinylSd     VinylSd    BrkFace       226.0       Gd       TA           No          Unf   None        None          20
+1556       RL      ClearCr        689.0           0.0     Detchd         1.0       180.0       1917.0          Unf          TA      COD        Mod     Wd Sdng     Wd Sdng       None         0.0       Gd       Fa           No          Unf   None        None          50
+1916       RM       IDOTRR          0.0           0.0     Detchd         1.0       280.0       1975.0          Unf          TA    ConLD       Min1     Wd Sdng     Wd Sdng       None         0.0     None     None         None         None   None        None          30
+2041       RL      Veenker       1426.0           1.0     Attchd         2.0       550.0       1976.0          RFn          Ex       WD        Typ     VinylSd     VinylSd       None         0.0       Gd       TA           Mn          Rec   None        None          20
+2121       RM      BrkSide          0.0           0.0     Detchd         1.0       280.0       1946.0          Unf          TA    ConLD        Typ     MetalSd      CBlock       None         0.0     None     None         None         None   None        None          20
+2127       RM      OldTown       1242.0           0.0     Detchd         1.0       360.0       1910.0          Unf          TA       WD        Typ     Wd Sdng     Wd Sdng       None         0.0       TA       TA           Mn          Unf   None        Shed          60
+2152       RL      Edwards       1580.0           1.0       None         0.0         0.0       1940.0         None          Fa       WD        Typ     VinylSd     VinylSd       None         0.0       TA       TA           Gd          Unf   None        None          30
+2186       RL      Edwards       1127.0           0.0     Detchd         2.0       480.0       1991.0          Unf          TA       WD        Typ     HdBoard     Plywood    BrkFace        84.0       TA       TA           No          Unf   None        None          20
+2189       RL      Edwards          0.0           0.0     Attchd         2.0       624.0       1959.0          Unf          Ex       WD        Typ     Plywood     Plywood       None         0.0     None     None         None         None   None        None          20
+2217       RM       IDOTRR          0.0           0.0     Attchd         2.0       487.0       1952.0          Unf          Fa       WD        Typ     AsbShng     VinylSd       None         0.0     None     None         None         None   None        None          20
+2218  C (all)       IDOTRR        173.0           0.0     Detchd         1.0       185.0       1895.0          Unf          TA       WD        Typ     Wd Sdng     Wd Sdng       None         0.0       TA       Fa           No          Unf   None        None          70
+2219  C (all)       IDOTRR        356.0           0.0     Detchd         1.0       195.0       1910.0          Unf          TA       WD        Typ     Plywood     Plywood       None         0.0       TA       TA           No          Unf   None        None          50
+2251       RM       IDOTRR        686.0           0.0     Detchd         1.0       288.0       1900.0          Unf          TA       WD       Maj1     Wd Sdng     Wd Sdng       None         0.0       TA       TA           No          Unf   None        None          70
+2349       FV      Somerst        725.0           0.0     Attchd         2.0       561.0       2007.0          Unf          Gd      New        Typ     VinylSd     VinylSd       None         0.0       Gd       TA           No          Unf   None        None          60
+2421       RL        NAmes       1105.0           1.0     Attchd         1.0       280.0       1953.0          Fin          TA       WD       Min1     VinylSd     VinylSd       None         0.0       TA       TA           No          Rec     Gd        None          20
+2474       RM       IDOTRR        771.0           0.0     Detchd         1.0       264.0       1910.0          Unf          TA      COD        Typ     Wd Sdng     Wd Sdng       None         0.0       TA       Fa           No          Unf   None        None          50
+2490       RL       Sawyer       1158.0           1.0     Attchd         1.0       303.0       1958.0          Unf          TA       WD        Typ     Plywood     Plywood    BrkFace       340.0       TA       TA           Mn          BLQ   None        None          20
+2504       RL      SawyerW       1105.0           0.0     Attchd         2.0       515.0       1984.0          Unf          Gd       WD       Min2     Wd Sdng     Wd Sdng       None         0.0       TA       TA           No          Unf     Gd        None          50
+2525       RL      CollgCr        995.0           0.0     Detchd         2.0       576.0       1977.0          Unf          TA       WD        Typ     Plywood     VinylSd    BrkFace        51.0       TA       TA           Av          Unf   None        None          80
+2550       RL      Edwards       5095.0           1.0     Attchd         3.0      1154.0       2008.0          Fin          Ex      New        Typ     CemntBd     CemntBd      Stone      1224.0       Ex       TA           Gd          Unf   None        Othr          20
+2577       RM       IDOTRR        859.0           0.0     Detchd         2.0       400.0       1923.0          Unf          Gd       WD        Typ     Wd Sdng     Plywood       None         0.0       Gd       TA           No          Unf   None        None          70
+2600       RL      Mitchel          0.0           0.0     2Types         4.0      1041.0       1953.0          RFn          TA       WD       Min1     MetalSd     MetalSd       None         0.0     None     None         None         None     Gd        None          20
+2611       RL      Mitchel       1396.0           0.0     Attchd         1.0       444.0       1961.0          Unf          TA      COD        Typ     Plywood     Plywood       None       198.0       TA       TA           No          Unf   None        None          20
+2819       RL      ClearCr        430.0           1.0    Basment         1.0       450.0       1980.0          Fin          Gd       WD        Typ     VinylSd     VinylSd       None         0.0       Gd       TA           Mn          Unf   None        None         160
+2905       RL      Mitchel          0.0           0.0     Attchd         1.0       270.0       1951.0          Unf          TA       WD        Mod      CBlock     VinylSd       None         0.0     None     None         None         None   None        None          20
+
+  train MSZoning distribution in IDOTRR: {'RM': 28, 'C (all)': 9} | Mitchel: {'RL': 44, 'RM': 5}
+
+[8] Static leakage scan
+PASS features.py never reads SalePrice (only drops it)
+PASS SalePrice absent from feature frames
+  Train-wide (label-free) statistics computed before CV: MSZoning/mode fills, LotFrontage median (dropped), binary-col detection, tree category lists -> unsupervised, acceptable per plan §1.2.
+
+FAILURES: none

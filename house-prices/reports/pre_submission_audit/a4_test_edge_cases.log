@@ -1,0 +1,249 @@
+=== 1. Distribution: train SalePrice vs test predictions ===
+                         log_mean  log_std       p0       p1       p5      p25      p50      p75      p95      p99     p100
+train SalePrice (all)     12.0241   0.3993  10.4603  11.0319  11.3851  11.7751  12.0015  12.2737  12.6950  13.0003  13.5345
+train SalePrice (drop2)   12.0240   0.3996  10.4603  11.0314  11.3851  11.7747  12.0015  12.2737  12.6956  13.0006  13.5345
+train blend OOF (clean)   12.0260   0.3796  10.7816  11.1934  11.4304  11.7718  12.0063  12.2752  12.6815  13.0012  13.3362
+test linear_enet          12.0113   0.3980  10.6272  11.0395  11.4202  11.7492  11.9722  12.2649  12.7103  12.9507  13.6758
+test svr_rbf              12.0201   0.3947  10.8040  11.1211  11.4261  11.7644  11.9705  12.2542  12.7271  13.0264  13.8719
+test xgb_tuned            12.0106   0.3985  10.5733  11.0273  11.4083  11.7633  11.9604  12.2459  12.7233  13.0606  13.2665
+test lgbm_tuned           12.0101   0.3988  10.7723  11.0048  11.3893  11.7666  11.9606  12.2453  12.7316  13.0648  13.2449
+test final_blend_drop2    12.0140   0.3959  10.6713  11.0832  11.4163  11.7538  11.9651  12.2541  12.7172  13.0124  13.5882
+
+  same in $ (expm1 of percentiles):
+                            p0     p1     p5     p25     p50     p75     p95     p99     p100
+train SalePrice (all)    34900  61800  88000  130000  163000  214000  326100  442600   755000
+train SalePrice (drop2)  34900  61800  88000  129900  163000  214000  326300  442700   755000
+train blend OOF (clean)  48100  72600  92100  129500  163800  214300  321700  443000   619200
+test linear_enet         41200  62300  91100  126700  158300  212100  331100  421100   869600
+test svr_rbf             49200  67600  91700  128600  158000  209900  336800  454200  1058000
+test xgb_tuned           39100  61500  90100  128400  156400  208100  335500  470100   577500
+test lgbm_tuned          47700  60200  88400  128900  156500  208000  338300  472000   565200
+test final_blend_drop2   43100  65100  90800  127200  157200  209800  333400  447900   796700
+  shrinkage ref: std(OOF blend clean)=0.3796 vs std(y clean)=0.3996; test blend std=0.3959
+
+=== 2a. Top 15 predicted test rows (blend) ===
+  Id Neighborhood MSZoning BldgType  MSSubClass  OverallQual  OverallCond  GrLivArea  TotalBsmtSF  LotArea  YearBuilt SaleType SaleCondition  GarageCars  enet$    svr$   xgb$  lgbm$  blend$  range3  enet-xgb  svr-xgb
+2550      Edwards       RL     1Fam          20           10            5       5095       5095.0    39290       2008      New       Partial         3.0 869600 1058000 549500 557300  796700   0.655     0.459    0.655
+1975      NridgHt       RL     1Fam          20           10            5       2470       2535.0    12720       2003       WD        Normal         3.0 601800  635200 507500 497000  578900   0.225     0.170    0.225
+2683      NoRidge       RL     1Fam          60            9            5       3500       1733.0    17242       1993       WD        Normal         3.0 484000  539300 577500 565200  532200   0.177    -0.177   -0.068
+2629      StoneBr       RL     1Fam          60           10            5       3390       1528.0    18062       2006      New       Partial         3.0 493000  540900 527000 504600  519900   0.093    -0.067    0.026
+1664      NridgHt       RL     1Fam          20           10            5       2674       2630.0    13693       2007       WD        Normal         3.0 482300  542500 528200 526200  517000   0.118    -0.091    0.027
+2264      StoneBr       RL     1Fam          20            9            5       2338       2660.0    51974       2006      New       Partial         3.0 490300  521900 497000 507600  502900   0.062    -0.014    0.049
+2628      StoneBr       RL     1Fam          60            9            5       2798       1398.0    16023       2005      New       Partial         3.0 469100  532700 503900 497400  501200   0.127    -0.071    0.056
+2295      NridgHt       RL     1Fam          20           10            5       2290       2320.0    17169       2007      New       Partial         3.0 479400  539700 474900 495800  497200   0.128     0.009    0.128
+1480      NridgHt       RL     1Fam          20            9            5       2696       2846.0    14300       2003       WD        Normal         3.0 462000  505300 519700 513200  495000   0.118    -0.118   -0.028
+2631      StoneBr       RL     1Fam          60           10            5       2698       1850.0    16052       2006      New       Partial         3.0 482900  488600 488000 473700  486500   0.012    -0.010    0.001
+1678      NridgHt       RL     1Fam          20           10            5       2492       2492.0    14836       2004       WD       Abnorml         3.0 440900  520400 469300 485400  475800   0.166    -0.062    0.103
+2293      NridgHt       RL     1Fam          20            9            5       2552       2552.0    13891       2007      New       Partial         3.0 459600  481300 479500 477600  473400   0.046    -0.042    0.004
+1971      NridgHt       RL     1Fam          60           10            5       2790       1620.0    12539       2005       WD        Normal         4.0 452200  503100 454500 458400  469400   0.107    -0.005    0.102
+2290      NridgHt       RL     1Fam          60            9            5       2656       1934.0    13641       2007      New       Partial         3.0 433200  466400 471100 470800  456600   0.084    -0.084   -0.010
+1661      NridgHt       RL     1Fam          60            9            5       2772       1776.0    14257       2007       WD        Normal         3.0 417300  448200 491600 496800  451300   0.164    -0.164   -0.092
+
+=== 2b. Bottom 15 predicted test rows (blend) ===
+  Id Neighborhood MSZoning BldgType  MSSubClass  OverallQual  OverallCond  GrLivArea  TotalBsmtSF  LotArea  YearBuilt SaleType SaleCondition  GarageCars  enet$  svr$  xgb$  lgbm$  blend$  range3  enet-xgb  svr-xgb
+1823       IDOTRR  C (all)     1Fam          30            3            3        797        245.0     9392       1900       WD       Abnorml         0.0  41600 49200 39100  47700   43100   0.231     0.063    0.231
+2892       IDOTRR  C (all)     1Fam          30            3            5        729          0.0    12366       1945       WD       Abnorml         0.0  41200 53800 40700  51600   44900   0.280     0.014    0.280
+2894       IDOTRR  C (all)     1Fam          50            3            5        936        216.0     8520       1916       WD        Normal         0.0  53100 58800 46100  51400   52400   0.243     0.142    0.243
+1820      OldTown  C (all)     1Fam          30            4            3        816        624.0     3300       1910       WD        Normal         0.0  51100 60400 48300  61100   53000   0.224     0.056    0.224
+1848       Sawyer       RL     1Fam          20            2            2        660          0.0     9000       1947       WD        Normal         0.0  50600 57900 56800  53600   55000   0.134    -0.115    0.019
+2872      Edwards       RL     1Fam          30            2            3        498        498.0     8088       1922    ConLD        Normal         1.0  55100 55200 54700  51200   55000   0.010     0.008    0.010
+1815      OldTown       RM     1Fam          30            2            4        612          0.0     5925       1940       WD        Normal         1.0  53100 58000 54300  52400   55100   0.087    -0.023    0.065
+2889       IDOTRR       RM     1Fam          30            4            4        672        432.0     8534       1925       WD        Normal         0.0  60000 58600 55600  51700   58000   0.076     0.076    0.052
+2792       IDOTRR  C (all)     1Fam          50            3            3       1020       1020.0     4761       1918    ConLD        Normal         0.0  54300 66000 55800  59100   58500   0.196    -0.026    0.169
+1914       IDOTRR  C (all)     1Fam          30            4            6        572        572.0    10200       1925       WD        Normal         1.0  56600 68600 52000  61800   58700   0.277     0.085    0.277
+2099      OldTown       RM     1Fam          20            2            5        407        407.0     7311       1946       WD       Abnorml         1.0  54400 62900 59300  58700   58800   0.145    -0.087    0.058
+1788      OldTown       RL     1Fam          30            2            5        599        416.0     5400       1940       WD        Normal         0.0  58200 64100 57800  57200   60000   0.102     0.007    0.102
+2579       IDOTRR       RM     1Fam          50            2            4        845          0.0    11067       1939       WD        Normal         1.0  55400 67300 66400  64900   62800   0.196    -0.182    0.014
+2400      BrkSide       RL     1Fam          50            3            5        670        370.0     3500       1945       WD        Normal         0.0  64500 64800 61200  58600   63500   0.056     0.051    0.056
+1916       IDOTRR      NaN     1Fam          30            2            4        810          0.0    21780       1910    ConLD        Normal         1.0  65000 68400 61800  60000   65000   0.101     0.050    0.101
+
+=== 2c. Top 15 disagreement rows (max-min of enet/svr/xgb log preds) ===
+  Id Neighborhood MSZoning BldgType  MSSubClass  OverallQual  OverallCond  GrLivArea  TotalBsmtSF  LotArea  YearBuilt SaleType SaleCondition  GarageCars  enet$    svr$   xgb$  lgbm$  blend$  range3  enet-xgb  svr-xgb
+2550      Edwards       RL     1Fam          20           10            5       5095       5095.0    39290       2008      New       Partial         3.0 869600 1058000 549500 557300  796700   0.655     0.459    0.655
+2574      Crawfor       RL     1Fam          20            8            5       2726        279.0    18044       1986       WD        Normal         2.0 379000  393200 279600 277500  346700   0.341     0.304    0.341
+2600      Mitchel       RL     1Fam          20            3            5       2034          0.0    43500       1953       WD        Normal         4.0 187000  189600 137700 131400  169600   0.320     0.306    0.320
+2218       IDOTRR  C (all)     1Fam          70            4            7       1361        173.0     5280       1895       WD        Normal         1.0  68400   83500  61600  76700   70600   0.305     0.105    0.305
+2892       IDOTRR  C (all)     1Fam          30            3            5        729          0.0    12366       1945       WD       Abnorml         0.0  41200   53800  40700  51600   44900   0.280     0.014    0.280
+2580       IDOTRR  C (all)   2fmCon         190            5            6       1991        957.0     8250       1895       WD        Normal         0.0  83800  110600 105000 119500   99100   0.278    -0.226    0.052
+1914       IDOTRR  C (all)     1Fam          30            4            6        572        572.0    10200       1925       WD        Normal         1.0  56600   68600  52000  61800   58700   0.277     0.085    0.277
+2893       IDOTRR  C (all)   2fmCon         190            5            6       1396        660.0     9000       1951       WD       Abnorml         0.0  68500   87700  78200  94500   77700   0.247    -0.132    0.116
+2894       IDOTRR  C (all)     1Fam          50            3            5        936        216.0     8520       1916       WD        Normal         0.0  53100   58800  46100  51400   52400   0.243     0.142    0.243
+2220       IDOTRR  C (all)     1Fam          70            4            6        864        592.0     9000       1920       WD        Normal         1.0  61700   78100  61400  72200   66600   0.240     0.004    0.240
+1832      OldTown       RM   Duplex          90            5            1       2128       1040.0     3000       1922       WD       Abnorml         0.0  69500   67700  85800  84300   73900   0.237    -0.212   -0.237
+1603       IDOTRR  C (all)     1Fam          30            4            7        952        756.0     8712       1896       WD        Alloca         1.0  68200   86300  75200  87700   76200   0.235    -0.097    0.138
+1823       IDOTRR  C (all)     1Fam          30            3            3        797        245.0     9392       1900       WD       Abnorml         0.0  41600   49200  39100  47700   43100   0.231     0.063    0.231
+1975      NridgHt       RL     1Fam          20           10            5       2470       2535.0    12720       2003       WD        Normal         3.0 601800  635200 507500 497000  578900   0.225     0.170    0.225
+1820      OldTown  C (all)     1Fam          30            4            3        816        624.0     3300       1910       WD        Normal         0.0  51100   60400  48300  61100   53000   0.224     0.056    0.224
+
+=== 3. Is disagreement dangerous? Train-OOF calibration (clean rows, oof_mean) ===
+  train OOF range3 percentiles p50/p90/p99/max: [0.047 0.103 0.198 0.308]
+  test range3 percentiles     p50/p90/p99/max: [0.047 0.102 0.221 0.655]
+  RMSE by disagreement bin:
+               enet     svr     xgb   blend  n_train  n_test
+bin                                                         
+(0.0, 0.05]  0.0911  0.0894  0.0899  0.0891      785     790
+(0.05, 0.1]  0.1171  0.1117  0.1102  0.1090      509     518
+(0.1, 0.15]  0.1155  0.1014  0.1245  0.1025      120     110
+(0.15, 0.2]  0.2461  0.2804  0.2571  0.2510       30      22
+(0.2, 0.3]   0.1564  0.2324  0.2457  0.1916       13      15
+(0.3, 10.0]  0.0101  0.2796  0.3180  0.2026        1       4
+  train rows with enet-xgb > 0.15: n=12; mean signed err enet=+0.020 svr=-0.010 xgb=-0.155 blend=-0.048; RMSE blend=0.210 xgb=0.254
+  test rows with enet-xgb > 0.15: 9, > 0.25: 3
+  train rows with svr-xgb > 0.15: n=17; mean signed err enet=+0.046 svr=+0.150 xgb=-0.040 blend=+0.052; RMSE blend=0.162 xgb=0.163
+  train rows with svr-xgb > 0.25: n=1; mean signed err enet=-0.033 svr=+0.214 xgb=-0.043 blend=+0.046; RMSE blend=0.046 xgb=0.043
+  test rows with svr-xgb > 0.15: 18, > 0.25: 6
+  train clean rows > $400k: n=28, mean signed OOF err enet=-0.117 svr=-0.077 xgb=-0.091 blend=-0.095; RMSE enet=0.152 svr=0.127 xgb=0.146 blend=0.137
+  train clean rows GrLivArea>3000: n=16, ids=[119, 186, 198, 305, 497, 609, 636, 692, 770, 799, 1032, 1170, 1174, 1183, 1269, 1354], signed OOF err blend=[0.079, -0.328, 0.274, 0.024, -0.06, -0.149, -0.151, -0.198, -0.098, -0.046, 0.083, -0.114, 0.053, -0.254, 0.017, -0.038]
+
+=== 4. Extrapolation in standardized linear/SVR feature space (preprocessor fit on 1,458 drop2 rows) ===
+  train leave-self-out nearest-neighbour kernel value p1/p5/p50: [0.966 0.977 0.99 ]; test p1/p5/p50: [0.968 0.979 0.99 ]
+  test rows with >=1 continuous feature beyond drop2-train range: 27
+  Id Neighborhood  OverallQual  GrLivArea  TotalBsmtSF SaleCondition  enet$    svr$   xgb$  blend$  enet-xgb  svr-xgb  n_cont_out_of_range  max_excess_sd  svr_maxK
+1497      Somerst            7       1680        840.0        Normal 204900  206700 180700  197100     0.126    0.135                    1           2.55     0.985
+1862      SawyerW            7       2787       1168.0        Normal 301000  318700 285400  301400     0.053    0.110                    2           1.82     0.970
+1620      Mitchel            5       2432       1216.0        Normal 155700  154900 162500  157700    -0.043   -0.048                    1           1.82     0.961
+1863      SawyerW            7       2787       1168.0        Normal 279200  292100 276000  282400     0.011    0.057                    2           1.82     0.969
+1864      SawyerW            7       2787       1168.0        Normal 279300  292200 276300  282500     0.011    0.056                    2           1.82     0.969
+2823      Edwards            6       3672       1836.0        Normal 345500  365900 296100  334500     0.154    0.211                    1           1.75     0.975
+2711      Veenker            7       2646       1748.0        Normal 291600  295700 325200  303800    -0.109   -0.095                    2           1.56     0.936
+2217       IDOTRR            1        733          0.0       Abnorml  60100   69900  68800   66100    -0.134    0.017                    2           1.48     0.972
+2550      Edwards           10       5095       5095.0       Partial 869600 1058000 549500  796700     0.459    0.655                   11           1.45     0.957
+1829      BrkSide            5       1072       1072.0        Normal 127000  119400 114100  120000     0.107    0.045                    1           1.34     0.980
+1746      Veenker            8       2499        392.0       Abnorml 193500  196700 188200  192800     0.028    0.044                    1           1.19     0.981
+1786      OldTown            4       2377       1313.0        Normal 133300  140600 140700  138200    -0.054   -0.001                    1           0.83     0.981
+2189      Edwards            5       3820          0.0        Normal 319100  294400 265300  292100     0.185    0.104                    1           0.54     0.962
+2504      SawyerW            6       1822       1105.0        Normal 190400  211100 172600  190700     0.098    0.202                    2           0.35     0.968
+2131       IDOTRR            6       1969       1272.0        Normal 142600  140900 141100  141600     0.010   -0.002                    1           0.26     0.980
+2607      Mitchel            6       1356       1244.0        Normal 202200  200900 206100  203100    -0.019   -0.026                    2           0.20     0.985
+2574      Crawfor            8       2726        279.0        Normal 379000  393200 279600  346700     0.304    0.341                    1           0.15     0.959
+2558        SWISU            5       2592       1296.0       AdjLand 143000  151100 163300  152300    -0.133   -0.078                    1           0.14     0.953
+2153      Edwards            5       1509       1509.0        Normal 166500  161200 166100  164600     0.003   -0.030                    1           0.13     0.989
+2683      NoRidge            9       3500       1733.0        Normal 484000  539300 577500  532200    -0.177   -0.068                    2           0.06     0.984
+   Id 1497: AvgRoomSF(+2.55sd)
+   Id 1862: FullBath(+1.82sd), TotalBath(+1.28sd)
+   Id 1620: FullBath(+1.82sd)
+   Id 1863: FullBath(+1.82sd), TotalBath(+1.28sd)
+   Id 1864: FullBath(+1.82sd), TotalBath(+1.28sd)
+   Id 2823: AvgRoomSF(+1.75sd)
+   Id 2711: Fireplaces(+1.56sd), PoolArea(+0.20sd)
+   Id 2217: ExterScore(+1.48sd), TotalQualSum(+0.28sd)
+   Id 2550: 1stFlrSF(+1.45sd), TotalSF(+1.27sd), TotRmsAbvGrd(+0.62sd), TotalBsmtSF(+0.40sd), GrLivArea(+0.39sd), Qual_x_LogTotalSF(+0.32sd)
+   Id 1829: GarageCars(+1.34sd)
+   Id 1746: AvgRoomSF(+1.19sd)
+   Id 1786: LowQualFinSF(+0.83sd)
+
+  Lowest SVR nearest-neighbour kernel (most novel to SVR):
+  Id Neighborhood  OverallQual  GrLivArea  TotalBsmtSF SaleCondition  enet$    svr$   xgb$  blend$  enet-xgb  svr-xgb  n_cont_out_of_range  max_excess_sd  svr_maxK
+2600      Mitchel            3       2034          0.0        Normal 187000  189600 137700  169600     0.306    0.320                    0           0.00     0.935
+2711      Veenker            7       2646       1748.0        Normal 291600  295700 325200  303800    -0.109   -0.095                    2           1.56     0.936
+2558        SWISU            5       2592       1296.0       AdjLand 143000  151100 163300  152300    -0.133   -0.078                    1           0.14     0.953
+1832      OldTown            5       2128       1040.0       Abnorml  69500   67700  85800   73900    -0.212   -0.237                    0           0.00     0.954
+2579       IDOTRR            2        845          0.0        Normal  55400   67300  66400   62800    -0.182    0.014                    0           0.00     0.955
+2550      Edwards           10       5095       5095.0       Partial 869600 1058000 549500  796700     0.459    0.655                   11           1.45     0.957
+2574      Crawfor            8       2726        279.0        Normal 379000  393200 279600  346700     0.304    0.341                    1           0.15     0.959
+1975      NridgHt           10       2470       2535.0        Normal 601800  635200 507500  578900     0.170    0.225                    2           0.01     0.960
+1620      Mitchel            5       2432       1216.0        Normal 155700  154900 162500  157700    -0.043   -0.048                    1           1.82     0.961
+2189      Edwards            5       3820          0.0        Normal 319100  294400 265300  292100     0.185    0.104                    1           0.54     0.962
+
+=== 5. High-end or very large test houses (blend > $400k or GrLivArea > 3000 or TotalBsmtSF > 2500) ===
+  Id Neighborhood  OverallQual  GrLivArea  TotalBsmtSF SaleCondition  enet$    svr$   xgb$  blend$  enet-xgb  svr-xgb  n_cont_out_of_range  max_excess_sd  svr_maxK
+2550      Edwards           10       5095       5095.0       Partial 869600 1058000 549500  796700     0.459    0.655                   11           1.45     0.957
+1975      NridgHt           10       2470       2535.0        Normal 601800  635200 507500  578900     0.170    0.225                    2           0.01     0.960
+2683      NoRidge            9       3500       1733.0        Normal 484000  539300 577500  532200    -0.177   -0.068                    2           0.06     0.984
+2629      StoneBr           10       3390       1528.0       Partial 493000  540900 527000  519900    -0.067    0.026                    0           0.00     0.992
+1664      NridgHt           10       2674       2630.0        Normal 482300  542500 528200  517000    -0.091    0.027                    2           0.02     0.993
+2264      StoneBr            9       2338       2660.0       Partial 490300  521900 497000  502900    -0.014    0.049                    0           0.00     0.983
+2628      StoneBr            9       2798       1398.0       Partial 469100  532700 503900  501200    -0.071    0.056                    0           0.00     0.991
+2295      NridgHt           10       2290       2320.0       Partial 479400  539700 474900  497200     0.009    0.128                    0           0.00     0.991
+1480      NridgHt            9       2696       2846.0        Normal 462000  505300 519700  495000    -0.118   -0.028                    0           0.00     0.994
+2631      StoneBr           10       2698       1850.0       Partial 482900  488600 488000  486500    -0.010    0.001                    0           0.00     0.992
+1678      NridgHt           10       2492       2492.0       Abnorml 440900  520400 469300  475800    -0.062    0.103                    0           0.00     0.992
+2293      NridgHt            9       2552       2552.0       Partial 459600  481300 479500  473400    -0.042    0.004                    0           0.00     0.993
+1971      NridgHt           10       2790       1620.0        Normal 452200  503100 454500  469400    -0.005    0.102                    0           0.00     0.989
+2290      NridgHt            9       2656       1934.0       Partial 433200  466400 471100  456600    -0.084   -0.010                    0           0.00     0.993
+1661      NridgHt            9       2772       1776.0        Normal 417300  448200 491600  451300    -0.164   -0.092                    0           0.00     0.992
+2690      Somerst            9       2640       2036.0       Partial 415900  425100 500100  445500    -0.184   -0.163                    0           0.00     0.988
+2292      NridgHt           10       2046       1994.0        Normal 426500  462800 444100  444200    -0.040    0.041                    0           0.00     0.992
+1672      NridgHt            9       2452       2452.0        Normal 407000  431500 497200  443700    -0.200   -0.142                    0           0.00     0.990
+1706      Somerst            9       2490       2458.0        Normal 402200  440600 456300  432400    -0.126   -0.035                    0           0.00     0.992
+2634      StoneBr            9       2000       1910.0        Normal 406400  434500 439100  426500    -0.077   -0.011                    0           0.00     0.989
+2632      StoneBr            9       2795       1390.0       Partial 405800  428400 437500  423700    -0.075   -0.021                    0           0.00     0.995
+2652      NridgHt            9       2589       1738.0       Partial 414900  412100 438400  421700    -0.055   -0.062                    0           0.00     0.992
+2268      StoneBr           10       2042       1742.0       Partial 404800  422900 430800  419400    -0.062   -0.018                    0           0.00     0.990
+1968      NridgHt            8       2464       2418.0        Normal 398300  406700 454100  419000    -0.131   -0.110                    0           0.00     0.989
+1970      NridgHt            9       2748       1850.0       Abnorml 386300  411200 455600  416700    -0.165   -0.102                    0           0.00     0.993
+2340      Somerst           10       1966       1966.0       Partial 390400  448000 389400  408400     0.003    0.140                    0           0.00     0.994
+2655      NridgHt            9       1868       1868.0        Normal 378600  413900 413200  401600    -0.088    0.002                    0           0.00     0.992
+2332      NoRidge            9       3078       1408.0        Normal 384600  398900 394700  392700    -0.026    0.010                    0           0.00     0.993
+2823      Edwards            6       3672       1836.0        Normal 345500  365900 296100  334500     0.154    0.211                    1           1.75     0.975
+2189      Edwards            5       3820          0.0        Normal 319100  294400 265300  292100     0.185    0.104                    1           0.54     0.962
+1739      Somerst            7       3005       1376.0        Normal 239800  254200 263600  252300    -0.094   -0.036                    0           0.00     0.982
+2425        NAmes            5       3086        666.0        Family 207400  217600 198800  207800     0.042    0.091                    0           0.00     0.982
+
+  GrLivArea extremes (5 smallest / 5 largest):
+  Id Neighborhood  OverallQual  GrLivArea  TotalBsmtSF SaleCondition  enet$    svr$   xgb$  blend$  enet-xgb  svr-xgb  n_cont_out_of_range  max_excess_sd  svr_maxK
+2099      OldTown            2        407        407.0       Abnorml  54400   62900  59300   58800    -0.087    0.058                    0           0.00     0.987
+2786      OldTown            3        492        492.0        Normal  67400   65900  69700   67700    -0.033   -0.056                    0           0.00     0.985
+2872      Edwards            2        498        498.0        Normal  55100   55200  54700   55000     0.008    0.010                    0           0.00     0.981
+1601       IDOTRR            2        540        480.0        Normal  66600   71900  65600   68000     0.014    0.091                    0           0.00     0.990
+1914       IDOTRR            4        572        572.0        Normal  56600   68600  52000   58700     0.085    0.277                    0           0.00     0.987
+2550      Edwards           10       5095       5095.0       Partial 869600 1058000 549500  796700     0.459    0.655                   11           1.45     0.957
+2189      Edwards            5       3820          0.0        Normal 319100  294400 265300  292100     0.185    0.104                    1           0.54     0.962
+2823      Edwards            6       3672       1836.0        Normal 345500  365900 296100  334500     0.154    0.211                    1           1.75     0.975
+2683      NoRidge            9       3500       1733.0        Normal 484000  539300 577500  532200    -0.177   -0.068                    2           0.06     0.984
+2629      StoneBr           10       3390       1528.0       Partial 493000  540900 527000  519900    -0.067    0.026                    0           0.00     0.992
+
+=== 6. Known test traps: predictions per model ===
+                                 trap Neighborhood  OverallQual  GrLivArea SaleCondition   enet$     svr$    xgb$   lgbm$  blend$  range3  n_cont_out_of_range  svr_maxK
+Id                                                                                                                                                                      
+2550       Edwards giant partial twin      Edwards           10       5095       Partial  869600  1058000  549500  557300  796700   0.655                   11     0.957
+2593                 GarageYrBlt 2207       Timber            8       1564       Partial  251900   238700  235000  232900  241700   0.069                    0     0.995
+1916                      MSZoning NA       IDOTRR            2        810        Normal   65000    68400   61800   60000   65000   0.101                    0     0.975
+2217           MSZoning+Functional NA       IDOTRR            1        733       Abnorml   60100    69900   68800   65100   66100   0.151                    2     0.972
+2251                      MSZoning NA       IDOTRR            5       1836        Normal   98700    97900   98500   94900   98400   0.008                    0     0.974
+2905                      MSZoning NA      Mitchel            1       1600        Normal   91200    98500   92500   90600   94000   0.077                    0     0.975
+2121      TotalBsmtSF/BsmtFullBath NA      BrkSide            4        896       Abnorml   88500    89700   87800   88100   88700   0.021                    0     0.990
+2189  BsmtFullBath NA, 3820SF Edwards      Edwards            5       3820        Normal  319100   294400  265300  279000  292100   0.185                    1     0.962
+2577               GarageCars/Area NA       IDOTRR            5       1828        Alloca  154500   162800  163200  161900  160100   0.055                    0     0.986
+2127                  Garage attrs NA      OldTown            6       1984        Normal  169500   160900  152100  149900  160700   0.108                    0     0.979
+1556                   KitchenQual NA      ClearCr            5       1224        Normal   83500    83800   93800   87500   86900   0.116                    0     0.982
+2490                      SaleType NA       Sawyer            5       1176        Normal  139900   144900  148500  151100  144400   0.060                    0     0.989
+2474                    Functional NA       IDOTRR            4       1484       Abnorml   77300    76700   86300   83800   80000   0.118                    0     0.965
+2152               Exterior1st/2nd NA      Edwards            5       1518        Normal  174100   174900  164500  165300  171100   0.061                    0     0.981
+2611            MasVnrType NA w/ area      Mitchel            4       1608       Abnorml  125400   133200  118600  116200  125600   0.116                    0     0.984
+2819                   MSSubClass 150      ClearCr            7       1700        Normal  168500   156900  169700  174100  165000   0.078                    0     0.966
+2600  2Types garage 4 cars, PoolQC NA      Mitchel            3       2034        Normal  187000   189600  137700  131400  169600   0.320                    0     0.935
+2504        EnclosedPorch 1012 + pool      SawyerW            6       1822        Normal  190400   211100  172600  167600  190700   0.202                    2     0.968
+2421                  pool, PoolQC NA        NAmes            4       1647        Normal  165300   168500  147800  144000  160300   0.131                    0     0.983
+1829                     GarageCars 5      BrkSide            5       1072        Normal  127000   119400  114100  113800  120000   0.107                    1     0.980
+2072                  GarageArea 1488      OldTown            5       1436        Normal  136700   140900  132100  133100  136500   0.065                    1     0.983
+2607                  WoodDeckSF 1424      Mitchel            6       1356        Normal  202200   200900  206100  205500  203100   0.026                    2     0.985
+1786                LowQualFinSF 1064      OldTown            4       2377        Normal  133300   140600  140700  132200  138200   0.054                    1     0.981
+2711       PoolArea 800, Fireplaces 4      Veenker            7       2646        Normal  291600   295700  325200  291200  303800   0.109                    2     0.936
+
+  Context: train Edwards sales with GrLivArea > 2500 (excluding twins):
+Empty DataFrame
+Columns: [Id, GrLivArea, TotalBsmtSF, OverallQual, BldgType, MSSubClass, YearBuilt, SaleCondition, SalePrice]
+Index: []
+  test 2189 raw: [{'BldgType': '1Fam', 'MSSubClass': 20, 'HouseStyle': '1Story', 'GrLivArea': 3820, '1stFlrSF': 3820, '2ndFlrSF': 0, 'TotRmsAbvGrd': 11, 'BedroomAbvGr': 5, 'KitchenAbvGr': 1, 'FullBath': 3, 'YearBuilt': 1959, 'LotArea': 47007, 'SaleType': 'WD'}]
+  train Duplex: n=52, GrLivArea max=2634, price p50=$135,980, max=$206,300
+  train houses GrLivArea>3000 (clean):
+  Id Neighborhood BldgType  GrLivArea  OverallQual  KitchenAbvGr SaleCondition  SalePrice
+ 119      SawyerW     1Fam       3222            7             1        Normal     320000
+ 186      OldTown     1Fam       3608           10             1        Normal     475000
+ 198        NAmes     1Fam       3112            8             1       Abnorml     235000
+ 305      OldTown     1Fam       3493            7             1        Normal     295000
+ 497      NoRidge     1Fam       3228            8             1        Normal     430000
+ 609      Crawfor     1Fam       3194            8             1        Alloca     359100
+ 636        SWISU   2fmCon       3395            6             2       Abnorml     200000
+ 692      NoRidge     1Fam       4316           10             1        Normal     755000
+ 770      StoneBr     1Fam       3279            8             1        Normal     538000
+ 799      NridgHt     1Fam       3140            9             1       Partial     485000
+1032        SWISU     1Fam       3082            7             1        Normal     197000
+1170      NoRidge     1Fam       3627           10             1        Normal     625000
+1174      ClearCr     1Fam       3086            5             1        Normal     200500
+1183      NoRidge     1Fam       4476           10             1       Abnorml     745000
+1269      Crawfor     1Fam       3447            8             1        Normal     381000
+1354      NoRidge     1Fam       3238            8             1        Normal     410000
+
+saved reports/pre_submission_audit/a4_test_rows.csv

@@ -1,0 +1,353 @@
+{
+  "audit_seeds": [
+    701,
+    702,
+    703
+  ],
+  "audit_folds": [
+    {
+      "fold_id": "audit_01",
+      "origin_date": "2016-07-30",
+      "val_start": "2016-07-31",
+      "val_end": "2016-08-15",
+      "n_clean_rows": 28479,
+      "n_active_clean_rows": 27951
+    },
+    {
+      "fold_id": "audit_02",
+      "origin_date": "2017-01-15",
+      "val_start": "2017-01-16",
+      "val_end": "2017-01-31",
+      "n_clean_rows": 28512,
+      "n_active_clean_rows": 27984
+    },
+    {
+      "fold_id": "audit_03",
+      "origin_date": "2017-06-20",
+      "val_start": "2017-06-21",
+      "val_end": "2017-07-06",
+      "n_clean_rows": 28512,
+      "n_active_clean_rows": 28512
+    }
+  ],
+  "frozen_weights": {
+    "xgb_v2b_all_hl180": 0.19558937258702042,
+    "xgb_v2c_notime_fin_raw": 0.19709958405208086,
+    "lgb_v2b_fin_hl180": 0.16725090661742445,
+    "xgb_res_sd4w": 0.18750245215373895,
+    "ridge_v2b_hl180": 0.12141650077540682,
+    "wavenet_1dcnn": 0.1311411838143286
+  },
+  "hedge_school_weights": {
+    "ridge_v2b_hl180": 0.5,
+    "xgb_res_sd4w": 0.5
+  },
+  "hedge_school_blend_alpha": 0.75,
+  "models": {
+    "xgb_v0": {
+      "audit_clean_rmsle": 0.38351,
+      "audit_active_clean_rmsle": 0.38596,
+      "audit_raw_rmsle": 0.39117,
+      "audit_01": 0.39748,
+      "audit_02": 0.38344,
+      "audit_03": 0.36962,
+      "store52_audit03_rmsle": 0.3535,
+      "school_clean_rmsle": 0.46524,
+      "school_clean_bias": 0.05593,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.5344,
+          "bias": 0.17047
+        },
+        "audit_02": {
+          "rmsle": 0.42867,
+          "bias": -0.003
+        },
+        "audit_03": {
+          "rmsle": 0.42437,
+          "bias": 0.00046
+        }
+      },
+      "delta_vs_xgb_v0": 0.0,
+      "wins_of_3_vs_xgb_v0": 0
+    },
+    "xgb_v2b_all_hl180": {
+      "audit_clean_rmsle": 0.38144,
+      "audit_active_clean_rmsle": 0.38387,
+      "audit_raw_rmsle": 0.38877,
+      "audit_01": 0.39796,
+      "audit_02": 0.37808,
+      "audit_03": 0.36827,
+      "store52_audit03_rmsle": 0.35691,
+      "school_clean_rmsle": 0.47136,
+      "school_clean_bias": 0.06294,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.55189,
+          "bias": 0.16409
+        },
+        "audit_02": {
+          "rmsle": 0.42781,
+          "bias": 0.02532
+        },
+        "audit_03": {
+          "rmsle": 0.42313,
+          "bias": -0.00047
+        }
+      },
+      "delta_vs_xgb_v0": -0.00207,
+      "wins_of_3_vs_xgb_v0": 2
+    },
+    "xgb_v2c_notime_fin_raw": {
+      "audit_clean_rmsle": 0.37935,
+      "audit_active_clean_rmsle": 0.38177,
+      "audit_raw_rmsle": 0.38684,
+      "audit_01": 0.39699,
+      "audit_02": 0.37544,
+      "audit_03": 0.36562,
+      "store52_audit03_rmsle": 0.35164,
+      "school_clean_rmsle": 0.47103,
+      "school_clean_bias": 0.04368,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.54725,
+          "bias": 0.10822
+        },
+        "audit_02": {
+          "rmsle": 0.43136,
+          "bias": 0.01051
+        },
+        "audit_03": {
+          "rmsle": 0.42443,
+          "bias": 0.01238
+        }
+      },
+      "delta_vs_xgb_v0": -0.00417,
+      "wins_of_3_vs_xgb_v0": 3
+    },
+    "xgb_res_sd4w": {
+      "audit_clean_rmsle": 0.3836,
+      "audit_active_clean_rmsle": 0.38605,
+      "audit_raw_rmsle": 0.3913,
+      "audit_01": 0.39789,
+      "audit_02": 0.3833,
+      "audit_03": 0.36962,
+      "store52_audit03_rmsle": 0.34407,
+      "school_clean_rmsle": 0.47025,
+      "school_clean_bias": 0.05798,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.5415,
+          "bias": 0.18088
+        },
+        "audit_02": {
+          "rmsle": 0.43164,
+          "bias": -0.02055
+        },
+        "audit_03": {
+          "rmsle": 0.42891,
+          "bias": 0.01375
+        }
+      },
+      "delta_vs_xgb_v0": 9e-05,
+      "wins_of_3_vs_xgb_v0": 1
+    },
+    "lgb_v2b_fin_hl180": {
+      "audit_clean_rmsle": 0.38063,
+      "audit_active_clean_rmsle": 0.38306,
+      "audit_raw_rmsle": 0.38773,
+      "audit_01": 0.39704,
+      "audit_02": 0.37707,
+      "audit_03": 0.36779,
+      "store52_audit03_rmsle": 0.35462,
+      "school_clean_rmsle": 0.46386,
+      "school_clean_bias": 0.02904,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.53398,
+          "bias": 0.07512
+        },
+        "audit_02": {
+          "rmsle": 0.42659,
+          "bias": 0.01869
+        },
+        "audit_03": {
+          "rmsle": 0.42246,
+          "bias": -0.00663
+        }
+      },
+      "delta_vs_xgb_v0": -0.00288,
+      "wins_of_3_vs_xgb_v0": 3
+    },
+    "ridge_v2b_hl180": {
+      "audit_clean_rmsle": 0.38914,
+      "audit_active_clean_rmsle": 0.39162,
+      "audit_raw_rmsle": 0.39651,
+      "audit_01": 0.40354,
+      "audit_02": 0.38913,
+      "audit_03": 0.37475,
+      "store52_audit03_rmsle": 0.36328,
+      "school_clean_rmsle": 0.47355,
+      "school_clean_bias": 0.09606,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.53177,
+          "bias": 0.18009
+        },
+        "audit_02": {
+          "rmsle": 0.43848,
+          "bias": 0.08049
+        },
+        "audit_03": {
+          "rmsle": 0.44473,
+          "bias": 0.02769
+        }
+      },
+      "delta_vs_xgb_v0": 0.00563,
+      "wins_of_3_vs_xgb_v0": 0
+    },
+    "wavenet_1dcnn": {
+      "audit_clean_rmsle": 0.38139,
+      "audit_active_clean_rmsle": 0.38382,
+      "audit_raw_rmsle": 0.38909,
+      "audit_01": 0.39886,
+      "audit_02": 0.37731,
+      "audit_03": 0.36801,
+      "store52_audit03_rmsle": 0.34198,
+      "school_clean_rmsle": 0.48649,
+      "school_clean_bias": -0.06024,
+      "school_per_fold": {
+        "audit_01": {
+          "rmsle": 0.59154,
+          "bias": -0.11797
+        },
+        "audit_02": {
+          "rmsle": 0.42172,
+          "bias": -0.04159
+        },
+        "audit_03": {
+          "rmsle": 0.42704,
+          "bias": -0.02123
+        }
+      },
+      "delta_vs_xgb_v0": -0.00212,
+      "wins_of_3_vs_xgb_v0": 2
+    }
+  },
+  "submission_a_primary": {
+    "audit_clean_rmsle": 0.37677,
+    "audit_active_clean_rmsle": 0.37917,
+    "audit_raw_rmsle": 0.38436,
+    "audit_01": 0.39091,
+    "audit_02": 0.37424,
+    "audit_03": 0.36517,
+    "store52_audit03_rmsle": 0.34717,
+    "school_clean_rmsle": 0.45037,
+    "school_clean_bias": 0.04041,
+    "school_per_fold": {
+      "audit_01": {
+        "rmsle": 0.49858,
+        "bias": 0.1063
+      },
+      "audit_02": {
+        "rmsle": 0.42491,
+        "bias": 0.01062
+      },
+      "audit_03": {
+        "rmsle": 0.4236,
+        "bias": 0.0044
+      }
+    },
+    "delta_vs_xgb_v0": -0.00674,
+    "wins_of_3_vs_xgb_v0": 3
+  },
+  "submission_b_hedge": {
+    "audit_clean_rmsle": 0.377,
+    "audit_active_clean_rmsle": 0.3794,
+    "audit_raw_rmsle": 0.38458,
+    "audit_01": 0.39127,
+    "audit_02": 0.37433,
+    "audit_03": 0.3654,
+    "store52_audit03_rmsle": 0.34695,
+    "school_clean_rmsle": 0.4566,
+    "school_clean_bias": 0.06787,
+    "school_per_fold": {
+      "audit_01": {
+        "rmsle": 0.50764,
+        "bias": 0.16194
+      },
+      "audit_02": {
+        "rmsle": 0.42738,
+        "bias": 0.02513
+      },
+      "audit_03": {
+        "rmsle": 0.43029,
+        "bias": 0.01664
+      }
+    },
+    "delta_vs_xgb_v0": -0.00651,
+    "wins_of_3_vs_xgb_v0": 3
+  },
+  "sub_a_top8_families": {
+    "LINGERIE": {
+      "sq_share": 0.082,
+      "rmsle": 0.6199,
+      "bias": -0.0418
+    },
+    "GROCERY II": {
+      "sq_share": 0.0774,
+      "rmsle": 0.6024,
+      "bias": -0.0422
+    },
+    "CELEBRATION": {
+      "sq_share": 0.0658,
+      "rmsle": 0.5556,
+      "bias": 0.0279
+    },
+    "HARDWARE": {
+      "sq_share": 0.0565,
+      "rmsle": 0.5145,
+      "bias": 0.0236
+    },
+    "AUTOMOTIVE": {
+      "sq_share": 0.0558,
+      "rmsle": 0.5114,
+      "bias": 0.0362
+    },
+    "MAGAZINES": {
+      "sq_share": 0.0534,
+      "rmsle": 0.5001,
+      "bias": 0.1139
+    },
+    "LIQUOR,WINE,BEER": {
+      "sq_share": 0.0521,
+      "rmsle": 0.4942,
+      "bias": 0.1323
+    },
+    "HOME AND KITCHEN I": {
+      "sq_share": 0.0516,
+      "rmsle": 0.492,
+      "bias": 0.045
+    }
+  },
+  "sub_a_horizon_rmsle": {
+    "1": 0.35862,
+    "2": 0.37823,
+    "3": 0.37195,
+    "4": 0.37152,
+    "5": 0.3712,
+    "6": 0.36962,
+    "7": 0.36199,
+    "8": 0.37381,
+    "9": 0.39169,
+    "10": 0.38891,
+    "11": 0.37543,
+    "12": 0.38378,
+    "13": 0.37131,
+    "14": 0.38108,
+    "15": 0.39233,
+    "16": 0.3873
+  },
+  "runtime_sec": 8169.59,
+  "peak_ram_mb": 17734.9
+}

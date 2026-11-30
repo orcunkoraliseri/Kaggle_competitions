@@ -1,0 +1,4364 @@
+{
+  "files": {
+    "train.csv": {
+      "exists": true,
+      "bytes": 460676,
+      "line_count": 1461,
+      "column_count": 81,
+      "columns": [
+        "Id",
+        "MSSubClass",
+        "MSZoning",
+        "LotFrontage",
+        "LotArea",
+        "Street",
+        "Alley",
+        "LotShape",
+        "LandContour",
+        "Utilities",
+        "LotConfig",
+        "LandSlope",
+        "Neighborhood",
+        "Condition1",
+        "Condition2",
+        "BldgType",
+        "HouseStyle",
+        "OverallQual",
+        "OverallCond",
+        "YearBuilt",
+        "YearRemodAdd",
+        "RoofStyle",
+        "RoofMatl",
+        "Exterior1st",
+        "Exterior2nd",
+        "MasVnrType",
+        "MasVnrArea",
+        "ExterQual",
+        "ExterCond",
+        "Foundation",
+        "BsmtQual",
+        "BsmtCond",
+        "BsmtExposure",
+        "BsmtFinType1",
+        "BsmtFinSF1",
+        "BsmtFinType2",
+        "BsmtFinSF2",
+        "BsmtUnfSF",
+        "TotalBsmtSF",
+        "Heating",
+        "HeatingQC",
+        "CentralAir",
+        "Electrical",
+        "1stFlrSF",
+        "2ndFlrSF",
+        "LowQualFinSF",
+        "GrLivArea",
+        "BsmtFullBath",
+        "BsmtHalfBath",
+        "FullBath",
+        "HalfBath",
+        "BedroomAbvGr",
+        "KitchenAbvGr",
+        "KitchenQual",
+        "TotRmsAbvGrd",
+        "Functional",
+        "Fireplaces",
+        "FireplaceQu",
+        "GarageType",
+        "GarageYrBlt",
+        "GarageFinish",
+        "GarageCars",
+        "GarageArea",
+        "GarageQual",
+        "GarageCond",
+        "PavedDrive",
+        "WoodDeckSF",
+        "OpenPorchSF",
+        "EnclosedPorch",
+        "3SsnPorch",
+        "ScreenPorch",
+        "PoolArea",
+        "PoolQC",
+        "Fence",
+        "MiscFeature",
+        "MiscVal",
+        "MoSold",
+        "YrSold",
+        "SaleType",
+        "SaleCondition",
+        "SalePrice"
+      ]
+    },
+    "test.csv": {
+      "exists": true,
+      "bytes": 451405,
+      "line_count": 1460,
+      "column_count": 80,
+      "columns": [
+        "Id",
+        "MSSubClass",
+        "MSZoning",
+        "LotFrontage",
+        "LotArea",
+        "Street",
+        "Alley",
+        "LotShape",
+        "LandContour",
+        "Utilities",
+        "LotConfig",
+        "LandSlope",
+        "Neighborhood",
+        "Condition1",
+        "Condition2",
+        "BldgType",
+        "HouseStyle",
+        "OverallQual",
+        "OverallCond",
+        "YearBuilt",
+        "YearRemodAdd",
+        "RoofStyle",
+        "RoofMatl",
+        "Exterior1st",
+        "Exterior2nd",
+        "MasVnrType",
+        "MasVnrArea",
+        "ExterQual",
+        "ExterCond",
+        "Foundation",
+        "BsmtQual",
+        "BsmtCond",
+        "BsmtExposure",
+        "BsmtFinType1",
+        "BsmtFinSF1",
+        "BsmtFinType2",
+        "BsmtFinSF2",
+        "BsmtUnfSF",
+        "TotalBsmtSF",
+        "Heating",
+        "HeatingQC",
+        "CentralAir",
+        "Electrical",
+        "1stFlrSF",
+        "2ndFlrSF",
+        "LowQualFinSF",
+        "GrLivArea",
+        "BsmtFullBath",
+        "BsmtHalfBath",
+        "FullBath",
+        "HalfBath",
+        "BedroomAbvGr",
+        "KitchenAbvGr",
+        "KitchenQual",
+        "TotRmsAbvGrd",
+        "Functional",
+        "Fireplaces",
+        "FireplaceQu",
+        "GarageType",
+        "GarageYrBlt",
+        "GarageFinish",
+        "GarageCars",
+        "GarageArea",
+        "GarageQual",
+        "GarageCond",
+        "PavedDrive",
+        "WoodDeckSF",
+        "OpenPorchSF",
+        "EnclosedPorch",
+        "3SsnPorch",
+        "ScreenPorch",
+        "PoolArea",
+        "PoolQC",
+        "Fence",
+        "MiscFeature",
+        "MiscVal",
+        "MoSold",
+        "YrSold",
+        "SaleType",
+        "SaleCondition"
+      ]
+    },
+    "data_description.txt": {
+      "exists": true,
+      "bytes": 13370,
+      "line_count": 523
+    },
+    "sample_submission.csv": {
+      "exists": true,
+      "bytes": 31939,
+      "line_count": 1460,
+      "column_count": 2,
+      "columns": [
+        "Id",
+        "SalePrice"
+      ]
+    }
+  },
+  "shapes_and_ids": {
+    "train_shape": [
+      1460,
+      81
+    ],
+    "test_shape": [
+      1459,
+      80
+    ],
+    "predictor_count": 79,
+    "numeric_column_count": 36,
+    "string_categorical_column_count": 43,
+    "train_only_columns": [
+      "SalePrice"
+    ],
+    "test_only_columns": [],
+    "train_duplicate_ids": 0,
+    "test_duplicate_ids": 0,
+    "train_id_min": 1,
+    "train_id_max": 1460,
+    "test_id_min": 1461,
+    "test_id_max": 2919,
+    "id_overlap_count": 0,
+    "header_names_not_in_data_description": [
+      "BedroomAbvGr",
+      "KitchenAbvGr"
+    ],
+    "data_description_names_not_in_header": [
+      "Bedroom",
+      "Kitchen"
+    ]
+  },
+  "sample_submission": {
+    "columns": [
+      "Id",
+      "SalePrice"
+    ],
+    "id_column": "Id",
+    "target_column": "SalePrice",
+    "row_count": 1459,
+    "id_min": 1461,
+    "id_max": 2919,
+    "ids_unique": true,
+    "exact_id_match_with_test": true,
+    "missing_predictions": 0,
+    "min_pred": 135751.318892816,
+    "max_pred": 281643.976116786,
+    "mean_pred": 179183.91824266256,
+    "median_pred": 179208.665698449,
+    "std_pred": 16518.303050899856,
+    "all_positive": true,
+    "dtype_id": "int64",
+    "dtype_target": "float64"
+  },
+  "target_and_outliers": {
+    "raw_SalePrice": {
+      "count": 1460,
+      "min": 34900.0,
+      "max": 755000.0,
+      "mean": 180921.19589041095,
+      "median": 163000.0,
+      "std": 79442.50288288662,
+      "skewness": 1.8828757597682126,
+      "excess_kurtosis": 6.536281860064527,
+      "quantiles": {
+        "p01": 61815.97,
+        "p05": 88000.0,
+        "p10": 106475.0,
+        "p25": 129975.0,
+        "p50": 163000.0,
+        "p75": 214000.0,
+        "p90": 278000.0,
+        "p95": 326099.9999999999,
+        "p99": 442567.01000000053
+      }
+    },
+    "log1p_SalePrice": {
+      "count": 1460,
+      "min": 10.460270761075149,
+      "max": 13.534474352733596,
+      "mean": 12.024057394918406,
+      "median": 12.001511614739405,
+      "std": 0.3994492733225068,
+      "skewness": 0.12134661989685334,
+      "excess_kurtosis": 0.8095191557078785,
+      "quantiles": {
+        "p01": 11.03187249557132,
+        "p05": 11.385103457032141,
+        "p10": 11.575674638233714,
+        "p25": 11.775105041501487,
+        "p50": 12.001511614739405,
+        "p75": 12.273735966890268,
+        "p90": 12.535379989788607,
+        "p95": 12.694961538244469,
+        "p99": 13.000325260398293
+      }
+    },
+    "log_SalePrice": {
+      "count": 1460,
+      "min": 10.460242108190519,
+      "max": 13.534473028231162,
+      "mean": 12.024050901109383,
+      "median": 12.0015054797889,
+      "std": 0.39945186826116424,
+      "skewness": 0.12133506220520404,
+      "excess_kurtosis": 0.8095319958036296,
+      "quantiles": {
+        "p01": 11.031856316685916,
+        "p05": 11.385092093460344,
+        "p10": 11.575665246397122,
+        "p25": 11.775097347742962,
+        "p50": 12.0015054797889,
+        "p75": 12.273731294003989,
+        "p90": 12.535376392672774,
+        "p95": 12.694958471699717,
+        "p99": 13.000323000746896
+      }
+    },
+    "max_abs_diff_log1p_vs_log": 2.865288463027582e-05,
+    "large_grlivarea_gt_4000": [
+      {
+        "Id": 1299,
+        "SalePrice": 160000,
+        "GrLivArea": 5642,
+        "TotalBsmtSF": 6110,
+        "LotArea": 63887,
+        "OverallQual": 10,
+        "YearBuilt": 2008,
+        "Neighborhood": "Edwards",
+        "SaleCondition": "Partial"
+      },
+      {
+        "Id": 524,
+        "SalePrice": 184750,
+        "GrLivArea": 4676,
+        "TotalBsmtSF": 3138,
+        "LotArea": 40094,
+        "OverallQual": 10,
+        "YearBuilt": 2007,
+        "Neighborhood": "Edwards",
+        "SaleCondition": "Partial"
+      },
+      {
+        "Id": 1183,
+        "SalePrice": 745000,
+        "GrLivArea": 4476,
+        "TotalBsmtSF": 2396,
+        "LotArea": 15623,
+        "OverallQual": 10,
+        "YearBuilt": 1996,
+        "Neighborhood": "NoRidge",
+        "SaleCondition": "Abnorml"
+      },
+      {
+        "Id": 692,
+        "SalePrice": 755000,
+        "GrLivArea": 4316,
+        "TotalBsmtSF": 2444,
+        "LotArea": 21535,
+        "OverallQual": 10,
+        "YearBuilt": 1994,
+        "Neighborhood": "NoRidge",
+        "SaleCondition": "Normal"
+      }
+    ],
+    "top_15_cooks_distance": [
+      {
+        "Id": 1299,
+        "SalePrice": 160000,
+        "GrLivArea": 5642,
+        "TotalBsmtSF": 6110,
+        "LotArea": 63887,
+        "OverallQual": 10,
+        "SaleCondition": "Partial",
+        "log_resid": -1.58743,
+        "std_resid": -9.91037,
+        "leverage": 0.02078,
+        "cooks_d": 0.29769
+      },
+      {
+        "Id": 524,
+        "SalePrice": 184750,
+        "GrLivArea": 4676,
+        "TotalBsmtSF": 3138,
+        "LotArea": 40094,
+        "OverallQual": 10,
+        "SaleCondition": "Partial",
+        "log_resid": -1.17986,
+        "std_resid": -7.33274,
+        "leverage": 0.0119,
+        "cooks_d": 0.09247
+      },
+      {
+        "Id": 1454,
+        "SalePrice": 84500,
+        "GrLivArea": 1140,
+        "TotalBsmtSF": 1140,
+        "LotArea": 17217,
+        "OverallQual": 5,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.5665,
+        "std_resid": -3.52311,
+        "leverage": 0.01322,
+        "cooks_d": 0.02376
+      },
+      {
+        "Id": 1062,
+        "SalePrice": 81000,
+        "GrLivArea": 894,
+        "TotalBsmtSF": 894,
+        "LotArea": 18000,
+        "OverallQual": 3,
+        "SaleCondition": "Normal",
+        "log_resid": -0.35064,
+        "std_resid": -2.2009,
+        "leverage": 0.0313,
+        "cooks_d": 0.02236
+      },
+      {
+        "Id": 496,
+        "SalePrice": 34900,
+        "GrLivArea": 720,
+        "TotalBsmtSF": 720,
+        "LotArea": 7879,
+        "OverallQual": 4,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.80467,
+        "std_resid": -4.98636,
+        "leverage": 0.00611,
+        "cooks_d": 0.02184
+      },
+      {
+        "Id": 917,
+        "SalePrice": 35311,
+        "GrLivArea": 480,
+        "TotalBsmtSF": 480,
+        "LotArea": 9000,
+        "OverallQual": 2,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.57852,
+        "std_resid": -3.59475,
+        "leverage": 0.01152,
+        "cooks_d": 0.02151
+      },
+      {
+        "Id": 31,
+        "SalePrice": 40000,
+        "GrLivArea": 1317,
+        "TotalBsmtSF": 649,
+        "LotArea": 8500,
+        "OverallQual": 4,
+        "SaleCondition": "Normal",
+        "log_resid": -0.95422,
+        "std_resid": -5.90505,
+        "leverage": 0.0034,
+        "cooks_d": 0.01701
+      },
+      {
+        "Id": 1217,
+        "SalePrice": 112000,
+        "GrLivArea": 1902,
+        "TotalBsmtSF": 0,
+        "LotArea": 8930,
+        "OverallQual": 6,
+        "SaleCondition": "Normal",
+        "log_resid": -0.3164,
+        "std_resid": -1.98317,
+        "leverage": 0.02856,
+        "cooks_d": 0.01652
+      },
+      {
+        "Id": 521,
+        "SalePrice": 106250,
+        "GrLivArea": 1294,
+        "TotalBsmtSF": 0,
+        "LotArea": 10800,
+        "OverallQual": 4,
+        "SaleCondition": "Normal",
+        "log_resid": 0.31208,
+        "std_resid": 1.95627,
+        "leverage": 0.02869,
+        "cooks_d": 0.01615
+      },
+      {
+        "Id": 1046,
+        "SalePrice": 139600,
+        "GrLivArea": 1733,
+        "TotalBsmtSF": 0,
+        "LotArea": 13680,
+        "OverallQual": 3,
+        "SaleCondition": "Normal",
+        "log_resid": 0.2965,
+        "std_resid": 1.86046,
+        "leverage": 0.03064,
+        "cooks_d": 0.01563
+      },
+      {
+        "Id": 186,
+        "SalePrice": 475000,
+        "GrLivArea": 3608,
+        "TotalBsmtSF": 1107,
+        "LotArea": 22950,
+        "OverallQual": 10,
+        "SaleCondition": "Normal",
+        "log_resid": 0.31263,
+        "std_resid": 1.95742,
+        "leverage": 0.02642,
+        "cooks_d": 0.01485
+      },
+      {
+        "Id": 1063,
+        "SalePrice": 90000,
+        "GrLivArea": 2337,
+        "TotalBsmtSF": 662,
+        "LotArea": 13600,
+        "OverallQual": 5,
+        "SaleCondition": "Normal",
+        "log_resid": -0.53178,
+        "std_resid": -3.29971,
+        "leverage": 0.00874,
+        "cooks_d": 0.01371
+      },
+      {
+        "Id": 969,
+        "SalePrice": 37900,
+        "GrLivArea": 968,
+        "TotalBsmtSF": 600,
+        "LotArea": 5925,
+        "OverallQual": 3,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.65529,
+        "std_resid": -4.0599,
+        "leverage": 0.00573,
+        "cooks_d": 0.01356
+      },
+      {
+        "Id": 706,
+        "SalePrice": 55000,
+        "GrLivArea": 1092,
+        "TotalBsmtSF": 0,
+        "LotArea": 5600,
+        "OverallQual": 4,
+        "SaleCondition": "Normal",
+        "log_resid": -0.2901,
+        "std_resid": -1.81608,
+        "leverage": 0.02614,
+        "cooks_d": 0.01265
+      },
+      {
+        "Id": 458,
+        "SalePrice": 256000,
+        "GrLivArea": 1663,
+        "TotalBsmtSF": 1364,
+        "LotArea": 53227,
+        "OverallQual": 4,
+        "SaleCondition": "Normal",
+        "log_resid": 0.40578,
+        "std_resid": 2.52315,
+        "leverage": 0.0129,
+        "cooks_d": 0.01188
+      }
+    ],
+    "top_15_abs_std_residuals": [
+      {
+        "Id": 1299,
+        "SalePrice": 160000,
+        "GrLivArea": 5642,
+        "TotalBsmtSF": 6110,
+        "LotArea": 63887,
+        "OverallQual": 10,
+        "SaleCondition": "Partial",
+        "log_resid": -1.58743,
+        "std_resid": -9.91037,
+        "leverage": 0.02078,
+        "cooks_d": 0.29769
+      },
+      {
+        "Id": 524,
+        "SalePrice": 184750,
+        "GrLivArea": 4676,
+        "TotalBsmtSF": 3138,
+        "LotArea": 40094,
+        "OverallQual": 10,
+        "SaleCondition": "Partial",
+        "log_resid": -1.17986,
+        "std_resid": -7.33274,
+        "leverage": 0.0119,
+        "cooks_d": 0.09247
+      },
+      {
+        "Id": 31,
+        "SalePrice": 40000,
+        "GrLivArea": 1317,
+        "TotalBsmtSF": 649,
+        "LotArea": 8500,
+        "OverallQual": 4,
+        "SaleCondition": "Normal",
+        "log_resid": -0.95422,
+        "std_resid": -5.90505,
+        "leverage": 0.0034,
+        "cooks_d": 0.01701
+      },
+      {
+        "Id": 633,
+        "SalePrice": 82500,
+        "GrLivArea": 1411,
+        "TotalBsmtSF": 1386,
+        "LotArea": 11900,
+        "OverallQual": 7,
+        "SaleCondition": "Family",
+        "log_resid": -0.8754,
+        "std_resid": -5.41236,
+        "leverage": 0.00158,
+        "cooks_d": 0.00662
+      },
+      {
+        "Id": 411,
+        "SalePrice": 60000,
+        "GrLivArea": 1276,
+        "TotalBsmtSF": 1276,
+        "LotArea": 9571,
+        "OverallQual": 5,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.81373,
+        "std_resid": -5.03094,
+        "leverage": 0.00152,
+        "cooks_d": 0.00551
+      },
+      {
+        "Id": 496,
+        "SalePrice": 34900,
+        "GrLivArea": 720,
+        "TotalBsmtSF": 720,
+        "LotArea": 7879,
+        "OverallQual": 4,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.80467,
+        "std_resid": -4.98636,
+        "leverage": 0.00611,
+        "cooks_d": 0.02184
+      },
+      {
+        "Id": 813,
+        "SalePrice": 55993,
+        "GrLivArea": 1044,
+        "TotalBsmtSF": 540,
+        "LotArea": 8712,
+        "OverallQual": 5,
+        "SaleCondition": "Alloca",
+        "log_resid": -0.78353,
+        "std_resid": -4.84567,
+        "leverage": 0.00212,
+        "cooks_d": 0.00711
+      },
+      {
+        "Id": 969,
+        "SalePrice": 37900,
+        "GrLivArea": 968,
+        "TotalBsmtSF": 600,
+        "LotArea": 5925,
+        "OverallQual": 3,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.65529,
+        "std_resid": -4.0599,
+        "leverage": 0.00573,
+        "cooks_d": 0.01356
+      },
+      {
+        "Id": 1325,
+        "SalePrice": 147000,
+        "GrLivArea": 1795,
+        "TotalBsmtSF": 1795,
+        "LotArea": 9986,
+        "OverallQual": 8,
+        "SaleCondition": "Partial",
+        "log_resid": -0.6421,
+        "std_resid": -3.97411,
+        "leverage": 0.00369,
+        "cooks_d": 0.00837
+      },
+      {
+        "Id": 463,
+        "SalePrice": 62383,
+        "GrLivArea": 864,
+        "TotalBsmtSF": 864,
+        "LotArea": 8281,
+        "OverallQual": 5,
+        "SaleCondition": "Normal",
+        "log_resid": -0.62077,
+        "std_resid": -3.8398,
+        "leverage": 0.00248,
+        "cooks_d": 0.00524
+      },
+      {
+        "Id": 917,
+        "SalePrice": 35311,
+        "GrLivArea": 480,
+        "TotalBsmtSF": 480,
+        "LotArea": 9000,
+        "OverallQual": 2,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.57852,
+        "std_resid": -3.59475,
+        "leverage": 0.01152,
+        "cooks_d": 0.02151
+      },
+      {
+        "Id": 1454,
+        "SalePrice": 84500,
+        "GrLivArea": 1140,
+        "TotalBsmtSF": 1140,
+        "LotArea": 17217,
+        "OverallQual": 5,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.5665,
+        "std_resid": -3.52311,
+        "leverage": 0.01322,
+        "cooks_d": 0.02376
+      },
+      {
+        "Id": 899,
+        "SalePrice": 611657,
+        "GrLivArea": 2364,
+        "TotalBsmtSF": 2330,
+        "LotArea": 12919,
+        "OverallQual": 9,
+        "SaleCondition": "Partial",
+        "log_resid": 0.53886,
+        "std_resid": 3.33558,
+        "leverage": 0.00394,
+        "cooks_d": 0.00629
+      },
+      {
+        "Id": 667,
+        "SalePrice": 129000,
+        "GrLivArea": 2380,
+        "TotalBsmtSF": 1021,
+        "LotArea": 18450,
+        "OverallQual": 6,
+        "SaleCondition": "Abnorml",
+        "log_resid": -0.53746,
+        "std_resid": -3.32673,
+        "leverage": 0.00383,
+        "cooks_d": 0.00607
+      },
+      {
+        "Id": 1063,
+        "SalePrice": 90000,
+        "GrLivArea": 2337,
+        "TotalBsmtSF": 662,
+        "LotArea": 13600,
+        "OverallQual": 5,
+        "SaleCondition": "Normal",
+        "log_resid": -0.53178,
+        "std_resid": -3.29971,
+        "leverage": 0.00874,
+        "cooks_d": 0.01371
+      }
+    ],
+    "lowest_8_sale_prices": [
+      {
+        "Id": 496,
+        "SalePrice": 34900,
+        "GrLivArea": 720,
+        "OverallQual": 4,
+        "YearBuilt": 1920,
+        "Neighborhood": "IDOTRR",
+        "SaleCondition": "Abnorml"
+      },
+      {
+        "Id": 917,
+        "SalePrice": 35311,
+        "GrLivArea": 480,
+        "OverallQual": 2,
+        "YearBuilt": 1949,
+        "Neighborhood": "IDOTRR",
+        "SaleCondition": "Abnorml"
+      },
+      {
+        "Id": 969,
+        "SalePrice": 37900,
+        "GrLivArea": 968,
+        "OverallQual": 3,
+        "YearBuilt": 1910,
+        "Neighborhood": "OldTown",
+        "SaleCondition": "Abnorml"
+      },
+      {
+        "Id": 534,
+        "SalePrice": 39300,
+        "GrLivArea": 334,
+        "OverallQual": 1,
+        "YearBuilt": 1946,
+        "Neighborhood": "BrkSide",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 31,
+        "SalePrice": 40000,
+        "GrLivArea": 1317,
+        "OverallQual": 4,
+        "YearBuilt": 1920,
+        "Neighborhood": "IDOTRR",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 711,
+        "SalePrice": 52000,
+        "GrLivArea": 729,
+        "OverallQual": 3,
+        "YearBuilt": 1935,
+        "Neighborhood": "BrkSide",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 1338,
+        "SalePrice": 52500,
+        "GrLivArea": 693,
+        "OverallQual": 4,
+        "YearBuilt": 1941,
+        "Neighborhood": "OldTown",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 706,
+        "SalePrice": 55000,
+        "GrLivArea": 1092,
+        "OverallQual": 4,
+        "YearBuilt": 1930,
+        "Neighborhood": "IDOTRR",
+        "SaleCondition": "Normal"
+      }
+    ],
+    "highest_8_sale_prices": [
+      {
+        "Id": 692,
+        "SalePrice": 755000,
+        "GrLivArea": 4316,
+        "OverallQual": 10,
+        "YearBuilt": 1994,
+        "Neighborhood": "NoRidge",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 1183,
+        "SalePrice": 745000,
+        "GrLivArea": 4476,
+        "OverallQual": 10,
+        "YearBuilt": 1996,
+        "Neighborhood": "NoRidge",
+        "SaleCondition": "Abnorml"
+      },
+      {
+        "Id": 1170,
+        "SalePrice": 625000,
+        "GrLivArea": 3627,
+        "OverallQual": 10,
+        "YearBuilt": 1995,
+        "Neighborhood": "NoRidge",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 899,
+        "SalePrice": 611657,
+        "GrLivArea": 2364,
+        "OverallQual": 9,
+        "YearBuilt": 2009,
+        "Neighborhood": "NridgHt",
+        "SaleCondition": "Partial"
+      },
+      {
+        "Id": 804,
+        "SalePrice": 582933,
+        "GrLivArea": 2822,
+        "OverallQual": 9,
+        "YearBuilt": 2008,
+        "Neighborhood": "NridgHt",
+        "SaleCondition": "Partial"
+      },
+      {
+        "Id": 1047,
+        "SalePrice": 556581,
+        "GrLivArea": 2868,
+        "OverallQual": 9,
+        "YearBuilt": 2005,
+        "Neighborhood": "StoneBr",
+        "SaleCondition": "Partial"
+      },
+      {
+        "Id": 441,
+        "SalePrice": 555000,
+        "GrLivArea": 2402,
+        "OverallQual": 10,
+        "YearBuilt": 2008,
+        "Neighborhood": "NridgHt",
+        "SaleCondition": "Normal"
+      },
+      {
+        "Id": 770,
+        "SalePrice": 538000,
+        "GrLivArea": 3279,
+        "OverallQual": 8,
+        "YearBuilt": 2003,
+        "Neighborhood": "StoneBr",
+        "SaleCondition": "Normal"
+      }
+    ],
+    "largest_5_lot_areas": [
+      {
+        "Id": 314,
+        "SalePrice": 375000,
+        "LotArea": 215245,
+        "GrLivArea": 2036,
+        "OverallQual": 7,
+        "Neighborhood": "Timber"
+      },
+      {
+        "Id": 336,
+        "SalePrice": 228950,
+        "LotArea": 164660,
+        "GrLivArea": 1786,
+        "OverallQual": 5,
+        "Neighborhood": "Timber"
+      },
+      {
+        "Id": 250,
+        "SalePrice": 277000,
+        "LotArea": 159000,
+        "GrLivArea": 2144,
+        "OverallQual": 6,
+        "Neighborhood": "ClearCr"
+      },
+      {
+        "Id": 707,
+        "SalePrice": 302000,
+        "LotArea": 115149,
+        "GrLivArea": 1824,
+        "OverallQual": 7,
+        "Neighborhood": "ClearCr"
+      },
+      {
+        "Id": 452,
+        "SalePrice": 280000,
+        "LotArea": 70761,
+        "GrLivArea": 1533,
+        "OverallQual": 7,
+        "Neighborhood": "ClearCr"
+      }
+    ]
+  },
+  "missingness": {
+    "train": {
+      "split": "train",
+      "rows": 1460,
+      "columns_with_na_or_None": [
+        {
+          "column": "PoolQC",
+          "total_na": 1453,
+          "pct_na": 99.521,
+          "raw_NA_token": 1453,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1453,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "MiscFeature",
+          "total_na": 1406,
+          "pct_na": 96.301,
+          "raw_NA_token": 1406,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1406,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "Alley",
+          "total_na": 1369,
+          "pct_na": 93.767,
+          "raw_NA_token": 1369,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1369,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "Fence",
+          "total_na": 1179,
+          "pct_na": 80.753,
+          "raw_NA_token": 1179,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1179,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "FireplaceQu",
+          "total_na": 690,
+          "pct_na": 47.26,
+          "raw_NA_token": 690,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 690,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "LotFrontage",
+          "total_na": 259,
+          "pct_na": 17.74,
+          "raw_NA_token": 259,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 259,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "GarageCond",
+          "total_na": 81,
+          "pct_na": 5.548,
+          "raw_NA_token": 81,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 81,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "GarageFinish",
+          "total_na": 81,
+          "pct_na": 5.548,
+          "raw_NA_token": 81,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 81,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "GarageQual",
+          "total_na": 81,
+          "pct_na": 5.548,
+          "raw_NA_token": 81,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 81,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "GarageType",
+          "total_na": 81,
+          "pct_na": 5.548,
+          "raw_NA_token": 81,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 81,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "GarageYrBlt",
+          "total_na": 81,
+          "pct_na": 5.548,
+          "raw_NA_token": 81,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 81,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "BsmtExposure",
+          "total_na": 38,
+          "pct_na": 2.603,
+          "raw_NA_token": 38,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 37,
+          "genuine_missing": 1,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with TotalBsmtSF>0 but BsmtExposure==NA: [949]"
+        },
+        {
+          "column": "BsmtFinType2",
+          "total_na": 38,
+          "pct_na": 2.603,
+          "raw_NA_token": 38,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 37,
+          "genuine_missing": 1,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with TotalBsmtSF>0 but BsmtFinType2==NA: [333]"
+        },
+        {
+          "column": "BsmtCond",
+          "total_na": 37,
+          "pct_na": 2.534,
+          "raw_NA_token": 37,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 37,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "BsmtFinType1",
+          "total_na": 37,
+          "pct_na": 2.534,
+          "raw_NA_token": 37,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 37,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "BsmtQual",
+          "total_na": 37,
+          "pct_na": 2.534,
+          "raw_NA_token": 37,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 37,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "MasVnrArea",
+          "total_na": 8,
+          "pct_na": 0.548,
+          "raw_NA_token": 8,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 8,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "MasVnrType",
+          "total_na": 8,
+          "pct_na": 0.548,
+          "raw_NA_token": 8,
+          "raw_blank_token": 0,
+          "raw_None_token": 864,
+          "structural_na": 0,
+          "genuine_missing": 8,
+          "classification": "true_missing_with_literal_None_trap",
+          "note": "Literal 'None' rows=864 (pandas default read_csv wrongly coerces these to NaN!)"
+        },
+        {
+          "column": "Electrical",
+          "total_na": 1,
+          "pct_na": 0.068,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": ""
+        }
+      ]
+    },
+    "test": {
+      "split": "test",
+      "rows": 1459,
+      "columns_with_na_or_None": [
+        {
+          "column": "PoolQC",
+          "total_na": 1456,
+          "pct_na": 99.794,
+          "raw_NA_token": 1456,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1453,
+          "genuine_missing": 3,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with PoolArea>0 but PoolQC==NA: [2421, 2504, 2600]"
+        },
+        {
+          "column": "MiscFeature",
+          "total_na": 1408,
+          "pct_na": 96.504,
+          "raw_NA_token": 1408,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1407,
+          "genuine_missing": 1,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with MiscVal>0 but MiscFeature==NA: [2550]"
+        },
+        {
+          "column": "Alley",
+          "total_na": 1352,
+          "pct_na": 92.666,
+          "raw_NA_token": 1352,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1352,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "Fence",
+          "total_na": 1169,
+          "pct_na": 80.123,
+          "raw_NA_token": 1169,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1169,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "FireplaceQu",
+          "total_na": 730,
+          "pct_na": 50.034,
+          "raw_NA_token": 730,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 730,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "LotFrontage",
+          "total_na": 227,
+          "pct_na": 15.559,
+          "raw_NA_token": 227,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 227,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "GarageCond",
+          "total_na": 78,
+          "pct_na": 5.346,
+          "raw_NA_token": 78,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 76,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with Garage present but GarageCond==NA: [2127, 2577]"
+        },
+        {
+          "column": "GarageFinish",
+          "total_na": 78,
+          "pct_na": 5.346,
+          "raw_NA_token": 78,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 76,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with Garage present but GarageFinish==NA: [2127, 2577]"
+        },
+        {
+          "column": "GarageQual",
+          "total_na": 78,
+          "pct_na": 5.346,
+          "raw_NA_token": 78,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 76,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with Garage present but GarageQual==NA: [2127, 2577]"
+        },
+        {
+          "column": "GarageYrBlt",
+          "total_na": 78,
+          "pct_na": 5.346,
+          "raw_NA_token": 78,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 76,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with Garage present but GarageYrBlt==NA: [2127, 2577]"
+        },
+        {
+          "column": "GarageType",
+          "total_na": 76,
+          "pct_na": 5.209,
+          "raw_NA_token": 76,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 76,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "BsmtCond",
+          "total_na": 45,
+          "pct_na": 3.084,
+          "raw_NA_token": 45,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 42,
+          "genuine_missing": 3,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with TotalBsmtSF>0 but BsmtCond==NA: [2041, 2186, 2525]"
+        },
+        {
+          "column": "BsmtExposure",
+          "total_na": 44,
+          "pct_na": 3.016,
+          "raw_NA_token": 44,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 42,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with TotalBsmtSF>0 but BsmtExposure==NA: [1488, 2349]"
+        },
+        {
+          "column": "BsmtQual",
+          "total_na": 44,
+          "pct_na": 3.016,
+          "raw_NA_token": 44,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 42,
+          "genuine_missing": 2,
+          "classification": "mixed_structural_and_true",
+          "note": "Ids with TotalBsmtSF>0 but BsmtQual==NA: [2218, 2219]"
+        },
+        {
+          "column": "BsmtFinType1",
+          "total_na": 42,
+          "pct_na": 2.879,
+          "raw_NA_token": 42,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 42,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "BsmtFinType2",
+          "total_na": 42,
+          "pct_na": 2.879,
+          "raw_NA_token": 42,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 42,
+          "genuine_missing": 0,
+          "classification": "structural_NA",
+          "note": ""
+        },
+        {
+          "column": "MasVnrType",
+          "total_na": 16,
+          "pct_na": 1.097,
+          "raw_NA_token": 16,
+          "raw_blank_token": 0,
+          "raw_None_token": 878,
+          "structural_na": 0,
+          "genuine_missing": 16,
+          "classification": "true_missing_with_literal_None_trap",
+          "note": "Literal 'None' rows=878 (pandas default read_csv wrongly coerces these to NaN!)"
+        },
+        {
+          "column": "MasVnrArea",
+          "total_na": 15,
+          "pct_na": 1.028,
+          "raw_NA_token": 15,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 15,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "MSZoning",
+          "total_na": 4,
+          "pct_na": 0.274,
+          "raw_NA_token": 4,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 4,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "BsmtFullBath",
+          "total_na": 2,
+          "pct_na": 0.137,
+          "raw_NA_token": 2,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 2,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121, 2189]"
+        },
+        {
+          "column": "BsmtHalfBath",
+          "total_na": 2,
+          "pct_na": 0.137,
+          "raw_NA_token": 2,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 2,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121, 2189]"
+        },
+        {
+          "column": "Functional",
+          "total_na": 2,
+          "pct_na": 0.137,
+          "raw_NA_token": 2,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 2,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "Utilities",
+          "total_na": 2,
+          "pct_na": 0.137,
+          "raw_NA_token": 2,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 2,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "BsmtFinSF1",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121]"
+        },
+        {
+          "column": "BsmtFinSF2",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121]"
+        },
+        {
+          "column": "BsmtUnfSF",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121]"
+        },
+        {
+          "column": "Exterior1st",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "Exterior2nd",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "GarageArea",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": "Ids: [2577] (GarageType=['Detchd'])"
+        },
+        {
+          "column": "GarageCars",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": "Ids: [2577] (GarageType=['Detchd'])"
+        },
+        {
+          "column": "KitchenQual",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "SaleType",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 0,
+          "genuine_missing": 1,
+          "classification": "true_missing",
+          "note": ""
+        },
+        {
+          "column": "TotalBsmtSF",
+          "total_na": 1,
+          "pct_na": 0.069,
+          "raw_NA_token": 1,
+          "raw_blank_token": 0,
+          "raw_None_token": 0,
+          "structural_na": 1,
+          "genuine_missing": 0,
+          "classification": "structural_numeric_NA",
+          "note": "Ids: [2121]"
+        }
+      ]
+    },
+    "missing_only_in_test": [
+      "BsmtFinSF1",
+      "BsmtFinSF2",
+      "BsmtFullBath",
+      "BsmtHalfBath",
+      "BsmtUnfSF",
+      "Exterior1st",
+      "Exterior2nd",
+      "Functional",
+      "GarageArea",
+      "GarageCars",
+      "KitchenQual",
+      "MSZoning",
+      "SaleType",
+      "TotalBsmtSF",
+      "Utilities"
+    ],
+    "missing_only_in_train": [
+      "Electrical"
+    ],
+    "missing_in_both": [
+      "Alley",
+      "BsmtCond",
+      "BsmtExposure",
+      "BsmtFinType1",
+      "BsmtFinType2",
+      "BsmtQual",
+      "Fence",
+      "FireplaceQu",
+      "GarageCond",
+      "GarageFinish",
+      "GarageQual",
+      "GarageType",
+      "GarageYrBlt",
+      "LotFrontage",
+      "MasVnrArea",
+      "MasVnrType",
+      "MiscFeature",
+      "PoolQC"
+    ]
+  },
+  "categorical_audit": {
+    "per_column": [
+      {
+        "column": "MSZoning",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "RL",
+        "dominant_pct_train": 78.84,
+        "dominant_pct_test": 76.35,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Street",
+        "train_cardinality": 2,
+        "test_cardinality": 2,
+        "dominant_value_train": "Pave",
+        "dominant_pct_train": 99.59,
+        "dominant_pct_test": 99.59,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Alley",
+        "train_cardinality": 3,
+        "test_cardinality": 3,
+        "dominant_value_train": "NA",
+        "dominant_pct_train": 93.77,
+        "dominant_pct_test": 92.67,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "LotShape",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "Reg",
+        "dominant_pct_train": 63.36,
+        "dominant_pct_test": 64.02,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "LandContour",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "Lvl",
+        "dominant_pct_train": 89.79,
+        "dominant_pct_test": 89.86,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Utilities",
+        "train_cardinality": 2,
+        "test_cardinality": 1,
+        "dominant_value_train": "AllPub",
+        "dominant_pct_train": 99.93,
+        "dominant_pct_test": 99.86,
+        "rare_levels_lt5_train": {
+          "NoSeWa": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "NoSeWa"
+        ]
+      },
+      {
+        "column": "LotConfig",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "Inside",
+        "dominant_pct_train": 72.05,
+        "dominant_pct_test": 74.09,
+        "rare_levels_lt5_train": {
+          "FR3": 4
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "LandSlope",
+        "train_cardinality": 3,
+        "test_cardinality": 3,
+        "dominant_value_train": "Gtl",
+        "dominant_pct_train": 94.66,
+        "dominant_pct_test": 95.68,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Neighborhood",
+        "train_cardinality": 25,
+        "test_cardinality": 25,
+        "dominant_value_train": "NAmes",
+        "dominant_pct_train": 15.41,
+        "dominant_pct_test": 14.94,
+        "rare_levels_lt5_train": {
+          "Blueste": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Condition1",
+        "train_cardinality": 9,
+        "test_cardinality": 9,
+        "dominant_value_train": "Norm",
+        "dominant_pct_train": 86.3,
+        "dominant_pct_test": 85.74,
+        "rare_levels_lt5_train": {
+          "RRNe": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Condition2",
+        "train_cardinality": 8,
+        "test_cardinality": 5,
+        "dominant_value_train": "Norm",
+        "dominant_pct_train": 98.97,
+        "dominant_pct_test": 98.97,
+        "rare_levels_lt5_train": {
+          "Artery": 2,
+          "RRNn": 2,
+          "PosN": 2,
+          "PosA": 1,
+          "RRAn": 1,
+          "RRAe": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "RRAe",
+          "RRAn",
+          "RRNn"
+        ]
+      },
+      {
+        "column": "BldgType",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "1Fam",
+        "dominant_pct_train": 83.56,
+        "dominant_pct_test": 82.59,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "HouseStyle",
+        "train_cardinality": 8,
+        "test_cardinality": 7,
+        "dominant_value_train": "1Story",
+        "dominant_pct_train": 49.73,
+        "dominant_pct_test": 51.06,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": [
+          "2.5Fin"
+        ]
+      },
+      {
+        "column": "RoofStyle",
+        "train_cardinality": 6,
+        "test_cardinality": 6,
+        "dominant_value_train": "Gable",
+        "dominant_pct_train": 78.15,
+        "dominant_pct_test": 80.12,
+        "rare_levels_lt5_train": {
+          "Shed": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "RoofMatl",
+        "train_cardinality": 8,
+        "test_cardinality": 4,
+        "dominant_value_train": "CompShg",
+        "dominant_pct_train": 98.22,
+        "dominant_pct_test": 98.83,
+        "rare_levels_lt5_train": {
+          "Metal": 1,
+          "Membran": 1,
+          "Roll": 1,
+          "ClyTile": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "ClyTile",
+          "Membran",
+          "Metal",
+          "Roll"
+        ]
+      },
+      {
+        "column": "Exterior1st",
+        "train_cardinality": 15,
+        "test_cardinality": 13,
+        "dominant_value_train": "VinylSd",
+        "dominant_pct_train": 35.27,
+        "dominant_pct_test": 34.96,
+        "rare_levels_lt5_train": {
+          "BrkComm": 2,
+          "Stone": 2,
+          "AsphShn": 1,
+          "ImStucc": 1,
+          "CBlock": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "ImStucc",
+          "Stone"
+        ]
+      },
+      {
+        "column": "Exterior2nd",
+        "train_cardinality": 16,
+        "test_cardinality": 15,
+        "dominant_value_train": "VinylSd",
+        "dominant_pct_train": 34.52,
+        "dominant_pct_test": 34.96,
+        "rare_levels_lt5_train": {
+          "AsphShn": 3,
+          "Other": 1,
+          "CBlock": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "Other"
+        ]
+      },
+      {
+        "column": "MasVnrType",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "None",
+        "dominant_pct_train": 59.18,
+        "dominant_pct_test": 60.18,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "ExterQual",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 62.05,
+        "dominant_pct_test": 61.14,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "ExterCond",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 87.81,
+        "dominant_pct_test": 86.09,
+        "rare_levels_lt5_train": {
+          "Ex": 3,
+          "Po": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Foundation",
+        "train_cardinality": 6,
+        "test_cardinality": 6,
+        "dominant_value_train": "PConc",
+        "dominant_pct_train": 44.32,
+        "dominant_pct_test": 45.31,
+        "rare_levels_lt5_train": {
+          "Wood": 3
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "BsmtQual",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 44.45,
+        "dominant_pct_test": 43.45,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "BsmtCond",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 89.79,
+        "dominant_pct_test": 88.76,
+        "rare_levels_lt5_train": {
+          "Po": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "BsmtExposure",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "No",
+        "dominant_pct_train": 65.27,
+        "dominant_pct_test": 65.18,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "BsmtFinType1",
+        "train_cardinality": 7,
+        "test_cardinality": 7,
+        "dominant_value_train": "Unf",
+        "dominant_pct_train": 29.45,
+        "dominant_pct_test": 28.86,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "BsmtFinType2",
+        "train_cardinality": 7,
+        "test_cardinality": 7,
+        "dominant_value_train": "Unf",
+        "dominant_pct_train": 86.03,
+        "dominant_pct_test": 84.78,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Heating",
+        "train_cardinality": 6,
+        "test_cardinality": 4,
+        "dominant_value_train": "GasA",
+        "dominant_pct_train": 97.81,
+        "dominant_pct_test": 99.11,
+        "rare_levels_lt5_train": {
+          "Wall": 4,
+          "OthW": 2,
+          "Floor": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "Floor",
+          "OthW"
+        ]
+      },
+      {
+        "column": "HeatingQC",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "Ex",
+        "dominant_pct_train": 50.75,
+        "dominant_pct_test": 51.54,
+        "rare_levels_lt5_train": {
+          "Po": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "CentralAir",
+        "train_cardinality": 2,
+        "test_cardinality": 2,
+        "dominant_value_train": "Y",
+        "dominant_pct_train": 93.49,
+        "dominant_pct_test": 93.08,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Electrical",
+        "train_cardinality": 5,
+        "test_cardinality": 4,
+        "dominant_value_train": "SBrkr",
+        "dominant_pct_train": 91.37,
+        "dominant_pct_test": 91.64,
+        "rare_levels_lt5_train": {
+          "FuseP": 3,
+          "Mix": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "Mix"
+        ]
+      },
+      {
+        "column": "KitchenQual",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 50.34,
+        "dominant_pct_test": 51.88,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "Functional",
+        "train_cardinality": 7,
+        "test_cardinality": 7,
+        "dominant_value_train": "Typ",
+        "dominant_pct_train": 93.15,
+        "dominant_pct_test": 93.01,
+        "rare_levels_lt5_train": {
+          "Sev": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "FireplaceQu",
+        "train_cardinality": 6,
+        "test_cardinality": 6,
+        "dominant_value_train": "NA",
+        "dominant_pct_train": 47.26,
+        "dominant_pct_test": 50.03,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "GarageType",
+        "train_cardinality": 7,
+        "test_cardinality": 7,
+        "dominant_value_train": "Attchd",
+        "dominant_pct_train": 59.59,
+        "dominant_pct_test": 58.46,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "GarageFinish",
+        "train_cardinality": 4,
+        "test_cardinality": 4,
+        "dominant_value_train": "Unf",
+        "dominant_pct_train": 41.44,
+        "dominant_pct_test": 42.84,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "GarageQual",
+        "train_cardinality": 6,
+        "test_cardinality": 5,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 89.79,
+        "dominant_pct_test": 88.62,
+        "rare_levels_lt5_train": {
+          "Ex": 3,
+          "Po": 3
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "Ex"
+        ]
+      },
+      {
+        "column": "GarageCond",
+        "train_cardinality": 6,
+        "test_cardinality": 6,
+        "dominant_value_train": "TA",
+        "dominant_pct_train": 90.82,
+        "dominant_pct_test": 91.02,
+        "rare_levels_lt5_train": {
+          "Ex": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "PavedDrive",
+        "train_cardinality": 3,
+        "test_cardinality": 3,
+        "dominant_value_train": "Y",
+        "dominant_pct_train": 91.78,
+        "dominant_pct_test": 89.17,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "PoolQC",
+        "train_cardinality": 4,
+        "test_cardinality": 3,
+        "dominant_value_train": "NA",
+        "dominant_pct_train": 99.52,
+        "dominant_pct_test": 99.79,
+        "rare_levels_lt5_train": {
+          "Gd": 3,
+          "Ex": 2,
+          "Fa": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "Fa"
+        ]
+      },
+      {
+        "column": "Fence",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "NA",
+        "dominant_pct_train": 80.75,
+        "dominant_pct_test": 80.12,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "MiscFeature",
+        "train_cardinality": 5,
+        "test_cardinality": 4,
+        "dominant_value_train": "NA",
+        "dominant_pct_train": 96.3,
+        "dominant_pct_test": 96.5,
+        "rare_levels_lt5_train": {
+          "Gar2": 2,
+          "Othr": 2,
+          "TenC": 1
+        },
+        "test_only_levels": [],
+        "train_only_levels": [
+          "TenC"
+        ]
+      },
+      {
+        "column": "SaleType",
+        "train_cardinality": 9,
+        "test_cardinality": 9,
+        "dominant_value_train": "WD",
+        "dominant_pct_train": 86.78,
+        "dominant_pct_test": 86.22,
+        "rare_levels_lt5_train": {
+          "CWD": 4,
+          "Oth": 3,
+          "Con": 2
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "SaleCondition",
+        "train_cardinality": 6,
+        "test_cardinality": 6,
+        "dominant_value_train": "Normal",
+        "dominant_pct_train": 82.05,
+        "dominant_pct_test": 82.52,
+        "rare_levels_lt5_train": {
+          "AdjLand": 4
+        },
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "MSSubClass",
+        "train_cardinality": 15,
+        "test_cardinality": 16,
+        "dominant_value_train": "20",
+        "dominant_pct_train": 36.71,
+        "dominant_pct_test": 37.22,
+        "rare_levels_lt5_train": {
+          "40": 4
+        },
+        "test_only_levels": [
+          "150"
+        ],
+        "train_only_levels": []
+      },
+      {
+        "column": "MoSold",
+        "train_cardinality": 12,
+        "test_cardinality": 12,
+        "dominant_value_train": "6",
+        "dominant_pct_train": 17.33,
+        "dominant_pct_test": 17.14,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      },
+      {
+        "column": "YrSold",
+        "train_cardinality": 5,
+        "test_cardinality": 5,
+        "dominant_value_train": "2009",
+        "dominant_pct_train": 23.15,
+        "dominant_pct_test": 21.18,
+        "rare_levels_lt5_train": {},
+        "test_only_levels": [],
+        "train_only_levels": []
+      }
+    ],
+    "unseen_in_train": [
+      {
+        "column": "MSSubClass",
+        "test_only_levels": {
+          "150": 1
+        }
+      }
+    ],
+    "near_zero_variance_ge95pct": [
+      {
+        "column": "Street",
+        "dominant_value": "Pave",
+        "train_pct": 99.589,
+        "test_pct": 99.589
+      },
+      {
+        "column": "Utilities",
+        "dominant_value": "AllPub",
+        "train_pct": 99.932,
+        "test_pct": 99.863
+      },
+      {
+        "column": "Condition2",
+        "dominant_value": "Norm",
+        "train_pct": 98.973,
+        "test_pct": 98.972
+      },
+      {
+        "column": "RoofMatl",
+        "dominant_value": "CompShg",
+        "train_pct": 98.219,
+        "test_pct": 98.835
+      },
+      {
+        "column": "Heating",
+        "dominant_value": "GasA",
+        "train_pct": 97.808,
+        "test_pct": 99.109
+      },
+      {
+        "column": "PoolQC",
+        "dominant_value": "NA",
+        "train_pct": 99.521,
+        "test_pct": 99.794
+      },
+      {
+        "column": "MiscFeature",
+        "dominant_value": "NA",
+        "train_pct": 96.301,
+        "test_pct": 96.504
+      }
+    ],
+    "data_description_code_mismatches": [
+      {
+        "column": "MSZoning",
+        "in_csv_not_description": [
+          "C (all)"
+        ],
+        "in_description_not_csv": [
+          "A",
+          "C",
+          "I",
+          "RP"
+        ]
+      },
+      {
+        "column": "Utilities",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "ELO",
+          "NoSewr"
+        ]
+      },
+      {
+        "column": "Neighborhood",
+        "in_csv_not_description": [
+          "NAmes"
+        ],
+        "in_description_not_csv": [
+          "Names"
+        ]
+      },
+      {
+        "column": "Condition2",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "RRNe"
+        ]
+      },
+      {
+        "column": "BldgType",
+        "in_csv_not_description": [
+          "2fmCon",
+          "Duplex",
+          "Twnhs"
+        ],
+        "in_description_not_csv": [
+          "2FmCon",
+          "Duplx",
+          "TwnhsI"
+        ]
+      },
+      {
+        "column": "Exterior1st",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Other",
+          "PreCast"
+        ]
+      },
+      {
+        "column": "Exterior2nd",
+        "in_csv_not_description": [
+          "Brk Cmn",
+          "CmentBd",
+          "Wd Shng"
+        ],
+        "in_description_not_csv": [
+          "BrkComm",
+          "CemntBd",
+          "PreCast",
+          "WdShing"
+        ]
+      },
+      {
+        "column": "MasVnrType",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "CBlock"
+        ]
+      },
+      {
+        "column": "ExterQual",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Po"
+        ]
+      },
+      {
+        "column": "BsmtQual",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Po"
+        ]
+      },
+      {
+        "column": "BsmtCond",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Ex"
+        ]
+      },
+      {
+        "column": "KitchenQual",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Po"
+        ]
+      },
+      {
+        "column": "Functional",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Sal"
+        ]
+      },
+      {
+        "column": "PoolQC",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "TA"
+        ]
+      },
+      {
+        "column": "MiscFeature",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "Elev"
+        ]
+      },
+      {
+        "column": "SaleType",
+        "in_csv_not_description": [],
+        "in_description_not_csv": [
+          "VWD"
+        ]
+      }
+    ]
+  },
+  "numeric_audit": {
+    "per_column": [
+      {
+        "column": "MSSubClass",
+        "train_min": 20.0,
+        "train_max": 190.0,
+        "test_min": 20.0,
+        "test_max": 190.0,
+        "train_median": 50.0,
+        "test_median": 50.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.408,
+        "test_skew": 1.347,
+        "train_kurtosis": 1.58
+      },
+      {
+        "column": "LotFrontage",
+        "train_min": 21.0,
+        "train_max": 313.0,
+        "test_min": 21.0,
+        "test_max": 200.0,
+        "train_median": 69.0,
+        "test_median": 67.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 2.164,
+        "test_skew": 0.662,
+        "train_kurtosis": 17.453
+      },
+      {
+        "column": "LotArea",
+        "train_min": 1300.0,
+        "train_max": 215245.0,
+        "test_min": 1470.0,
+        "test_max": 56600.0,
+        "train_median": 9478.5,
+        "test_median": 9399.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 12.208,
+        "test_skew": 3.115,
+        "train_kurtosis": 203.243
+      },
+      {
+        "column": "OverallQual",
+        "train_min": 1.0,
+        "train_max": 10.0,
+        "test_min": 1.0,
+        "test_max": 10.0,
+        "train_median": 6.0,
+        "test_median": 6.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.217,
+        "test_skew": 0.181,
+        "train_kurtosis": 0.096
+      },
+      {
+        "column": "OverallCond",
+        "train_min": 1.0,
+        "train_max": 9.0,
+        "test_min": 1.0,
+        "test_max": 9.0,
+        "train_median": 5.0,
+        "test_median": 5.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.693,
+        "test_skew": 0.449,
+        "train_kurtosis": 1.106
+      },
+      {
+        "column": "YearBuilt",
+        "train_min": 1872.0,
+        "train_max": 2010.0,
+        "test_min": 1879.0,
+        "test_max": 2010.0,
+        "train_median": 1973.0,
+        "test_median": 1973.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": -0.613,
+        "test_skew": -0.588,
+        "train_kurtosis": -0.44
+      },
+      {
+        "column": "YearRemodAdd",
+        "train_min": 1950.0,
+        "train_max": 2010.0,
+        "test_min": 1950.0,
+        "test_max": 2010.0,
+        "train_median": 1994.0,
+        "test_median": 1992.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": -0.504,
+        "test_skew": -0.4,
+        "train_kurtosis": -1.272
+      },
+      {
+        "column": "MasVnrArea",
+        "train_min": 0.0,
+        "train_max": 1600.0,
+        "test_min": 0.0,
+        "test_max": 1290.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 59.3,
+        "test_zero_pct": 60.73,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 2.669,
+        "test_skew": 2.533,
+        "train_kurtosis": 10.082
+      },
+      {
+        "column": "BsmtFinSF1",
+        "train_min": 0.0,
+        "train_max": 5644.0,
+        "test_min": 0.0,
+        "test_max": 4010.0,
+        "train_median": 383.5,
+        "test_median": 350.5,
+        "train_zero_pct": 31.99,
+        "test_zero_pct": 31.69,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.686,
+        "test_skew": 1.166,
+        "train_kurtosis": 11.118
+      },
+      {
+        "column": "BsmtFinSF2",
+        "train_min": 0.0,
+        "train_max": 1474.0,
+        "test_min": 0.0,
+        "test_max": 1526.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 88.56,
+        "test_zero_pct": 87.65,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 4.255,
+        "test_skew": 4.041,
+        "train_kurtosis": 20.113
+      },
+      {
+        "column": "BsmtUnfSF",
+        "train_min": 0.0,
+        "train_max": 2336.0,
+        "test_min": 0.0,
+        "test_max": 2140.0,
+        "train_median": 477.5,
+        "test_median": 460.0,
+        "train_zero_pct": 8.08,
+        "test_zero_pct": 8.44,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.92,
+        "test_skew": 0.92,
+        "train_kurtosis": 0.475
+      },
+      {
+        "column": "TotalBsmtSF",
+        "train_min": 0.0,
+        "train_max": 6110.0,
+        "test_min": 0.0,
+        "test_max": 5095.0,
+        "train_median": 991.5,
+        "test_median": 988.0,
+        "train_zero_pct": 2.53,
+        "test_zero_pct": 2.81,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.524,
+        "test_skew": 0.814,
+        "train_kurtosis": 13.25
+      },
+      {
+        "column": "1stFlrSF",
+        "train_min": 334.0,
+        "train_max": 4692.0,
+        "test_min": 407.0,
+        "test_max": 5095.0,
+        "train_median": 1087.0,
+        "test_median": 1079.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.377,
+        "test_skew": 1.558,
+        "train_kurtosis": 5.746
+      },
+      {
+        "column": "2ndFlrSF",
+        "train_min": 0.0,
+        "train_max": 2065.0,
+        "test_min": 0.0,
+        "test_max": 1862.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 56.78,
+        "test_zero_pct": 57.51,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.813,
+        "test_skew": 0.913,
+        "train_kurtosis": -0.553
+      },
+      {
+        "column": "LowQualFinSF",
+        "train_min": 0.0,
+        "train_max": 572.0,
+        "test_min": 0.0,
+        "test_max": 1064.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 98.22,
+        "test_zero_pct": 99.04,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 9.011,
+        "test_skew": 16.167,
+        "train_kurtosis": 83.235
+      },
+      {
+        "column": "GrLivArea",
+        "train_min": 334.0,
+        "train_max": 5642.0,
+        "test_min": 407.0,
+        "test_max": 5095.0,
+        "train_median": 1464.0,
+        "test_median": 1432.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.367,
+        "test_skew": 1.13,
+        "train_kurtosis": 4.895
+      },
+      {
+        "column": "BsmtFullBath",
+        "train_min": 0.0,
+        "train_max": 3.0,
+        "test_min": 0.0,
+        "test_max": 3.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 58.63,
+        "test_zero_pct": 58.27,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.596,
+        "test_skew": 0.65,
+        "train_kurtosis": -0.839
+      },
+      {
+        "column": "BsmtHalfBath",
+        "train_min": 0.0,
+        "train_max": 2.0,
+        "test_min": 0.0,
+        "test_max": 2.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 94.38,
+        "test_zero_pct": 93.62,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 4.103,
+        "test_skew": 3.78,
+        "train_kurtosis": 16.397
+      },
+      {
+        "column": "FullBath",
+        "train_min": 0.0,
+        "train_max": 3.0,
+        "test_min": 0.0,
+        "test_max": 4.0,
+        "train_median": 2.0,
+        "test_median": 2.0,
+        "train_zero_pct": 0.62,
+        "test_zero_pct": 0.21,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.037,
+        "test_skew": 0.296,
+        "train_kurtosis": -0.857
+      },
+      {
+        "column": "HalfBath",
+        "train_min": 0.0,
+        "train_max": 2.0,
+        "test_min": 0.0,
+        "test_max": 2.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 62.53,
+        "test_zero_pct": 63.13,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.676,
+        "test_skew": 0.715,
+        "train_kurtosis": -1.077
+      },
+      {
+        "column": "BedroomAbvGr",
+        "train_min": 0.0,
+        "train_max": 8.0,
+        "test_min": 0.0,
+        "test_max": 6.0,
+        "train_median": 3.0,
+        "test_median": 3.0,
+        "train_zero_pct": 0.41,
+        "test_zero_pct": 0.14,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.212,
+        "test_skew": 0.437,
+        "train_kurtosis": 2.231
+      },
+      {
+        "column": "KitchenAbvGr",
+        "train_min": 0.0,
+        "train_max": 3.0,
+        "test_min": 0.0,
+        "test_max": 2.0,
+        "train_median": 1.0,
+        "test_median": 1.0,
+        "train_zero_pct": 0.07,
+        "test_zero_pct": 0.14,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 4.488,
+        "test_skew": 4.079,
+        "train_kurtosis": 21.532
+      },
+      {
+        "column": "TotRmsAbvGrd",
+        "train_min": 2.0,
+        "train_max": 14.0,
+        "test_min": 3.0,
+        "test_max": 15.0,
+        "train_median": 6.0,
+        "test_median": 6.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.676,
+        "test_skew": 0.843,
+        "train_kurtosis": 0.881
+      },
+      {
+        "column": "Fireplaces",
+        "train_min": 0.0,
+        "train_max": 3.0,
+        "test_min": 0.0,
+        "test_max": 4.0,
+        "train_median": 1.0,
+        "test_median": 0.0,
+        "train_zero_pct": 47.26,
+        "test_zero_pct": 50.03,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.65,
+        "test_skew": 0.82,
+        "train_kurtosis": -0.217
+      },
+      {
+        "column": "GarageYrBlt",
+        "train_min": 1900.0,
+        "train_max": 2010.0,
+        "test_min": 1895.0,
+        "test_max": 2207.0,
+        "train_median": 1980.0,
+        "test_median": 1979.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": -0.649,
+        "test_skew": -0.158,
+        "train_kurtosis": -0.418
+      },
+      {
+        "column": "GarageCars",
+        "train_min": 0.0,
+        "train_max": 4.0,
+        "test_min": 0.0,
+        "test_max": 5.0,
+        "train_median": 2.0,
+        "test_median": 2.0,
+        "train_zero_pct": 5.55,
+        "test_zero_pct": 5.21,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": -0.343,
+        "test_skew": -0.107,
+        "train_kurtosis": 0.221
+      },
+      {
+        "column": "GarageArea",
+        "train_min": 0.0,
+        "train_max": 1418.0,
+        "test_min": 0.0,
+        "test_max": 1488.0,
+        "train_median": 480.0,
+        "test_median": 480.0,
+        "train_zero_pct": 5.55,
+        "test_zero_pct": 5.21,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.18,
+        "test_skew": 0.3,
+        "train_kurtosis": 0.917
+      },
+      {
+        "column": "WoodDeckSF",
+        "train_min": 0.0,
+        "train_max": 857.0,
+        "test_min": 0.0,
+        "test_max": 1424.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 52.12,
+        "test_zero_pct": 52.23,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 1.541,
+        "test_skew": 2.131,
+        "train_kurtosis": 2.993
+      },
+      {
+        "column": "OpenPorchSF",
+        "train_min": 0.0,
+        "train_max": 547.0,
+        "test_min": 0.0,
+        "test_max": 742.0,
+        "train_median": 25.0,
+        "test_median": 28.0,
+        "train_zero_pct": 44.93,
+        "test_zero_pct": 44.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 2.364,
+        "test_skew": 2.688,
+        "train_kurtosis": 8.49
+      },
+      {
+        "column": "EnclosedPorch",
+        "train_min": 0.0,
+        "train_max": 552.0,
+        "test_min": 0.0,
+        "test_max": 1012.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 85.75,
+        "test_zero_pct": 82.8,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 3.09,
+        "test_skew": 4.669,
+        "train_kurtosis": 10.431
+      },
+      {
+        "column": "3SsnPorch",
+        "train_min": 0.0,
+        "train_max": 508.0,
+        "test_min": 0.0,
+        "test_max": 360.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 98.36,
+        "test_zero_pct": 99.11,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 10.304,
+        "test_skew": 12.524,
+        "train_kurtosis": 123.662
+      },
+      {
+        "column": "ScreenPorch",
+        "train_min": 0.0,
+        "train_max": 480.0,
+        "test_min": 0.0,
+        "test_max": 576.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 92.05,
+        "test_zero_pct": 90.4,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 4.122,
+        "test_skew": 3.788,
+        "train_kurtosis": 18.439
+      },
+      {
+        "column": "PoolArea",
+        "train_min": 0.0,
+        "train_max": 738.0,
+        "test_min": 0.0,
+        "test_max": 800.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 99.52,
+        "test_zero_pct": 99.59,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 14.828,
+        "test_skew": 20.197,
+        "train_kurtosis": 223.268
+      },
+      {
+        "column": "MiscVal",
+        "train_min": 0.0,
+        "train_max": 15500.0,
+        "test_min": 0.0,
+        "test_max": 17000.0,
+        "train_median": 0.0,
+        "test_median": 0.0,
+        "train_zero_pct": 96.44,
+        "test_zero_pct": 96.5,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 24.477,
+        "test_skew": 20.075,
+        "train_kurtosis": 701.003
+      },
+      {
+        "column": "MoSold",
+        "train_min": 1.0,
+        "train_max": 12.0,
+        "test_min": 1.0,
+        "test_max": 12.0,
+        "train_median": 6.0,
+        "test_median": 6.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.212,
+        "test_skew": 0.183,
+        "train_kurtosis": -0.404
+      },
+      {
+        "column": "YrSold",
+        "train_min": 2006.0,
+        "train_max": 2010.0,
+        "test_min": 2006.0,
+        "test_max": 2010.0,
+        "train_median": 2008.0,
+        "test_median": 2008.0,
+        "train_zero_pct": 0.0,
+        "test_zero_pct": 0.0,
+        "train_negative_count": 0,
+        "test_negative_count": 0,
+        "train_skew": 0.096,
+        "test_skew": 0.169,
+        "train_kurtosis": -1.191
+      }
+    ],
+    "train_anomalies": {
+      "yr_sold_lt_year_remod": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 524,
+            "YearBuilt": 2007,
+            "YearRemodAdd": 2008,
+            "YrSold": 2007
+          }
+        ]
+      },
+      "garage_yr_lt_year_built": {
+        "count": 9,
+        "examples": [
+          {
+            "Id": 30,
+            "YearBuilt": 1927,
+            "GarageYrBlt": 1920.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 94,
+            "YearBuilt": 1910,
+            "GarageYrBlt": 1900.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 325,
+            "YearBuilt": 1967,
+            "GarageYrBlt": 1961.0,
+            "GarageType": "BuiltIn"
+          },
+          {
+            "Id": 601,
+            "YearBuilt": 2005,
+            "GarageYrBlt": 2003.0,
+            "GarageType": "BuiltIn"
+          },
+          {
+            "Id": 737,
+            "YearBuilt": 1950,
+            "GarageYrBlt": 1949.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1104,
+            "YearBuilt": 1959,
+            "GarageYrBlt": 1954.0,
+            "GarageType": "BuiltIn"
+          },
+          {
+            "Id": 1377,
+            "YearBuilt": 1930,
+            "GarageYrBlt": 1925.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1415,
+            "YearBuilt": 1923,
+            "GarageYrBlt": 1922.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1419,
+            "YearBuilt": 1963,
+            "GarageYrBlt": 1962.0,
+            "GarageType": "Detchd"
+          }
+        ]
+      },
+      "masvnr_area_pos_but_type_none_or_na": {
+        "count": 5,
+        "examples": [
+          {
+            "Id": 625,
+            "MasVnrType": "None",
+            "MasVnrArea": 288.0
+          },
+          {
+            "Id": 774,
+            "MasVnrType": "None",
+            "MasVnrArea": 1.0
+          },
+          {
+            "Id": 1231,
+            "MasVnrType": "None",
+            "MasVnrArea": 1.0
+          },
+          {
+            "Id": 1301,
+            "MasVnrType": "None",
+            "MasVnrArea": 344.0
+          },
+          {
+            "Id": 1335,
+            "MasVnrType": "None",
+            "MasVnrArea": 312.0
+          }
+        ]
+      },
+      "masvnr_area_zero_but_type_present": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 689,
+            "MasVnrType": "BrkFace",
+            "MasVnrArea": 0.0
+          },
+          {
+            "Id": 1242,
+            "MasVnrType": "Stone",
+            "MasVnrArea": 0.0
+          }
+        ]
+      },
+      "bsmt_present_with_partial_na": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 333,
+            "TotalBsmtSF": 3206,
+            "BsmtFinSF1": 1124,
+            "BsmtFinSF2": 479,
+            "BsmtQual": "Gd",
+            "BsmtCond": "TA",
+            "BsmtExposure": "No",
+            "BsmtFinType1": "GLQ",
+            "BsmtFinType2": NaN
+          },
+          {
+            "Id": 949,
+            "TotalBsmtSF": 936,
+            "BsmtFinSF1": 0,
+            "BsmtFinSF2": 0,
+            "BsmtQual": "Gd",
+            "BsmtCond": "TA",
+            "BsmtExposure": NaN,
+            "BsmtFinType1": "Unf",
+            "BsmtFinType2": "Unf"
+          }
+        ]
+      },
+      "kitchen_abv_gr_zero": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 955,
+            "KitchenAbvGr": 0,
+            "KitchenQual": "TA",
+            "MSSubClass": 90,
+            "BldgType": "Duplex"
+          }
+        ]
+      },
+      "bedroom_abv_gr_zero": {
+        "count": 6,
+        "examples": [
+          {
+            "Id": 54,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 5,
+            "GrLivArea": 1842
+          },
+          {
+            "Id": 190,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 5,
+            "GrLivArea": 1593
+          },
+          {
+            "Id": 635,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 4,
+            "GrLivArea": 1056
+          },
+          {
+            "Id": 1164,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 6,
+            "GrLivArea": 1258
+          },
+          {
+            "Id": 1214,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 3,
+            "GrLivArea": 960
+          },
+          {
+            "Id": 1271,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 4,
+            "GrLivArea": 1524
+          }
+        ]
+      },
+      "full_bath_zero": {
+        "count": 9,
+        "examples": [
+          {
+            "Id": 54,
+            "FullBath": 0,
+            "HalfBath": 1,
+            "BsmtFullBath": 2,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 189,
+            "FullBath": 0,
+            "HalfBath": 2,
+            "BsmtFullBath": 2,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 376,
+            "FullBath": 0,
+            "HalfBath": 1,
+            "BsmtFullBath": 1,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 598,
+            "FullBath": 0,
+            "HalfBath": 2,
+            "BsmtFullBath": 0,
+            "BsmtHalfBath": 2
+          },
+          {
+            "Id": 635,
+            "FullBath": 0,
+            "HalfBath": 0,
+            "BsmtFullBath": 2,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 917,
+            "FullBath": 0,
+            "HalfBath": 0,
+            "BsmtFullBath": 1,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 1164,
+            "FullBath": 0,
+            "HalfBath": 2,
+            "BsmtFullBath": 2,
+            "BsmtHalfBath": 0
+          },
+          {
+            "Id": 1214,
+            "FullBath": 0,
+            "HalfBath": 0,
+            "BsmtFullBath": 1,
+            "BsmtHalfBath": 1
+          },
+          {
+            "Id": 1271,
+            "FullBath": 0,
+            "HalfBath": 1,
+            "BsmtFullBath": 2,
+            "BsmtHalfBath": 0
+          }
+        ]
+      },
+      "misc_feature_present_but_misc_val_zero": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 874,
+            "MiscFeature": "Othr",
+            "MiscVal": 0
+          },
+          {
+            "Id": 1201,
+            "MiscFeature": "Shed",
+            "MiscVal": 0
+          }
+        ]
+      }
+    },
+    "test_anomalies": {
+      "year_remod_lt_year_built": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 1877,
+            "YearBuilt": 2002,
+            "YearRemodAdd": 2001,
+            "YrSold": 2009
+          }
+        ]
+      },
+      "yr_sold_lt_year_built": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2550,
+            "YearBuilt": 2008,
+            "YearRemodAdd": 2009,
+            "YrSold": 2007
+          }
+        ]
+      },
+      "yr_sold_lt_year_remod": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 2296,
+            "YearBuilt": 2007,
+            "YearRemodAdd": 2008,
+            "YrSold": 2007
+          },
+          {
+            "Id": 2550,
+            "YearBuilt": 2008,
+            "YearRemodAdd": 2009,
+            "YrSold": 2007
+          }
+        ]
+      },
+      "garage_yr_gt_2010": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2593,
+            "YearBuilt": 2006,
+            "GarageYrBlt": 2207.0,
+            "YrSold": 2007
+          }
+        ]
+      },
+      "garage_yr_gt_yr_sold": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 2550,
+            "YearBuilt": 2008,
+            "GarageYrBlt": 2008.0,
+            "YrSold": 2007
+          },
+          {
+            "Id": 2593,
+            "YearBuilt": 2006,
+            "GarageYrBlt": 2207.0,
+            "YrSold": 2007
+          }
+        ]
+      },
+      "garage_yr_lt_year_built": {
+        "count": 9,
+        "examples": [
+          {
+            "Id": 1522,
+            "YearBuilt": 1959,
+            "GarageYrBlt": 1956.0,
+            "GarageType": "Attchd"
+          },
+          {
+            "Id": 1577,
+            "YearBuilt": 2010,
+            "GarageYrBlt": 2009.0,
+            "GarageType": "Attchd"
+          },
+          {
+            "Id": 1806,
+            "YearBuilt": 1935,
+            "GarageYrBlt": 1920.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1841,
+            "YearBuilt": 1978,
+            "GarageYrBlt": 1960.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1896,
+            "YearBuilt": 1941,
+            "GarageYrBlt": 1940.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 1898,
+            "YearBuilt": 1935,
+            "GarageYrBlt": 1926.0,
+            "GarageType": "Detchd"
+          },
+          {
+            "Id": 2123,
+            "YearBuilt": 1945,
+            "GarageYrBlt": 1925.0,
+            "GarageType": "Attchd"
+          },
+          {
+            "Id": 2264,
+            "YearBuilt": 2006,
+            "GarageYrBlt": 2005.0,
+            "GarageType": "Attchd"
+          },
+          {
+            "Id": 2510,
+            "YearBuilt": 2006,
+            "GarageYrBlt": 2005.0,
+            "GarageType": "Attchd"
+          }
+        ]
+      },
+      "pool_area_pos_but_poolqc_na": {
+        "count": 3,
+        "examples": [
+          {
+            "Id": 2421,
+            "PoolArea": 368,
+            "PoolQC": NaN
+          },
+          {
+            "Id": 2504,
+            "PoolArea": 444,
+            "PoolQC": NaN
+          },
+          {
+            "Id": 2600,
+            "PoolArea": 561,
+            "PoolQC": NaN
+          }
+        ]
+      },
+      "masvnr_area_pos_but_type_none_or_na": {
+        "count": 3,
+        "examples": [
+          {
+            "Id": 1670,
+            "MasVnrType": "None",
+            "MasVnrArea": 285.0
+          },
+          {
+            "Id": 2453,
+            "MasVnrType": "None",
+            "MasVnrArea": 1.0
+          },
+          {
+            "Id": 2611,
+            "MasVnrType": NaN,
+            "MasVnrArea": 198.0
+          }
+        ]
+      },
+      "masvnr_area_zero_but_type_present": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2320,
+            "MasVnrType": "BrkFace",
+            "MasVnrArea": 0.0
+          }
+        ]
+      },
+      "garage_type_present_but_area_zero_or_na": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2577,
+            "GarageType": "Detchd",
+            "GarageYrBlt": NaN,
+            "GarageFinish": NaN,
+            "GarageCars": NaN,
+            "GarageArea": NaN,
+            "GarageQual": NaN,
+            "GarageCond": NaN
+          }
+        ]
+      },
+      "bsmt_present_with_partial_na": {
+        "count": 7,
+        "examples": [
+          {
+            "Id": 1488,
+            "TotalBsmtSF": 1595.0,
+            "BsmtFinSF1": 0.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": "Gd",
+            "BsmtCond": "TA",
+            "BsmtExposure": NaN,
+            "BsmtFinType1": "Unf",
+            "BsmtFinType2": "Unf"
+          },
+          {
+            "Id": 2041,
+            "TotalBsmtSF": 1426.0,
+            "BsmtFinSF1": 1044.0,
+            "BsmtFinSF2": 382.0,
+            "BsmtQual": "Gd",
+            "BsmtCond": NaN,
+            "BsmtExposure": "Mn",
+            "BsmtFinType1": "GLQ",
+            "BsmtFinType2": "Rec"
+          },
+          {
+            "Id": 2186,
+            "TotalBsmtSF": 1127.0,
+            "BsmtFinSF1": 1033.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": "TA",
+            "BsmtCond": NaN,
+            "BsmtExposure": "No",
+            "BsmtFinType1": "BLQ",
+            "BsmtFinType2": "Unf"
+          },
+          {
+            "Id": 2218,
+            "TotalBsmtSF": 173.0,
+            "BsmtFinSF1": 0.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": NaN,
+            "BsmtCond": "Fa",
+            "BsmtExposure": "No",
+            "BsmtFinType1": "Unf",
+            "BsmtFinType2": "Unf"
+          },
+          {
+            "Id": 2219,
+            "TotalBsmtSF": 356.0,
+            "BsmtFinSF1": 0.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": NaN,
+            "BsmtCond": "TA",
+            "BsmtExposure": "No",
+            "BsmtFinType1": "Unf",
+            "BsmtFinType2": "Unf"
+          },
+          {
+            "Id": 2349,
+            "TotalBsmtSF": 725.0,
+            "BsmtFinSF1": 0.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": "Gd",
+            "BsmtCond": "TA",
+            "BsmtExposure": NaN,
+            "BsmtFinType1": "Unf",
+            "BsmtFinType2": "Unf"
+          },
+          {
+            "Id": 2525,
+            "TotalBsmtSF": 995.0,
+            "BsmtFinSF1": 755.0,
+            "BsmtFinSF2": 0.0,
+            "BsmtQual": "TA",
+            "BsmtCond": NaN,
+            "BsmtExposure": "Av",
+            "BsmtFinType1": "ALQ",
+            "BsmtFinType2": "Unf"
+          }
+        ]
+      },
+      "kitchen_abv_gr_zero": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 2588,
+            "KitchenAbvGr": 0,
+            "KitchenQual": "TA",
+            "MSSubClass": 80,
+            "BldgType": "1Fam"
+          },
+          {
+            "Id": 2860,
+            "KitchenAbvGr": 0,
+            "KitchenQual": "TA",
+            "MSSubClass": 90,
+            "BldgType": "Duplex"
+          }
+        ]
+      },
+      "bedroom_abv_gr_zero": {
+        "count": 2,
+        "examples": [
+          {
+            "Id": 2514,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 5,
+            "GrLivArea": 1743
+          },
+          {
+            "Id": 2601,
+            "BedroomAbvGr": 0,
+            "TotRmsAbvGrd": 3,
+            "GrLivArea": 936
+          }
+        ]
+      },
+      "full_bath_zero": {
+        "count": 3,
+        "examples": [
+          {
+            "Id": 1860,
+            "FullBath": 0,
+            "HalfBath": 2,
+            "BsmtFullBath": 2.0,
+            "BsmtHalfBath": 0.0
+          },
+          {
+            "Id": 2514,
+            "FullBath": 0,
+            "HalfBath": 1,
+            "BsmtFullBath": 2.0,
+            "BsmtHalfBath": 0.0
+          },
+          {
+            "Id": 2601,
+            "FullBath": 0,
+            "HalfBath": 1,
+            "BsmtFullBath": 2.0,
+            "BsmtHalfBath": 0.0
+          }
+        ]
+      },
+      "misc_val_pos_but_misc_feature_na": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2550,
+            "MiscFeature": NaN,
+            "MiscVal": 17000
+          }
+        ]
+      },
+      "misc_feature_present_but_misc_val_zero": {
+        "count": 1,
+        "examples": [
+          {
+            "Id": 2432,
+            "MiscFeature": "Shed",
+            "MiscVal": 0
+          }
+        ]
+      }
+    }
+  },
+  "associations_and_collinearity": {
+    "top_25_pearson_with_log1p_SalePrice": [
+      {
+        "feature": "OverallQual",
+        "pearson_log1p": 0.8172,
+        "spearman_log1p": 0.8098,
+        "abs_pearson": 0.8172,
+        "abs_spearman": 0.8098
+      },
+      {
+        "feature": "GrLivArea",
+        "pearson_log1p": 0.7009,
+        "spearman_log1p": 0.7313,
+        "abs_pearson": 0.7009,
+        "abs_spearman": 0.7313
+      },
+      {
+        "feature": "GarageCars",
+        "pearson_log1p": 0.6806,
+        "spearman_log1p": 0.6907,
+        "abs_pearson": 0.6806,
+        "abs_spearman": 0.6907
+      },
+      {
+        "feature": "ExterQual_ord",
+        "pearson_log1p": 0.6788,
+        "spearman_log1p": 0.684,
+        "abs_pearson": 0.6788,
+        "abs_spearman": 0.684
+      },
+      {
+        "feature": "KitchenQual_ord",
+        "pearson_log1p": 0.6679,
+        "spearman_log1p": 0.6728,
+        "abs_pearson": 0.6679,
+        "abs_spearman": 0.6728
+      },
+      {
+        "feature": "GarageArea",
+        "pearson_log1p": 0.6509,
+        "spearman_log1p": 0.6494,
+        "abs_pearson": 0.6509,
+        "abs_spearman": 0.6494
+      },
+      {
+        "feature": "BsmtQual_ord",
+        "pearson_log1p": 0.6158,
+        "spearman_log1p": 0.678,
+        "abs_pearson": 0.6158,
+        "abs_spearman": 0.678
+      },
+      {
+        "feature": "TotalBsmtSF",
+        "pearson_log1p": 0.6121,
+        "spearman_log1p": 0.6027,
+        "abs_pearson": 0.6121,
+        "abs_spearman": 0.6027
+      },
+      {
+        "feature": "GarageFinish_ord",
+        "pearson_log1p": 0.6049,
+        "spearman_log1p": 0.634,
+        "abs_pearson": 0.6049,
+        "abs_spearman": 0.634
+      },
+      {
+        "feature": "1stFlrSF",
+        "pearson_log1p": 0.597,
+        "spearman_log1p": 0.5754,
+        "abs_pearson": 0.597,
+        "abs_spearman": 0.5754
+      },
+      {
+        "feature": "FullBath",
+        "pearson_log1p": 0.5948,
+        "spearman_log1p": 0.636,
+        "abs_pearson": 0.5948,
+        "abs_spearman": 0.636
+      },
+      {
+        "feature": "YearBuilt",
+        "pearson_log1p": 0.5866,
+        "spearman_log1p": 0.6527,
+        "abs_pearson": 0.5866,
+        "abs_spearman": 0.6527
+      },
+      {
+        "feature": "YearRemodAdd",
+        "pearson_log1p": 0.5656,
+        "spearman_log1p": 0.5712,
+        "abs_pearson": 0.5656,
+        "abs_spearman": 0.5712
+      },
+      {
+        "feature": "FireplaceQu_ord",
+        "pearson_log1p": 0.5464,
+        "spearman_log1p": 0.5376,
+        "abs_pearson": 0.5464,
+        "abs_spearman": 0.5376
+      },
+      {
+        "feature": "GarageYrBlt",
+        "pearson_log1p": 0.5411,
+        "spearman_log1p": 0.5938,
+        "abs_pearson": 0.5411,
+        "abs_spearman": 0.5938
+      },
+      {
+        "feature": "TotRmsAbvGrd",
+        "pearson_log1p": 0.5344,
+        "spearman_log1p": 0.5326,
+        "abs_pearson": 0.5344,
+        "abs_spearman": 0.5326
+      },
+      {
+        "feature": "Fireplaces",
+        "pearson_log1p": 0.4894,
+        "spearman_log1p": 0.5192,
+        "abs_pearson": 0.4894,
+        "abs_spearman": 0.5192
+      },
+      {
+        "feature": "HeatingQC_ord",
+        "pearson_log1p": 0.4738,
+        "spearman_log1p": 0.4914,
+        "abs_pearson": 0.4738,
+        "abs_spearman": 0.4914
+      },
+      {
+        "feature": "MasVnrArea",
+        "pearson_log1p": 0.4308,
+        "spearman_log1p": 0.4213,
+        "abs_pearson": 0.4308,
+        "abs_spearman": 0.4213
+      },
+      {
+        "feature": "BsmtFinSF1",
+        "pearson_log1p": 0.372,
+        "spearman_log1p": 0.3019,
+        "abs_pearson": 0.372,
+        "abs_spearman": 0.3019
+      },
+      {
+        "feature": "GarageQual_ord",
+        "pearson_log1p": 0.3633,
+        "spearman_log1p": 0.3511,
+        "abs_pearson": 0.3633,
+        "abs_spearman": 0.3511
+      },
+      {
+        "feature": "BsmtExposure_ord",
+        "pearson_log1p": 0.3574,
+        "spearman_log1p": 0.3442,
+        "abs_pearson": 0.3574,
+        "abs_spearman": 0.3442
+      },
+      {
+        "feature": "GarageCond_ord",
+        "pearson_log1p": 0.3568,
+        "spearman_log1p": 0.339,
+        "abs_pearson": 0.3568,
+        "abs_spearman": 0.339
+      },
+      {
+        "feature": "LotFrontage",
+        "pearson_log1p": 0.3559,
+        "spearman_log1p": 0.4091,
+        "abs_pearson": 0.3559,
+        "abs_spearman": 0.4091
+      },
+      {
+        "feature": "BsmtFinType1_ord",
+        "pearson_log1p": 0.3348,
+        "spearman_log1p": 0.3616,
+        "abs_pearson": 0.3348,
+        "abs_spearman": 0.3616
+      }
+    ],
+    "top_25_spearman_with_log1p_SalePrice": [
+      {
+        "feature": "OverallQual",
+        "pearson_log1p": 0.8172,
+        "spearman_log1p": 0.8098,
+        "abs_pearson": 0.8172,
+        "abs_spearman": 0.8098
+      },
+      {
+        "feature": "GrLivArea",
+        "pearson_log1p": 0.7009,
+        "spearman_log1p": 0.7313,
+        "abs_pearson": 0.7009,
+        "abs_spearman": 0.7313
+      },
+      {
+        "feature": "GarageCars",
+        "pearson_log1p": 0.6806,
+        "spearman_log1p": 0.6907,
+        "abs_pearson": 0.6806,
+        "abs_spearman": 0.6907
+      },
+      {
+        "feature": "ExterQual_ord",
+        "pearson_log1p": 0.6788,
+        "spearman_log1p": 0.684,
+        "abs_pearson": 0.6788,
+        "abs_spearman": 0.684
+      },
+      {
+        "feature": "BsmtQual_ord",
+        "pearson_log1p": 0.6158,
+        "spearman_log1p": 0.678,
+        "abs_pearson": 0.6158,
+        "abs_spearman": 0.678
+      },
+      {
+        "feature": "KitchenQual_ord",
+        "pearson_log1p": 0.6679,
+        "spearman_log1p": 0.6728,
+        "abs_pearson": 0.6679,
+        "abs_spearman": 0.6728
+      },
+      {
+        "feature": "YearBuilt",
+        "pearson_log1p": 0.5866,
+        "spearman_log1p": 0.6527,
+        "abs_pearson": 0.5866,
+        "abs_spearman": 0.6527
+      },
+      {
+        "feature": "GarageArea",
+        "pearson_log1p": 0.6509,
+        "spearman_log1p": 0.6494,
+        "abs_pearson": 0.6509,
+        "abs_spearman": 0.6494
+      },
+      {
+        "feature": "FullBath",
+        "pearson_log1p": 0.5948,
+        "spearman_log1p": 0.636,
+        "abs_pearson": 0.5948,
+        "abs_spearman": 0.636
+      },
+      {
+        "feature": "GarageFinish_ord",
+        "pearson_log1p": 0.6049,
+        "spearman_log1p": 0.634,
+        "abs_pearson": 0.6049,
+        "abs_spearman": 0.634
+      },
+      {
+        "feature": "TotalBsmtSF",
+        "pearson_log1p": 0.6121,
+        "spearman_log1p": 0.6027,
+        "abs_pearson": 0.6121,
+        "abs_spearman": 0.6027
+      },
+      {
+        "feature": "GarageYrBlt",
+        "pearson_log1p": 0.5411,
+        "spearman_log1p": 0.5938,
+        "abs_pearson": 0.5411,
+        "abs_spearman": 0.5938
+      },
+      {
+        "feature": "1stFlrSF",
+        "pearson_log1p": 0.597,
+        "spearman_log1p": 0.5754,
+        "abs_pearson": 0.597,
+        "abs_spearman": 0.5754
+      },
+      {
+        "feature": "YearRemodAdd",
+        "pearson_log1p": 0.5656,
+        "spearman_log1p": 0.5712,
+        "abs_pearson": 0.5656,
+        "abs_spearman": 0.5712
+      },
+      {
+        "feature": "FireplaceQu_ord",
+        "pearson_log1p": 0.5464,
+        "spearman_log1p": 0.5376,
+        "abs_pearson": 0.5464,
+        "abs_spearman": 0.5376
+      },
+      {
+        "feature": "TotRmsAbvGrd",
+        "pearson_log1p": 0.5344,
+        "spearman_log1p": 0.5326,
+        "abs_pearson": 0.5344,
+        "abs_spearman": 0.5326
+      },
+      {
+        "feature": "Fireplaces",
+        "pearson_log1p": 0.4894,
+        "spearman_log1p": 0.5192,
+        "abs_pearson": 0.4894,
+        "abs_spearman": 0.5192
+      },
+      {
+        "feature": "HeatingQC_ord",
+        "pearson_log1p": 0.4738,
+        "spearman_log1p": 0.4914,
+        "abs_pearson": 0.4738,
+        "abs_spearman": 0.4914
+      },
+      {
+        "feature": "OpenPorchSF",
+        "pearson_log1p": 0.3211,
+        "spearman_log1p": 0.4776,
+        "abs_pearson": 0.3211,
+        "abs_spearman": 0.4776
+      },
+      {
+        "feature": "LotArea",
+        "pearson_log1p": 0.2573,
+        "spearman_log1p": 0.4565,
+        "abs_pearson": 0.2573,
+        "abs_spearman": 0.4565
+      },
+      {
+        "feature": "MasVnrArea",
+        "pearson_log1p": 0.4308,
+        "spearman_log1p": 0.4213,
+        "abs_pearson": 0.4308,
+        "abs_spearman": 0.4213
+      },
+      {
+        "feature": "LotFrontage",
+        "pearson_log1p": 0.3559,
+        "spearman_log1p": 0.4091,
+        "abs_pearson": 0.3559,
+        "abs_spearman": 0.4091
+      },
+      {
+        "feature": "BsmtFinType1_ord",
+        "pearson_log1p": 0.3348,
+        "spearman_log1p": 0.3616,
+        "abs_pearson": 0.3348,
+        "abs_spearman": 0.3616
+      },
+      {
+        "feature": "WoodDeckSF",
+        "pearson_log1p": 0.3341,
+        "spearman_log1p": 0.3538,
+        "abs_pearson": 0.3341,
+        "abs_spearman": 0.3538
+      },
+      {
+        "feature": "GarageQual_ord",
+        "pearson_log1p": 0.3633,
+        "spearman_log1p": 0.3511,
+        "abs_pearson": 0.3633,
+        "abs_spearman": 0.3511
+      }
+    ],
+    "high_collinearity_numeric_gt_0_8": [
+      {
+        "f1": "GarageCars",
+        "f2": "GarageArea",
+        "pearson_r": 0.8825
+      },
+      {
+        "f1": "YearBuilt",
+        "f2": "GarageYrBlt",
+        "pearson_r": 0.8257
+      },
+      {
+        "f1": "GrLivArea",
+        "f2": "TotRmsAbvGrd",
+        "pearson_r": 0.8255
+      },
+      {
+        "f1": "TotalBsmtSF",
+        "f2": "1stFlrSF",
+        "pearson_r": 0.8195
+      }
+    ],
+    "high_collinearity_numeric_plus_ordinal_gt_0_8": [
+      {
+        "f1": "GarageQual_ord",
+        "f2": "GarageCond_ord",
+        "pearson_r": 0.9592
+      },
+      {
+        "f1": "PoolArea",
+        "f2": "PoolQC_ord",
+        "pearson_r": 0.8999
+      },
+      {
+        "f1": "GarageCars",
+        "f2": "GarageArea",
+        "pearson_r": 0.8825
+      },
+      {
+        "f1": "Fireplaces",
+        "f2": "FireplaceQu_ord",
+        "pearson_r": 0.8632
+      },
+      {
+        "f1": "YearBuilt",
+        "f2": "GarageYrBlt",
+        "pearson_r": 0.8257
+      },
+      {
+        "f1": "GrLivArea",
+        "f2": "TotRmsAbvGrd",
+        "pearson_r": 0.8255
+      },
+      {
+        "f1": "TotalBsmtSF",
+        "f2": "1stFlrSF",
+        "pearson_r": 0.8195
+      }
+    ]
+  },
+  "train_test_shift": {
+    "adversarial_auc_logreg_5fold": 0.5124,
+    "adversarial_auc_rf_5fold": 0.5096,
+    "top_10_rf_adversarial_features": [
+      {
+        "feature": "num__GrLivArea",
+        "importance": 0.0363
+      },
+      {
+        "feature": "num__TotalBsmtSF",
+        "importance": 0.0347
+      },
+      {
+        "feature": "num__LotArea",
+        "importance": 0.0332
+      },
+      {
+        "feature": "num__1stFlrSF",
+        "importance": 0.03
+      },
+      {
+        "feature": "num__BsmtUnfSF",
+        "importance": 0.0275
+      },
+      {
+        "feature": "num__BsmtFinSF1",
+        "importance": 0.026
+      },
+      {
+        "feature": "num__LotFrontage",
+        "importance": 0.025
+      },
+      {
+        "feature": "num__GarageYrBlt",
+        "importance": 0.0246
+      },
+      {
+        "feature": "num__GarageArea",
+        "importance": 0.0246
+      },
+      {
+        "feature": "num__YearBuilt",
+        "importance": 0.0237
+      }
+    ],
+    "top_10_numeric_ks_shifts": [
+      {
+        "feature": "2ndFlrSF",
+        "ks_stat": 0.0471,
+        "p_value": 0.07371,
+        "train_mean": 346.992,
+        "test_mean": 325.968
+      },
+      {
+        "feature": "GrLivArea",
+        "ks_stat": 0.0464,
+        "p_value": 0.08166,
+        "train_mean": 1515.464,
+        "test_mean": 1486.046
+      },
+      {
+        "feature": "TotRmsAbvGrd",
+        "ks_stat": 0.0449,
+        "p_value": 0.10007,
+        "train_mean": 6.518,
+        "test_mean": 6.385
+      },
+      {
+        "feature": "TotalBsmtSF",
+        "ks_stat": 0.0413,
+        "p_value": 0.16012,
+        "train_mean": 1057.429,
+        "test_mean": 1046.118
+      },
+      {
+        "feature": "MoSold",
+        "ks_stat": 0.0378,
+        "p_value": 0.24147,
+        "train_mean": 6.322,
+        "test_mean": 6.104
+      },
+      {
+        "feature": "LotArea",
+        "ks_stat": 0.0372,
+        "p_value": 0.25593,
+        "train_mean": 10516.828,
+        "test_mean": 9819.161
+      },
+      {
+        "feature": "YearRemodAdd",
+        "ks_stat": 0.0372,
+        "p_value": 0.25769,
+        "train_mean": 1984.866,
+        "test_mean": 1983.663
+      },
+      {
+        "feature": "LotFrontage",
+        "ks_stat": 0.0308,
+        "p_value": 0.595,
+        "train_mean": 70.05,
+        "test_mean": 68.58
+      },
+      {
+        "feature": "BsmtUnfSF",
+        "ks_stat": 0.0303,
+        "p_value": 0.50207,
+        "train_mean": 567.24,
+        "test_mean": 554.295
+      },
+      {
+        "feature": "EnclosedPorch",
+        "ks_stat": 0.0296,
+        "p_value": 0.53435,
+        "train_mean": 21.954,
+        "test_mean": 24.243
+      }
+    ],
+    "numeric_ks_p_lt_0_05": [],
+    "top_10_categorical_tvd_shifts": [
+      {
+        "feature": "Neighborhood",
+        "tvd": 0.0723,
+        "chi2_p_value": 0.28114
+      },
+      {
+        "feature": "MoSold",
+        "tvd": 0.0598,
+        "chi2_p_value": 0.03542
+      },
+      {
+        "feature": "FireplaceQu",
+        "tvd": 0.0374,
+        "chi2_p_value": 0.34156
+      },
+      {
+        "feature": "YrSold",
+        "tvd": 0.0332,
+        "chi2_p_value": 0.43761
+      },
+      {
+        "feature": "Exterior2nd",
+        "tvd": 0.0319,
+        "chi2_p_value": 0.61747
+      },
+      {
+        "feature": "BsmtFinType1",
+        "tvd": 0.0318,
+        "chi2_p_value": 0.47943
+      },
+      {
+        "feature": "MSSubClass",
+        "tvd": 0.0299,
+        "chi2_p_value": 0.73905
+      },
+      {
+        "feature": "MSZoning",
+        "tvd": 0.0289,
+        "chi2_p_value": 0.11631
+      },
+      {
+        "feature": "BsmtQual",
+        "tvd": 0.0282,
+        "chi2_p_value": 0.19493
+      },
+      {
+        "feature": "PavedDrive",
+        "tvd": 0.0261,
+        "chi2_p_value": 0.03615
+      }
+    ],
+    "categorical_chi2_p_lt_0_05": [
+      {
+        "feature": "MoSold",
+        "tvd": 0.0598,
+        "chi2_p_value": 0.03542
+      },
+      {
+        "feature": "PavedDrive",
+        "tvd": 0.0261,
+        "chi2_p_value": 0.03615
+      },
+      {
+        "feature": "HouseStyle",
+        "tvd": 0.0251,
+        "chi2_p_value": 0.04827
+      },
+      {
+        "feature": "LandSlope",
+        "tvd": 0.0102,
+        "chi2_p_value": 0.03838
+      }
+    ],
+    "yr_sold_distribution": {
+      "train": {
+        "2006": 314,
+        "2007": 329,
+        "2008": 304,
+        "2009": 338,
+        "2010": 175
+      },
+      "test": {
+        "2006": 305,
+        "2007": 363,
+        "2008": 318,
+        "2009": 309,
+        "2010": 164
+      }
+    }
+  },
+  "test_extremes_and_sparse_na_context": {
+    "test_large_grlivarea_gt_4000": [
+      {
+        "Id": 2550,
+        "GrLivArea": 5095,
+        "TotalBsmtSF": 5095.0,
+        "LotArea": 39290,
+        "OverallQual": 10,
+        "YearBuilt": 2008,
+        "Neighborhood": "Edwards",
+        "SaleCondition": "Partial",
+        "MiscFeature": NaN,
+        "MiscVal": 17000
+      }
+    ],
+    "test_garage_partial_na_rows": [
+      {
+        "Id": 2127,
+        "GarageType": "Detchd",
+        "GarageYrBlt": NaN,
+        "GarageFinish": NaN,
+        "GarageCars": 1.0,
+        "GarageArea": 360.0,
+        "GarageQual": NaN,
+        "GarageCond": NaN
+      },
+      {
+        "Id": 2577,
+        "GarageType": "Detchd",
+        "GarageYrBlt": NaN,
+        "GarageFinish": NaN,
+        "GarageCars": NaN,
+        "GarageArea": NaN,
+        "GarageQual": NaN,
+        "GarageCond": NaN
+      }
+    ],
+    "test_mszoning_na_rows": [
+      {
+        "Id": 1916,
+        "MSSubClass": 30,
+        "Neighborhood": "IDOTRR",
+        "LotArea": 21780,
+        "BldgType": "1Fam"
+      },
+      {
+        "Id": 2217,
+        "MSSubClass": 20,
+        "Neighborhood": "IDOTRR",
+        "LotArea": 14584,
+        "BldgType": "1Fam"
+      },
+      {
+        "Id": 2251,
+        "MSSubClass": 70,
+        "Neighborhood": "IDOTRR",
+        "LotArea": 56600,
+        "BldgType": "1Fam"
+      },
+      {
+        "Id": 2905,
+        "MSSubClass": 20,
+        "Neighborhood": "Mitchel",
+        "LotArea": 31250,
+        "BldgType": "1Fam"
+      }
+    ],
+    "train_electrical_na_rows": [
+      {
+        "Id": 1380,
+        "YearBuilt": 2006,
+        "Neighborhood": "Timber",
+        "OverallQual": 5,
+        "SalePrice": 167500
+      }
+    ],
+    "test_sparse_genuine_na_ids": {
+      "Utilities": [
+        1916,
+        1946
+      ],
+      "Functional": [
+        2217,
+        2474
+      ],
+      "Exterior1st": [
+        2152
+      ],
+      "Exterior2nd": [
+        2152
+      ],
+      "KitchenQual": [
+        1556
+      ],
+      "SaleType": [
+        2490
+      ]
+    }
+  }
+}
