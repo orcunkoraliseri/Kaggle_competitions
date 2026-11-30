@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "policy": "mpc_pulse_v2",
+  "num_steps": 48,
+  "row_id": "building_train_1/atlanta_2",
+  "schema": {
+    "row_id": "String",
+    "reward": "Float32"
+  },
+  "gateway_reward": 0.0,
+  "direct_reward": 0.0,
+  "abs_diff": 0.0,
+  "gateway_wall_s": 5.807,
+  "submission_parquet": "C:\\Users\\o_iseri\\Desktop\\kaggle\\smart-buildings\\reports\\smoke_phase0\\submission.parquet"
+}

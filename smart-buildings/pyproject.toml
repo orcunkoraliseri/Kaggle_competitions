@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sb-ctrl"
+version = "0.1.0"
+description = "NeurIPS 2026 Smart Buildings Competition control and evaluation pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "numba>=0.59",
+    "gin-config>=0.5",
+    "gymnasium>=1.0",
+    "protobuf>=5.29",
+    "grpcio>=1.68",
+    "grpcio-tools>=1.68",
+    "polars>=1.0",
+    "pyarrow>=15.0",
+    "pyyaml>=6.0",
+    "absl-py>=2.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "plotly>=5.20",
+    "holidays>=0.50",
+    "pytz>=2024.1",
+    "pydantic>=2.0",
+    "pillow>=10.0",
+    "tqdm>=4.66",
+    "scikit-learn>=1.5",
+    "imageio>=2.34",
+    "opencv-python-headless>=4.10",
+    "opentelemetry-api>=1.25",
+    "opentelemetry-sdk>=1.25",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

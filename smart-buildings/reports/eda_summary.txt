@@ -1,0 +1,45 @@
+================================================================================
+SMART BUILDINGS PHASE 0 EDA & BASELINE BENCHMARK SUMMARY
+================================================================================
+Determinism (480 steps x2 on building_train_8/atlanta_1): r1=-0.02877370, r2=-0.02877370, diff=0.0e+00, max_id_err=4.77e-08
+
+BUILDINGS (6 training buildings):
+building           | flrs | grid        | K |  V | area_m2 (min/med/max)    | U_fac | env_MJ | obs | act(d/c)
+building_train_1   |    3 | 606x339     | 4 | 39 |  59.6/133.1/ 345.8  | 1.297 |  1.871 | 352 |  5/ 92
+building_train_2   |    2 | 624x422     | 9 | 85 |  52.0/ 88.9/ 328.0  | 1.682 |  0.523 | 703 | 10/199
+building_train_4   |    3 | 664x432     | 6 | 54 |  39.0/138.1/ 361.8  | 1.179 |  0.426 | 472 |  7/128
+building_train_5   |    4 | 858x342     | 8 | 79 |  34.6/ 78.4/ 207.5  | 1.593 |  1.028 | 652 |  9/184
+building_train_7   |    2 | 458x279     | 4 | 36 |  50.9/ 98.0/ 176.4  | 2.077 |  0.403 | 334 |  5/ 86
+building_train_8   |    2 | 386x320     | 3 | 30 |  23.6/100.4/ 203.0  | 1.495 |  0.960 | 283 |  4/ 71
+
+WEATHER STATIONS (mean across 8 strips per station):
+  atlanta     : min= -3.90C, mean= 18.91C, max= 35.00C, <-6.8C=  0.0%, 10-21C= 33.1%, >24C= 32.1% (in_train=6/8)
+  denver      : min=-18.30C, mean= 12.44C, max= 37.20C, <-6.8C=  2.9%, 10-21C= 35.8%, >24C= 14.4% (in_train=6/8)
+  fairbanks   : min=-42.00C, mean=  1.34C, max= 28.90C, <-6.8C= 30.4%, 10-21C= 29.5%, >24C=  2.3% (in_train=6/8)
+  minneapolis : min=-24.40C, mean=  9.73C, max= 35.00C, <-6.8C= 11.9%, 10-21C= 26.7%, >24C= 14.0% (in_train=0/8)
+  phoenix     : min=  0.40C, mean= 25.45C, max= 46.10C, <-6.8C=  0.0%, 10-21C= 27.5%, >24C= 55.7% (in_train=6/8)
+  singapore   : min= 22.90C, mean= 27.98C, max= 34.00C, <-6.8C=  0.0%, 10-21C=  0.0%, >24C= 98.4% (in_train=6/8)
+
+TRACK A — pid_water FULL 30-SCENARIO BENCHMARK:
+  Overall MAE vs 0: 0.057872 (mean_r=-0.057872, p=-0.035346, c=0.012514, e=0.010012, unocc_c_share=14.4%, >5K_occ=14.70%, pol_ms=0.306, sim_ms=72.57)
+  By Station (6 buildings each):
+    atlanta   : MAE=0.03027 | p=-0.02275 c=0.00474 e=0.00278 | unocc_c=11.9% | worst_occ= 8.57K
+    denver    : MAE=0.03756 | p=-0.03190 c=0.00335 e=0.00231 | unocc_c= 8.1% | worst_occ=11.41K
+    fairbanks : MAE=0.10112 | p=-0.04725 c=0.02121 e=0.03266 | unocc_c=26.6% | worst_occ=18.04K
+    phoenix   : MAE=0.07557 | p=-0.04757 c=0.02038 e=0.00762 | unocc_c=10.7% | worst_occ= 9.23K
+    singapore : MAE=0.04483 | p=-0.02726 c=0.01288 e=0.00469 | unocc_c=14.8% | worst_occ= 8.42K
+  By Building (5 stations each):
+    building_train_1: MAE=0.10265 | p=-0.04661 c=0.02704 e=0.02901 | >5K=13.77% | worst_occ=11.18K
+    building_train_2: MAE=0.04927 | p=-0.03378 c=0.00924 e=0.00624 | >5K=33.59% | worst_occ=18.04K
+    building_train_4: MAE=0.03632 | p=-0.02972 c=0.00475 e=0.00185 | >5K= 7.88% | worst_occ=10.29K
+    building_train_5: MAE=0.04085 | p=-0.03028 c=0.00716 e=0.00340 | >5K= 8.79% | worst_occ= 8.58K
+    building_train_7: MAE=0.04289 | p=-0.03082 c=0.00763 e=0.00444 | >5K= 6.26% | worst_occ= 9.14K
+    building_train_8: MAE=0.07525 | p=-0.04086 c=0.01927 e=0.01513 | >5K=17.94% | worst_occ= 9.56K
+
+TRACK B — 6-POLICY x 5-STATION MATRIX:
+  all_off        : MAE=1.14920 | p=-1.14918 c=0.00001 e=0.00002 | oob= 99.9% >5K=92.05% | worst=34.94K
+  bang_bang      : MAE=0.26151 | p=-0.13131 c=0.07301 e=0.05719 | oob= 99.8% >5K=78.45% | worst=10.51K
+  fixed_setpoint : MAE=0.09693 | p=-0.04183 c=0.03098 e=0.02412 | oob= 97.4% >5K=24.81% | worst= 9.37K
+  pid            : MAE=0.10018 | p=-0.05919 c=0.02349 e=0.01750 | oob= 98.5% >5K=39.81% | worst= 9.37K
+  pid_water      : MAE=0.08181 | p=-0.04575 c=0.02031 e=0.01574 | oob= 98.5% >5K=19.64% | worst= 9.56K
+  transfer       : MAE=1.14924 | p=-1.14917 c=0.00002 e=0.00006 | oob= 99.9% >5K=92.05% | worst=34.94K
