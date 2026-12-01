@@ -20,14 +20,18 @@ from sb_ctrl.io import (
     stress_test_policy_topology,
     validate_policy_action,
 )
+from sb_ctrl.policies.hedge import ConservativeHedgePolicy
 from sb_ctrl.policies.mpc import BoundedHorizonMPCPolicy, PulseCoastMPCPolicy
 from sb_ctrl.policies.supervisory import (
     AdaptiveRecoverySupervisoryPolicy,
+    CalibratedSupervisoryV5Policy,
     DelayCompensatedSupervisoryPolicy,
     ExactEconomicsSupervisoryPolicy,
+    OrthogonalLegacyHedgePolicy,
     PhysicsSupervisoryPolicy,
     SupervisoryV4EconPolicy,
     SupervisoryV4TightPolicy,
+    SupervisoryV5EconPolicy,
 )
 from sb_ctrl.topology import BuildingTopologyParser
 
@@ -53,7 +57,15 @@ def verify_floor_plan_parity_all_6() -> None:
         assert parsed_areas == sim_areas, (
             f"Room area parity mismatch on {bld}: diff keys={set(parsed_areas)^set(sim_areas)}"
         )
-        print(f"  [parity] {bld:18s}: {len(parsed_areas)} rooms exact area match PASS", flush=True)
+        obs0, _ = env.reset()
+        for ahu in parser.ahus:
+            oat = parser.denorm(obs0, ahu.obs_oat_idx)
+            sat = parser.denorm(obs0, ahu.obs_sat_idx)
+            assert 210.0 <= oat <= 335.0, f"Invalid denorm OAT on {bld}/{wth}: {oat}"
+            assert 250.0 <= sat <= 325.0, f"Invalid denorm SAT on {bld}/{wth}: {sat}"
+        hws_t = parser.denorm(obs0, parser.obs_hws_temp_idx)
+        assert 260.0 <= hws_t <= 365.0, f"Invalid denorm HWS temp on {bld}/{wth}: {hws_t}"
+        print(f"  [parity] {bld:18s}: {len(parsed_areas)} rooms + sensor denorm PASS (OAT={oat:.1f}K)", flush=True)
 
 
 def verify_b1_occupancy_invariance() -> None:
@@ -80,6 +92,8 @@ def verify_b1_occupancy_invariance() -> None:
 
     for label, cls in (
         ("supervisory_v4_tight", SupervisoryV4TightPolicy),
+        ("supervisory_v5", CalibratedSupervisoryV5Policy),
+        ("supervisory_hedge", OrthogonalLegacyHedgePolicy),
         ("mpc_pulse_v2", BoundedHorizonMPCPolicy),
     ):
         r0, a0, occ0_c0 = _run_with_occ_c(cls, 0.0, num_steps=576)
@@ -141,6 +155,7 @@ def main() -> None:
     assert_no_smart_buildings_import(REPO_ROOT / "src" / "sb_ctrl" / "topology.py")
     assert_no_smart_buildings_import(REPO_ROOT / "src" / "sb_ctrl" / "observer.py")
     assert_no_smart_buildings_import(REPO_ROOT / "src" / "sb_ctrl" / "policies" / "supervisory.py")
+    assert_no_smart_buildings_import(REPO_ROOT / "src" / "sb_ctrl" / "policies" / "hedge.py")
     assert_no_smart_buildings_import(REPO_ROOT / "src" / "sb_ctrl" / "policies" / "mpc.py")
     print("  AST isolation check PASS", flush=True)
 
@@ -153,6 +168,10 @@ def main() -> None:
         ("supervisory_v4", AdaptiveRecoverySupervisoryPolicy, 5.0),
         ("supervisory_v4_tight", SupervisoryV4TightPolicy, 5.0),
         ("supervisory_v4_econ", SupervisoryV4EconPolicy, 5.0),
+        ("supervisory_v5", CalibratedSupervisoryV5Policy, 5.0),
+        ("supervisory_v5_econ", SupervisoryV5EconPolicy, 5.0),
+        ("supervisory_hedge", OrthogonalLegacyHedgePolicy, 5.0),
+        ("hedge_v1", ConservativeHedgePolicy, 5.0),
         ("mpc_pulse_v1", PulseCoastMPCPolicy, None),
         ("mpc_pulse_v2", BoundedHorizonMPCPolicy, None),
     ):
@@ -165,7 +184,9 @@ def main() -> None:
     scen = SB_ROOT / "training_scenarios" / "building_train_8" / "atlanta_1"
     for label, cls in (
         ("supervisory_v4_tight", SupervisoryV4TightPolicy),
-        ("mpc_pulse_v2", BoundedHorizonMPCPolicy),
+        ("supervisory_v5", CalibratedSupervisoryV5Policy),
+        ("supervisory_hedge", OrthogonalLegacyHedgePolicy),
+        ("hedge_v1", ConservativeHedgePolicy),
     ):
         r1 = run_rollout(cls, scen, max_steps=480)
         r2 = run_rollout(cls, scen, max_steps=480)

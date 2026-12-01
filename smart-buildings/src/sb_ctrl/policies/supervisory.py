@@ -44,11 +44,16 @@ ELEC_CARBON_KG_KWH: tuple[float, ...] = tuple(
 )
 
 
+GAS_MEAN_PRICE_USD_KWH: float = 7.55 / 293.07107
+GAS_CARBON_KG_KWH: float = 53.12 / 293.07107
+MAX_ELEC_KW_PER_AHU: float = 80.0
+MAX_GAS_KW_PER_AHU: float = 205.0
+
+
 def exact_marginal_weights(cont_hour: float, dow: int, n_ahus: int) -> tuple[float, float]:
     """Approximate fixed-denominator step-reward sensitivity `(lam_elec, lam_rht)` per W per AHU.
 
-    Note: Uses fixed reference denominators (21.45, 45.1) and mean gas scale (1.31e-6); exact
-    combined-denominator marginal weights are scheduled for Phase 3E (m1).
+    Retained for backward compatibility with v3/v4; v5 uses `exact_combined_marginal_weights` (m1).
     """
     h_idx = int(cont_hour) % 24
     price = WEEKDAY_PRICE_USD_KWH[h_idx] if dow < 5 else WEEKEND_PRICE_USD_KWH[h_idx]
@@ -57,6 +62,23 @@ def exact_marginal_weights(cont_hour: float, dow: int, n_ahus: int) -> tuple[flo
     lam_elec = (0.2 * (price / 21.45) + 0.2 * (carb / 45.1)) / (1000.0 * k)
     lam_rht = 1.31e-6 / k
     return lam_elec, lam_rht
+
+
+def exact_combined_marginal_weights(
+    cont_hour: float, dow: int, n_ahus: int, *, is_holiday: bool = False
+) -> tuple[float, float]:
+    """Exact combined-denominator reward sensitivity `(lam_elec, lam_gas)` per W per AHU (m1)."""
+    h_idx = int(cont_hour) % 24
+    p_e = WEEKEND_PRICE_USD_KWH[h_idx] if (dow >= 5 or is_holiday) else WEEKDAY_PRICE_USD_KWH[h_idx]
+    c_e = ELEC_CARBON_KG_KWH[h_idx]
+    p_g = GAS_MEAN_PRICE_USD_KWH
+    c_g = GAS_CARBON_KG_KWH
+    denom_cost_kw = MAX_ELEC_KW_PER_AHU * p_e + MAX_GAS_KW_PER_AHU * p_g
+    denom_carb_kw = MAX_ELEC_KW_PER_AHU * c_e + MAX_GAS_KW_PER_AHU * c_g
+    k = max(1, n_ahus)
+    lam_elec = (0.2 * (p_e / denom_cost_kw) + 0.2 * (c_e / denom_carb_kw)) / (1000.0 * k)
+    lam_gas = (0.2 * (p_g / denom_cost_kw) + 0.2 * (c_g / denom_carb_kw)) / (1000.0 * k)
+    return lam_elec, lam_gas
 
 
 class PhysicsSupervisoryPolicy:
@@ -364,11 +386,25 @@ class DelayCompensatedSupervisoryPolicy:
         precond_base_h: float = 0.75,
         precond_cold_extra_h: float = 2.5,
         precond_hot_extra_h: float = 1.0,
+        calibrated_observer: bool = False,
+        default_tau_h: float = 4.0,
+        mass_g_per_m2: float = 10.0,
+        vent_debt_weight: float = 0.0,
+        include_pump_power: bool = False,
+        observer_beta_mass: float = 0.08,
+        disable_occ_shutoff: bool = False,
     ) -> None:
         from sb_ctrl.observer import ZoneThermalObserver, _build_vec_reader
 
         self.p = BuildingTopologyParser(building_meta_data, action_spec)
-        self.observer = ZoneThermalObserver(self.p)
+        self.observer = ZoneThermalObserver(
+            self.p,
+            beta_mass=observer_beta_mass,
+            calibrated_mode=calibrated_observer,
+            default_tau_h=default_tau_h,
+            mass_g_per_m2=mass_g_per_m2,
+        )
+        self.disable_occ_shutoff = bool(disable_occ_shutoff)
         self.comfort_margin_k = comfort_margin_k
         self.pre_cool_bias_k = pre_cool_bias_k
         self.freeze_guard_oat_k = freeze_guard_oat_k
@@ -378,6 +414,8 @@ class DelayCompensatedSupervisoryPolicy:
         self.precond_base_h = precond_base_h
         self.precond_cold_extra_h = precond_cold_extra_h
         self.precond_hot_extra_h = precond_hot_extra_h
+        self.vent_debt_weight = float(vent_debt_weight)
+        self.include_pump_power = bool(include_pump_power)
 
         # Precompute vectorized setpoint readers, action scatter indices, & AHU grids
         p = self.p
@@ -424,6 +462,14 @@ class DelayCompensatedSupervisoryPolicy:
         lam_elec = self.elec_weight_scale * (2.8e-6 / max(1, n_ahus)) * tou_mult
         lam_gas = self.gas_weight_scale * (0.85e-6 / max(1, n_ahus))
         return lam_elec, lam_gas
+
+    def _step_energy_weights_for_state(
+        self, cont_hour: float, dow: int, n_ahus: int, st: Any
+    ) -> tuple[float, float]:
+        return self._step_energy_weights(cont_hour, dow, n_ahus)
+
+    def _freeze_guard_drop(self, st: Any, t_out: float) -> tuple[bool, float]:
+        return (t_out < self.freeze_guard_oat_k), self.freeze_guard_drop_k
 
     def _effective_margin_and_cool_bias(self, cont_hour: float, dow: int, t_out: float) -> tuple[float, float]:
         cool_bias = self.pre_cool_bias_k if (cont_hour < 13.0 and t_out > 298.15) else 0.0
@@ -590,8 +636,17 @@ class DelayCompensatedSupervisoryPolicy:
                 0.0,
             )
             q_rht = eff * g_air * gap
+            if self.include_pump_power:
+                p_pump = np.where(
+                    cands_ahu_on == 1,
+                    (np.sum(cw, axis=1) / WATER_RHO_CP) * (dp_bar * 1.0e5) / 0.98,
+                    0.0,
+                )
+            else:
+                p_pump = 0.0
         else:
             q_rht = np.zeros_like(g_air)
+            p_pump = 0.0
 
         t_pred = (dk * tf + g_air * t_sa_arr + q_rht) / np.maximum(dk + g_air, 1e-6)
         p_fan = np.where(
@@ -611,7 +666,18 @@ class DelayCompensatedSupervisoryPolicy:
             dev / PRODUCTIVITY_KNEE_K,
             1.0 + ((dev - PRODUCTIVITY_KNEE_K) / PRODUCTIVITY_KNEE_K) ** 2,
         )
-        losses = regret_scale * np.sum(regret, axis=1) + lam_elec * (p_fan + p_ac) + lam_gas * np.sum(q_rht, axis=1)
+        q_vent_debt = 0.0
+        if self.vent_debt_weight > 0.0 and t_out < (c_lo - 2.0):
+            inband_cold_vent = (ahu_on_arr == 1) & (reheat_mat < 0.01) & (tf < (zhi_b - 0.5)) & (t_sa_arr < tf)
+            q_vent_debt = self.vent_debt_weight * np.sum(
+                np.where(inband_cold_vent, g_air * np.maximum(0.0, tf - t_sa_arr), 0.0),
+                axis=1,
+            )
+        losses = (
+            regret_scale * np.sum(regret, axis=1)
+            + lam_elec * (p_fan + p_ac + p_pump)
+            + lam_gas * (np.sum(q_rht, axis=1) + q_vent_debt)
+        )
 
         best_idx = int(np.argmin(losses))
         return (
@@ -649,13 +715,18 @@ class DelayCompensatedSupervisoryPolicy:
         hot_frac = float(np.clip((t_out - 299.15) / 15.0, 0.0, 1.0))
         precond_lead_h, precharge_lead_h = self._compute_precond_window(st, c_lo, c_hi, cold_frac, hot_frac)
 
-        active_occupied = cm_now and (not st.is_holiday) and (not st.all_departed)
-        warm_standby = cm_now and (st.is_holiday or st.all_departed)
+        if self.disable_occ_shutoff:
+            active_occupied = cm_now
+            warm_standby = False
+        else:
+            active_occupied = cm_now and (not st.is_holiday) and (not st.all_departed)
+            warm_standby = cm_now and (st.is_holiday or st.all_departed)
+        fg_cold_ok, fg_drop_k = self._freeze_guard_drop(st, t_out)
         freeze_guard = (
             (not active_occupied)
             and (not warm_standby)
-            and (t_out < self.freeze_guard_oat_k)
-            and (n_zones > 0 and float(np.min(st.t_air_now)) < (c_lo - self.freeze_guard_drop_k))
+            and fg_cold_ok
+            and (n_zones > 0 and float(np.min(st.t_air_now)) < (c_lo - fg_drop_k))
         )
 
         min_zone_now = float(np.min(st.t_air_now)) if n_zones > 0 else 294.0
@@ -734,7 +805,7 @@ class DelayCompensatedSupervisoryPolicy:
             zhi_arr = np.full(n_zones, zhi_p, dtype=np.float64)
             zhi_t_arr = zhi_arr
         else:
-            zlo_fg = c_lo - self.freeze_guard_drop_k
+            zlo_fg = c_lo - fg_drop_k
             zhi_fg = e_hi + 10.0
             zlo_arr = np.full(n_zones, zlo_fg, dtype=np.float64)
             zhi_arr = np.full(n_zones, zhi_fg, dtype=np.float64)
@@ -778,10 +849,12 @@ class DelayCompensatedSupervisoryPolicy:
                     350.0,
                 )
             )
-            if t_out < 268.15:
+            if st.is_ashp:
+                t_hw_target = p.water_temp_range.max_native
+            elif t_out < 268.15:
                 t_hw_target = max(t_hw_target, 344.0)
 
-        lam_elec, lam_gas = self._step_energy_weights(cont_hour, dow, n_ahus)
+        lam_elec, lam_gas = self._step_energy_weights_for_state(cont_hour, dow, n_ahus, st)
         regret_scale = 0.6 * occ_weight / max(1, n_zones)
 
         any_reheat_cmd = False
@@ -895,6 +968,7 @@ class ExactEconomicsSupervisoryPolicy(DelayCompensatedSupervisoryPolicy):
         precond_base_h: float = 0.20,
         precond_cold_extra_h: float = 0.45,
         precond_hot_extra_h: float = 0.25,
+        **kwargs: Any,
     ) -> None:
         self.tou_precool_k = tou_precool_k
         super().__init__(
@@ -909,6 +983,7 @@ class ExactEconomicsSupervisoryPolicy(DelayCompensatedSupervisoryPolicy):
             precond_base_h=precond_base_h,
             precond_cold_extra_h=precond_cold_extra_h,
             precond_hot_extra_h=precond_hot_extra_h,
+            **kwargs,
         )
 
     def _step_energy_weights(self, cont_hour: float, dow: int, n_ahus: int) -> tuple[float, float]:
@@ -949,6 +1024,7 @@ class AdaptiveRecoverySupervisoryPolicy(ExactEconomicsSupervisoryPolicy):
         heat_lead_per_k: float = 0.12,
         cool_lead_per_k: float = 0.18,
         max_precond_lead_h: float = 2.5,
+        **kwargs: Any,
     ) -> None:
         self.heat_lead_per_k = heat_lead_per_k
         self.cool_lead_per_k = cool_lead_per_k
@@ -963,6 +1039,7 @@ class AdaptiveRecoverySupervisoryPolicy(ExactEconomicsSupervisoryPolicy):
             freeze_guard_drop_k=freeze_guard_drop_k,
             elec_weight_scale=elec_weight_scale,
             gas_weight_scale=gas_weight_scale,
+            **kwargs,
         )
 
     def _effective_margin_and_cool_bias(self, cont_hour: float, dow: int, t_out: float) -> tuple[float, float]:
@@ -1052,6 +1129,185 @@ class SupervisoryV4EconPolicy(AdaptiveRecoverySupervisoryPolicy):
             "elec_weight_scale": 0.90,
             "comfort_margin_k": 0.10,
             "freeze_guard_drop_k": 14.0,
+        }
+        defaults.update(kwargs)
+        super().__init__(building_meta_data, action_spec, **defaults)
+
+
+class CalibratedSupervisoryV5Policy(AdaptiveRecoverySupervisoryPolicy):
+    """Branch A v5 (Phase 3D-2): calibrated energy-balance tau-bank observer, exact combined weights,
+    ventilation-debt costing (O1), pump power (m5), ASHP COP pricing (m6), and capacity-aware recovery (O3).
+    """
+
+    name = "supervisory_v5"
+
+    def __init__(
+        self,
+        building_meta_data: dict[str, Any],
+        action_spec: Any,
+        *,
+        comfort_margin_k: float = 0.16,
+        pre_cool_bias_k: float = 0.0,
+        tou_precool_k: float = 0.15,
+        elec_weight_scale: float = 0.78,
+        gas_weight_scale: float = 0.78,
+        vent_debt_weight: float = 0.45,
+        slab_rec_frac: float = 0.06,
+        lead_safety_mult: float = 1.05,
+        night_drop_mild_k: float = 13.0,
+        night_drop_extreme_k: float = 12.5,
+        max_cold_lead_h: float = 3.2,
+        default_tau_h: float = 4.0,
+        mass_g_per_m2: float = 10.0,
+        **kwargs: Any,
+    ) -> None:
+        self.slab_rec_frac = float(slab_rec_frac)
+        self.lead_safety_mult = float(lead_safety_mult)
+        self.night_drop_mild_k = float(night_drop_mild_k)
+        self.night_drop_extreme_k = float(night_drop_extreme_k)
+        self.max_cold_lead_h = float(max_cold_lead_h)
+        super().__init__(
+            building_meta_data,
+            action_spec,
+            comfort_margin_k=comfort_margin_k,
+            pre_cool_bias_k=pre_cool_bias_k,
+            tou_precool_k=tou_precool_k,
+            elec_weight_scale=elec_weight_scale,
+            gas_weight_scale=gas_weight_scale,
+            calibrated_observer=True,
+            default_tau_h=default_tau_h,
+            mass_g_per_m2=mass_g_per_m2,
+            vent_debt_weight=vent_debt_weight,
+            include_pump_power=True,
+            **kwargs,
+        )
+
+    def _step_energy_weights_for_state(
+        self, cont_hour: float, dow: int, n_ahus: int, st: Any
+    ) -> tuple[float, float]:
+        lam_e, lam_g = exact_combined_marginal_weights(
+            cont_hour, dow, n_ahus, is_holiday=bool(st.is_holiday)
+        )
+        lam_e_scaled = self.elec_weight_scale * lam_e
+        if getattr(st, "is_ashp", False):
+            cop = float(np.clip(3.2 + 0.05 * (st.t_out - 280.15), 1.0, 5.0))
+            lam_rht_scaled = lam_e_scaled / cop
+        else:
+            lam_rht_scaled = self.gas_weight_scale * lam_g
+        return lam_e_scaled, lam_rht_scaled
+
+    def _freeze_guard_drop(self, st: Any, t_out: float) -> tuple[bool, float]:
+        """Ambient- and thermal-mass-dependent overnight/weekend floor (M4/A2)."""
+        if t_out >= 275.15:
+            return False, self.night_drop_mild_k
+        cold_sev = float(np.clip((273.15 - t_out) / 35.0, 0.0, 1.0))
+        tau_h = float(getattr(st, "tau_est_h", 4.0))
+        tau_tighten = float(np.clip((tau_h - 2.0) / 4.0, 0.0, 1.0))
+        drop_k = (
+            self.night_drop_mild_k
+            - cold_sev * (self.night_drop_mild_k - self.night_drop_extreme_k)
+            - 1.5 * cold_sev * tau_tighten
+        )
+        return True, float(np.clip(drop_k, 3.0, self.night_drop_mild_k))
+
+    def _compute_precond_window(
+        self, st: Any, c_lo: float, c_hi: float, cold_frac: float, hot_frac: float
+    ) -> tuple[float, float]:
+        """Capacity-aware morning recovery lead using identified tau, UA, and exact coil ceiling (O3/M4)."""
+        if st.t_air_now.size == 0:
+            return 0.25, 1.35
+
+        t_out = float(st.t_out)
+        max_cold_def = max(0.0, c_lo - float(np.min(st.t_air_now)))
+        max_hot_def = max(0.0, float(np.max(st.t_air_now)) - c_hi)
+
+        if max_cold_def > 0.25:
+            # Exact max net coil heating power per VAV at 20 bar, 346 K HWS, 30% mandatory OA
+            t_mix_20 = 0.70 * c_lo + 0.30 * t_out
+            cw_20 = WATER_RHO_CP * VAV_REHEAT_KV_SI * math.sqrt(20.0)
+            ca_star = cw_20 * max(0.0, 346.0 - t_mix_20) / max(1.0, MAX_DISCHARGE_AIR_K - t_mix_20)
+            ca_cap = np.minimum(ca_star, AIR_RHO_CP * st.q_max)
+            q_net_max = ca_cap * max(1.0, MAX_DISCHARGE_AIR_K - c_lo)
+
+            ua = st.ua_est if st.ua_est is not None else np.zeros_like(st.alpha)
+            q_loss = np.maximum(0.0, ua * max(0.0, c_lo - t_out))
+            q_rec_net = np.maximum(1500.0, 0.78 * q_net_max - q_loss)
+
+            c_air = st.alpha * 300.0
+            tau_h = float(getattr(st, "tau_est_h", 4.0))
+            g_raw = st.g_mass_raw if getattr(st, "g_mass_raw", None) is not None else st.g_mass
+            c_mass = g_raw * (tau_h * 3600.0)
+            def_air = np.maximum(0.0, c_lo - st.t_air_now)
+            def_mass = np.maximum(0.0, c_lo - st.t_mass_now)
+            e_req = c_air * def_air + self.slab_rec_frac * c_mass * def_mass
+            t_rec_h = e_req / (q_rec_net * 3600.0)
+
+            lead_cap = self.max_cold_lead_h if t_out < 268.15 else min(self.max_cold_lead_h, 3.5)
+            # Combine physics capacity recovery time with a floor covering boiler/slab warm-up transient
+            phys_lead_h = 0.35 + float(np.max(t_rec_h)) * self.lead_safety_mult
+            floor_lead_h = 0.45 + 0.09 * max_cold_def + 0.30 * cold_frac
+            heat_lead_h = float(np.clip(max(phys_lead_h, floor_lead_h), 0.35, lead_cap))
+        else:
+            heat_lead_h = 0.15
+
+        if max_hot_def > 0.3:
+            cool_lead_h = float(
+                np.clip(0.15 + self.cool_lead_per_k * max_hot_def + 0.35 * hot_frac, 0.15, 1.25)
+            )
+        else:
+            cool_lead_h = 0.15
+
+        precond_lead_h = max(heat_lead_h, cool_lead_h)
+        precharge_lead_h = min(3.5, precond_lead_h + 1.0)
+        return precond_lead_h, precharge_lead_h
+
+
+class SupervisoryV5EconPolicy(CalibratedSupervisoryV5Policy):
+    """Higher energy-weight & ventilation-debt variant of Branch A v5."""
+
+    name = "supervisory_v5_econ"
+
+    def __init__(
+        self,
+        building_meta_data: dict[str, Any],
+        action_spec: Any,
+        **kwargs: Any,
+    ) -> None:
+        defaults: dict[str, Any] = {
+            "comfort_margin_k": 0.10,
+            "elec_weight_scale": 0.95,
+            "gas_weight_scale": 0.95,
+            "vent_debt_weight": 0.85,
+            "slab_rec_frac": 0.30,
+        }
+        defaults.update(kwargs)
+        super().__init__(building_meta_data, action_spec, **defaults)
+
+
+class OrthogonalLegacyHedgePolicy(AdaptiveRecoverySupervisoryPolicy):
+    """Slot B orthogonal hedge (CLAUDE_PLAN_REVIEW §5.3 fallback):
+    Uses legacy fixed-beta observer (no tau-bank/UA), schedule-only comfort hours
+    (no occupancy-driven shutoff), extended cold recovery lead, and legacy marginal weights.
+    """
+
+    name = "supervisory_hedge"
+
+    def __init__(
+        self,
+        building_meta_data: dict[str, Any],
+        action_spec: Any,
+        **kwargs: Any,
+    ) -> None:
+        defaults: dict[str, Any] = {
+            "comfort_margin_k": 0.16,
+            "elec_weight_scale": 0.65,
+            "gas_weight_scale": 0.55,
+            "freeze_guard_oat_k": 263.15,
+            "freeze_guard_drop_k": 13.5,
+            "heat_lead_per_k": 0.16,
+            "max_precond_lead_h": 3.5,
+            "observer_beta_mass": 0.08,
+            "disable_occ_shutoff": True,
         }
         defaults.update(kwargs)
         super().__init__(building_meta_data, action_spec, **defaults)

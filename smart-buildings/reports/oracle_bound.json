@@ -1,0 +1,210 @@
+{
+  "split": "tune_fast",
+  "steps": 1440,
+  "summary": {
+    "supervisory_v4_econ": {
+      "mean_mae": 0.00944550159710439,
+      "mean_p": -0.0006909380295766629,
+      "mean_c_plus_e": 0.008754563560890145,
+      "mean_gt5k_pct": 0.0,
+      "mean_unocc_share": 0.2538223621621139
+    },
+    "supervisory_v5": {
+      "mean_mae": 0.009517290821959587,
+      "mean_p": -0.0005479897656562845,
+      "mean_c_plus_e": 0.008969301063419454,
+      "mean_gt5k_pct": 0.0,
+      "mean_unocc_share": 0.24267966403609642
+    },
+    "v5_oracle": {
+      "mean_mae": 0.009509691559929302,
+      "mean_p": -0.0004383754441374776,
+      "mean_c_plus_e": 0.009071316110517657,
+      "mean_gt5k_pct": 0.0,
+      "mean_unocc_share": 0.23705371804559347
+    }
+  },
+  "oracle_headroom_pct": 0.07984690362462253,
+  "episodes": [
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_8/fairbanks_8",
+      "mae": 0.015521822997642529,
+      "p_term": -7.523256369192193e-05,
+      "c_term": 0.003990178983630253,
+      "e_term": 0.011456411423530679,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.39967986134458494
+    },
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_8/atlanta_1",
+      "mae": 0.0028510451667443704,
+      "p_term": -0.00014407708152788242,
+      "c_term": 0.0009653064210498188,
+      "e_term": 0.0017416616558885959,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.3639249408554577
+    },
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_5/denver_3",
+      "mae": 0.0037031955214489347,
+      "p_term": -0.00035441472690142924,
+      "c_term": 0.0011441699233950607,
+      "e_term": 0.002204610875069188,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.2650935752359711
+    },
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_5/singapore_4",
+      "mae": 0.006077582917381127,
+      "p_term": -0.0005759376313723876,
+      "c_term": 0.004462453238318419,
+      "e_term": 0.0010391920605777863,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.038530462084002466
+    },
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_2/phoenix_6",
+      "mae": 0.009174963108752208,
+      "p_term": -0.0006344388456727755,
+      "c_term": 0.006941921331518746,
+      "e_term": 0.0015986029283602775,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.10005220918397849
+    },
+    {
+      "policy": "supervisory_v4_econ",
+      "scenario_id": "building_train_2/fairbanks_2",
+      "mae": 0.019344399870657173,
+      "p_term": -0.002361527328293581,
+      "c_term": 0.004761854141190475,
+      "e_term": 0.012221018382811569,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.3556531242686886
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_2/phoenix_6",
+      "mae": 0.009130960943932426,
+      "p_term": -0.0005640631562842675,
+      "c_term": 0.006963719011740383,
+      "e_term": 0.001603178772709521,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.09303827782453568
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_2/fairbanks_2",
+      "mae": 0.018914435927338977,
+      "p_term": -0.000732058468641601,
+      "c_term": 0.005118137217375793,
+      "e_term": 0.013064240258738402,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.4105004802740504
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_8/atlanta_1",
+      "mae": 0.0031468370452835694,
+      "p_term": -0.00039571824277236594,
+      "c_term": 0.0009794507937294836,
+      "e_term": 0.0017716680136901349,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.32464556054802457
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_8/fairbanks_8",
+      "mae": 0.015476981018481537,
+      "p_term": -4.465314778259474e-05,
+      "c_term": 0.003992339877123512,
+      "e_term": 0.01143998800771643,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.36190772396648624
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_5/denver_3",
+      "mae": 0.0038862474431930927,
+      "p_term": -0.0005206013345578717,
+      "c_term": 0.0011531936545993123,
+      "e_term": 0.002212452461161169,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.2309195032668573
+    },
+    {
+      "policy": "supervisory_v5",
+      "scenario_id": "building_train_5/singapore_4",
+      "mae": 0.006548282553527921,
+      "p_term": -0.0010308442438990064,
+      "c_term": 0.0044749354383707704,
+      "e_term": 0.0010425028735618158,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.035066438336624144
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_8/atlanta_1",
+      "mae": 0.0032265015539148104,
+      "p_term": -0.00036933392841547174,
+      "c_term": 0.001071261642066224,
+      "e_term": 0.0017859059657065607,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.32123679823647944
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_8/fairbanks_8",
+      "mae": 0.015670371475617787,
+      "p_term": -9.714552726260689e-05,
+      "c_term": 0.004012168804658559,
+      "e_term": 0.011561057117279325,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.32847515852972137
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_5/singapore_4",
+      "mae": 0.006165409557666458,
+      "p_term": -0.0006008192814207784,
+      "c_term": 0.004514142309126329,
+      "e_term": 0.001050447978551448,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.02777086998629932
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_5/denver_3",
+      "mae": 0.004319766159303779,
+      "p_term": -0.000900091705525483,
+      "c_term": 0.0011770525762206802,
+      "e_term": 0.0022426218842322983,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.2456827827733346
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_2/phoenix_6",
+      "mae": 0.00893320720335598,
+      "p_term": -0.00031850609496890067,
+      "c_term": 0.007003518056072715,
+      "e_term": 0.0016111830542083923,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.09277241145350322
+    },
+    {
+      "policy": "v5_oracle",
+      "scenario_id": "building_train_2/fairbanks_2",
+      "mae": 0.018742893409717,
+      "p_term": -0.0003443561272316251,
+      "c_term": 0.0051864847223563,
+      "e_term": 0.01321205255262711,
+      "gt5k_pct": 0.0,
+      "unocc_energy_share": 0.40638428729422293
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+scenario_id,tier,is_tune_fast,building,weather,station,scenario_dir,is_locked
+proc_shift/b8_fairbanks_m18k,train_proc,False,proc_shift,b8_fairbanks_m18k,fairbanks_m18k,data/generated/train_proc/proc_shift/b8_fairbanks_m18k,False
+proc_shift/b2_fairbanks_m15k,train_proc,False,proc_shift,b2_fairbanks_m15k,fairbanks_m15k,data/generated/train_proc/proc_shift/b2_fairbanks_m15k,False
+proc_shift/b5_fairbanks_m15k,train_proc,False,proc_shift,b5_fairbanks_m15k,fairbanks_m15k,data/generated/train_proc/proc_shift/b5_fairbanks_m15k,False
+proc_shift/b8_phoenix_p8k,train_proc,False,proc_shift,b8_phoenix_p8k,phoenix_p8k,data/generated/train_proc/proc_shift/b8_phoenix_p8k,False
+proc_heavy/fairbanks_cold,train_proc,False,proc_heavy,fairbanks_cold,fairbanks,data/generated/train_proc/proc_heavy/fairbanks_cold,False
+proc_heavy/fairbanks_m15k,train_proc,False,proc_heavy,fairbanks_m15k,fairbanks_m15k,data/generated/train_proc/proc_heavy/fairbanks_m15k,False
+proc_curtain/fairbanks_cold,train_proc,False,proc_curtain,fairbanks_cold,fairbanks,data/generated/train_proc/proc_curtain/fairbanks_cold,False
+proc_tight/fairbanks_cold,train_proc,False,proc_tight,fairbanks_cold,fairbanks,data/generated/train_proc/proc_tight/fairbanks_cold,False

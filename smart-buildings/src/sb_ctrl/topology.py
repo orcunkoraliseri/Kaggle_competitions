@@ -400,18 +400,17 @@ class BuildingTopologyParser:
             parts = field_name.split("_", 2)
             meas = parts[2] if len(parts) == 3 else field_name
         elif field_name.startswith("ahs_"):
+            # Multi-AHU wrapper: device_id='ahs', measurement_name retains 'ahu_<N>_' prefix
             meas = field_name[4:]
         elif field_name.startswith("hws_"):
             meas = field_name[4:]
+        elif re.match(r"^ahu_\d+_", field_name):
+            # Single-AHU without 'ahs_' wrapper: device_id='ahu_<N>', strip prefix for lookup (m2)
+            meas = re.sub(r"^ahu_\d+_", "", field_name)
         else:
             meas = field_name
-        # Special case: observation_normalizer maps `supply_water_setpoint` not `supply_water_temperature_setpoint`
         if meas in self._obs_norm_by_measurement:
             return self._obs_norm_by_measurement[meas]
-        # Fallback for single-AHU `ahu_<N>_<measurement>` names without `ahs_` prefix (m2)
-        stripped = re.sub(r"^ahu_\d+_", "", meas)
-        if stripped != meas and stripped in self._obs_norm_by_measurement:
-            return self._obs_norm_by_measurement[stripped]
         return NormSpec(mean=0.0, std=1.0)
 
     def get_action_range(self, key: str, default_native: tuple[float, float]) -> ActionRange:

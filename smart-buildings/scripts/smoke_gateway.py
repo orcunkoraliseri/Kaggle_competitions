@@ -96,7 +96,9 @@ def _cleanup_scratch_dir(tmp_root: pathlib.Path, links: list[pathlib.Path]) -> N
         shutil.rmtree(tmp_root)
 
 
-def _make_gateway_policy_cls(policy_key: str, tracker: dict[str, Any]) -> type[Policy]:
+def _make_gateway_policy_cls(
+    policy_key: str, tracker: dict[str, Any], policy_kwargs: dict[str, Any] | None = None
+) -> type[Policy]:
     reg = get_policy_registry()
     if policy_key in reg:
         inner_cls = reg[policy_key]
@@ -107,12 +109,14 @@ def _make_gateway_policy_cls(policy_key: str, tracker: dict[str, Any]) -> type[P
     else:
         raise KeyError(f"Unknown smoke policy: {policy_key!r}")
 
+    kw = dict(policy_kwargs or {})
+
     class WrappedGatewayPolicy(Policy):
         """Competition Policy wrapper capturing per-step action hashes."""
 
         def __init__(self, building_meta_data, action_spec):
             super().__init__(building_meta_data, action_spec)
-            self._inner = inner_cls(building_meta_data, action_spec)
+            self._inner = inner_cls(building_meta_data, action_spec, **kw) if kw else inner_cls(building_meta_data, action_spec)
             self._cont_shape = tuple(action_spec["continuous_action"].shape)
             self._disc_shape = tuple(action_spec["discrete_action"].shape)
             tracker["hasher"] = hashlib.sha256()
@@ -163,7 +167,9 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=8640)
     parser.add_argument("--out-dir", default=str(REPO_ROOT / "reports" / "smoke_phase3d"))
     parser.add_argument("--submission-script", default=None)
+    parser.add_argument("--kwargs-json", default="{}")
     args = parser.parse_args()
+    pol_kwargs = json.loads(args.kwargs_json)
 
     folds = load_folds(FOLDS_PATH, include_locked=False)
     match = folds[folds["scenario_id"] == args.scenario]
@@ -188,7 +194,7 @@ def main() -> None:
     tmp_comp_dir, links = _make_scratch_competition_dir(args.scenario)
     try:
         gw_tracker: dict[str, Any] = {}
-        wrapped_gw_cls = _make_gateway_policy_cls(args.policy, gw_tracker)
+        wrapped_gw_cls = _make_gateway_policy_cls(args.policy, gw_tracker, pol_kwargs)
         t0 = time.perf_counter()
         with contextlib.chdir(out_dir):
             server = SmartBuildingsInferenceServer(wrapped_gw_cls)
@@ -215,7 +221,7 @@ def main() -> None:
 
         scen_dir = tmp_comp_dir / "smart_buildings" / "evaluation_scenarios" / bld / wth
         dir_tracker: dict[str, Any] = {}
-        wrapped_dir_cls = _make_gateway_policy_cls(args.policy, dir_tracker)
+        wrapped_dir_cls = _make_gateway_policy_cls(args.policy, dir_tracker, pol_kwargs)
         t1 = time.perf_counter()
         direct_reward, direct_steps, direct_action_hash = run_direct_rollout(
             wrapped_dir_cls, scen_dir, num_steps=direct_limit, tracker=dir_tracker

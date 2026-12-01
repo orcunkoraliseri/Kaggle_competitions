@@ -9,9 +9,48 @@ You are the **Competition Manager** for the Kaggle competition:
 - **Raw Data Target:** `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\data\raw\` (`kaggle competitions download -c neurips-2026-smart-buildings`, ~115.38 MB, 327 files across `smart_buildings/` & `kaggle_evaluation/`)
 - **Format:** `Code Competition (Kaggle Notebook Inference Server)` — subclass `smart_buildings_inference_server.Policy` (`__init__(building_meta_data, action_spec)` + `get_action(obs)`); CPU/GPU Notebook `<= 9 hours`, **Internet disabled**, max `5 submissions/day`, select up to `2 final submissions` (`Entry/Merger: Jan 3, 2027`, `Final: Jan 15, 2027` 11:59 PM UTC; $25,000 leaderboard + $15,000 optional Paper Track; no Kaggle medals/points)
 - **Metric & Evaluation Rule:** Deterministic closed-loop rollout over **6 unseen buildings × 5 unseen weather stations = 30 scenarios** × **8,640 5-minute steps** (30 days each = 259,200 total steps). Step reward $r_t = 0.6\,p_t - 0.2\,c_t - 0.2\,e_t \le 0$ (`p_t`: occupancy-weighted zone comfort regret—linear up to 5 K outside band, unbounded quadratic beyond 5 K; `c_t`: energy cost; `e_t`: carbon emissions). Leaderboard score = **MAE against 0** of per-scenario mean rewards: $-\frac{1}{|S|}\sum_{s\in S} \bar{r}_s$ (**lower is better**).
-- **Compute Budget:** Local (`uv` / `.venv`) + Speed HPC cluster (`sbatch` compute nodes only)
+- **Compute Budget:** Local (`uv` / `.venv`, 6 workers safe) + Speed HPC cluster (`sbatch -t 7-00:00:00` on `ps`, **strictly `<= 32` total active CPUs**, default shell is `tcsh` — avoid `VAR=val cmd` & `2>/dev/null`)
 
 Your job is to own the end-to-end execution of this competition cleanly, reproducibly, and competitively—acting as orchestrator, quality gatekeeper, and integrator rather than an ad-hoc script runner.
+
+---
+
+## LIVE HANDOFF STATE — START HERE (2026-11-30 14:51 EST)
+
+**Do NOT re-do Phases 0–3D-1.** You are resuming at **Phase 3E (Branch C′ LOBO + Extreme Bank Sweeps) & Phase 3F (Slot B Repair/Selection)**, right before **Phase 4 (`conf-15`) → Phase 5 (`audit-18`) → Phase 6 (Final Packaging)**.
+
+### Verified Baseline & Benchmark Truth on Disk
+- **Completed Gates:** Phases 0–2 (`COMPETITION_BRIEF.md`, `IMPLEMENTATION_PLAN.md`, `IMP_REVIEW.md`, post-Opus `CLAUDE_PLAN_REVIEW.md` Branch C′ roadmap, frozen 48-scenario split `reports/folds.csv` = `15 tune` + `15 conf` + `18 audit`, `reports/rollouts/anchor_pid_water.json` `tune=0.055122` / `conf=0.060621`), core isolation/stress suite `scripts/test_core.py`, synthetic 8-scenario extreme bank `data/generated/train_proc/` (`reports/train_proc_folds.csv`; `--split train_proc` in `scripts/run_eval.py`), and gateway parity `reports/smoke_phase3d2_v5_full` (full 8,640-step `b8/atlanta_1`: `abs_diff=1.05e-10`, `296.791 s`, `projected_30scen_gateway_h=2.473 h <= 9 h`).
+- **DO NOT use stale pre-fix logs:** Earlier `v4_b1_*_tune15` / `mpc_v2_b1_tune15` entries (`~0.041–0.042`) in `reports/experiment_log.csv` (and the older Phase 3D-1 table in `PROJECT_BOARD.md`) were skewed by a now-fixed `ahs_` sensor normalization bug in `src/sb_ctrl/topology.py`.
+- **Clean Post-Fix `tune-15` Full-Month Baselines (`reports/rollouts/`):**
+  - `v4_econ_fix_tune15.json`: `MAE=0.006367`, `CVaR20=0.014476`, `p=-0.000466`, `c+e=0.005901`, `>5K=0.43%`, `worstK=8.38`, `pol=2.17/3.89 ms` (`b2=0.00642, b5=0.00361, b8=0.00907`).
+  - `v4_tight_fix_tune15.json`: **`MAE=0.006347`** (wins `11/15` vs `v4_econ`), `CVaR20=0.014626`, `p=-0.000300`, `c+e=0.006048`, `>5K=0.05%`, `worstK=6.83`, `pol=1.64/2.76 ms` (`b2=0.00631, b5=0.00357, b8=0.00916`).
+  - `v5_base_tune15.json` (**old pre-fix `v5`**, before today's `observer.py` fix): `MAE=0.006773`, `CVaR20=0.015443`, `p=-0.000572`, `c+e=0.006201`, `>5K=0.01%`, `worstK=6.28`, `pol=1.81/3.50 ms`.
+  - `v5_econ_tune15.json` (**old pre-fix `v5_econ`**): `MAE=0.006780`, `CVaR20=0.015293`, `p=-0.000636`, `c+e=0.006143`, `>5K=0.02%`, `worstK=7.60`, `pol=2.48/7.24 ms`.
+  - **Note:** `v4_tight_fix_tune15.json` and `v5_econ_tune15.json` are already downloaded into `reports/rollouts/`; check/append them to `reports/experiment_log.csv` if needed.
+- **O5 Oracle Bound (`scripts/eval_oracle.py` → `reports/oracle_bound.json`, 1,440 steps on `tune_fast`):** Pre-fix `supervisory_v5` (`0.009517`) vs privileged `v5_oracle` (`0.009510`, only `+0.08%` headroom) vs `supervisory_v4_econ` (`0.009446`). This proved future OAT/occupancy lag was NOT the main bottleneck — observer thermal mass coupling and cold setback/weights were.
+
+### Active Local Edits & Cluster Jobs (READ CAREFULLY BEFORE TOUCHING SPEED)
+1. **Live Speed Cluster Jobs (`/speed-scratch/o_iseri/smart-buildings/`):**
+   - `1738487_[0-9]` (`hedge_v1_tune15` on `tune-15`, ~22 min in; `b8` shards already cached, `b5`/`b2` running) + dependent gather `1738488`.
+   - **CRITICAL SYNC LOCK:** Local `src/sb_ctrl/observer.py` and `src/sb_ctrl/policies/supervisory.py` already contain **NEW Phase 3E Branch C′ edits** that are **NOT YET on Speed**. **Do NOT `scp` `src/` to Speed until `1738488` finishes**, then `scp` `hedge_v1_tune15.json` back locally before syncing!
+2. **Uncommitted Local Improvements Already in `src/sb_ctrl/`:**
+   - `src/sb_ctrl/observer.py`: Added `DEFAULT_CALIBRATED_G_PER_M2 = 10.0` (`mass_g_per_m2` param, preserving `SIM_SLAB_G_PER_M2 = 5.0` for `_slab_g_raw`), enabled online `kappa` adaptation (`[0.55, 2.2]` matched / `[0.35, 3.0]` unmatched) for both `alpha` and `g_mass` in `_update_calibrated`, fixed `g_m_eff = g_eff_bank[m]` and `g_mass_raw = self._slab_g_raw * self.kappa`, and raised `_qb_bank` gain `0.30 -> 0.35`. Local 480-step innovation dropped `0.0152 -> 0.0103 K` (`b5/singapore_4`) and `0.0365 -> 0.0200 K` (`b8/fairbanks_8`); `scripts/test_core.py` passed `5/5` after `observer.py` edits.
+   - `src/sb_ctrl/policies/supervisory.py`: Propagated `mass_g_per_m2` and retuned `CalibratedSupervisoryV5Policy` defaults to `(comfort_margin_k=0.16, pre_cool_bias_k=0.0, tou_precool_k=0.15, elec_weight_scale=0.78, gas_weight_scale=0.78, vent_debt_weight=0.45, slab_rec_frac=0.06, lead_safety_mult=1.05, night_drop_mild_k=13.0, night_drop_extreme_k=12.5, max_cold_lead_h=3.2, default_tau_h=4.0, mass_g_per_m2=10.0)`.
+   - **5-Day Local Screening of New Branch C′ (`1,440` steps):**
+     - `tune_fast` (6 scenarios): `v5_tcold` (`comfort=0.16, elec=0.75, gas=0.75, slab=0.05, max_cold_lead_h=3.0`) = **`0.009212`** and `v5_bal` (`0.16, 0.80, 0.82, 0.08, 3.2`) = **`0.009223`** vs `v4_tight` = `0.009330` and `v4_econ` = `0.009446`.
+     - `train_proc` (all 8 synthetic extremes × 1,440 steps): `v5_def` = **`0.020968`** (`CVaR25=0.038069`), `v5_tcold` = **`0.020979`** (`CVaR25=0.038057`), `v5_econp` (`0.14, 0.85, 0.90, slab=0.08, lead=3.0, vd=0.50`) = **`0.020831`** (`CVaR25=0.037666`) — beating `v4_tight` (`0.021202`, `CVaR25=0.038716`) on 7/8 scenarios.
+3. **CRITICAL SLOT B ISSUE TO RESOLVE (`src/sb_ctrl/policies/hedge.py`):**
+   - On the 8-scenario 5-day `train_proc` check, current `hedge_v1` scored **`MAE=0.033633`** (`CVaR25=0.055645`, `p=-0.007448` vs `v5_def` `p=-0.000687`), failing `CLAUDE_PLAN_REVIEW.md` §5.3's Slot B selection rule (`b8_phoenix_p8k` `p=-0.01353`, `b8_fairbanks_m18k` `p=-0.01333`, `proc_curtain/fairbanks_cold` `p=-0.01161`).
+   - Identified root causes in `src/sb_ctrl/policies/hedge.py:204-258`: weak cooling (`sat_cmd = t_ret - (3 + 7*...)`, `q_cool_req = 0.90*alpha*eff_c`, late `p_cool` ramp `> 0.8 K`), severe-cold heating starvation (`p_heat` capped `200..800 Pa`, `1.65*alpha*eff_h`), and high `night_floor_cold_k=288.15` gas waste.
+
+### Exact Remaining Execution Sequence (Do in Order, Autonomy Preferred)
+1. **Harvest Wave 3 & Run `test_core.py`:** Check `ssh speed "squeue --me"`, once `1738488` completes pull `reports/rollouts/hedge_v1_tune15.json`, inspect `hedge_v1_tune15` via `scripts/analyze_tune_lobo.py`. Re-run `scripts/test_core.py` locally after the final `supervisory.py` default update (and after any `hedge.py` fix).
+2. **Repair or Replace Slot B (Phase 3F):** Fix cooling SAT/flow + cold `p_heat` scaling in `src/sb_ctrl/policies/hedge.py` (while keeping §5.3 independence invariants intact) and verify on `train_proc` 5-day local screen. If schedule-only `hedge` still cannot beat Slot A on `train_proc` or worst-3 `CVaR20%`, follow `CLAUDE_PLAN_REVIEW.md` §5.3 fallback: replace Slot B with a conservative Slot A variant using a different state estimator (e.g., legacy fixed-beta observer + safety margin) or `supervisory_v4_tight`.
+3. **Full Cluster Phase 3E LOBO + `train_proc` Sweeps (`<= 32` CPUs):** After `test_core.py` passes, sync updated `src/sb_ctrl/` + `scripts/` to Speed and run full 30-day (`8,640`-step) `scripts/speed/eval_array.sbatch <policy> <split> <run_id> '<kwargs_json>'` (`--array=0-14` for `tune`, `--array=0-7` for `train_proc`) + `sbatch --dependency=afterok:<jobid> scripts/speed/gather.sbatch <policy> <split> <run_id> EVALUATED "<notes>" '<kwargs_json>'` for top Slot A candidates (`v5_def`, `v5_tcold`, `v5_econp`, `v4_tight`) and Slot B (`hedge_v1` fixed / alternative). Lock final Slot A & Slot B parameters via `scripts/analyze_tune_lobo.py` (LOBO worst-building + `tune-15` mean MAE + `CVaR20%` + `train_proc` tail; `<= 2 ms` p95 latency). Update `PROJECT_BOARD.md` & `PROJECT_BOARD.html` with clean verified tables.
+4. **Phase 4 (`conf-15` One-Time Confirmation — NEVER run until Step 3 locks A & B):** Run locked `A-final` and `B-final` once on `--split conf` (`0-14`, 15 scenarios × 8,640 steps) via Speed, verify `(K, V)` and missing-floor-plan stress tests (`test_core.py`), and verify §5.3 selection gate (A wins `conf` mean; B wins `conf` worst-3 CVaR or `train_proc`).
+5. **Phase 5 (`audit-18` + `PRE_SUBMISSION_REVIEW.md`):** Materialize/run once on `--split audit` (`0-17`, 18 scenarios), rebuild standalone `.py`/`.ipynb` via `scripts/build_submission.py`, verify full gateway parity + `< 9 h` budget (`scripts/smoke_gateway.py`), write `PRE_SUBMISSION_REVIEW.md` (`GO`).
+6. **Phase 6 (Packaging & Lock):** Save final Slot A/B deliverables under `submissions/` + `submissions/DESCRIPTION.md`, sync `PROJECT_BOARD.md`/`PROJECT_BOARD.html` (mark **SUBMITTED** only after user confirms Kaggle upload), and write `Prompt/smart_buildings_prediction_prompt.md`.
 
 ---
 
@@ -39,7 +78,7 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 
 When work splits cleanly across independent tracks or phases, delegate with clear file ownership, explicit acceptance criteria, and disk-backed deliverables—and independently verify every returned claim before advancing gates:
 - **Scout / Simulator Analyst:** Downloads/verifies `data/raw/` (`smart_buildings/`, `kaggle_evaluation/`, starter `TransferPolicy`), inspects exact `Policy` API, reward decomposition (`p_t`, `c_t`, `e_t`), observation vector schema, `building_meta_data` structure, weather strip stations, and runtime cost per scenario -> `COMPETITION_BRIEF.md`.
-- **Pipeline / Evaluation Architect:** Builds `src/smart_buildings/env_utils.py`, frozen cross-building × cross-weather CV (`cv.py` -> `reports/folds.csv`), vectorized/parallel rollout harness, reward decomposer (`p_t` / `c_t` / `e_t` breakdown), and inference-server contract verifier (`kaggle_evaluation` smoke test).
+- **Pipeline / Evaluation Architect:** Builds `src/sb_ctrl/env_utils.py`, frozen cross-building × cross-weather CV (`cv.py` -> `reports/folds.csv`), vectorized/parallel rollout harness, reward decomposer (`p_t` / `c_t` / `e_t` breakdown), and inference-server contract verifier (`kaggle_evaluation` smoke test).
 - **Control & ML Specialists:** Builds clean physics-grounded rule/supervisory/MPC controllers (leveraging setback, economizer cooling, optimal pre-heating/cooling, VAV starvation prevention, pump/AHU staging) and diverse learned/hybrid policies (per-zone/per-AHU decentralized neural/GBDT/GNN controllers, offline/online RL or behavioral cloning + MPC residual) tailored to variable `(K, V)` graphs.
 - **HPC Runner (if using Speed):** `sbatch` rollout & RL/MPC search jobs, artifact sync, wall-clock & memory accounting (zero compute on login nodes).
 - **Independent Adversarial Reviewer:** Writes `IMP_REVIEW.md` and `PRE_SUBMISSION_REVIEW.md` (backed by saved audit scripts under `scripts/audit/`) to actively break causality, topology invariance, runtime budgets, and unseen-building generalization before major spend or final submission.
@@ -57,7 +96,7 @@ Manage the project board (`PROJECT_BOARD.md`) and advance only when each gate's 
 - **Exit Gate:** `COMPETITION_BRIEF.md` written and verified against `data/raw/` source code and baseline rollouts.
 
 ### Phase 1 — Architecture & Cross-Building Validation Plan
-- Use layout: `data/raw/`, `src/smart_buildings/`, `scripts/`, `reports/`, `submissions/`, `Prompt/`.
+- Use layout: `data/raw/`, `src/sb_ctrl/`, `scripts/`, `reports/`, `submissions/`, `Prompt/`.
 - Design frozen **cross-building × cross-weather splits** (`reports/folds.csv`) separating tuning `(building, weather)` pairs, paired-confirmation held-out `(unseen building, unseen weather)` scenarios, and an **untouched final-audit generalization bank** (covering unseen training buildings, unseen weather stations, and unseen procedural generator topologies) with explicit promotion thresholds.
 - Define branch policies spanning **orthogonal control families**: (1) physics-based supervisory/PI/MPC controller (`building_meta_data`-aware, near-zero compute), (2) decentralized topology-invariant learned policy (zone/AHU graph or attention/set architecture), and (3) hybrid physics + learned residual / adaptive online thermal-ID controller.
 - **Exit Gate:** `IMPLEMENTATION_PLAN.md` and `PROJECT_BOARD.md` complete.
@@ -68,7 +107,7 @@ Manage the project board (`PROJECT_BOARD.md`) and advance only when each gate's 
 - **Exit Gate:** All blocking review items closed.
 
 ### Phase 3 — Clean Baselines, Inference Smoke Test & Validated Iteration
-- Build `src/smart_buildings/io.py` / `env_utils.py`, frozen `cv.py` (`reports/folds.csv`), a strong deterministic physics baseline, and run an **early end-to-end `kaggle_evaluation` smoke notebook submission** on Kaggle to confirm the submission pipeline and leaderboard scoring early.
+- Build `src/sb_ctrl/io.py` / `env_utils.py`, frozen `cv.py` (`reports/folds.csv`), a strong deterministic physics baseline, and run an **early end-to-end `kaggle_evaluation` smoke notebook submission** on Kaggle to confirm the submission pipeline and leaderboard scoring early.
 - Iterate cleanly: log every policy idempotently to `reports/experiment_log.csv` (`run_id`, policy family, `tune_score`, `conf_score`, `p_t`/`c_t`/`e_t` components, worst-scenario score, `ms_per_step`, delta vs baseline, decision). Save per-scenario rollout trajectories/summaries (`reports/rollouts/*.npz` or `.json`).
 - Diagnose failure modes directly from `p_t`, `c_t`, and `e_t` traces (e.g., morning warm-up lag causing `>5 K` quadratic comfort spikes, simultaneous heating+cooling reheat waste, fan static-pressure over-pumping, missed economizer free cooling, poor hot-water reset). Keep only changes passing pre-registered confirmation criteria across unseen buildings and weathers.
 - **Exit Gate:** Diverse validated policies (physics/MPC + learned/hybrid) logged with verified cross-building CV and runtime telemetry.

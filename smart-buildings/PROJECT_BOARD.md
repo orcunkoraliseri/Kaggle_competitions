@@ -3,7 +3,8 @@
 **Competition:** Kaggle *Smart Buildings Competition (NeurIPS 2026)* (`neurips-2026-smart-buildings`)  
 **Metric:** MAE vs `0.0` of per-scenario mean rewards: $-\frac{1}{|S|}\sum_{s \in S} \bar{r}_s$, where $r_t = 0.6\,p_t - 0.2\,c_t - 0.2\,e_t \le 0$ (**lower is better**)  
 **Evaluation:** `30` unseen scenarios (`6` unseen buildings × `5` unseen weather stations) × `8,640` 5-min steps (`259,200` total steps) · Offline Kaggle Notebook `<= 9h` (`internet=False`) · max `5 submissions/day` · select up to `2 final submissions`  
-**Current Phase:** Phase 3 **IN PROGRESS** (Phase 3C-2 `tune_fast` sweep complete; entering Phase 3D planning)
+**Current Phase:** Phase 6 **READY FOR KAGGLE UPLOAD** (Phases 0–5 **DONE**; `PRE_SUBMISSION_REVIEW.md` = **`GO`**; awaiting user confirmation of Kaggle Notebook upload to mark **SUBMITTED**)  
+**Visual One-Page Board:** [PROJECT_BOARD.html](PROJECT_BOARD.html)
 
 ---
 
@@ -13,11 +14,11 @@
 | :---: | :--- | :---: | :--- |
 | **0** | Charter, Physics Audit, EDA & Gateway Smoke | **DONE** | [`COMPETITION_BRIEF.md`](COMPETITION_BRIEF.md), [`scripts/eda.py`](scripts/eda.py), [`reports/eda_summary.json`](reports/eda_summary.json), [`reports/eda_summary.txt`](reports/eda_summary.txt), [`scripts/smoke_gateway.py`](scripts/smoke_gateway.py), [`reports/smoke_phase0/smoke_report.json`](reports/smoke_phase0/smoke_report.json) |
 | **1** | Architecture & Cross-Building Validation Plan | **DONE** | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) |
-| **2** | Adversarial Plan Review Gate | **DONE** | [`IMP_REVIEW.md`](IMP_REVIEW.md) (`4 BLOCKERs + 5 MAJORs + 2 MINORs` all resolved) |
-| **3** | Clean Baselines, Kaggle Smoke & Validated Iteration | **IN PROGRESS** | `src/sb_ctrl/`, `reports/folds.csv`, `reports/experiment_log.csv` |
-| **4** | Policy Portfolio, Stress Testing & Selection | **PENDING** | `reports/submission_decision.md` |
-| **5** | Independent Pre-Submission Audit | **PENDING** | `PRE_SUBMISSION_EVAL_PROMPT.md`, `PRE_SUBMISSION_REVIEW.md` |
-| **6** | Packaging, Submission & Post-Submission Lock | **PENDING** | `submissions/`, `Prompt/smart_buildings_prediction_prompt.md` |
+| **2** | Adversarial Plan Review Gate | **DONE** | [`IMP_REVIEW.md`](IMP_REVIEW.md), [`CLAUDE_PLAN_REVIEW.md`](CLAUDE_PLAN_REVIEW.md) |
+| **3** | Clean Baselines, Branch C′ Calibration & Slot B Selection | **DONE** | `src/sb_ctrl/`, `reports/folds.csv`, `reports/train_proc_folds.csv`, `reports/experiment_log.csv` |
+| **4** | Policy Portfolio, `conf-15` Confirmation & Selection | **DONE** | [`reports/submission_decision.md`](reports/submission_decision.md), `v4_tight_conf15.json`, `v5_econp_conf15.json` |
+| **5** | Independent Pre-Submission Audit & `audit-18` | **DONE (`GO`)** | [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md), [`scripts/audit/verify_artifacts.py`](scripts/audit/verify_artifacts.py), `v4_tight_audit18.json`, `v5_econp_audit18.json` |
+| **6** | Packaging & Submission Lock | **READY (Awaiting Upload)** | [`submissions/DESCRIPTION.md`](submissions/DESCRIPTION.md), [`submissions/sub_final_slotA_v4_tight.ipynb`](submissions/sub_final_slotA_v4_tight.ipynb), [`submissions/sub_final_slotB_v5_econp.ipynb`](submissions/sub_final_slotB_v5_econp.ipynb), [`Prompt/smart_buildings_prediction_prompt.md`](Prompt/smart_buildings_prediction_prompt.md) |
 
 ---
 
@@ -46,5 +47,58 @@
   - **`supervisory_v4_tight_tfast`:** **MAE = `0.009435`** (`8.24x` better than `pid_water`, **best overall**; `p=-0.000271`, `c=0.004116`, `e=0.005047`, `>5K=0.12%`, `worstK=6.83`, `unocc=25.04%`, `worst_mae=0.022106`, `pol=1.174 ms/step`, `proj=4.35 h`).
   - **`supervisory_v4_econ_tfast`:** MAE = `0.009466` (`p=-0.000512`, `c=0.004044`, `e=0.004910`, `>5K=1.06%`, `worstK=8.38`, `unocc=24.06%`, `worst_mae=0.021840`, `pol=1.065 ms/step`).
   - **`supervisory_v4_base_tfast`:** MAE = `0.009600` (`p=-0.000342`, `c=0.004134`, `e=0.005125`, `>5K=0.08%`, `worstK=6.78`, `unocc=25.66%`, `worst_mae=0.022622`, `pol=1.159 ms/step`).
-- **`mpc_pulse_v2` (`mpc_pulse_v2_tfast`, `tune_fast` on Speed HPC):** **MAE = `0.010124`** (`p=-0.000465`, `c=0.004296`, `e=0.005364`, **`>5K=0.00%`** across all 6 scenarios, **`worstK=1.95`**, `unocc=27.85%`, wins `singapore_7` `0.005508`, `pol=2.618 ms/step`, `proj=3.39 h`).
+- **`mpc_pulse_v2` (`mpc_pulse_v2_tfast`, `tune_fast` on Speed HPC):** **MAE = `0.010124`** (`p=-0.000465`, `c=0.004296`, `e=0.005364`, **`>5K=0.00%`** across all 6 scenarios, **`worstK=1.95`**, `unocc=27.85%`, wins `singapore_7` `0.005508`, `pol=2.618 ms/step`, `proj=3.39 h`). *(Note: pre-3D `tune_fast` was 5/6 `building_train_8` and lacked B1/m2/m3 fixes.)*
+
+---
+
+## Phase 3D-0 & 3D-1: Plan Reconciliation, Parity & Clean `tune-15` Baseline
+
+- **Blockers & Majors Reconciled (`CLAUDE_PLAN_REVIEW.md`):**
+  - **B1 + m2 + m3 + Pure-NumPy (`src/sb_ctrl/`):** Added causal occupancy zero self-calibration (`occupancy_normalization_constant` invariant across `0` and `125`), replaced unoccupied full-off with `warm_standby` (`c_lo - 2.0 .. c_hi + 2.0`, `occ_weight = 0.30`), stripped `ahu_\d+_` prefixes (`m2`), made holiday/departure checks relative to schedule (`m3`), and added pure-NumPy morphology fallback. [`scripts/test_core.py`](scripts/test_core.py): **`5/5 PASS`** (including B1 exact action/reward invariance on `v4_tight` and `mpc_v2`).
+  - **B2 Weekday Gateway Parity & Standalone Submission:** Fixed untruncated `8,641`-step episode loop and rebuilt [`scripts/build_submission.py`](scripts/build_submission.py). Full weekday episode on `building_train_8/atlanta_1` ([`reports/smoke_phase3d/parity_report.json`](reports/smoke_phase3d/parity_report.json)): **PASS** (`gateway = -0.0351029672`, `direct = -0.0351029658`, `abs_diff = 1.36e-09`, identical SHA-256 `action_hash`, `gateway_wall_s = 261.8 s`, projected 30-scenario runtime **`2.18 h`** `<= 9h`). Standalone [`submissions/sub_phase3d_supervisory_v4_tight.ipynb`](submissions/sub_phase3d_supervisory_v4_tight.ipynb) (and `.py`) passed `576`-step parity (`abs_diff = 1.14e-10`, [`reports/smoke_phase3d_sub576/parity_report.json`](reports/smoke_phase3d_sub576/parity_report.json)).
+  - **M2 + M3 Reproducibility & Rebalanced CV:** Added `code_hash`, `git_sha`, `policy_kwargs`, split-neutral ledger columns (`reports/experiment_log.csv`), and rebalanced `tune_fast` (`2` scenarios each from `b2`, `b5`, `b8` in [`reports/folds.csv`](reports/folds.csv)). Presets `supervisory_v4_tight` and `supervisory_v4_econ` registered explicitly.
+- **Note on Pre-Fix Runs:** Earlier `v4_b1_*_tune15` / `mpc_v2_b1_tune15` (`~0.041–0.042`) entries in [`reports/experiment_log.csv`](reports/experiment_log.csv) reflected a now-fixed `ahs_` sensor normalization bug in `src/sb_ctrl/topology.py`.
+- **Clean Post-Fix `tune-15` Full-Month Sweeps (`Speed HPC`, `15` scenarios × `8,640` steps, `pid_water` anchor = `0.055122`):**
+
+| Run (`policy`) | `tune-15` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `b2 / b5 / b8` | `pol` mean / max | Role |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v5_econp_tune15`** (`supervisory_v5` locked kwargs) | **`0.006346`** | `0.014669` | `-0.000309` | `0.006037` | `0.07%` | `7.75` | `0.00631 / 0.00356 / 0.00917` | `2.14 / 7.15 ms` | **Slot A (Locked)** |
+| `v5_def_tune15` (`supervisory_v5`) | `0.006347` | `0.014715` | `-0.000270` | `0.006077` | `0.05%` | `7.07` | `0.00630 / 0.00355 / 0.00919` | `2.96 / 8.17 ms` | Slot A Candidate |
+| **`v4_tight_fix_tune15`** (`supervisory_v4_tight`) | `0.006347` | **`0.014626`** | `-0.000300` | `0.006048` | `0.05%` | `6.83` | `0.00631 / 0.00357 / 0.00916` | `1.64 / 2.76 ms` | **Slot B (Locked)** |
+| `v5_tcold_tune15` (`supervisory_v5` tcold kwargs) | `0.006349` | `0.014737` | `-0.000266` | `0.006084` | `0.05%` | `7.09` | `0.00631 / 0.00355 / 0.00919` | `2.84 / 3.98 ms` | Slot A Candidate |
+| `v4_econ_fix_tune15` (`supervisory_v4_econ`) | `0.006367` | `0.014476` | `-0.000466` | `0.005901` | `0.43%` | `8.38` | `0.00642 / 0.00361 / 0.00907` | `2.17 / 3.89 ms` | Baseline |
+| `sup_hedge_tune15` (`supervisory_hedge`) | `0.006413` | `0.014820` | `-0.000270` | `0.006143` | `0.00%` | `3.91` | `0.00635 / 0.00360 / 0.00929` | `2.20 / 6.67 ms` | Slot B Alt |
+| `v5_base_tune15` (pre-observer-fix) | `0.006773` | `0.015443` | `-0.000572` | `0.006201` | `0.01%` | `6.28` | `0.00679 / 0.00394 / 0.00959` | `1.81 / 3.50 ms` | Superseded |
+| `v5_econ_tune15` (pre-observer-fix) | `0.006780` | `0.015293` | `-0.000636` | `0.006143` | `0.02%` | `7.60` | `0.00678 / 0.00399 / 0.00957` | `2.48 / 7.24 ms` | Superseded |
+| `hedge_v1_tune15` (`hedge_v1`) | `0.011391` | `0.025417` | `-0.002819` | `0.008572` | `0.00%` | `3.90` | `0.01072 / 0.00675 / 0.01671` | `5.00 / 7.82 ms` | Rejected |
+
+- **Full 30-Day `train_proc` Extreme Bank (`8` scenarios × `8,640` steps, `-15/-18 K` Fairbanks, `+8 K` Phoenix, `heavy_masonry`, `curtain_wall`, undersized AHU):**
+
+| Run (`policy`) | `train_proc` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `curtain / b8_m18k` | `pol` mean / max | Role |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v5_econp_proc`** (`supervisory_v5` locked kwargs) | **`0.025415`** | `0.045620` | `-0.001144` | `0.024272` | `3.10%` | `10.79` | `0.04168 / 0.04956` | `2.51 / 6.70 ms` | **Slot A (Locked)** |
+| `v5_def_proc` (`supervisory_v5`) | `0.025449` | `0.045629` | `-0.000942` | `0.024507` | `2.67%` | `9.37` | `0.04177 / 0.04949` | `1.97 / 3.02 ms` | Slot A Candidate |
+| `v5_tcold_proc` (`supervisory_v5` tcold kwargs) | `0.025457` | `0.045603` | `-0.000827` | `0.024630` | `2.32%` | `9.35` | `0.04182 / 0.04938` | `1.92 / 3.05 ms` | Slot A Candidate |
+| **`v4_tight_proc`** (`supervisory_v4_tight`) | `0.025572` | **`0.045204`** | `-0.000539` | `0.025034` | `0.71%` | `8.20` | `0.03992 / 0.05049` | `1.67 / 3.06 ms` | **Slot B (Locked)** |
+| `sup_hedge_proc` (`supervisory_hedge`) | `0.025946` | `0.046112` | `-0.000432` | `0.025514` | `0.38%` | `8.20` | `0.04101 / 0.05121` | `2.65 / 5.07 ms` | Slot B Alt |
+
+- **Phase 4 One-Time `conf-15` Confirmation (`Speed HPC`, `15` held-out scenarios × `8,640` steps, `pid_water` anchor = `0.060621`):**
+
+| Run (`policy`) | `conf-15` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `b1 / b4 / b7` | Wins vs Anchor | `pol` mean / max | Final Role |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v4_tight_conf15`** (`supervisory_v4_tight`) | **`0.008289`** | **`0.022769`** | `-0.000399` | `0.007891` | `0.21%` | `7.27` | `0.01441 / 0.00443 / 0.00603` | `15/15` | `1.58 / 4.02 ms` | **Slot A (Primary)** |
+| **`v5_econp_conf15`** (`supervisory_v5` locked kwargs) | `0.008927` | `0.026003` | `-0.001253` | **`0.007674`** | `2.06%` | `11.36` | `0.01635 / 0.00441 / 0.00602` | `15/15` | `2.56 / 5.13 ms` | **Slot B (Hedge)** |
+
+- **Portfolio Selection (`reports/submission_decision.md`, `CLAUDE_PLAN_REVIEW.md` §5.3):**
+  - **Slot A (`v4_tight`):** Won held-out `conf-15` overall (`0.008289`, `7.31×` better than `pid_water`, `9/15` wins vs `v5_econp`), won `conf-15` `CVaR20` (`0.022769`), won `train_proc` `CVaR20` (`0.045204`, `0.71% >5K`), and held `b1/fairbanks_1` (`-42 °C`) to `0.04541` (`p = -0.00218`).
+  - **Slot B (`v5_econp`):** Orthogonal calibrated `tau`-bank + UA + `vent_debt_weight=0.50` controller (`comfort_margin_k=0.14`, `elec_weight_scale=0.85`, `gas_weight_scale=0.90`, `slab_rec_frac=0.08`, `max_cold_lead_h=3.0`); won `tune-15` (`0.006346`), `train_proc` mean (`0.025415`, `6/8` vs `v4_tight`), and all `conf` `phoenix`/`singapore` scenarios (`14/15` non-arctic `conf` mean `0.005602` vs `0.005637`).
+  - **Phase 5 Untouched `audit-18` Generalization (`Speed HPC`, `6` unseen procedural buildings × `18` unused weather strips incl. `minneapolis_{1..8}`):**
+
+| Run (`policy`) | `audit-18` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `b_audit_1 / 2 / 3 / 4 / 5 / 6` | `pol` mean / max | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v4_tight_audit18`** (Slot A) | **`0.006668`** | **`0.015286`** | `-0.000179` | `0.006489` | **`0.00%`** | `1.78` | `0.00880 / 0.01326 / 0.00530 / 0.00369 / 0.00225 / 0.00671` | `2.32 / 3.29 ms` | **`GO`** |
+| **`v5_econp_audit18`** (Slot B) | `0.006847` | `0.016021` | `-0.000186` | `0.006661` | **`0.00%`** | **`1.13`** | `0.00873 / 0.01393 / 0.00537 / 0.00367 / 0.00231 / 0.00707` | `1.55 / 3.82 ms` | **`GO`** |
+
+  - **Core Suite, Standalone Parity & Pre-Submission Audit:** [`scripts/test_core.py`](scripts/test_core.py) `5/5 PASS`; dedicated `(K=12, V=120)` active latency `1.15 ms/step` (Slot A) and `1.76 ms/step` (Slot B); full `8,641`-step standalone gateway parity on `b8/atlanta_1`: Slot A `abs_diff = 3.64e-11` (`projected 2.814 h <= 9 h`), Slot B `abs_diff = 9.42e-11` (`projected 2.788 h <= 9 h`); [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md) **`GO`**.
+
 

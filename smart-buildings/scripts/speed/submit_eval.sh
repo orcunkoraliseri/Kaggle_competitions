@@ -20,6 +20,8 @@ case "$SPLIT" in
   tune)      N_SCEN=15 ;;
   conf)      N_SCEN=15 ;;
   full30)    N_SCEN=30 ;;
+  train_proc) N_SCEN=8 ;;
+  audit)     N_SCEN=18 ;;
   *)
     echo "Unsupported split: $SPLIT" >&2
     exit 2

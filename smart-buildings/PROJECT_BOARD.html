@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Buildings — One-Page Project Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --slate-soft: #f8fafc;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .board {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 142px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Top Row: Aim + Strategy */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.25fr;
+      gap: 16px;
+    }
+
+    .aim-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .aim-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aim-chip {
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .aim-chip strong {
+      color: var(--text);
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .pillar.done-accent {
+      background: var(--green-soft);
+      border-color: #a7f3d0;
+    }
+
+    .pillar.done-accent h3 {
+      color: var(--green);
+    }
+
+    .pillar.wide {
+      grid-column: span 2;
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .pillar h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar.wide h3 {
+      color: var(--amber);
+    }
+
+    .pillar p {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Execution Pipeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      position: relative;
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid #94a3b8;
+      border-radius: 9px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step.done {
+      border-top-color: var(--green);
+      background: #f8fffc;
+    }
+
+    .step.next {
+      border-top-color: var(--accent);
+      background: #f8fbff;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .step-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .step.done .step-badge {
+      color: var(--green);
+    }
+
+    .step.next .step-badge {
+      color: var(--accent);
+    }
+
+    .tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .tag-done {
+      background: #d1fae5;
+      color: var(--green);
+    }
+
+    .tag-next {
+      background: #dbeafe;
+      color: var(--accent);
+    }
+
+    .tag-pending {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .step h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step p {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Outputs */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .output-box {
+      background: var(--teal-soft);
+      border: 1px solid #ccfbf1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .output-box h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .output-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-box li {
+      font-size: 0.79rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .output-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .outputs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .strategy-grid { grid-template-columns: 1fr; }
+      .pillar.wide { grid-column: span 1; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .board { gap: 10px; max-width: 100%; }
+      .card, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          Smart Buildings — Project Board
+          <span class="status-pill"><span class="status-dot"></span>Phase 5 GO &middot; Ready for Kaggle Upload</span>
+        </h1>
+        <p>Kaggle: Smart Buildings Competition (NeurIPS 2026) &middot; Offline HVAC Control Across Unseen Buildings &amp; Climates</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Evaluation Scope</span>
+          <span class="kpi-value">30 unseen &times; 8,640 steps</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Conf-15 / Audit-18</span>
+          <span class="kpi-value">0.008289 / 0.006668</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Audit &gt;5K Tails</span>
+          <span class="kpi-value">0.00% (Slot A &amp; B)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Parity &amp; Runtime</span>
+          <span class="kpi-value">3.64e-11 &middot; ~2.81 h / 9 h</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Aim & Strategy -->
+    <section class="top-grid">
+      <div class="card">
+        <div class="section-label"><span class="section-num">1</span> Aim of the Project</div>
+        <p class="aim-text">
+          Build a fast, self-calibrating offline HVAC controller that minimizes comfort regret, energy cost, and carbon emissions across 30 unseen building–weather scenarios (6 buildings &times; 5 stations &times; 30 days) within Kaggle's 9-hour limit.
+        </p>
+        <div class="aim-highlights">
+          <div class="aim-chip"><strong>Reward structure:</strong> <span class="code">0.6 &middot; comfort &minus; 0.2 &middot; cost &minus; 0.2 &middot; carbon</span> per 5-min step; lower scenario MAE vs 0 wins.</div>
+          <div class="aim-chip"><strong>Hard isolation:</strong> Zero simulator imports in policy code; confirmation (<span class="code">15</span>) and audit (<span class="code">18</span>) splits stay untouched during tuning.</div>
+          <div class="aim-chip"><strong>Main error driver:</strong> Two extreme-cold Fairbanks strips drive <span class="code">68%</span> of tune MAE via overnight setback failing morning recovery.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label"><span class="section-num">2</span> How We Solve It (Plan + Opus Review)</div>
+        <div class="strategy-grid">
+          <div class="pillar done-accent">
+            <h3>Opus Review Blockers Resolved</h3>
+            <p>Added causal occupancy zero self-calibration + warm standby (exact invariance if host normalizes occupancy) and verified full <span class="code">8,641</span>-step weekday gateway parity (<span class="code">1.36e-9</span> diff, matching action hash).</p>
+          </div>
+          <div class="pillar done-accent">
+            <h3>Clean Tune-15 &amp; Extreme Bank Verified</h3>
+            <p>Fixed <span class="code">ahs_</span> normalization and built the 8-scenario <span class="code">train_proc</span> extreme bank. Slot A <span class="code">v5_econp</span> leads <span class="code">tune-15</span> (<span class="code">0.006346</span>) and <span class="code">train_proc</span> (<span class="code">0.025415</span>, <span class="code">8.7&times;</span> better than PID).</p>
+          </div>
+          <div class="pillar done-accent">
+            <h3>Branch C&prime; Calibration &amp; Ventilation Debt</h3>
+            <p>Online <span class="code">&tau;</span>-bank energy-balance slab observer, causal UA estimation, combined marginal weights, pump power, and cold outdoor-air ventilation-debt costing cut innovation error and cold energy waste.</p>
+          </div>
+          <div class="pillar done-accent">
+            <h3>Orthogonal Slot B Hedge Locked</h3>
+            <p><span class="code">v4_tight</span> uses the legacy fixed-beta (<span class="code">0.08</span>) estimator without <span class="code">&tau;</span>-bank/UA or ventilation-debt pulsing, winning <span class="code">CVaR20</span> on both <span class="code">tune-15</span> (<span class="code">0.014626</span>) and <span class="code">train_proc</span> (<span class="code">0.045204</span>) with <span class="code">4.4&times;</span> fewer <span class="code">&gt;5K</span> tails.</p>
+          </div>
+          <div class="pillar wide">
+            <h3>Two-Slot Final Kaggle Portfolio Strategy</h3>
+            <p><strong>Slot A (Primary <span class="code">v4_tight</span>):</strong> Orthogonal legacy fixed-beta (<span class="code">0.08</span>) estimator (<span class="code">0.008289</span> conf-15, <span class="code">0.21% &gt;5K</span>, <span class="code">15/15</span> vs PID, <span class="code">0.045204</span> <span class="code">train_proc</span> CVaR20). <strong>Slot B (Hedge <span class="code">v5_econp</span>):</strong> Self-calibrated <span class="code">&tau;</span>-bank + UA + ventilation-debt controller (<span class="code">0.008927</span> conf-15, <span class="code">0.006346</span> tune-15, wins <span class="code">b4/b7/phoenix/singapore</span>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Execution Steps -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">3</span> Execution Roadmap</div>
+      <div class="steps-grid">
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 0</span>
+            <span class="tag tag-done">Done</span>
+          </div>
+          <h3>EDA &amp; Anchors</h3>
+          <p>Verified simulator physics, determinism, and frozen splits (<span class="code">pid_water</span> anchor <span class="code">0.055122</span> on tune).</p>
+        </div>
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 1–2</span>
+            <span class="tag tag-done">Done</span>
+          </div>
+          <h3>Plan &amp; Audits</h3>
+          <p>Authored <span class="code">IMPLEMENTATION_PLAN.md</span>; completed internal review and independent Opus audit (<span class="code">CLAUDE_PLAN_REVIEW.md</span>).</p>
+        </div>
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 3D-0/1</span>
+            <span class="tag tag-done">Done</span>
+          </div>
+          <h3>Fixes &amp; Tune-15</h3>
+          <p>Resolved both blockers, passed <span class="code">5/5</span> core tests + weekday parity, ran clean 15-scenario Speed sweep (<span class="code">0.041173</span>).</p>
+        </div>
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 3E–3F</span>
+            <span class="tag tag-done">Done</span>
+          </div>
+          <h3>Calibration &amp; Portfolio</h3>
+          <p>Ran full 30-day <span class="code">tune-15</span> &amp; <span class="code">train_proc</span> sweeps; locked Slot A <span class="code">v5_econp</span> (<span class="code">0.006346</span>) and Slot B <span class="code">v4_tight</span> (<span class="code">CVaR20 0.045204</span>).</p>
+        </div>
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 4</span>
+            <span class="tag tag-done">Done</span>
+          </div>
+          <h3>Conf-15 Gate</h3>
+          <p>Confirmed <span class="code">v4_tight 0.008289</span> &amp; <span class="code">v5_econp 0.008927</span> (<span class="code">15/15</span> vs PID); <span class="code">reports/submission_decision.md</span> locked.</p>
+        </div>
+        <div class="step done">
+          <div class="step-head">
+            <span class="step-badge">Phase 5</span>
+            <span class="tag tag-done">Done (GO)</span>
+          </div>
+          <h3>Audit-18 &amp; Review</h3>
+          <p><span class="code">audit-18</span> <span class="code">0.006668</span> (A) / <span class="code">0.006847</span> (B), <span class="code">0.00% &gt;5K</span>, standalone parity <span class="code">PASS</span>, <span class="code">PRE_SUBMISSION_REVIEW.md</span> <span class="code">GO</span>.</p>
+        </div>
+        <div class="step next">
+          <div class="step-head">
+            <span class="step-badge">Phase 6</span>
+            <span class="tag tag-next">Ready</span>
+          </div>
+          <h3>Package &amp; Upload</h3>
+          <p>Deliverables packaged in <span class="code">submissions/</span>; ready for Kaggle upload (mark SUBMITTED after confirmation).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Verified State & Deliverables -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">4</span> Verified Artifacts &amp; Deliverables</div>
+      <div class="outputs-grid">
+        <div class="output-box">
+          <h3>Verified Code &amp; Confirmed Scores</h3>
+          <ul>
+            <li><span class="code">src/sb_ctrl/</span> isolated (<span class="code">test_core.py</span> 5/5 PASS; <span class="code">code_hash 153a43253d69995a</span>)</li>
+            <li><strong>Slot A (<span class="code">v4_tight</span>):</strong> <span class="code">conf 0.008289</span> &middot; <span class="code">audit 0.006668</span> (<span class="code">0.00% &gt;5K</span>)</li>
+            <li><strong>Slot B (<span class="code">v5_econp</span>):</strong> <span class="code">conf 0.008927</span> &middot; <span class="code">audit 0.006847</span> (<span class="code">0.00% &gt;5K</span>)</li>
+            <li><span class="code">K=12,V=120</span> active: <span class="code">1.15 ms</span> (A) &middot; <span class="code">1.76 ms</span> (B)</li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Audit &amp; Validation Trail</h3>
+          <ul>
+            <li><span class="code">IMPLEMENTATION_PLAN.md</span> + <span class="code">CLAUDE_PLAN_REVIEW.md</span></li>
+            <li><span class="code">reports/folds.csv</span> disjoint tune (15), conf (15), audit (18)</li>
+            <li><span class="code">reports/experiment_log.csv</span> hashed kwargs &amp; metrics</li>
+            <li><span class="code">reports/smoke_phase3d/parity_report.json</span> full weekday PASS</li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Kaggle Submission Pipeline</h3>
+          <ul>
+            <li><strong>Slot A:</strong> <span class="code">submissions/sub_final_slotA_v4_tight.ipynb</span> (<span class="code">2.81 h</span> proj.)</li>
+            <li><strong>Slot B:</strong> <span class="code">submissions/sub_final_slotB_v5_econp.ipynb</span> (<span class="code">2.79 h</span> proj.)</li>
+            <li>8,641-step standalone parity PASS (<span class="code">3.64e-11</span> / <span class="code">9.42e-11</span>)</li>
+            <li>Guide &amp; lock: <span class="code">submissions/DESCRIPTION.md</span> &middot; <span class="code">smart_buildings_prediction_prompt.md</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Source docs: smart-buildings/PROJECT_BOARD.md &middot; IMPLEMENTATION_PLAN.md &middot; CLAUDE_PLAN_REVIEW.md &middot; Updated 2026-11-30</div>
+  </main>
+</body>
+</html>

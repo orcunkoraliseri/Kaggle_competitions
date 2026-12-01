@@ -22,6 +22,7 @@ BUNDLE_FILES = (
     "observer.py",
     "policies/__init__.py",
     "policies/supervisory.py",
+    "policies/hedge.py",
     "policies/mpc.py",
 )
 

@@ -53,7 +53,7 @@ def _init_worker() -> None:
 
 
 def _select_rows(split: str) -> pd.DataFrame:
-    folds = load_folds(FOLDS_PATH, include_locked=False)
+    folds = load_folds(FOLDS_PATH, include_locked=(split == "audit"))
     if split == "tune_fast":
         sub = folds[folds["is_tune_fast"]].copy()
     elif split == "tune":
@@ -62,6 +62,11 @@ def _select_rows(split: str) -> pd.DataFrame:
         sub = folds[folds["tier"] == "conf"].copy()
     elif split == "full30":
         sub = folds[folds["tier"].isin(["tune", "conf"])].copy()
+    elif split == "audit":
+        sub = folds[folds["tier"] == "audit"].copy()
+    elif split == "train_proc":
+        proc_path = REPORTS_DIR / "train_proc_folds.csv"
+        sub = pd.read_csv(proc_path)
     else:
         raise ValueError(f"Unsupported split: {split}")
     return sub.sort_values("scenario_id").reset_index(drop=True)
@@ -228,7 +233,11 @@ def _gather_and_log(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate policy on frozen CV split.")
     parser.add_argument("--policy", required=True)
-    parser.add_argument("--split", default="tune_fast", choices=["tune_fast", "tune", "conf", "full30"])
+    parser.add_argument(
+        "--split",
+        default="tune_fast",
+        choices=["tune_fast", "tune", "conf", "full30", "train_proc", "audit"],
+    )
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--steps", type=int, default=8640)

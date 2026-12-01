@@ -22,6 +22,11 @@ DESIGN_STATIC_PRESSURE_PA = 2000.0
 CV_AREA_M2_DEFAULT = 0.04
 FLOOR_HEIGHT_M_DEFAULT = 3.0
 DT_SEC = 300.0
+AIR_ALPHA_PER_M2 = AIR_RHO_CP * FLOOR_HEIGHT_M_DEFAULT / DT_SEC
+SIM_SLAB_G_PER_M2 = 5.0
+DEFAULT_CALIBRATED_G_PER_M2 = 10.0
+TAU_BANK_H = np.array([1.5, 2.5, 4.0, 6.0, 8.0], dtype=np.float64)
+BETA_BANK = 1.0 / (1.0 + 12.0 * TAU_BANK_H)
 
 
 @dataclass
@@ -37,6 +42,8 @@ class StepActionContext:
     damper: np.ndarray
     reheat: np.ndarray
     q_max: np.ndarray
+    t_hw_cmd: float = 330.0
+    t_hw_obs_at_cmd: float = 330.0
 
 
 @dataclass
@@ -58,6 +65,11 @@ class ObserverState:
     is_holiday: bool
     all_departed: bool
     last_innov_mae: float
+    tau_est_h: float = 1.0
+    ua_est: np.ndarray | None = None
+    is_ashp: bool = False
+    beta_eff: float = 0.08
+    g_mass_raw: np.ndarray | None = None
 
 
 def compute_hvac_terms_vec(
@@ -192,11 +204,22 @@ def _build_vec_reader(
 
 
 class ZoneThermalObserver:
-    """1-step delay-compensated 2R2C zone thermal observer (fixed-beta slab filter; Phase 3D-2 upgrades to energy-balance slab)."""
+    """1-step delay-compensated 2R2C zone thermal observer (legacy fixed-beta or calibrated energy-balance tau-bank)."""
 
-    def __init__(self, parser: BuildingTopologyParser, beta_mass: float = 0.08) -> None:
+    def __init__(
+        self,
+        parser: BuildingTopologyParser,
+        beta_mass: float = 0.08,
+        *,
+        calibrated_mode: bool = False,
+        default_tau_h: float = 4.0,
+        mass_g_per_m2: float = DEFAULT_CALIBRATED_G_PER_M2,
+    ) -> None:
         self.p = parser
         self.beta_mass = beta_mass
+        self.calibrated_mode = bool(calibrated_mode)
+        self.default_tau_h = float(default_tau_h)
+        self.mass_g_per_m2 = float(mass_g_per_m2)
         self.n_zones = len(parser.zones)
         self.n_ahus = len(parser.ahus)
         self.ahu_zone_indices: list[np.ndarray] = []
@@ -241,12 +264,22 @@ class ZoneThermalObserver:
                 [float(np.clip(z.area_cvs * CV_AREA_M2_DEFAULT, 20.0, 500.0)) for z in parser.zones],
                 dtype=np.float64,
             )
+            exposures = np.array([float(np.clip(z.ext_exposure, 0.0, 1.0)) for z in parser.zones], dtype=np.float64)
         else:
             areas = np.full(self.n_zones, 100.0, dtype=np.float64)
+            exposures = np.full(self.n_zones, 0.35, dtype=np.float64)
 
         self.area_m2_prior = areas
-        self.alpha0 = 12.06 * areas
-        self.g_mass0 = 1.0 * self.alpha0
+        self._ext_exposure = exposures
+        self._slab_g_raw = SIM_SLAB_G_PER_M2 * areas
+        if self.calibrated_mode:
+            self.alpha0 = AIR_ALPHA_PER_M2 * areas
+            self.g_mass0 = self.mass_g_per_m2 * areas
+        else:
+            self.alpha0 = 12.06 * areas
+            self.g_mass0 = 1.0 * self.alpha0
+        self._ua_prior = np.clip(0.85 * areas * (0.20 + 0.80 * exposures), 4.0, 600.0)
+        self._default_tau_idx = int(np.argmin(np.abs(TAU_BANK_H - self.default_tau_h)))
 
         self.reset()
 
@@ -258,17 +291,28 @@ class ZoneThermalObserver:
         self.q_load = np.zeros(self.n_zones, dtype=np.float64)
         self.t_air_prev = np.full(self.n_zones, 294.0, dtype=np.float64)
         self.t_mass_prev = np.full(self.n_zones, 294.0, dtype=np.float64)
-        self.ahu_max_flow_est = np.full(self.n_ahus, 8.67, dtype=np.float64)
+        self.ahu_max_flow_est = np.full(self.n_ahus, 20.0 if self.calibrated_mode else 8.67, dtype=np.float64)
+        self._flow_cap_hits = np.zeros(self.n_ahus, dtype=np.int32)
         self._flow_cap_initialized = False
         self._prev1: StepActionContext | None = None
         self._prev2: StepActionContext | None = None
         self._last_t_out: float = 290.0
+        self._last_t_hw_obs: float = 330.0
         self._last_dow: int = -1
         self._last_hour: float = -1.0
         self._max_occ_today: float = 0.0
         self._occ_zero: float = 0.0
         self._occ_zero_seen_unocc: bool = False
         self._last_innov_mae: float = 0.0
+        # Calibrated tau-bank + UA + ASHP detection state
+        n_m = TAU_BANK_H.size
+        self._tm_bank = np.full((n_m, self.n_zones), 294.0, dtype=np.float64)
+        self._qb_bank = np.zeros((n_m, self.n_zones), dtype=np.float64)
+        self._bank_mae_ema = np.full(n_m, 0.25, dtype=np.float64)
+        self._best_tau_idx = self._default_tau_idx
+        self.ua_est = self._ua_prior.copy()
+        self._ashp_hits = 0
+        self._is_ashp = False
 
     def _read_zones_obs(self, s_obs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         y_obs = np.full(self.n_zones, 294.0, dtype=np.float64)
@@ -328,6 +372,14 @@ class ZoneThermalObserver:
                     k = int(idx_k)
                     if f_obs > self.ahu_max_flow_est[k]:
                         self.ahu_max_flow_est[k] = float(f_obs)
+                        self._flow_cap_hits[k] = 0
+                    elif self.calibrated_mode:
+                        if q_unrest_ahu[k] > f_obs * 1.05 and f_obs >= 2.0:
+                            self._flow_cap_hits[k] += 1
+                            if self._flow_cap_hits[k] >= 3:
+                                self.ahu_max_flow_est[k] = float(0.8 * self.ahu_max_flow_est[k] + 0.2 * f_obs)
+                        else:
+                            self._flow_cap_hits[k] = 0
                     elif q_unrest_ahu[k] > f_obs * 1.03 and f_obs >= 2.0:
                         self.ahu_max_flow_est[k] = float(0.7 * self.ahu_max_flow_est[k] + 0.3 * f_obs)
 
@@ -345,7 +397,10 @@ class ZoneThermalObserver:
         if not self._flow_cap_initialized:
             if self.n_zones > 0 and self.n_ahus > 0:
                 q_sum_ahu = np.bincount(self.z_ahu_idx, weights=q_max, minlength=self.n_ahus)
-                self.ahu_max_flow_est = np.maximum(8.67, 0.75 * q_sum_ahu)
+                if self.calibrated_mode:
+                    self.ahu_max_flow_est = np.maximum(20.0, q_sum_ahu)
+                else:
+                    self.ahu_max_flow_est = np.maximum(8.67, 0.75 * q_sum_ahu)
             self._flow_cap_initialized = True
 
         if self._oat_obs.size > 0:
@@ -357,6 +412,17 @@ class ZoneThermalObserver:
 
         hw_raw = self.p.denorm(s_obs, self.p.obs_hws_temp_idx, 330.0)
         t_hw_obs = float(np.clip(hw_raw if math.isfinite(hw_raw) else 330.0, 250.0, 360.0))
+
+        # Causal zero-lag ASHP detection (m6): boiler tank has large thermal inertia, ASHP snaps to setpoint
+        if self.calibrated_mode and self._prev1 is not None and self._prev1.hws_on != 0:
+            if abs(self._prev1.t_hw_cmd - self._prev1.t_hw_obs_at_cmd) > 2.0:
+                if abs(t_hw_obs - self._prev1.t_hw_cmd) < 0.15:
+                    self._ashp_hits += 1
+                    if self._ashp_hits >= 3:
+                        self._is_ashp = True
+                else:
+                    self._ashp_hits = max(0, self._ashp_hits - 1)
+        self._last_t_hw_obs = t_hw_obs
 
         # Self-calibrate zero-occupancy level & track daily occupancy (invariant to c >= 0)
         raw_occ = float(num_occ) if math.isfinite(num_occ) else 0.0
@@ -407,6 +473,18 @@ class ZoneThermalObserver:
             and (self._max_occ_today > 0.0)
             and (not is_occ_present)
         )
+
+        if self.calibrated_mode:
+            return self._update_calibrated(
+                s_obs=s_obs,
+                y_obs=y_obs,
+                q_max=q_max,
+                t_out=t_out,
+                t_hw_obs=t_hw_obs,
+                cm_now=cm_now,
+                is_holiday=is_holiday,
+                all_departed=all_departed,
+            )
 
         if self.step == 0 or self._prev1 is None:
             self.t_air_prev = y_obs.copy()
@@ -540,6 +618,195 @@ class ZoneThermalObserver:
             is_holiday=is_holiday,
             all_departed=all_departed,
             last_innov_mae=self._last_innov_mae,
+            tau_est_h=1.0,
+            ua_est=self.ua_est,
+            is_ashp=False,
+            beta_eff=self.beta_mass,
+            g_mass_raw=self.g_mass,
+        )
+
+    def _update_calibrated(
+        self,
+        *,
+        s_obs: np.ndarray,
+        y_obs: np.ndarray,
+        q_max: np.ndarray,
+        t_out: float,
+        t_hw_obs: float,
+        cm_now: bool,
+        is_holiday: bool,
+        all_departed: bool,
+    ) -> ObserverState:
+        """Exact coupled energy-balance 2R2C observer with vectorized online tau-bank and causal UA."""
+        beta_col = BETA_BANK[:, None]
+        g_eff_bank = (1.0 - beta_col) * (self.kappa * self.g_mass0)[None, :]
+
+        if self.step == 0 or self._prev1 is None:
+            self.t_air_prev = y_obs.copy()
+            self._tm_bank[:] = y_obs[None, :]
+            self._qb_bank[:] = 0.0
+            self.t_mass_prev = y_obs.copy()
+            t_air_now = y_obs.copy()
+            t_mass_now = y_obs.copy()
+            self._last_innov_mae = 0.0
+        elif self.step == 1 or self._prev2 is None:
+            self._refresh_prev1_from_obs(s_obs)
+            self.t_air_prev = y_obs.copy()
+            g_1, t_sa_1, q_rht_1, _ = compute_hvac_terms_vec(
+                ahu_on=self._prev1.ahu_on,
+                t_sa_by_ahu=self._prev1.t_sa,
+                p_ahu=self._prev1.p_ahu,
+                hws_on=self._prev1.hws_on,
+                t_hw=self._prev1.t_hw,
+                dp_bar=self._prev1.dp_bar,
+                damper=self._prev1.damper,
+                reheat=self._prev1.reheat,
+                q_max=self._prev1.q_max,
+                ahu_max_flow=self.ahu_max_flow_est,
+                z_ahu_idx=self.z_ahu_idx,
+                n_ahus=self.n_ahus,
+            )
+            m = self._best_tau_idx
+            g_m_eff = g_eff_bank[m]
+            q_load_1 = self.ua_est * (t_out - self.t_air_prev) + self._qb_bank[m]
+            t_air_now = (
+                self.alpha * self.t_air_prev + g_m_eff * self._tm_bank[m] + g_1 * t_sa_1 + q_rht_1 + q_load_1
+            ) / np.maximum(self.alpha + g_m_eff + g_1, 1e-6)
+            t_mass_now = (1.0 - BETA_BANK[m]) * self._tm_bank[m] + BETA_BANK[m] * t_air_now
+            self._last_innov_mae = 0.0
+        else:
+            self._refresh_prev1_from_obs(s_obs)
+            prev2 = self._prev2
+            g_2, t_sa_2, q_rht_2, _ = compute_hvac_terms_vec(
+                ahu_on=prev2.ahu_on,
+                t_sa_by_ahu=prev2.t_sa,
+                p_ahu=prev2.p_ahu,
+                hws_on=prev2.hws_on,
+                t_hw=prev2.t_hw,
+                dp_bar=prev2.dp_bar,
+                damper=prev2.damper,
+                reheat=prev2.reheat,
+                q_max=prev2.q_max,
+                ahu_max_flow=self.ahu_max_flow_est,
+                z_ahu_idx=self.z_ahu_idx,
+                n_ahus=self.n_ahus,
+            )
+            q_load_bank = self.ua_est[None, :] * (t_out - self.t_air_prev)[None, :] + self._qb_bank
+            denom_bank = self.alpha[None, :] + g_eff_bank + g_2[None, :]
+            t_pred_bank = (
+                self.alpha[None, :] * self.t_air_prev[None, :]
+                + g_eff_bank * self._tm_bank
+                + g_2[None, :] * t_sa_2[None, :]
+                + q_rht_2[None, :]
+                + q_load_bank
+            ) / np.maximum(denom_bank, 1e-6)
+            err_bank = y_obs[None, :] - t_pred_bank
+
+            if self.n_zones > 0:
+                mae_step = np.mean(np.abs(err_bank), axis=1)
+                ema_w = max(1.0 / 288.0, 1.0 / float(self.step + 1))
+                self._bank_mae_ema = (1.0 - ema_w) * self._bank_mae_ema + ema_w * mae_step
+            else:
+                mae_step = np.zeros(TAU_BANK_H.size, dtype=np.float64)
+
+            cur_m = self._best_tau_idx
+            # Adapt effective thermal capacitance scale kappa (captures slab/partition/masonry coupling)
+            if self.n_zones > 0:
+                g_m_cur = g_eff_bank[cur_m]
+                t_free_prev = (self.alpha * self.t_air_prev + g_m_cur * self._tm_bank[cur_m] + q_load_bank[cur_m]) / np.maximum(
+                    self.alpha + g_m_cur, 1e-6
+                )
+                hvac_shift = t_pred_bank[cur_m] - t_free_prev
+                err_cur = err_bank[cur_m]
+                kap_mask = (np.abs(hvac_shift) > 0.8) & (np.abs(err_cur) < 8.0)
+                if np.any(kap_mask):
+                    rel = np.clip(-err_cur[kap_mask] / hvac_shift[kap_mask], -0.5, 0.5)
+                    kap_lo, kap_hi = (0.55, 2.2) if self.p.floor_plan_matched else (0.35, 3.0)
+                    self.kappa[kap_mask] = np.clip(self.kappa[kap_mask] * (1.0 + 0.06 * rel), kap_lo, kap_hi)
+                    self.alpha = self.kappa * self.alpha0
+                    g_eff_bank = (1.0 - beta_col) * (self.kappa * self.g_mass0)[None, :]
+
+            # Causal per-zone UA estimation during unoccupied steady/cool-down periods
+            if (not cm_now or is_holiday) and self.n_zones > 0:
+                g_m_cur = g_eff_bank[cur_m]
+                q_env_obs = (
+                    self.alpha * (y_obs - self.t_air_prev)
+                    + g_m_cur * (y_obs - self._tm_bank[cur_m])
+                    - g_2 * (t_sa_2 - y_obs)
+                    - q_rht_2
+                )
+                dt_out = t_out - y_obs
+                ua_mask = (np.abs(dt_out) > 5.0) & (np.abs(y_obs - self.t_air_prev) < 3.0)
+                if np.any(ua_mask):
+                    safe_dt = np.where(ua_mask, dt_out, 1.0)
+                    ua_sample = np.clip(q_env_obs / safe_dt, 2.0, 4.0 * self.area_m2_prior)
+                    self.ua_est = np.where(ua_mask, 0.98 * self.ua_est + 0.02 * ua_sample, self.ua_est)
+
+            # Update disturbance bias and exact energy-balance slab posterior for all tau hypotheses
+            res_w_bank = denom_bank * np.clip(err_bank, -6.0, 6.0)
+            self._qb_bank = np.clip(self._qb_bank + 0.35 * res_w_bank, -25000.0, 25000.0)
+            self._tm_bank = (1.0 - beta_col) * self._tm_bank + beta_col * y_obs[None, :]
+
+            if self.step >= 48 and self.n_zones > 0:
+                self._best_tau_idx = int(np.argmin(self._bank_mae_ema))
+            m = self._best_tau_idx
+            self._last_innov_mae = float(mae_step[m]) if self.n_zones > 0 else 0.0
+
+            self.t_air_prev = y_obs
+            self.t_mass_prev = self._tm_bank[m]
+
+            prev1 = self._prev1
+            g_1, t_sa_1, q_rht_1, _ = compute_hvac_terms_vec(
+                ahu_on=prev1.ahu_on,
+                t_sa_by_ahu=prev1.t_sa,
+                p_ahu=prev1.p_ahu,
+                hws_on=prev1.hws_on,
+                t_hw=prev1.t_hw,
+                dp_bar=prev1.dp_bar,
+                damper=prev1.damper,
+                reheat=prev1.reheat,
+                q_max=prev1.q_max,
+                ahu_max_flow=self.ahu_max_flow_est,
+                z_ahu_idx=self.z_ahu_idx,
+                n_ahus=self.n_ahus,
+            )
+            g_m_eff = g_eff_bank[m]
+            q_load_1 = self.ua_est * (t_out - self.t_air_prev) + self._qb_bank[m]
+            t_air_now = (
+                self.alpha * self.t_air_prev + g_m_eff * self.t_mass_prev + g_1 * t_sa_1 + q_rht_1 + q_load_1
+            ) / np.maximum(self.alpha + g_m_eff + g_1, 1e-6)
+            t_mass_now = (1.0 - BETA_BANK[m]) * self.t_mass_prev + BETA_BANK[m] * t_air_now
+
+        m = self._best_tau_idx
+        g_m_eff = g_eff_bank[m]
+        q_load_next = self.ua_est * (t_out - t_air_now) + self._qb_bank[m]
+        self.g_mass = g_m_eff
+        self.q_load = q_load_next
+        t_free_next = (self.alpha * t_air_now + g_m_eff * t_mass_now + q_load_next) / np.maximum(
+            self.alpha + g_m_eff, 1e-6
+        )
+
+        return ObserverState(
+            step=self.step,
+            t_air_now=t_air_now,
+            t_mass_now=t_mass_now,
+            t_free_next=t_free_next,
+            alpha=self.alpha,
+            g_mass=g_m_eff,
+            q_load=q_load_next,
+            kappa=self.kappa,
+            q_max=q_max,
+            ahu_max_flow=self.ahu_max_flow_est,
+            t_out=t_out,
+            t_hw_obs=t_hw_obs,
+            is_holiday=is_holiday,
+            all_departed=all_departed,
+            last_innov_mae=self._last_innov_mae,
+            tau_est_h=float(TAU_BANK_H[m]),
+            ua_est=self.ua_est,
+            is_ashp=self._is_ashp,
+            beta_eff=float(BETA_BANK[m]),
+            g_mass_raw=self._slab_g_raw * self.kappa,
         )
 
     def record_action(
@@ -566,5 +833,7 @@ class ZoneThermalObserver:
             damper=damper.copy(),
             reheat=reheat.copy(),
             q_max=q_max.copy(),
+            t_hw_cmd=float(t_hw),
+            t_hw_obs_at_cmd=float(self._last_t_hw_obs),
         )
         self.step += 1
