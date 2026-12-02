@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "policy": "v6_switched_mpc",
+  "scenario": "building_train_8/atlanta_1",
+  "num_steps": 8640,
+  "gateway_steps": 8641,
+  "direct_steps": 8641,
+  "row_id": "building_train_8/atlanta_1",
+  "schema": {
+    "row_id": "String",
+    "reward": "Float32"
+  },
+  "gateway_reward": -0.0042901658453047276,
+  "direct_reward": -0.004290165667483304,
+  "abs_diff": 1.778214233846831e-10,
+  "gateway_action_hash": "665f8f9c245fc7b48edd104978710f500e3cce5f2ffa7ae254be1a24d660a09e",
+  "direct_action_hash": "665f8f9c245fc7b48edd104978710f500e3cce5f2ffa7ae254be1a24d660a09e",
+  "gateway_wall_s": 336.225,
+  "direct_wall_s": 249.813,
+  "relay_overhead_s": 86.412,
+  "relay_ms_per_step": 10.0002,
+  "projected_30scen_gateway_h": 2.802,
+  "submission_parquet": "C:\\Users\\o_iseri\\Desktop\\kaggle\\smart-buildings\\reports\\smoke_v2_slotA\\submission.parquet",
+  "standalone_submission_check": {
+    "script": "C:\\Users\\o_iseri\\Desktop\\kaggle\\smart-buildings\\submissions\\sub_v2_slotA_switched_mpc.py",
+    "reward": -0.0042901658453047276,
+    "abs_diff_vs_direct": 1.778214233846831e-10,
+    "wall_s": 277.93,
+    "pass": true
+  }
+}

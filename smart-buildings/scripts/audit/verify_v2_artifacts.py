@@ -37,7 +37,7 @@ CRITICAL_SB_FILES = (
 )
 
 
-def _extract_bundle_from_code(src_text: str, origin: str) -> dict[str, str]:
+def _extract_bundle_from_code(src_text: str, origin: str, *, require_bundle: bool = True) -> dict[str, str]:
     tree = ast.parse(src_text, filename=origin)
     imports: list[str] = []
     for node in ast.walk(tree):
@@ -50,6 +50,9 @@ def _extract_bundle_from_code(src_text: str, origin: str) -> dict[str, str]:
     bad_sb = [m for m in set(imports) if m == "smart_buildings"]
     assert not bad_net, f"Forbidden network/subprocess import in {origin}: {bad_net}"
     assert not bad_sb, f"Forbidden smart_buildings import in {origin}: {bad_sb}"
+
+    if not require_bundle:
+        return {}
 
     bundle_dict: dict[str, str] | None = None
     for node in tree.body:
@@ -84,8 +87,8 @@ def verify_submission_pair(py_path: pathlib.Path, ipynb_path: pathlib.Path, expe
     assert len(code_cells) >= 2, f"Expected >=2 code cells in {ipynb_path}"
     cell1_src = "".join(code_cells[0].get("source", []))
     cell2_src = "".join(code_cells[1].get("source", []))
-    nb_bundle = _extract_bundle_from_code(cell1_src, f"{ipynb_path}:cell1")
-    _extract_bundle_from_code(cell2_src, f"{ipynb_path}:cell2")
+    nb_bundle = _extract_bundle_from_code(cell1_src, f"{ipynb_path}:cell1", require_bundle=True)
+    _extract_bundle_from_code(cell2_src, f"{ipynb_path}:cell2", require_bundle=False)
     assert expected_hash in cell1_src and expected_hash in cell2_src, f"Hash mismatch in {ipynb_path}"
 
     # Byte-exact and CRC32 verification against src/sb_ctrl/

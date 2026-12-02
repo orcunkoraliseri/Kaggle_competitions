@@ -1,0 +1,98 @@
+{
+  "v1_tune_source": "v4_tight_locked_tune15.json",
+  "slotA_cold_0609_abs_mean": 0.005333,
+  "slotA_tune9_mae": 0.004288,
+  "v1_tune9_mae": 0.004429,
+  "v1_train_proc_mae": 0.025572,
+  "v1_v2_stress_mae": 0.017656,
+  "candidates": {
+    "S1": {
+      "cold_0609_abs_mean": 0.004798,
+      "cold_0609_reduction_pct": 10.03,
+      "c1_pass_ge40pct": false,
+      "max_wk_22_nonsat": 5.33,
+      "max_gt5k_22_nonsat": 0.0642,
+      "offenders_22": {
+        "proc_shift/b8_fairbanks_m18k": {
+          "wK": 5.33,
+          ">5K%": 0.064
+        }
+      },
+      "sat_b2_gt5k_pct": 3.237,
+      "sat_b2_0609": -0.01675,
+      "sat_b2_wk": 8.12,
+      "sat_improved_vs_slotA": false,
+      "c2_pass_nonsat_plus_sat": false,
+      "c2_literal_23of23": false,
+      "tune9_mae": 0.004268,
+      "tune9_ratio_vs_slotA": 0.9953,
+      "train_proc_mae": 0.024095,
+      "v2_stress_mae": 0.016547,
+      "c3_pass_energy": true,
+      "GO": false
+    },
+    "S2": {
+      "cold_0609_abs_mean": 0.00387,
+      "cold_0609_reduction_pct": 27.42,
+      "c1_pass_ge40pct": false,
+      "max_wk_22_nonsat": 4.95,
+      "max_gt5k_22_nonsat": 0.0,
+      "offenders_22": {
+        "proc_shift/b8_fairbanks_m18k": {
+          "wK": 4.95,
+          ">5K%": 0.0
+        },
+        "v2_stress/v2_light_steel_minn": {
+          "wK": 4.48,
+          ">5K%": 0.0
+        }
+      },
+      "sat_b2_gt5k_pct": 2.692,
+      "sat_b2_0609": -0.01531,
+      "sat_b2_wk": 8.02,
+      "sat_improved_vs_slotA": true,
+      "c2_pass_nonsat_plus_sat": false,
+      "c2_literal_23of23": false,
+      "tune9_mae": 0.004249,
+      "tune9_ratio_vs_slotA": 0.9909,
+      "train_proc_mae": 0.024134,
+      "v2_stress_mae": 0.016608,
+      "c3_pass_energy": true,
+      "GO": false
+    },
+    "S3": {
+      "cold_0609_abs_mean": 0.003576,
+      "cold_0609_reduction_pct": 32.95,
+      "c1_pass_ge40pct": false,
+      "max_wk_22_nonsat": 5.37,
+      "max_gt5k_22_nonsat": 0.0321,
+      "offenders_22": {
+        "proc_shift/b8_fairbanks_m18k": {
+          "wK": 4.76,
+          ">5K%": 0.0
+        },
+        "v2_stress/v2_ashp_fairbanks": {
+          "wK": 5.37,
+          ">5K%": 0.032
+        },
+        "v2_stress/v2_light_steel_minn": {
+          "wK": 4.48,
+          ">5K%": 0.0
+        }
+      },
+      "sat_b2_gt5k_pct": 2.532,
+      "sat_b2_0609": -0.01493,
+      "sat_b2_wk": 8.01,
+      "sat_improved_vs_slotA": true,
+      "c2_pass_nonsat_plus_sat": false,
+      "c2_literal_23of23": false,
+      "tune9_mae": 0.004249,
+      "tune9_ratio_vs_slotA": 0.9909,
+      "train_proc_mae": 0.024197,
+      "v2_stress_mae": 0.016664,
+      "c3_pass_energy": true,
+      "GO": false
+    }
+  },
+  "decision": "NO_GO:KEEP_V1_SLOTB"
+}
