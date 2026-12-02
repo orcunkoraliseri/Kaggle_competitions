@@ -38,3 +38,25 @@
 - **Mount-path shim (uploaded copies only):** Kaggle mounts competition data at `/kaggle/input/competitions/neurips-2026-smart-buildings/`, not the notebooks' default `/kaggle/input/neurips-2026-smart-buildings/` (Slot A v1 failed with `FileNotFoundError`). The staged copies in `kaggle_push/slot{A,B}/` add one first cell that only sets `SB_COMPETITION_DATA_DIR`; policy code and the locked `submissions/sub_final_*` files are unchanged (`code_hash = 153a43253d69995a`).
 - **Finals:** exactly 2 submissions exist, so both count as the final evaluations. Any further submission requires re-selecting the 2 finals in the Kaggle UI before `Jan 15, 2027` (`11:59 PM UTC`).
 - **Re-submit command (if ever needed):** `kaggle competitions submit -c neurips-2026-smart-buildings -k <user>/<slug> -v <N> -f submission.parquet -m "<msg>"` (CLI 2.2.5 requires `-f`).
+
+
+---
+
+## Version 2 — Switched MPC Submission (`v6_switched_mpc`, `code_hash = 2992711848bcfa11`)
+
+- **Submitted Slot A Bundle (`submissions/sub_v2_slotA_switched_mpc.{py,ipynb}`, copied byte-exact to `kaggle_push_v2/slotA/`):**
+  - Policy: `v6_switched_mpc` (`policy_kwargs = {}`, git tag `v2-m4-slotA-2992711848bcfa11`).
+  - `sub_v2_slotA_switched_mpc.py` SHA-256: `f553641e0d2b1541784cf815e8a112a2108e79e7aac19d731632d56f76555331`.
+  - `sub_v2_slotA_switched_mpc.ipynb` SHA-256: `48f5d7b8176719f0559ed0f4c2000ec7982da5823eefae0dfd291844b65ab1d2` (`9` embedded `sb_ctrl` modules, `byte_exact_src_match: true`, `ipynb_bundle_exact: true`, `offline_ast_pass: true`).
+  - No path shim required: `build_submission.py` Cell 2 probes `/kaggle/input/competitions/neurips-2026-smart-buildings` directly before `/kaggle/input/neurips-2026-smart-buildings`.
+- **Gateway Parity & Kaggle Execution:**
+  - `8,641`-step gateway parity (`reports/smoke_v2_slotA/parity_report.json` on `building_train_8/atlanta_1`): **`PASS`** (`gateway_reward = -0.0042901658`, `direct_reward = -0.0042901657`, `abs_diff = 1.78e-10`, identical SHA-256 `action_hash = 665f8f9c245fc7b48edd104978710f500e3cce5f2ffa7ae254be1a24d660a09e`).
+  - Kaggle commit run (`building_train_1/atlanta_2`): **`748 s`**, total reward `-25.30285673126673` (`mean = -0.0029`, matching local `-0.0029285`).
+- **One-Shot Holdout Confirmation (`reports/v2_phase2e_prereg_eval.json`, zero post-hoc edits):**
+  - `conf-15`: MAE **`0.008051`** (**`-2.88%`** vs V1 `0.008289`), `13 / 15` wins vs V1, `CVaR20 = 0.022039`, `>5K = 0.00%` (down from `0.21%`; `building_train_1/fairbanks_1` `>5K = 0.00%` vs `3.14%`), `worstK = 4.91 K` (down from `7.27 K`).
+  - `audit-18`: MAE **`0.006333`** (**`-5.02%`** vs V1 `0.006668`), `17 / 18` wins vs V1, `CVaR20 = 0.014142`, `>5K = 0.00%`, `worstK = 2.42 K`.
+  - Pre-registered promotion verdict: **`PROMOTE: true`**.
+- **Slot B Decision (`reports/v2_slotB_prereg_eval.json`):** **`NO_GO:KEEP_V1_SLOTB`** — all three gentle warm-up kwargs candidates (`S1`, `S2`, `S3`) failed pre-registered comfort/06–09 gates. Locked V1 Slot A (`orcunkoraliseri/sb-final-slota-v4-tight` v2, ref `59216721`, Public LB `0.01032`) stays as the second final backup without re-submission.
+- **Kaggle Submission Record (CLI 2.2.5, 2026-12-02):**
+  - **V2 Slot A:** kernel `orcunkoraliseri/sb-v2-slota-switched-mpc` v1, competition submission ref **`59272988`** (`2026-12-02 22:18:48 UTC`), status `SubmissionStatus.PENDING` (4 daily submissions remaining).
+  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`). Once `59272988` finishes scoring, manually select the top 2 finals in the Kaggle UI (**`59272988` V2 Slot A** + **`59216721` V1 Slot A backup**, unless `59272988` unexpectedly scores worse than `0.01046`).

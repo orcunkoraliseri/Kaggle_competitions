@@ -1,0 +1,32 @@
+{
+  "v1_reference": {
+    "conf15_mae": 0.008289,
+    "conf15_gt5k_pct": 0.2092,
+    "conf15_wk": 7.27,
+    "conf15_0609_abs_mean": 0.003202,
+    "conf15_b1_fairbanks1_gt5k_pct": 3.1377,
+    "audit18_mae": 0.006668,
+    "audit18_gt5k_pct": 0.0,
+    "audit18_wk": 1.78
+  },
+  "slotA": {
+    "conf15_mae": 0.008051,
+    "conf15_delta_vs_v1_pct": -2.88,
+    "conf15_wins_vs_v1": "13/15",
+    "conf15_gt5k_pct": 0.0,
+    "conf15_wk": 4.91,
+    "conf15_0609_abs_mean": 0.003162,
+    "conf15_b1_fairbanks1_gt5k_pct": 0.0,
+    "conf15_b1_fairbanks1_mae": 0.043946,
+    "audit18_mae": 0.006333,
+    "audit18_delta_vs_v1_pct": -5.02,
+    "audit18_wins_vs_v1": "17/18",
+    "audit18_gt5k_pct": 0.0,
+    "audit18_wk": 2.42,
+    "gate_conf_mae_and_wins": true,
+    "gate_fb1_gt5k": true,
+    "gate_audit_mae_and_zero_gt5k": true,
+    "PROMOTE": true
+  },
+  "slotB": null
+}

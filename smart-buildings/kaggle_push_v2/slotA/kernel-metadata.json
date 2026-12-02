@@ -1,0 +1,15 @@
+{
+  "id": "orcunkoraliseri/sb-v2-slota-switched-mpc",
+  "title": "SB v2 SlotA switched mpc",
+  "code_file": "sub_v2_slotA_switched_mpc.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["neurips-2026-smart-buildings"],
+  "kernel_sources": [],
+  "model_sources": []
+}
