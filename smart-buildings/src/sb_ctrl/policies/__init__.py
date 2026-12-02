@@ -9,6 +9,7 @@ def get_policy_registry() -> dict[str, type[Any]]:
     """Lazy-import policy classes to keep module imports fast and clean."""
     from sb_ctrl.policies.hedge import ConservativeHedgePolicy
     from sb_ctrl.policies.mpc import BoundedHorizonMPCPolicy, PulseCoastMPCPolicy
+    from sb_ctrl.policies.switched_mpc import SwitchedMPCV6Policy
     from sb_ctrl.policies.supervisory import (
         AdaptiveRecoverySupervisoryPolicy,
         CalibratedSupervisoryV5Policy,
@@ -34,4 +35,5 @@ def get_policy_registry() -> dict[str, type[Any]]:
         "hedge_v1": ConservativeHedgePolicy,
         "mpc_pulse_v1": PulseCoastMPCPolicy,
         "mpc_pulse_v2": BoundedHorizonMPCPolicy,
+        "v6_switched_mpc": SwitchedMPCV6Policy,
     }

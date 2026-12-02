@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Buildings — Version 2 Plain-English Improvement Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --slate-soft: #f8fafc;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .board {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      max-width: 660px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-width: 142px;
+    }
+
+    .kpi-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+    }
+
+    /* SVG Flowchart Container */
+    .flow-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .flow-svg {
+      display: block;
+      width: 100%;
+      min-width: 1060px;
+      height: auto;
+    }
+
+    /* Bottom Two-Column Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 13px;
+    }
+
+    /* Two-Option Fork */
+    .portfolio-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .shared-core {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .shared-core .mini-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .shared-core p {
+      font-size: 0.80rem;
+      color: var(--text);
+    }
+
+    .fork-connector {
+      height: 20px;
+      width: 100%;
+      display: block;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .slot-box {
+      border-radius: 9px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-a {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .slot-b {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slot-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .slot-a .slot-title { color: var(--green); }
+    .slot-b .slot-title { color: var(--purple); }
+
+    .slot-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .slot-a .slot-badge { background: #d1fae5; color: var(--green); }
+    .slot-b .slot-badge { background: #ede9fe; color: var(--purple); }
+
+    .slot-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slot-list li {
+      font-size: 0.78rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .slot-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .slot-a .slot-list li::before { color: var(--green); }
+    .slot-b .slot-list li::before { color: var(--purple); }
+
+    /* Before vs After Upgrade List */
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .upgrade-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 20px 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+    }
+
+    .up-topic {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .up-old {
+      color: #9f1239;
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+
+    .up-arrow {
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .up-new {
+      color: #065f46;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-weight: 500;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .bottom-grid, .slots-grid { grid-template-columns: 1fr; }
+      .upgrade-row { grid-template-columns: 1fr; gap: 5px; }
+      .up-arrow { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .card, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          How Version 2 Improves Our Score
+          <span class="status-pill"><span class="status-dot"></span>Version 2 In Progress</span>
+        </h1>
+        <p>Plain-language roadmap showing why Version 1 stalled in the bottom third and the five energy-saving fixes built for Version 2.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Version 1 Standing</span>
+          <span class="kpi-value">490th of 689 (0.01032)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Target To Beat</span>
+          <span class="kpi-value">0.00837 (19% Lower)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Main Cost Driver</span>
+          <span class="kpi-value">95%+ Fuel &amp; Power</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Deadline</span>
+          <span class="kpi-value">Jan 15, 2027</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SVG FLOWCHART -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="section-label">
+          <span class="section-num">1</span>
+          From First-Trial Lessons to Stronger Final Entries
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#fff1f2;border-color:#fda4af;"></span>Why Energy Was High</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#fffbeb;border-color:#fcd34d;"></span>Simulator Discovery</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#eff6ff;border-color:#93c5fd;"></span>Version 2 Fix</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ecfdf5;border-color:#6ee7b7;"></span>Testing &amp; Selection</span>
+        </div>
+      </div>
+
+      <div class="flow-wrap">
+        <svg class="flow-svg" viewBox="0 0 1200 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Version 2 plain-English flowchart showing first-trial findings, energy waste causes, five fixes, and validation">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b" />
+            </marker>
+          </defs>
+
+          <!-- STEP 1: WHERE WE STAND -->
+          <rect x="8" y="14" width="214" height="258" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6" />
+          <rect x="20" y="26" width="84" height="21" rx="10" fill="#ffe4e6" />
+          <text x="62" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c" font-family="system-ui, sans-serif">STAGE 1 · AUDIT</text>
+          <text x="20" y="68" font-size="14.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Version 1 Bottleneck</text>
+
+          <rect x="20" y="82" width="190" height="50" rx="8" fill="#ffffff" stroke="#fecdd3" />
+          <text x="29" y="101" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Comfort Is Already Fine</text>
+          <text x="29" y="117" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">Comfort causes under 5% of</text>
+          <text x="29" y="129" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">our error; energy is over 95%</text>
+
+          <rect x="20" y="140" width="190" height="58" rx="8" fill="#ffffff" stroke="#fecdd3" />
+          <text x="29" y="159" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Empty-Building Waste</text>
+          <text x="29" y="175" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">14–54% of energy was spent</text>
+          <text x="29" y="189" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">when zero people were inside</text>
+
+          <rect x="20" y="206" width="190" height="54" rx="8" fill="#ffffff" stroke="#fecdd3" />
+          <text x="29" y="225" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Gap to Top Teams</text>
+          <text x="29" y="241" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">First place is 19% lower;</text>
+          <text x="29" y="254" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">top 10% starts at 0.00919</text>
+
+          <!-- ARROW 1 -> 2 -->
+          <line x1="224" y1="143" x2="248" y2="143" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- STEP 2: HIDDEN TRAPS -->
+          <rect x="252" y="14" width="228" height="258" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6" />
+          <rect x="264" y="26" width="102" height="21" rx="10" fill="#fef3c7" />
+          <text x="315" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" font-family="system-ui, sans-serif">STAGE 2 · FINDINGS</text>
+          <text x="264" y="68" font-size="14.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">What Wasted Energy</text>
+
+          <rect x="264" y="82" width="204" height="56" rx="8" fill="#ffffff" stroke="#fde68a" />
+          <text x="273" y="100" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Boiler Kept Heating Water</text>
+          <text x="273" y="116" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">Stopping the pump still burned</text>
+          <text x="273" y="129" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">gas unless tank target was 37°C</text>
+
+          <rect x="264" y="145" width="204" height="56" rx="8" fill="#ffffff" stroke="#fde68a" />
+          <text x="273" y="163" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Idling Pulls 30% Outside Air</text>
+          <text x="273" y="179" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">Running fans slowly continuously</text>
+          <text x="273" y="192" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">pulls in freezing or hot outside air</text>
+
+          <rect x="264" y="208" width="204" height="52" rx="8" fill="#ffffff" stroke="#fde68a" />
+          <text x="273" y="226" font-size="11.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Slow Empty-Day Shutdown</text>
+          <text x="273" y="242" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">Waited until 7:45 on holidays &amp;</text>
+          <text x="273" y="254" font-size="10.8" fill="#475569" font-family="system-ui, sans-serif">only looked 5 minutes ahead</text>
+
+          <!-- ARROW 2 -> 3 -->
+          <line x1="482" y1="143" x2="506" y2="143" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- STEP 3: FIVE FIXES -->
+          <rect x="510" y="14" width="236" height="258" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+          <rect x="522" y="26" width="96" height="21" rx="10" fill="#dbeafe" />
+          <text x="570" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8" font-family="system-ui, sans-serif">STAGE 3 · V2 FIXES</text>
+          <text x="522" y="68" font-size="14.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Five Core Upgrades</text>
+
+          <rect x="522" y="82" width="212" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+          <text x="531" y="99" font-size="11.2" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">1. Fast Empty-Building Off</text>
+          <text x="531" y="114" font-size="10.5" fill="#475569" font-family="system-ui, sans-serif">15-min holiday check &amp; departure off</text>
+
+          <rect x="522" y="129" width="212" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+          <text x="531" y="146" font-size="11.2" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">2. Zero Overnight Boiler Burn</text>
+          <text x="531" y="161" font-size="10.5" fill="#475569" font-family="system-ui, sans-serif">Drop tank target to 37°C until needed</text>
+
+          <rect x="522" y="176" width="212" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+          <text x="531" y="193" font-size="11.2" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">3. Short Strong Fan Pulses</text>
+          <text x="531" y="208" font-size="10.5" fill="#475569" font-family="system-ui, sans-serif">Open vents wide briefly, then shut off</text>
+
+          <rect x="522" y="223" width="212" height="40" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+          <text x="531" y="240" font-size="11.2" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">4. 12-Hour Lookahead + Safe Cold</text>
+          <text x="531" y="254" font-size="10.5" fill="#475569" font-family="system-ui, sans-serif">Cool early when cheap; fix heat-pump ID</text>
+
+          <!-- ARROW 3 -> 4 -->
+          <line x1="748" y1="143" x2="772" y2="143" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- STEP 4: TWO DIFFERENT CHANCES -->
+          <rect x="776" y="14" width="204" height="258" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6" />
+          <rect x="788" y="26" width="96" height="21" rx="10" fill="#ede9fe" />
+          <text x="836" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9" font-family="system-ui, sans-serif">STAGE 4 · VARIETY</text>
+          <text x="788" y="68" font-size="14.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Two Different Plans</text>
+
+          <rect x="788" y="84" width="180" height="82" rx="8" fill="#ffffff" stroke="#ddd6fe" />
+          <text x="797" y="103" font-size="11.5" font-weight="700" fill="#047857" font-family="system-ui, sans-serif">Choice A · Physics Planner</text>
+          <text x="797" y="119" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">Learns each room's heat loss</text>
+          <text x="797" y="133" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">live and plans 12h pulses in</text>
+          <text x="797" y="147" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">under 1 millisecond per step</text>
+
+          <rect x="788" y="176" width="180" height="84" rx="8" fill="#ffffff" stroke="#ddd6fe" />
+          <text x="797" y="195" font-size="11.5" font-weight="700" fill="#6d28d9" font-family="system-ui, sans-serif">Choice B · Learned Backup</text>
+          <text x="797" y="211" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">Trained across varied virtual</text>
+          <text x="797" y="225" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">buildings, protected by a</text>
+          <text x="797" y="239" font-size="10.7" fill="#475569" font-family="system-ui, sans-serif">hard comfort safety shield</text>
+
+          <!-- ARROW 4 -> 5 -->
+          <line x1="982" y1="143" x2="1006" y2="143" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- STEP 5: CHECK & UPLOAD -->
+          <rect x="1010" y="14" width="182" height="258" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" />
+          <rect x="1022" y="26" width="96" height="21" rx="10" fill="#d1fae5" />
+          <text x="1070" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857" font-family="system-ui, sans-serif">STAGE 5 · CHECKS</text>
+          <text x="1022" y="68" font-size="14.5" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Safe Promotion</text>
+
+          <rect x="1022" y="84" width="158" height="54" rx="8" fill="#ffffff" stroke="#a7f3d0" />
+          <text x="1031" y="102" font-size="11.3" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">New Tough Stress Set</text>
+          <text x="1031" y="118" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">Real heat pumps, 8–20</text>
+          <text x="1031" y="131" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">hours &amp; extreme climates</text>
+
+          <rect x="1022" y="146" width="158" height="54" rx="8" fill="#ffffff" stroke="#a7f3d0" />
+          <text x="1031" y="164" font-size="11.3" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Must Beat Version 1</text>
+          <text x="1031" y="180" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">Keep Version 1 locked until</text>
+          <text x="1031" y="193" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">Version 2 wins cleanly</text>
+
+          <rect x="1022" y="208" width="158" height="52" rx="8" fill="#ffffff" stroke="#a7f3d0" />
+          <text x="1031" y="226" font-size="11.3" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">Final 2-Slot Pick</text>
+          <text x="1031" y="242" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">Re-select top 2 on Kaggle</text>
+          <text x="1031" y="254" font-size="10.6" fill="#475569" font-family="system-ui, sans-serif">website before Jan 15</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- BOTTOM TWO-COLUMN SECTION -->
+    <div class="bottom-grid">
+
+      <!-- BOTTOM LEFT: TWO TRULY DIFFERENT CHANCES -->
+      <section class="card">
+        <div class="card-header-row">
+          <div class="section-label">
+            <span class="section-num">2</span>
+            Why Two Truly Different Entries Beat Near-Twins
+          </div>
+        </div>
+
+        <div class="portfolio-flow">
+          <div class="shared-core">
+            <span class="mini-tag">Shared Safety Foundation</span>
+            <p>Both Version 2 choices read delayed room temperatures accurately, detect empty holidays and heat pumps reliably, and block freezing temperatures before people arrive.</p>
+          </div>
+
+          <svg class="fork-connector" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 200 0 L 200 8 M 100 8 L 300 8 M 100 8 L 100 20 M 300 8 L 300 20" fill="none" stroke="#94a3b8" stroke-width="2" />
+          </svg>
+
+          <div class="slots-grid">
+            <div class="slot-box slot-a">
+              <div class="slot-head">
+                <span class="slot-title">Choice A · Physics Planner</span>
+                <span class="slot-badge">First Choice</span>
+              </div>
+              <ul class="slot-list">
+                <li>Builds a fast 12-hour forecast of room heat loss and mass cooling.</li>
+                <li>Pulses fans wide open briefly and shuts them off cleanly inside comfortable bounds.</li>
+                <li>Gives deep-cold buildings up to 8 hours to warm up without starving rooms.</li>
+              </ul>
+            </div>
+
+            <div class="slot-box slot-b">
+              <div class="slot-head">
+                <span class="slot-title">Choice B · Learned Backup</span>
+                <span class="slot-badge">Different Method</span>
+              </div>
+              <ul class="slot-list">
+                <li>Pattern-learning model trained offline on varied virtual buildings and climates.</li>
+                <li>Does not depend on rigid holiday rules or single-equation timers.</li>
+                <li>Wrapped in a strict safety barrier so unfamiliar buildings still stay comfortable.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM RIGHT: VERSION 1 VS VERSION 2 COMPARISON -->
+      <section class="card">
+        <div class="card-header-row">
+          <div class="section-label">
+            <span class="section-num">3</span>
+            Side-by-Side: What Changes From Version 1 to Version 2
+          </div>
+        </div>
+
+        <div class="upgrade-list">
+          <div class="upgrade-row">
+            <div class="up-topic">Empty Building Hours</div>
+            <div class="up-old">Waited until 7:45 AM; kept gentle heating on</div>
+            <div class="up-arrow">→</div>
+            <div class="up-new">Confirms holiday in 15 min &amp; shuts completely off</div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="up-topic">Overnight Boiler</div>
+            <div class="up-old">Pump stopped, but water stayed warm overnight</div>
+            <div class="up-arrow">→</div>
+            <div class="up-new">Lowers water target to 37°C (zero idle gas burn)</div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="up-topic">Light Heating / Cooling</div>
+            <div class="up-old">Fans ran slowly, pulling 30% outside air continuously</div>
+            <div class="up-arrow">→</div>
+            <div class="up-new">Short strong bursts followed by full-off coasting</div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="up-topic">Planning Horizon</div>
+            <div class="up-old">Picked actions for just the next 5 minutes</div>
+            <div class="up-arrow">→</div>
+            <div class="up-new">Plans 12 hours ahead for morning cool air &amp; price</div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="up-topic">Heat-Pump &amp; Cold Risk</div>
+            <div class="up-old">Heat-pump check misfired; 3-hour cold cap starved heavy walls</div>
+            <div class="up-arrow">→</div>
+            <div class="up-new">Unmistakable jump test + up to 8h safe warm-up</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      Version 1 (<a href="METHODOLOGY_BOARD.html">Original Flowchart</a> · 0.01032) stays safely locked until Version 2 beats it cleanly &middot; Full details in <a href="IMPLEMENTATION_PLAN_V2.md">Version 2 Plan</a> and <a href="PROJECT_BOARD.md">Project Board</a>.
+    </footer>
+
+  </div>
+</body>
+</html>

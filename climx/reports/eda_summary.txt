@@ -1,0 +1,35 @@
+=== CLIMX LITE EDA SUMMARY ===
+Test forcing vars: ['BC_AX', 'BC_N', 'CF2CL2_LBC', 'CFC11eq_LBC', 'CH4_LBC', 'CO2_LBC', 'N2O_LBC', 'OM_NI', 'SO2', 'SO4_PR']
+
+--- Missing noleap dates ---
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_forcings_all.nc: dims={'forcing_scenario': 4, 'time_year': 86, 'time_month': 1032, 'lat': 12, 'lon': 18, 'time': 31389}, span=2015-01-01 12:00:00..2100-12-30 12:00:00, missing=['2100-12-31']
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_hist_train_1850_1931.nc: dims={'forcing_scenario': 1, 'time_month': 1980, 'lat': 12, 'lon': 18, 'time_year': 165, 'time': 29930}, span=1850-01-01 12:00:00..1931-12-31 12:00:00, missing=[]
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_hist_train_1932_2014.nc: dims={'forcing_scenario': 1, 'time_month': 1980, 'lat': 12, 'lon': 18, 'time_year': 165, 'time': 30294}, span=1932-01-01 12:00:00..2014-12-30 12:00:00, missing=['2014-12-31']
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_test_forcings_ssp245.nc: dims={'forcing_scenario': 1, 'time_year': 86, 'time_month': 1032, 'lat': 12, 'lon': 18, 'time': 31389}, span=2015-01-01 12:00:00..2100-12-30 12:00:00, missing=['2100-12-31']
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_train_ssp126.nc: dims={'forcing_scenario': 1, 'time_year': 86, 'time_month': 1032, 'lat': 12, 'lon': 18, 'time': 31389}, span=2015-01-01 12:00:00..2100-12-30 12:00:00, missing=['2100-12-31']
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_train_ssp370.nc: dims={'forcing_scenario': 1, 'time_year': 86, 'time_month': 1032, 'lat': 12, 'lon': 18, 'time': 31389}, span=2015-01-01 12:00:00..2100-12-30 12:00:00, missing=['2100-12-31']
+  NorESM2-MM_r1i1p1f1_with_forcing_subsampled_16_train_ssp585.nc: dims={'forcing_scenario': 1, 'time_year': 86, 'time_month': 1032, 'lat': 12, 'lon': 18, 'time': 31389}, span=2015-01-01 12:00:00..2100-12-30 12:00:00, missing=['2100-12-31']
+
+--- GHG 2015 -> 2100 ---
+  CO2_LBC: ssp126: 0.00->0.00, ssp245: 0.00->0.00, ssp370: 0.00->0.00, ssp585: 0.00->0.00
+  N2O_LBC: ssp126: 0.00->0.00, ssp245: 0.00->0.00, ssp370: 0.00->0.00, ssp585: 0.00->0.00
+  CH4_LBC: ssp126: 0.00->0.00, ssp245: 0.00->0.00, ssp370: 0.00->0.00, ssp585: 0.00->0.00
+  CFC11eq_LBC: ssp126: 0.00->0.00, ssp245: 0.00->0.00, ssp370: 0.00->0.00, ssp585: 0.00->0.00
+  CF2CL2_LBC: ssp126: 0.00->0.00, ssp245: 0.00->0.00, ssp370: 0.00->0.00, ssp585: 0.00->0.00
+
+--- Index Lite SNR & 2081-2100 Mean ---
+  TXx   : mean=  290.84, approx_ceil_nNSE=+0.387, late21C(126/370/585)=290.38/292.02/292.85
+  TNn   : mean=  266.28, approx_ceil_nNSE=+0.302, late21C(126/370/585)=265.50/268.05/269.08
+  SU    : mean=   98.53, approx_ceil_nNSE=+0.412, late21C(126/370/585)=94.74/109.53/116.68
+  TR    : mean=  113.48, approx_ceil_nNSE=+0.394, late21C(126/370/585)=110.57/121.59/126.24
+  FD    : mean=  122.11, approx_ceil_nNSE=+0.350, late21C(126/370/585)=124.49/115.73/111.27
+  ID    : mean=  107.03, approx_ceil_nNSE=+0.333, late21C(126/370/585)=109.19/100.85/96.27
+  WSDI  : mean=  129.21, approx_ceil_nNSE=+0.540, late21C(126/370/585)=103.17/209.33/246.44
+  CSDI  : mean=    1.17, approx_ceil_nNSE=+0.042, late21C(126/370/585)=1.50/0.24/0.13
+  GSL   : mean=  221.41, approx_ceil_nNSE=+0.268, late21C(126/370/585)=219.59/227.57/231.53
+  Rx5day: mean=   38.88, approx_ceil_nNSE=+0.027, late21C(126/370/585)=38.18/40.69/42.79
+  CDD   : mean=   40.07, approx_ceil_nNSE=+0.012, late21C(126/370/585)=40.46/38.97/38.51
+  CWD   : mean=   61.20, approx_ceil_nNSE=+0.016, late21C(126/370/585)=62.40/59.26/57.91
+  R95p  : mean=  175.44, approx_ceil_nNSE=+0.104, late21C(126/370/585)=166.94/204.82/231.58
+  R10mm : mean=   11.41, approx_ceil_nNSE=+0.048, late21C(126/370/585)=11.10/12.46/13.53
+  SDII  : mean=    3.32, approx_ceil_nNSE=+0.070, late21C(126/370/585)=3.29/3.39/3.47

@@ -28,7 +28,7 @@ case "$SPLIT" in
     ;;
 esac
 
-if ! SQ_OUT="$(squeue -u "$USER" -t R -h -o "%C")"; then
+if ! SQ_OUT="$(squeue -u "$USER" -t R,PD -h -o "%C")"; then
   echo "ERROR: squeue query failed; refusing to submit." >&2
   exit 1
 fi
@@ -42,8 +42,8 @@ done
 
 AVAIL=$((32 - USED_CPUS))
 if [[ "$AVAIL" -lt 1 ]]; then
-  echo "WARN: $USED_CPUS CPUs currently running across account (cap 32). Throttling array concurrency to 4." >&2
-  CAP=4
+  echo "ERROR: $USED_CPUS CPUs running/pending across account (cap 32). Refusing to submit." >&2
+  exit 1
 else
   CAP="$MAX_CONC"
   if [[ "$N_SCEN" -lt "$CAP" ]]; then CAP="$N_SCEN"; fi

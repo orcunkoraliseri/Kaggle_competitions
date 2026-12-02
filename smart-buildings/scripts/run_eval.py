@@ -67,6 +67,9 @@ def _select_rows(split: str) -> pd.DataFrame:
     elif split == "train_proc":
         proc_path = REPORTS_DIR / "train_proc_folds.csv"
         sub = pd.read_csv(proc_path)
+    elif split == "v2_stress":
+        stress_path = REPORTS_DIR / "v2_stress_folds.csv"
+        sub = pd.read_csv(stress_path)
     else:
         raise ValueError(f"Unsupported split: {split}")
     return sub.sort_values("scenario_id").reset_index(drop=True)
@@ -236,7 +239,7 @@ def main() -> None:
     parser.add_argument(
         "--split",
         default="tune_fast",
-        choices=["tune_fast", "tune", "conf", "full30", "train_proc", "audit"],
+        choices=["tune_fast", "tune", "conf", "full30", "train_proc", "audit", "v2_stress"],
     )
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--workers", type=int, default=6)

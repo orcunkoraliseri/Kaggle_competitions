@@ -20,10 +20,12 @@ BUNDLE_FILES = (
     "__init__.py",
     "topology.py",
     "observer.py",
+    "observer_v2.py",
     "policies/__init__.py",
     "policies/supervisory.py",
     "policies/hedge.py",
     "policies/mpc.py",
+    "policies/switched_mpc.py",
 )
 
 
@@ -66,7 +68,14 @@ def _build_cell2_code(policy_key: str, code_hash: str, kwargs_dict: dict[str, ob
             "",
             "from sb_ctrl.policies import get_policy_registry",
             "",
-            "COMP_DIR = os.getenv('SB_COMPETITION_DATA_DIR', '/kaggle/input/neurips-2026-smart-buildings')",
+            "COMP_DIR = os.getenv('SB_COMPETITION_DATA_DIR')",
+            "if not COMP_DIR:",
+            "    for _cand in ('/kaggle/input/competitions/neurips-2026-smart-buildings', '/kaggle/input/neurips-2026-smart-buildings'):",
+            "        if os.path.isdir(_cand):",
+            "            COMP_DIR = _cand",
+            "            break",
+            "    else:",
+            "        COMP_DIR = '/kaggle/input/competitions/neurips-2026-smart-buildings'",
             "if os.path.isdir(COMP_DIR):",
             "    for _p in (COMP_DIR, os.path.join(COMP_DIR, 'kaggle_evaluation')):",
             "        if os.path.isdir(_p) and _p not in sys.path:",

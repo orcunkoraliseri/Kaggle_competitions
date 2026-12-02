@@ -13,7 +13,7 @@
 | :--- | :--- | :---: | :--- |
 | **1. Zero Leakage & Untouched `audit-18`** | `tune` (15), `conf` (15), `audit` (18) disjoint buildings & 48 shipped strips; `audit-18` materialized once & evaluated once | **PASS** | `reports/folds.csv` (`48` rows verified); `v4_tight_audit18` **`MAE=0.006668`**, `CVaR20=0.015286`, **`>5K=0.00%`**, `worstK=1.78 K`; `v5_econp_audit18` **`MAE=0.006847`**, `CVaR20=0.016021`, **`>5K=0.00%`**, `worstK=1.13 K` |
 | **2. Inference Contract & Isolation** | Zero `smart_buildings` / network imports across `src/sb_ctrl/` & embedded submission bundles; variable `(K, V)`, `m2` prefix, `ASHP`, missing floor plan, `B1` `c ∈ {0, 125}` | **PASS** | `verify_artifacts.py` AST check (`7` embedded modules each); `test_core.py` `5/5 PASS`; `(K=12, V=120)` active latency **`1.15 ms/step`** (Slot A) and **`1.76 ms/step`** (Slot B), both `<= 2.0 ms/step` |
-| **3. Full 8,640-Step Gateway Parity & `< 9 h` Budget** | `kaggle_evaluation` server vs direct simulator vs standalone `.py` on `building_train_8/atlanta_1` (`8,641` steps) | **PASS** | Slot A (`reports/smoke_phase5_slotA/parity_report.json`): `abs_diff=3.64e-11`, `338.15 s`, projected 30-scenario **`2.814 h`**; Slot B (`reports/smoke_phase5_slotB/parity_report.json`): `abs_diff=9.42e-11`, `337.24 s`, projected **`2.788 h`** (`<= 9.0 h`) |
+| **3. Full 8,640-Step Gateway Parity & `< 9 h` Budget** | `kaggle_evaluation` server vs direct simulator vs standalone `.py` on `building_train_8/atlanta_1` (`8,641` steps) | **PASS** | Slot A (`reports/smoke_phase5_slotA/parity_report.json`): `abs_diff=3.64e-11`, gateway `337.72 s` / standalone `338.15 s`, `b8`-scaled **`2.814 h`**; Slot B (`reports/smoke_phase5_slotB/parity_report.json`): `abs_diff=9.42e-11`, gateway `334.56 s` / standalone `337.24 s`, `b8`-scaled **`2.788 h`** (`<= 9.0 h`; see §4 for building-mix local estimate `5.3–6.0 h`) |
 | **4. Artifact Integrity & Clean Repo** | `code_hash` parity, `max_identity_err < 1e-5`, zero stray `submission.parquet`, `data/raw/` untouched | **PASS** | All `8` canonical runs (`tune-15`, `train_proc`, `conf-15`, `audit-18`) logged in `reports/experiment_log.csv` with `max_identity_err <= 4.77e-08` |
 
 ---
@@ -34,3 +34,13 @@
 ## 3. Clearance Verdict
 
 All blocking, isolation, invariance, leakage, parity, and wall-clock gates pass cleanly. Final submission bundles [`submissions/sub_final_slotA_v4_tight.ipynb`](submissions/sub_final_slotA_v4_tight.ipynb) and [`submissions/sub_final_slotB_v5_econp.ipynb`](submissions/sub_final_slotB_v5_econp.ipynb) are cleared for Kaggle Notebook upload (`internet=False`).
+
+---
+
+## 4. Independent Audit Addendum (`CLAUDE_FINAL_AUDIT_REVIEW.md`, 2026-12-01)
+
+- **Verdict:** **`GO_UPLOAD`** (`0` blockers, `5` major, `8` minor, `8` observations). Independent audit verified byte-identical embedded bundles against `src/sb_ctrl/` (`code_hash = 153a43253d69995a`), exact 4-run 30-day reproducibility, `0/4,581` sensor normalization mismatches across `12` buildings, and `327/327` CRC parity of `data/raw/` against the competition zip.
+- **Caveats Updating the Phase 5 Self-Audit:**
+  1. **Runtime margin (`5.3–6.0 h` local building-mix estimate vs `2.81 h` `b8`-only):** The `2.814 h` / `2.788 h` projections scale single-building `b8` (`K=3, V=30`). An uncontended single-process building-mix local benchmark estimates `5.3–6.0 h` for `30` training-like scenarios (`4.68 h` audit-mix), with policy evaluation at `<= 3%` of step time (`0.5–2.3 ms` mean). Kaggle hardware timing is to be checked during the Slot A commit run via `[gateway] building_train_1/atlanta_2: ... in Ns` (local ref ~`650 s`: `<= ~16 min` is adequate; `>= ~20 min` indicates timeout risk—raise with hosts rather than editing code).
+  2. **`audit-18` scope & Slot B deep-cold tail:** `audit-18` tests unseen building geometries in mild-to-cold climates (`minneapolis_1` mean `-8.6 °C`, no Phoenix summer); deep-cold tail evidence comes from `conf` and `train_proc`, where Slot B has `30.9% >5K` all-day on `conf b1/fairbanks_1` (covered by Slot A's `3.14% >5K`).
+  3. **Slot B ASHP detector:** The `m6` zero-lag detector falsely latches on ordinary boiler buildings (already reflected in all logged Slot B scores; deferred post-competition).

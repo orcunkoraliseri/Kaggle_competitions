@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimX — One-Page Project Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .board {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 138px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Top Row: Aim + Strategy */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.25fr;
+      gap: 16px;
+    }
+
+    .aim-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .aim-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aim-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .aim-chip strong {
+      color: var(--text);
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .pillar.wide {
+      grid-column: span 2;
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .pillar h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar.wide h3 {
+      color: var(--amber);
+    }
+
+    .pillar p {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Execution Pipeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step.done {
+      border-top-color: var(--emerald);
+      background: #f8fafc;
+    }
+
+    .step.active {
+      border-top-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .step-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .step.done .step-badge {
+      color: var(--emerald);
+    }
+
+    .step.active .step-badge {
+      color: var(--amber);
+    }
+
+    .step h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Outputs */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .output-box {
+      background: var(--teal-soft);
+      border: 1px solid #ccfbf1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .output-box h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .output-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-box li {
+      font-size: 0.79rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .output-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1100px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(4, 1fr); }
+      .outputs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .strategy-grid { grid-template-columns: 1fr; }
+      .pillar.wide { grid-column: span 1; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .board { gap: 10px; max-width: 100%; }
+      .card, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          ClimX — One-Page Project Board
+          <span class="status-pill"><span class="status-dot"></span>Running Full-Resolution Models</span>
+        </h1>
+        <p>Predicting Future Daily Climate Extremes (Best-Estimate &amp; Uncertainty Tracks) &middot; 1850–2100</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Grid &amp; Data</span>
+          <span class="kpi-value">192&times;288 World Grid (171 GB)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Test Output</span>
+          <span class="kpi-value">4.75M Moderate-Path Rows</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Scoring Goal</span>
+          <span class="kpi-value">Mean Accuracy &amp; Spread</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Low-Res Test Score</span>
+          <span class="kpi-value">+0.186 Main / +0.355 Range</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Aim & How We Solve It -->
+    <section class="top-grid">
+      <div class="card">
+        <div class="section-label"><span class="section-num">1</span> Aim of the Project</div>
+        <p class="aim-text">
+          Predict how 15 weather extremes (heatwaves, heavy rain, dry spells, frost) change across 46 world regions from 2015 to 2100 under a moderate emissions path, giving both an accurate average forecast and a well-calibrated uncertainty range.
+        </p>
+        <div class="aim-highlights">
+          <div class="aim-chip"><strong>Why simple averaging fails:</strong> Predicting a single average smooths away day-to-day swings and multi-day weather streaks, causing poor scores (<span class="code">-0.565</span> to <span class="code">-0.339</span>).</div>
+          <div class="aim-chip"><strong>Our core idea:</strong> Simulate <span class="code">100</span> realistic daily weather timelines first, compute all 15 climate extremes on each timeline, then report their average and uncertainty range.</div>
+          <div class="aim-chip"><strong>Strict rules:</strong> Uses only the official competition dataset—no external climate simulations and no shortcuts that bypass daily weather.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label"><span class="section-num">2</span> How We Solve It</div>
+        <div class="strategy-grid">
+          <div class="pillar">
+            <h3>Clean Inputs &amp; Honest Holdout Tests</h3>
+            <p>An audit caught corrupted negative aerosol numbers in future scenarios; switching to clean 2-level greenhouse gas inputs boosted accuracy by <span class="code">+0.010</span>. Tested by holding out one entire future scenario at a time.</p>
+          </div>
+          <div class="pillar">
+            <h3>Model 1 &mdash; Pattern Scaling &amp; Balanced Sampling</h3>
+            <p>Maps greenhouse gas levels to monthly shifts in temperature and rain distributions, then evenly draws matching past daily weather sequences to cut random sampling noise (<span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range in low-res tests).</p>
+          </div>
+          <div class="pillar">
+            <h3>Models 2 &amp; 3 &mdash; Neural Net &amp; Global Patterns</h3>
+            <p><strong>Model 2:</strong> A wrap-around spatial neural network (GPU) learns smooth map-wide shifts. <strong>Model 3:</strong> A fast global-pattern model captures large-scale climate modes (<span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range low-res).</p>
+          </div>
+          <div class="pillar">
+            <h3>Safe Blending &amp; Physical Weather Laws</h3>
+            <p>Models are combined at the daily-distribution level before generating weather timelines. Every simulated day obeys physics: low &le; mean &le; high temperature, zero-or-positive rain/wind, and smooth year-end transitions.</p>
+          </div>
+          <div class="pillar wide">
+            <h3>Fast, Low-Memory Cluster Engineering</h3>
+            <p>Replaced huge full-grid memory loads (<span class="code">48–92 GB</span> spikes) with year-by-year streaming and grouped disk reads (~30&times; less disk traffic). Memory stays safely around <span class="code">33 GB</span> (under the <span class="code">96 GB</span> cluster limit) with exact numerical accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Execution Steps -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">3</span> Execution Pipeline &amp; Status</div>
+      <div class="steps-grid">
+        <div class="step done">
+          <span class="step-badge">Phase 0 &middot; Done</span>
+          <h3>Explore &amp; Rules</h3>
+          <p>Checked data layout, world grid (<span class="code">192&times;288</span>), and both file formats (<span class="code">4.75M</span> rows).</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 1 &middot; Done</span>
+          <h3>Fast Math &amp; Cache</h3>
+          <p>Verified fast extreme formulas match official tools; cached <span class="code">171 GB</span> on cluster.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 2 &middot; Done</span>
+          <h3>Design Review</h3>
+          <p>Passed independent plan audit (<span class="code">GO</span>) and locked zero-leakage holdout tests.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">Phase 3A &middot; Done</span>
+          <h3>Low-Res Tests</h3>
+          <p>Climbed from <span class="code">-0.479</span> to <span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range; verified draft outputs.</p>
+        </div>
+        <div class="step active">
+          <span class="step-badge">Phase 3B &middot; Running</span>
+          <h3>Full-Res 3 Models</h3>
+          <p>Pattern-scaling (<span class="code">80</span> runs) &amp; GPU neural net (<span class="code">60</span> runs) active at ~33 GB; Model 3 queued.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 4 &middot; Queued</span>
+          <h3>Blend &amp; Build</h3>
+          <p>Pick best model mix on held-out scenarios, confirm on fresh seeds, build <span class="code">100</span>-run finals.</p>
+        </div>
+        <div class="step">
+          <span class="step-badge">Phase 5–6 &middot; Next</span>
+          <h3>Audit &amp; Package</h3>
+          <p>Run automated physics, rule &amp; format checks; finish final report and upload guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Expected Outputs -->
+    <section class="card">
+      <div class="section-label"><span class="section-num">4</span> Key Files &amp; Final Deliverables</div>
+      <div class="outputs-grid">
+        <div class="output-box">
+          <h3>Reproducible MIT Codebase</h3>
+          <ul>
+            <li><span class="code">pyproject.toml</span> &amp; <span class="code">uv.lock</span> (locked Python setup)</li>
+            <li><span class="code">src/climx_emu/</span> (data, holdout splits, extremes, scoring)</li>
+            <li><span class="code">models/</span> (pattern-scaling, GPU neural net, global modes)</li>
+            <li><span class="code">scripts/run_full_*.py</span> (full-grid cluster &amp; blend runners)</li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Verification &amp; Safety Records</h3>
+          <ul>
+            <li><span class="code">reports/experiment_log.csv</span> &amp; <span class="code">experiment_log_full.csv</span></li>
+            <li><span class="code">reports/metrics/phase4_blend_summary.json</span> (mix &amp; seed checks)</li>
+            <li><span class="code">reports/final_submission_audit.json</span> (daily physics check)</li>
+            <li><span class="code">reports/phase5_audit_report.json</span> (formula &amp; rule check)</li>
+          </ul>
+        </div>
+        <div class="output-box">
+          <h3>Final Kaggle Submissions (<span class="code">100</span> Runs)</h3>
+          <ul>
+            <li><strong>Best-Estimate Track:</strong> <span class="code">submissions/full_main_final_M100.parquet</span> (16 cols)</li>
+            <li><strong>Uncertainty Track:</strong> <span class="code">submissions/full_uq_final_M100.parquet</span> (139 cols)</li>
+            <li>Verified: <span class="code">4,755,456</span> rows, ordered bounds, zero missing values</li>
+            <li>Docs: <span class="code">FINAL_REPORT.md</span> &amp; <span class="code">SUBMISSION_CHECKLIST.md</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">ClimX Project &middot; Reference layout: house-prices/PROJECT_BOARD.html &middot; Updated 2026-12-02</div>
+  </main>
+</body>
+</html>

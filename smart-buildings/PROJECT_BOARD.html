@@ -405,7 +405,7 @@
       <div class="header-title">
         <h1>
           Smart Buildings — Project Board
-          <span class="status-pill"><span class="status-dot"></span>Phase 5 GO &middot; Ready for Kaggle Upload</span>
+          <span class="status-pill"><span class="status-dot"></span>Submitted &middot; Public LB A 0.01032 / B 0.01046</span>
         </h1>
         <p>Kaggle: Smart Buildings Competition (NeurIPS 2026) &middot; Offline HVAC Control Across Unseen Buildings &amp; Climates</p>
       </div>
@@ -419,12 +419,12 @@
           <span class="kpi-value">0.008289 / 0.006668</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Audit &gt;5K Tails</span>
-          <span class="kpi-value">0.00% (Slot A &amp; B)</span>
+          <span class="kpi-label">Audit &gt;5K (Mild/Cold)</span>
+          <span class="kpi-value">0.00% (unseen geom.)</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Parity &amp; Runtime</span>
-          <span class="kpi-value">3.64e-11 &middot; ~2.81 h / 9 h</span>
+          <span class="kpi-label">Kaggle Run / 9 h Cap</span>
+          <span class="kpi-value">~6.1&ndash;6.3 h (712 / 730 s)</span>
         </div>
       </div>
     </header>
@@ -452,19 +452,19 @@
           </div>
           <div class="pillar done-accent">
             <h3>Clean Tune-15 &amp; Extreme Bank Verified</h3>
-            <p>Fixed <span class="code">ahs_</span> normalization and built the 8-scenario <span class="code">train_proc</span> extreme bank. Slot A <span class="code">v5_econp</span> leads <span class="code">tune-15</span> (<span class="code">0.006346</span>) and <span class="code">train_proc</span> (<span class="code">0.025415</span>, <span class="code">8.7&times;</span> better than PID).</p>
+            <p>Fixed <span class="code">ahs_</span> normalization and built the 8-scenario <span class="code">train_proc</span> extreme bank. Final Slot B (pre-conf A) <span class="code">v5_econp</span> leads <span class="code">tune-15</span> (<span class="code">0.006346</span>, <span class="code">8.69&times;</span> better than PID) and <span class="code">train_proc</span> mean (<span class="code">0.025415</span>; no PID baseline on <span class="code">train_proc</span>).</p>
           </div>
           <div class="pillar done-accent">
             <h3>Branch C&prime; Calibration &amp; Ventilation Debt</h3>
             <p>Online <span class="code">&tau;</span>-bank energy-balance slab observer, causal UA estimation, combined marginal weights, pump power, and cold outdoor-air ventilation-debt costing cut innovation error and cold energy waste.</p>
           </div>
           <div class="pillar done-accent">
-            <h3>Orthogonal Slot B Hedge Locked</h3>
-            <p><span class="code">v4_tight</span> uses the legacy fixed-beta (<span class="code">0.08</span>) estimator without <span class="code">&tau;</span>-bank/UA or ventilation-debt pulsing, winning <span class="code">CVaR20</span> on both <span class="code">tune-15</span> (<span class="code">0.014626</span>) and <span class="code">train_proc</span> (<span class="code">0.045204</span>) with <span class="code">4.4&times;</span> fewer <span class="code">&gt;5K</span> tails.</p>
+            <h3>Final Slot A Primary Locked (v4_tight)</h3>
+            <p><span class="code">v4_tight</span> (pre-conf Slot B, promoted to Slot A after winning <span class="code">conf-15</span> at <span class="code">0.008289</span>) uses the legacy fixed-beta (<span class="code">0.08</span>) estimator and wins <span class="code">CVaR20</span> on <span class="code">tune-15</span> (<span class="code">0.014626</span>), <span class="code">train_proc</span> (<span class="code">0.045204</span>), and <span class="code">conf-15</span> (<span class="code">0.022769</span>).</p>
           </div>
           <div class="pillar wide">
             <h3>Two-Slot Final Kaggle Portfolio Strategy</h3>
-            <p><strong>Slot A (Primary <span class="code">v4_tight</span>):</strong> Orthogonal legacy fixed-beta (<span class="code">0.08</span>) estimator (<span class="code">0.008289</span> conf-15, <span class="code">0.21% &gt;5K</span>, <span class="code">15/15</span> vs PID, <span class="code">0.045204</span> <span class="code">train_proc</span> CVaR20). <strong>Slot B (Hedge <span class="code">v5_econp</span>):</strong> Self-calibrated <span class="code">&tau;</span>-bank + UA + ventilation-debt controller (<span class="code">0.008927</span> conf-15, <span class="code">0.006346</span> tune-15, wins <span class="code">b4/b7/phoenix/singapore</span>).</p>
+            <p><strong>Slot A (Primary <span class="code">v4_tight</span>):</strong> Legacy fixed-beta (<span class="code">0.08</span>) estimator (<span class="code">0.008289</span> conf-15, <span class="code">0.21% &gt;5K</span>, <span class="code">15/15</span> vs PID, <span class="code">0.045204</span> <span class="code">train_proc</span> CVaR20). <strong>Slot B (Hedge <span class="code">v5_econp</span>):</strong> Self-calibrated <span class="code">&tau;</span>-bank + UA + ventilation-debt controller (<span class="code">0.008927</span> conf-15, <span class="code">0.006346</span> tune-15, wins <span class="code">b4/b7</span> and <span class="code">5/6</span> phoenix/singapore; shared core stack, deep-cold tail covered by Slot A).</p>
           </div>
         </div>
       </div>
@@ -496,7 +496,7 @@
             <span class="tag tag-done">Done</span>
           </div>
           <h3>Fixes &amp; Tune-15</h3>
-          <p>Resolved both blockers, passed <span class="code">5/5</span> core tests + weekday parity, ran clean 15-scenario Speed sweep (<span class="code">0.041173</span>).</p>
+          <p>Resolved both blockers, passed <span class="code">5/5</span> core tests + weekday parity, ran clean 15-scenario Speed sweep (<span class="code">0.006347</span> post-<span class="code">ahs_</span> fix).</p>
         </div>
         <div class="step done">
           <div class="step-head">
@@ -504,7 +504,7 @@
             <span class="tag tag-done">Done</span>
           </div>
           <h3>Calibration &amp; Portfolio</h3>
-          <p>Ran full 30-day <span class="code">tune-15</span> &amp; <span class="code">train_proc</span> sweeps; locked Slot A <span class="code">v5_econp</span> (<span class="code">0.006346</span>) and Slot B <span class="code">v4_tight</span> (<span class="code">CVaR20 0.045204</span>).</p>
+          <p>Ran full 30-day <span class="code">tune-15</span> &amp; <span class="code">train_proc</span> sweeps; locked pre-conf Slot A <span class="code">v5_econp</span> (<span class="code">0.006346</span>) and pre-conf Slot B <span class="code">v4_tight</span> (<span class="code">CVaR20 0.045204</span>).</p>
         </div>
         <div class="step done">
           <div class="step-head">
@@ -520,15 +520,15 @@
             <span class="tag tag-done">Done (GO)</span>
           </div>
           <h3>Audit-18 &amp; Review</h3>
-          <p><span class="code">audit-18</span> <span class="code">0.006668</span> (A) / <span class="code">0.006847</span> (B), <span class="code">0.00% &gt;5K</span>, standalone parity <span class="code">PASS</span>, <span class="code">PRE_SUBMISSION_REVIEW.md</span> <span class="code">GO</span>.</p>
+          <p><span class="code">audit-18</span> <span class="code">0.006668</span> (A) / <span class="code">0.006847</span> (B), <span class="code">0.00% &gt;5K</span>, standalone parity <span class="code">PASS</span>, <span class="code">PRE_SUBMISSION_REVIEW.md</span> <span class="code">GO</span> &middot; <span class="code">CLAUDE_FINAL_AUDIT_REVIEW.md</span> <span class="code">GO_UPLOAD</span> (0 blockers).</p>
         </div>
-        <div class="step next">
+        <div class="step done">
           <div class="step-head">
             <span class="step-badge">Phase 6</span>
-            <span class="tag tag-next">Ready</span>
+            <span class="tag tag-done">Submitted</span>
           </div>
-          <h3>Package &amp; Upload</h3>
-          <p>Deliverables packaged in <span class="code">submissions/</span>; ready for Kaggle upload (mark SUBMITTED after confirmation).</p>
+          <h3>Package &amp; Submit</h3>
+          <p>Submitted via Kaggle CLI 2026-12-01: Slot A <span class="code">sb-final-slota-v4-tight</span> v2 Public LB <span class="code">0.01032</span>; Slot B <span class="code">sb-final-slotb-v5-econp</span> v1 Public LB <span class="code">0.01046</span> (<span class="code">atlanta_2</span> <span class="code">712 s</span> / <span class="code">730 s</span>; scored in &asymp;6.1&ndash;6.3 h vs 9 h cap).</p>
         </div>
       </div>
     </section>
@@ -549,7 +549,7 @@
         <div class="output-box">
           <h3>Audit &amp; Validation Trail</h3>
           <ul>
-            <li><span class="code">IMPLEMENTATION_PLAN.md</span> + <span class="code">CLAUDE_PLAN_REVIEW.md</span></li>
+            <li><span class="code">IMPLEMENTATION_PLAN.md</span> + <span class="code">CLAUDE_PLAN_REVIEW.md</span> + <span class="code">CLAUDE_FINAL_AUDIT_REVIEW.md</span></li>
             <li><span class="code">reports/folds.csv</span> disjoint tune (15), conf (15), audit (18)</li>
             <li><span class="code">reports/experiment_log.csv</span> hashed kwargs &amp; metrics</li>
             <li><span class="code">reports/smoke_phase3d/parity_report.json</span> full weekday PASS</li>
@@ -558,16 +558,16 @@
         <div class="output-box">
           <h3>Kaggle Submission Pipeline</h3>
           <ul>
-            <li><strong>Slot A:</strong> <span class="code">submissions/sub_final_slotA_v4_tight.ipynb</span> (<span class="code">2.81 h</span> proj.)</li>
-            <li><strong>Slot B:</strong> <span class="code">submissions/sub_final_slotB_v5_econp.ipynb</span> (<span class="code">2.79 h</span> proj.)</li>
-            <li>8,641-step standalone parity PASS (<span class="code">3.64e-11</span> / <span class="code">9.42e-11</span>)</li>
-            <li>Guide &amp; lock: <span class="code">submissions/DESCRIPTION.md</span> &middot; <span class="code">smart_buildings_prediction_prompt.md</span></li>
+            <li><strong>Slot A:</strong> <span class="code">sb-final-slota-v4-tight</span> v2 (ref <span class="code">59216721</span>) &middot; Public LB <strong><span class="code">0.01032</span></strong> (<span class="code">atlanta_2 712 s</span>)</li>
+            <li><strong>Slot B:</strong> <span class="code">sb-final-slotb-v5-econp</span> v1 (ref <span class="code">59217058</span>) &middot; Public LB <strong><span class="code">0.01046</span></strong> (<span class="code">atlanta_2 730 s</span>)</li>
+            <li>Hidden-set scoring <span class="code">~6.1&ndash;6.3 h</span> vs <span class="code">9 h</span> cap &middot; path-only shim in uploaded copies only; locked <span class="code">submissions/sub_final_*</span> unchanged</li>
+            <li>Boards &amp; lock: <span class="code">METHODOLOGY_BOARD.html</span> &middot; <span class="code">submissions/DESCRIPTION.md</span> &middot; <span class="code">smart_buildings_prediction_prompt.md</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <div class="footer">Source docs: smart-buildings/PROJECT_BOARD.md &middot; IMPLEMENTATION_PLAN.md &middot; CLAUDE_PLAN_REVIEW.md &middot; Updated 2026-11-30</div>
+    <div class="footer">Source docs: smart-buildings/PROJECT_BOARD.md &middot; IMPLEMENTATION_PLAN.md &middot; CLAUDE_PLAN_REVIEW.md &middot; CLAUDE_FINAL_AUDIT_REVIEW.md &middot; Updated 2026-12-01</div>
   </main>
 </body>
 </html>

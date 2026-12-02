@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Buildings — Simple Methodology Flowchart Board</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --slate-soft: #f8fafc;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 18px;
+    }
+
+    .board {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-title h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-width: 142px;
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+    }
+
+    /* SVG Flowchart Container */
+    .flow-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .flow-svg {
+      display: block;
+      width: 100%;
+      min-width: 1040px;
+      height: auto;
+    }
+
+    /* Bottom Two-Column Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 14px;
+    }
+
+    /* Two-Version Comparison Flowchart */
+    .portfolio-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shared-core {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .shared-core .mini-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .shared-core p {
+      font-size: 0.81rem;
+      color: var(--text);
+    }
+
+    .fork-connector {
+      height: 22px;
+      width: 100%;
+      display: block;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .slot-box {
+      border-radius: 9px;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slot-a {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .slot-b {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slot-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .slot-a .slot-title { color: var(--green); }
+    .slot-b .slot-title { color: var(--purple); }
+
+    .slot-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .slot-a .slot-badge { background: #d1fae5; color: var(--green); }
+    .slot-b .slot-badge { background: #ede9fe; color: var(--purple); }
+
+    .slot-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slot-list li {
+      font-size: 0.79rem;
+      color: #1e293b;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .slot-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .slot-a .slot-list li::before { color: var(--green); }
+    .slot-b .slot-list li::before { color: var(--purple); }
+
+    .slot-summary {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.14);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .slot-summary strong { color: var(--text); }
+
+    /* Testing & Submission Flowchart */
+    .pipe-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pipe-stage {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .pipe-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pipe-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .pipe-line {
+      width: 2px;
+      flex: 1;
+      background: #cbd5e1;
+      margin: 2px 0;
+      min-height: 12px;
+    }
+
+    .pipe-box {
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .pipe-box h3 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .pipe-box p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pipe-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .p-blue .pipe-dot { background: var(--accent); }
+    .p-blue .pipe-box { border-left-color: var(--accent); background: #f8fbff; }
+
+    .p-teal .pipe-dot { background: var(--teal); }
+    .p-teal .pipe-box { border-left-color: var(--teal); background: #f5fefe; }
+
+    .p-amber .pipe-dot { background: var(--amber); }
+    .p-amber .pipe-box { border-left-color: var(--amber); background: #fffdf5; }
+
+    .p-green .pipe-dot { background: var(--green); }
+    .p-green .pipe-box { border-left-color: var(--green); background: #f5fdf9; }
+
+    .p-dark .pipe-dot { background: #0f172a; }
+    .p-dark .pipe-box { border-left-color: #0f172a; background: #f8fafc; }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: #64748b;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1060px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .slots-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #ffffff; padding: 0; }
+      .board { gap: 10px; max-width: 100%; }
+      .card, .header { box-shadow: none; break-inside: avoid; }
+      .flow-svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>
+          How Our Smart Building Controller Works
+          <span class="status-pill"><span class="status-dot"></span>Submitted &middot; Scored on Kaggle</span>
+        </h1>
+        <p>Keep people comfortable in brand-new buildings and climates while cutting energy bills and carbon pollution—deciding every 5 minutes with no advance training on the test buildings.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">The Goal</span>
+          <span class="kpi-value">Comfort + Low Bill + Low Carbon</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Test Scale</span>
+          <span class="kpi-value">30 unseen building–months</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Gain vs Standard Control</span>
+          <span class="kpi-value">Over 7&times; lower total penalty</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Decision Speed</span>
+          <span class="kpi-value">Under 0.002 sec per step</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Main Plain-English Control Loop Flowchart -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="section-label"><span class="section-num">1</span> The 5-Minute Decision Loop (How It Runs Inside Any New Building)</div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#eff6ff;border-color:#2563eb;"></span>Understand Building</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f0fdfa;border-color:#0f766e;"></span>Track True State</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#fffbeb;border-color:#d97706;"></span>Pick Mode</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ecfdf5;border-color:#059669;"></span>Choose Best Action</span>
+        </div>
+      </div>
+
+      <div class="flow-wrap">
+        <svg class="flow-svg" viewBox="0 0 1240 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain-English Smart Building Control Flowchart">
+          <defs>
+            <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857" />
+            </marker>
+            <filter id="node-shadow" x="-4%" y="-4%" width="108%" height="112%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+            </filter>
+          </defs>
+
+          <!-- Background Frame for 5-Minute Repeating Loop -->
+          <rect x="238" y="8" width="992" height="404" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 4" />
+          <text x="252" y="27" font-size="10.5" font-weight="700" fill="#475569" letter-spacing="0.5">REPEATS EVERY 5 MINUTES FOR A FULL MONTH (8,640 DECISIONS PER BUILDING)</text>
+
+          <!-- ==================== BOX 0: BEFORE DAY 1 ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="12" y="42" width="204" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="12" y="42" width="204" height="28" rx="10" fill="#1d4ed8" />
+            <rect x="12" y="58" width="204" height="12" fill="#1d4ed8" />
+            <text x="22" y="60" font-size="10.8" font-weight="700" fill="#ffffff">BEFORE DAY 1 (ONCE)</text>
+            <text x="22" y="88" font-size="11.5" font-weight="700" fill="#0f172a">Read the Building Map</text>
+            <text x="22" y="108" font-size="10.2" fill="#334155">• Inspects the floor plan and</text>
+            <text x="22" y="122" font-size="10.2" fill="#334155">  equipment list automatically.</text>
+            <text x="22" y="141" font-size="10.2" fill="#334155">• Measures room sizes and</text>
+            <text x="22" y="155" font-size="10.2" fill="#334155">  which rooms touch outside.</text>
+            <text x="22" y="174" font-size="10.2" fill="#334155">• Maps which heaters, coolers,</text>
+            <text x="22" y="188" font-size="10.2" fill="#334155">  and vents feed each room.</text>
+            <text x="22" y="212" font-size="10" font-weight="700" fill="#1d4ed8">Works on any unseen layout</text>
+            <text x="22" y="226" font-size="9.8" fill="#64748b">(nothing pre-memorized)</text>
+          </g>
+
+          <!-- Plain Note Under Box 0 -->
+          <g filter="url(#node-shadow)">
+            <rect x="12" y="258" width="204" height="146" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+            <text x="22" y="279" font-size="10.8" font-weight="700" fill="#0f172a">Why Rules + Physics?</text>
+            <text x="22" y="299" font-size="10" fill="#475569">• Every test building and</text>
+            <text x="22" y="313" font-size="10" fill="#475569">  city weather is brand new.</text>
+            <text x="22" y="331" font-size="10" fill="#475569">• Instead of guessing from</text>
+            <text x="22" y="345" font-size="10" fill="#475569">  past data, we use real heat</text>
+            <text x="22" y="359" font-size="10" fill="#475569">  and airflow behavior.</text>
+            <text x="22" y="379" font-size="10" font-weight="700" fill="#047857">• Fast, reliable, and adapts</text>
+            <text x="22" y="393" font-size="10" font-weight="700" fill="#047857">  on day one with no training.</text>
+          </g>
+
+          <!-- Arrow 0 -> 1 -->
+          <path d="M 216 140 L 250 140" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+          <!-- ==================== BOX 1: CHECK ROOMS & PEOPLE ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="252" y="42" width="208" height="196" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" />
+            <rect x="252" y="42" width="208" height="28" rx="10" fill="#2563eb" />
+            <rect x="252" y="58" width="208" height="12" fill="#2563eb" />
+            <text x="262" y="60" font-size="10.8" font-weight="700" fill="#ffffff">STEP 1 · CHECK THE BUILDING</text>
+            <text x="262" y="88" font-size="11.2" font-weight="700" fill="#0f172a">Read Sensors &amp; Schedule</text>
+            <text x="262" y="108" font-size="10" fill="#334155">• Reads room temperatures,</text>
+            <text x="262" y="122" font-size="10" fill="#334155">  outdoor weather, water heat,</text>
+            <text x="262" y="136" font-size="10" fill="#334155">  and time until people arrive.</text>
+            <line x1="262" y1="150" x2="450" y2="150" stroke="#bfdbfe" stroke-width="1" />
+            <text x="262" y="168" font-size="10.5" font-weight="700" fill="#1d4ed8">Smart People Check</text>
+            <text x="262" y="186" font-size="10" fill="#334155">• Spots empty holidays and</text>
+            <text x="262" y="200" font-size="10" fill="#334155">  early departures on its own,</text>
+            <text x="262" y="214" font-size="10" fill="#334155">  even if sensor scales change.</text>
+            <text x="262" y="230" font-size="9.8" font-weight="600" fill="#1d4ed8">→ Avoids heating empty rooms</text>
+          </g>
+
+          <!-- Arrow 1 -> 2 -->
+          <path d="M 460 140 L 490 140" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+
+          <!-- ==================== BOX 2: PREDICT TRUE TEMPERATURE ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="492" y="42" width="234" height="232" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <rect x="492" y="42" width="234" height="28" rx="10" fill="#0f766e" />
+            <rect x="492" y="58" width="234" height="12" fill="#0f766e" />
+            <text x="502" y="60" font-size="10.8" font-weight="700" fill="#ffffff">STEP 2 · PREDICT TRUE HEAT</text>
+            <text x="502" y="88" font-size="11.2" font-weight="700" fill="#0f172a">Fix Sensor Delay &amp; Drift</text>
+            <text x="502" y="106" font-size="9.9" fill="#334155">• Thermostats report one step late,</text>
+            <text x="502" y="119" font-size="9.9" fill="#334155">  which causes normal controllers</text>
+            <text x="502" y="132" font-size="9.9" fill="#334155">  to overshoot and swing wildly.</text>
+            <text x="502" y="149" font-size="9.9" fill="#334155">• We replay our last two actions</text>
+            <text x="502" y="162" font-size="9.9" fill="#334155">  to estimate true room &amp; wall heat</text>
+            <text x="502" y="176" font-size="10" font-weight="700" fill="#0f766e">  and where rooms drift next.</text>
+
+            <!-- Inner split -->
+            <rect x="501" y="188" width="104" height="76" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2" />
+            <text x="507" y="203" font-size="9" font-weight="700" fill="#047857">Version 1 (Steady)</text>
+            <text x="507" y="218" font-size="9" fill="#334155">Uses a steady,</text>
+            <text x="507" y="231" font-size="9" fill="#334155">safe wall-heat</text>
+            <text x="507" y="244" font-size="9" fill="#334155">speed that stays</text>
+            <text x="507" y="257" font-size="9" font-weight="600" fill="#047857">calm in deep cold</text>
+
+            <rect x="613" y="188" width="104" height="76" rx="6" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.2" />
+            <text x="619" y="203" font-size="8.8" font-weight="700" fill="#6d28d9">Version 2 (Adaptive)</text>
+            <text x="619" y="218" font-size="9" fill="#334155">Measures live how</text>
+            <text x="619" y="231" font-size="9" fill="#334155">heavy the walls</text>
+            <text x="619" y="244" font-size="9" fill="#334155">are &amp; how fast</text>
+            <text x="619" y="257" font-size="9" font-weight="600" fill="#6d28d9">heat leaks outside</text>
+          </g>
+
+          <!-- Arrow 2 -> 3 -->
+          <path d="M 726 140 L 756 140" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+
+          <!-- ==================== BOX 3: PICK OPERATING MODE ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="758" y="42" width="212" height="232" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+            <rect x="758" y="42" width="212" height="28" rx="10" fill="#b45309" />
+            <rect x="758" y="58" width="212" height="12" fill="#b45309" />
+            <text x="768" y="60" font-size="10.8" font-weight="700" fill="#ffffff">STEP 3 · PICK THE MODE</text>
+
+            <rect x="767" y="79" width="194" height="32" rx="5" fill="#ffffff" stroke="#fde68a" />
+            <text x="774" y="93" font-size="9.7" font-weight="700" fill="#047857">1. People Inside</text>
+            <text x="774" y="105" font-size="8.8" fill="#475569">Keep rooms comfortably in range</text>
+
+            <rect x="767" y="116" width="194" height="32" rx="5" fill="#ffffff" stroke="#fde68a" />
+            <text x="774" y="130" font-size="9.7" font-weight="700" fill="#1d4ed8">2. Empty Workday / Holiday</text>
+            <text x="774" y="142" font-size="8.8" fill="#475569">Loosen range gently to save energy</text>
+
+            <rect x="767" y="153" width="194" height="34" rx="5" fill="#ffffff" stroke="#fde68a" />
+            <text x="774" y="167" font-size="9.7" font-weight="700" fill="#b45309">3. Early Morning Prep</text>
+            <text x="774" y="179" font-size="8.8" fill="#475569">Warm boiler &amp; rooms before arrival</text>
+
+            <rect x="767" y="192" width="194" height="32" rx="5" fill="#ffffff" stroke="#fde68a" />
+            <text x="774" y="206" font-size="9.7" font-weight="700" fill="#be123c">4. Extreme Cold Guard</text>
+            <text x="774" y="218" font-size="8.8" fill="#475569">Stop rooms from freezing overnight</text>
+
+            <rect x="767" y="229" width="194" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" />
+            <text x="774" y="243" font-size="9.7" font-weight="700" fill="#334155">5. Overnight Off</text>
+            <text x="774" y="256" font-size="8.8" fill="#475569">Turn equipment off (zero waste)</text>
+          </g>
+
+          <!-- Arrow 3 -> 4 -->
+          <path d="M 970 140 L 1000 140" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)" />
+
+          <!-- ==================== BOX 4: CHOOSE BEST ACTION ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="1002" y="42" width="218" height="278" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+            <rect x="1002" y="42" width="218" height="28" rx="10" fill="#047857" />
+            <rect x="1002" y="58" width="218" height="12" fill="#047857" />
+            <text x="1012" y="60" font-size="10.8" font-weight="700" fill="#ffffff">STEP 4 · PICK BEST SETTINGS</text>
+
+            <text x="1012" y="88" font-size="10.6" font-weight="700" fill="#0f172a">1. Size Central Hot Water</text>
+            <text x="1012" y="103" font-size="9.6" fill="#334155">• Turn boiler on only if needed,</text>
+            <text x="1012" y="116" font-size="9.6" fill="#334155">  just hot enough for cold rooms.</text>
+
+            <line x1="1012" y1="128" x2="1210" y2="128" stroke="#a7f3d0" stroke-width="1" />
+            <text x="1012" y="145" font-size="10.6" font-weight="700" fill="#0f172a">2. Compare Smart Options</text>
+            <text x="1012" y="160" font-size="9.6" fill="#334155">• Tests ~30 air, cooling, and fan</text>
+            <text x="1012" y="173" font-size="9.6" fill="#334155">  settings per floor in milliseconds.</text>
+            <text x="1012" y="187" font-size="9.6" fill="#334155">• Uses free cool outside air when</text>
+            <text x="1012" y="200" font-size="9.6" fill="#334155">  it beats running the AC.</text>
+
+            <line x1="1012" y1="212" x2="1210" y2="212" stroke="#a7f3d0" stroke-width="1" />
+            <text x="1012" y="229" font-size="10.6" font-weight="700" fill="#047857">3. Score Every Option</text>
+            <rect x="1010" y="237" width="202" height="74" rx="6" fill="#ffffff" stroke="#6ee7b7" />
+            <text x="1018" y="254" font-size="9.5" font-weight="700" fill="#0f172a">60% · People Comfort</text>
+            <text x="1018" y="267" font-size="8.7" fill="#475569">(heavy penalty if too hot or cold)</text>
+            <text x="1018" y="283" font-size="9.5" font-weight="700" fill="#1d4ed8">20% · Energy Bill (peak hours)</text>
+            <text x="1018" y="299" font-size="9.5" font-weight="700" fill="#b45309">20% · Carbon Emissions</text>
+          </g>
+
+          <!-- Fast-path arrow from Mode 5 (Overnight Off) to Output -->
+          <path d="M 864 274 L 864 354 L 998 354" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-slate)" />
+          <text x="872" y="314" font-size="9.4" font-weight="600" fill="#475569">Fast shortcut</text>
+          <text x="872" y="326" font-size="9.2" fill="#64748b">(everything off)</text>
+
+          <!-- Arrow 4 -> 5 -->
+          <path d="M 1111 320 L 1111 334" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)" />
+
+          <!-- ==================== BOX 5: SEND COMMANDS ==================== -->
+          <g filter="url(#node-shadow)">
+            <rect x="1002" y="336" width="218" height="62" rx="9" fill="#0f172a" stroke="#0f172a" stroke-width="1.5" />
+            <text x="1014" y="357" font-size="10.8" font-weight="700" fill="#f8fafc">STEP 5 · SEND COMMANDS</text>
+            <text x="1014" y="373" font-size="9.6" fill="#93c5fd">Sets heaters, coolers, fans &amp; vents</text>
+            <text x="1014" y="388" font-size="9.4" fill="#cbd5e1">→ Building runs next 5 minutes</text>
+          </g>
+
+          <!-- Closed-Loop Feedback Arrow: Output -> Step 2 -->
+          <path d="M 1002 382 L 609 382 L 609 278" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+          <rect x="652" y="370" width="276" height="24" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2" />
+          <text x="668" y="386" font-size="9.8" font-weight="700" fill="#0f766e">Remember our commands to track lag</text>
+
+          <!-- Next 5-Min Reading Arrow: Output -> Step 1 -->
+          <path d="M 609 382 L 356 382 L 356 242" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-slate)" />
+          <rect x="275" y="298" width="162" height="36" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+          <text x="291" y="313" font-size="9.7" font-weight="700" fill="#1d4ed8">5 Minutes Pass</text>
+          <text x="291" y="326" font-size="9.1" fill="#475569">New room readings arrive</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Row 2: Two Complementary Entries + Honest Testing Flow -->
+    <section class="bottom-grid">
+      <!-- Left Card: Why Two Submissions -->
+      <div class="card">
+        <div class="card-header-row" style="margin-bottom:10px;">
+          <div class="section-label"><span class="section-num">2</span> Why We Submit Two Complementary Controllers</div>
+        </div>
+
+        <div class="portfolio-flow">
+          <div class="shared-core">
+            <span class="mini-tag">Shared Foundation</span>
+            <p>Both entries share the same automatic building reader, smart empty-room detection, lag tracker, five-mode schedule, and fast comfort–cost–carbon optimizer.</p>
+          </div>
+
+          <svg class="fork-connector" viewBox="0 0 540 24" preserveAspectRatio="none">
+            <path d="M 270 0 L 270 10 L 132 10 L 132 22" fill="none" stroke="#047857" stroke-width="2" />
+            <path d="M 270 10 L 408 10 L 408 22" fill="none" stroke="#6d28d9" stroke-width="2" />
+            <polygon points="127,17 137,17 132,24" fill="#047857" />
+            <polygon points="403,17 413,17 408,24" fill="#6d28d9" />
+          </svg>
+
+          <div class="slots-grid">
+            <div class="slot-box slot-a">
+              <div class="slot-head">
+                <span class="slot-title">Submission 1 · Steady</span>
+                <span class="slot-badge">Primary</span>
+              </div>
+              <ul class="slot-list">
+                <li><strong>How it thinks:</strong> Uses a fixed, rock-steady estimate of how rooms hold heat, so it never gets confused by sudden cold snaps.</li>
+                <li><strong>Comfort first:</strong> Keeps a tighter safety cushion around comfort limits to prevent harsh cold-morning penalties.</li>
+                <li><strong>Best situations:</strong> Extreme arctic freezes, drafty glass buildings, and unpredictable unseen layouts.</li>
+              </ul>
+              <div class="slot-summary">
+                <strong>Result:</strong> Strongest overall score across unseen buildings and best protection in extreme winter cold (scored <strong>0.01032</strong> on Kaggle; lower is better).
+              </div>
+            </div>
+
+            <div class="slot-box slot-b">
+              <div class="slot-head">
+                <span class="slot-title">Submission 2 · Adaptive</span>
+                <span class="slot-badge">Backup</span>
+              </div>
+              <ul class="slot-list">
+                <li><strong>How it thinks:</strong> Learns live whether a building has heavy stone walls or light walls, and how fast heat leaks outside.</li>
+                <li><strong>Energy sharp:</strong> Accounts for water pumping and the hidden cost of bringing freezing air into warm rooms.</li>
+                <li><strong>Best situations:</strong> Hot climates, mild weather, and thick slow-to-heat buildings where extra energy savings add up.</li>
+              </ul>
+              <div class="slot-summary">
+                <strong>Result:</strong> Wins on hot cities, heavy-wall buildings, and most stress-test scenarios—covering where Submission 1 is cautious (scored <strong>0.01046</strong> on Kaggle).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: How We Tested Without Cheating -->
+      <div class="card">
+        <div class="card-header-row" style="margin-bottom:10px;">
+          <div class="section-label"><span class="section-num">3</span> How We Tested &amp; Verified Everything Honestly</div>
+        </div>
+
+        <div class="pipe-flow">
+          <div class="pipe-stage p-blue">
+            <div class="pipe-rail"><div class="pipe-dot">1</div><div class="pipe-line"></div></div>
+            <div class="pipe-box">
+              <h3>Measure the Starting Line <span class="pipe-tag">Baseline</span></h3>
+              <p>Confirmed the building simulator repeats identically every run and scored a standard thermostat controller—finding that cold morning warm-ups caused most of its errors.</p>
+            </div>
+          </div>
+
+          <div class="pipe-stage p-teal">
+            <div class="pipe-rail"><div class="pipe-dot">2</div><div class="pipe-line"></div></div>
+            <div class="pipe-box">
+              <h3>Design &amp; Stress-Test on Half the Data <span class="pipe-tag">Development</span></h3>
+              <p>Built and tuned only on one half of the training buildings plus harsh artificial weather extremes (deep freezes, heat waves, leaky glass walls, and undersized heaters).</p>
+            </div>
+          </div>
+
+          <div class="pipe-stage p-amber">
+            <div class="pipe-rail"><div class="pipe-dot">3</div><div class="pipe-line"></div></div>
+            <div class="pipe-box">
+              <h3>Blind Exams on Never-Seen Buildings <span class="pipe-tag">Blind Check</span></h3>
+              <p>Tested once on held-out buildings and brand-new generated building shapes—beating standard control on every single test with zero severe comfort slips on the new shapes.</p>
+            </div>
+          </div>
+
+          <div class="pipe-stage p-green">
+            <div class="pipe-rail"><div class="pipe-dot">4</div><div class="pipe-line"></div></div>
+            <div class="pipe-box">
+              <h3>Independent Audit &amp; Self-Contained Packaging <span class="pipe-tag">Verified</span></h3>
+              <p>Passed an independent check with zero blockers and packed everything into two standalone notebooks that need no internet and match our lab tests down to rounding error.</p>
+            </div>
+          </div>
+
+          <div class="pipe-stage p-dark">
+            <div class="pipe-rail"><div class="pipe-dot">5</div></div>
+            <div class="pipe-box">
+              <h3>Submitted &amp; Scored on Kaggle <span class="pipe-tag">Completed</span></h3>
+              <p>Both offline notebooks finished on Kaggle in about 6.1&ndash;6.3 hours (safely inside the 9-hour limit), scoring 0.01032 (Steady) and 0.01046 (Adaptive), and both are locked in as our two final entries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Plain-English companion to <strong>PROJECT_BOARD.html</strong> &middot; Print in landscape for a crisp 1-page handout</span>
+      <span>Smart Buildings Competition (NeurIPS 2026) &middot; Updated 2026-12-01</span>
+    </footer>
+  </main>
+</body>
+</html>

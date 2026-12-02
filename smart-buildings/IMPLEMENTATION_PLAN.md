@@ -55,6 +55,8 @@ smart-buildings/
 ├── COMPETITION_BRIEF.md
 ├── IMPLEMENTATION_PLAN.md
 ├── IMP_REVIEW.md
+├── METHODOLOGY_BOARD.html            # Plain-English one-page methodology flowchart board
+├── PROJECT_BOARD.html                # Technical one-page project status board
 └── PROJECT_BOARD.md
 ```
 
@@ -158,4 +160,25 @@ Audit (`CLAUDE_PLAN_REVIEW.md` §4.5, §5.1, O1–O5) proved comfort regret is a
 - **Phase 3D-2 & 3E:** Implement O2/M1 self-calibrating energy-balance 2R2C observer (`tau` bank) + M4/O3 capacity-aware setback/recovery + `train_proc` extreme bank + O1 ventilation-debt & duty-cycling + m1/m5/m6 + O5 oracle bound + O4 LOBO+CVaR tuning (`Branch C'`).
 - **Phase 3F & 4:** Build decorrelated Slot B (`Branch D`), stress test across edge `(K, V)`, missing `floor_plan`, extreme cold/heat, confirm once on `conf` (`<= 3` looks), and select **2-Slot Portfolio** -> `reports/submission_decision.md`.
 - **Phase 5:** Materialize locked 18-scenario `audit` bank (`minneapolis_{1..8}` + `10` unused strips × `6` procedural buildings), full adversarial audit (`scripts/audit/verify_artifacts.py`, full 259,200-step runtime budget `<= 9h`, inference-server parity) -> `PRE_SUBMISSION_REVIEW.md` (`GO`).
-- **Phase 6:** Self-contained Kaggle notebook(s) under `submissions/` + `DESCRIPTION.md`, `PROJECT_BOARD.md`, and `Prompt/smart_buildings_prediction_prompt.md`.
+- **Phase 6:** Self-contained Kaggle notebook(s) under `submissions/` + `DESCRIPTION.md`, `PROJECT_BOARD.md`, `PROJECT_BOARD.html`, `METHODOLOGY_BOARD.html`, and `Prompt/smart_buildings_prediction_prompt.md`.
+
+---
+
+## 6. Execution Process Log & Post-First-Trial Continuation Plan (Updated 2026-12-01)
+
+### Completed Process Log (Phases 0–5 & Phase 6 Packaging)
+- **Phases 0–2 (`DONE`):** Verified simulator physics, determinism, and `pid_water` anchor (`0.057872` overall / `0.055122` `tune-15` / `0.060621` `conf-15`); closed internal (`IMP_REVIEW.md`) and independent (`CLAUDE_PLAN_REVIEW.md`) plan review gates.
+- **Phase 3–4 (`DONE`):** Built and locked `src/sb_ctrl/` (`code_hash = 153a43253d69995a`), verified `scripts/test_core.py` (`5/5 PASS`) and `8,641`-step gateway parity (`abs_diff <= 9.42e-11`), ran clean `tune-15` and 8-scenario `train_proc` sweeps on Speed HPC, confirmed once on held-out `conf-15` (`15/15` wins vs `pid_water`), and locked the 2-slot portfolio in `reports/submission_decision.md`:
+  - **Slot A (Primary — `sub_final_slotA_v4_tight.ipynb`):** `tune-15 = 0.006347`, `train_proc = 0.025572` (`CVaR20 0.045204`), `conf-15 = 0.008289` (`7.31×` vs PID, `0.21% >5K`), `audit-18 = 0.006668` (`0.00% >5K`), `1.15 ms/step` active latency.
+  - **Slot B (Hedge — `sub_final_slotB_v5_econp.ipynb`):** `tune-15 = 0.006346` (`8.69×` vs PID), `train_proc = 0.025415` (`6/8` wins vs Slot A), `conf-15 = 0.008927` (`5/6` Phoenix/Singapore), `audit-18 = 0.006847` (`0.00% >5K`), `1.76 ms/step` active latency.
+- **Phase 5 (`DONE`):** Untouched `audit-18` generalization passed (`0.00% >5K` for both slots), `scripts/audit/verify_artifacts.py` passed (`PASS`, 7 embedded modules each, zero `smart_buildings` AST imports), `PRE_SUBMISSION_REVIEW.md` = `GO`, and independent `CLAUDE_FINAL_AUDIT_REVIEW.md` = `GO_UPLOAD` (`0` blockers).
+- **Phase 6 Pre-Upload Deliverables (`SUBMITTED` 2026-12-01; Public LB A `0.01032` / B `0.01046`):**
+  - Locked standalone bundles (`submissions/sub_final_slotA_v4_tight.ipynb`, `submissions/sub_final_slotB_v5_econp.ipynb`) verified intact without repackaging.
+  - Created plain-English one-page methodology flowchart board [`METHODOLOGY_BOARD.html`](METHODOLOGY_BOARD.html) alongside [`PROJECT_BOARD.html`](PROJECT_BOARD.html).
+  - Updated [`Prompt/smart_buildings_manager_prompt.md`](Prompt/smart_buildings_manager_prompt.md) for the first Kaggle submission trial via Claude Code (Kaggle MCP/CLI if kernel-push is available, otherwise Kaggle Notebook UI with `Internet = OFF`, CPU).
+
+### Active Checkpoint & Post-First-Trial Continuation Plan
+1. **First-Trial Upload (`SUBMITTED` 2026-12-01 via Kaggle CLI):** Both offline notebooks were pushed and scored on Kaggle with `Internet = OFF` and CPU (`kaggle_push/slot{A,B}/` carry a one-cell path-only `SB_COMPETITION_DATA_DIR` shim; locked `submissions/sub_final_*` and `src/sb_ctrl/` remain unchanged): Slot A `sb-final-slota-v4-tight` v2 (ref `59216721`, commit `atlanta_2` `712 s`) scored **Public LB `0.01032`**, and Slot B `sb-final-slotb-v5-econp` v1 (ref `59217058`, commit `atlanta_2` `730 s`) scored **Public LB `0.01046`**. Hidden-set submit-to-scored runtime took `~6.1–6.3 h` including queue time (`<= 9 h` cap). Because exactly 2 submissions exist, both automatically count as the final entries unless additional submissions are made (requiring Kaggle UI re-selection before `Jan 15, 2027`).
+2. **Continue After First Trial (`2026-12-02` Leaderboard Snapshot & Round 2 Pack Ready; Up to 5 Submissions/Day Until Jan 15, 2027):** Public LB check (`2026-12-02`) puts `orcunkoral` at **Rank `490 / 689`** (`0.01032` vs median `0.00986`, top 25% `0.00963`, top 10% `0.00919`, 1st `0.00837`). Because comfort accounts for only ~3–5% of `v4_tight`'s error while energy + carbon is ~95–97% (with ~25% spent unoccupied), Round 2 targets architectural energy savings (discrete ON/OFF cycling, empty-building coasting, multi-step thermal-mass arbitrage, and hybrid/learned residuals):
+   - Authored 5 copy-paste-ready **deep research prompts** in [`Prompt/deep_research_prompts.md`](Prompt/deep_research_prompts.md) (literature/CityLearn scan, switched ON/OFF fan/boiler physics, multi-step Economic MPC & occupancy risk, zero-shot topology-invariant ML/hybrid residuals, and deep-cold tails + `$15,000` Paper Track).
+   - Keep the locked first-trial bundles archived untouched, run an energy-bucket + true multi-step lower-bound diagnostic first, resolve `CLAUDE_FINAL_AUDIT_REVIEW.md` §7 item 5 (`m6` ASHP latch, Slot B deep-cold driver isolation, `verify_artifacts.py` hardening, `submit_eval.sh` pending-CPU cap), and gate every new `v6` candidate through clean cross-building validation before submitting.

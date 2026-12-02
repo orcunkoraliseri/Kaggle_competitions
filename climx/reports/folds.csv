@@ -1,0 +1,4 @@
+fold_id,val_scenario,train_scenarios,proxy_role,tune_seeds,confirm_seeds,audit_seeds
+fold_ssp126,ssp126,"hist,ssp370,ssp585",low_forcing_lower_bound,1000..1099,2000..2099,9000..9099
+fold_ssp370,ssp370,"hist,ssp126,ssp585",primary_ssp245_interpolation_proxy,1000..1099,2000..2099,9000..9099
+fold_ssp585,ssp585,"hist,ssp126,ssp370",high_forcing_extrapolation_check,1000..1099,2000..2099,9000..9099

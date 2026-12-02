@@ -3,8 +3,8 @@
 **Competition:** Kaggle *Smart Buildings Competition (NeurIPS 2026)* (`neurips-2026-smart-buildings`)  
 **Metric:** MAE vs `0.0` of per-scenario mean rewards: $-\frac{1}{|S|}\sum_{s \in S} \bar{r}_s$, where $r_t = 0.6\,p_t - 0.2\,c_t - 0.2\,e_t \le 0$ (**lower is better**)  
 **Evaluation:** `30` unseen scenarios (`6` unseen buildings × `5` unseen weather stations) × `8,640` 5-min steps (`259,200` total steps) · Offline Kaggle Notebook `<= 9h` (`internet=False`) · max `5 submissions/day` · select up to `2 final submissions`  
-**Current Phase:** Phase 6 **READY FOR KAGGLE UPLOAD** (Phases 0–5 **DONE**; `PRE_SUBMISSION_REVIEW.md` = **`GO`**; awaiting user confirmation of Kaggle Notebook upload to mark **SUBMITTED**)  
-**Visual One-Page Board:** [PROJECT_BOARD.html](PROJECT_BOARD.html)
+**Current Phase:** **Version 2 Active (`Phase 2A–2C`)** | **V1 Phase 6 Baseline SUBMITTED & LOCKED** (2026-12-01, via Kaggle CLI; both slots scored, untouched): **Slot A** `orcunkoraliseri/sb-final-slota-v4-tight` v2, ref `59216721` (17:30 UTC), Public LB **`0.01032`**; **Slot B** `orcunkoraliseri/sb-final-slotb-v5-econp` v1, ref `59217058` (17:41 UTC), Public LB **`0.01046`**. **Leaderboard Snapshot (2026-12-02):** team `orcunkoral` is **Rank `490 / 689`** (median `0.00986`, top 25% `0.00963`, top 10% `0.00919`, 1st `0.00837`). Kaggle commit `atlanta_2`: `712 s` (A) / `730 s` (B) vs local ~`650 s`; submit→scored elapsed ≈ `6.1–6.3 h` incl. queue (vs `9 h` cap). Uploaded copies add one path-only shim cell setting `SB_COMPETITION_DATA_DIR` to `/kaggle/input/competitions/neurips-2026-smart-buildings/` (Slot A v1 failed on the default path); locked `submissions/sub_final_*` files unchanged. Exactly 2 submissions → both are the finals (any extra submission requires re-selecting finals in the Kaggle UI before Jan 15, 2027). Phases 0–5 **DONE**; `PRE_SUBMISSION_REVIEW.md` = **`GO`**; `CLAUDE_FINAL_AUDIT_REVIEW.md` = **`GO_UPLOAD`** (`0` blockers, `5` major, `8` minor).  
+**Version 2 Plan & Visual Boards:** [IMPLEMENTATION_PLAN_V2.md](IMPLEMENTATION_PLAN_V2.md) (V2 active roadmap) · [METHODOLOGY_V2_BOARD.html](METHODOLOGY_V2_BOARD.html) (V2 plain-English board) · [Round 2 Research Synthesis](reports/deep_research/ROUND2_RESEARCH_SYNTHESIS.md) · [Deep Research Prompts](Prompt/deep_research_prompts.md) · [PROJECT_BOARD.html](PROJECT_BOARD.html) (V1 status) · [METHODOLOGY_BOARD.html](METHODOLOGY_BOARD.html) (V1 flowchart)
 
 ---
 
@@ -17,8 +17,8 @@
 | **2** | Adversarial Plan Review Gate | **DONE** | [`IMP_REVIEW.md`](IMP_REVIEW.md), [`CLAUDE_PLAN_REVIEW.md`](CLAUDE_PLAN_REVIEW.md) |
 | **3** | Clean Baselines, Branch C′ Calibration & Slot B Selection | **DONE** | `src/sb_ctrl/`, `reports/folds.csv`, `reports/train_proc_folds.csv`, `reports/experiment_log.csv` |
 | **4** | Policy Portfolio, `conf-15` Confirmation & Selection | **DONE** | [`reports/submission_decision.md`](reports/submission_decision.md), `v4_tight_conf15.json`, `v5_econp_conf15.json` |
-| **5** | Independent Pre-Submission Audit & `audit-18` | **DONE (`GO`)** | [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md), [`scripts/audit/verify_artifacts.py`](scripts/audit/verify_artifacts.py), `v4_tight_audit18.json`, `v5_econp_audit18.json` |
-| **6** | Packaging & Submission Lock | **READY (Awaiting Upload)** | [`submissions/DESCRIPTION.md`](submissions/DESCRIPTION.md), [`submissions/sub_final_slotA_v4_tight.ipynb`](submissions/sub_final_slotA_v4_tight.ipynb), [`submissions/sub_final_slotB_v5_econp.ipynb`](submissions/sub_final_slotB_v5_econp.ipynb), [`Prompt/smart_buildings_prediction_prompt.md`](Prompt/smart_buildings_prediction_prompt.md) |
+| **5** | Independent Pre-Submission Audit & `audit-18` | **DONE (`GO`)** | [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md), [`CLAUDE_FINAL_AUDIT_REVIEW.md`](CLAUDE_FINAL_AUDIT_REVIEW.md), [`scripts/audit/verify_artifacts.py`](scripts/audit/verify_artifacts.py), `v4_tight_audit18.json`, `v5_econp_audit18.json` |
+| **6** | Packaging & Submission Lock | **SUBMITTED** (2026-12-01; Public LB A `0.01032` / B `0.01046`) | [`submissions/DESCRIPTION.md`](submissions/DESCRIPTION.md), [`submissions/sub_final_slotA_v4_tight.ipynb`](submissions/sub_final_slotA_v4_tight.ipynb), [`submissions/sub_final_slotB_v5_econp.ipynb`](submissions/sub_final_slotB_v5_econp.ipynb), [`Prompt/smart_buildings_prediction_prompt.md`](Prompt/smart_buildings_prediction_prompt.md) |
 
 ---
 
@@ -62,9 +62,9 @@
 
 | Run (`policy`) | `tune-15` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `b2 / b5 / b8` | `pol` mean / max | Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`v5_econp_tune15`** (`supervisory_v5` locked kwargs) | **`0.006346`** | `0.014669` | `-0.000309` | `0.006037` | `0.07%` | `7.75` | `0.00631 / 0.00356 / 0.00917` | `2.14 / 7.15 ms` | **Slot A (Locked)** |
-| `v5_def_tune15` (`supervisory_v5`) | `0.006347` | `0.014715` | `-0.000270` | `0.006077` | `0.05%` | `7.07` | `0.00630 / 0.00355 / 0.00919` | `2.96 / 8.17 ms` | Slot A Candidate |
-| **`v4_tight_fix_tune15`** (`supervisory_v4_tight`) | `0.006347` | **`0.014626`** | `-0.000300` | `0.006048` | `0.05%` | `6.83` | `0.00631 / 0.00357 / 0.00916` | `1.64 / 2.76 ms` | **Slot B (Locked)** |
+| **`v5_econp_tune15`** (`supervisory_v5` locked kwargs) | **`0.006346`** | `0.014669` | `-0.000309` | `0.006037` | `0.07%` | `7.75` | `0.00631 / 0.00356 / 0.00917` | `2.14 / 7.15 ms` | **Final Slot B (pre-conf A)** |
+| `v5_def_tune15` (`supervisory_v5`) | `0.006347` | `0.014715` | `-0.000270` | `0.006077` | `0.05%` | `7.07` | `0.00630 / 0.00355 / 0.00919` | `2.96 / 8.17 ms` | Pre-conf Candidate |
+| **`v4_tight_fix_tune15`** (`supervisory_v4_tight`) | `0.006347` | **`0.014626`** | `-0.000300` | `0.006048` | `0.05%` | `6.83` | `0.00631 / 0.00357 / 0.00916` | `1.64 / 2.76 ms` | **Final Slot A (pre-conf B)** |
 | `v5_tcold_tune15` (`supervisory_v5` tcold kwargs) | `0.006349` | `0.014737` | `-0.000266` | `0.006084` | `0.05%` | `7.09` | `0.00631 / 0.00355 / 0.00919` | `2.84 / 3.98 ms` | Slot A Candidate |
 | `v4_econ_fix_tune15` (`supervisory_v4_econ`) | `0.006367` | `0.014476` | `-0.000466` | `0.005901` | `0.43%` | `8.38` | `0.00642 / 0.00361 / 0.00907` | `2.17 / 3.89 ms` | Baseline |
 | `sup_hedge_tune15` (`supervisory_hedge`) | `0.006413` | `0.014820` | `-0.000270` | `0.006143` | `0.00%` | `3.91` | `0.00635 / 0.00360 / 0.00929` | `2.20 / 6.67 ms` | Slot B Alt |
@@ -76,10 +76,10 @@
 
 | Run (`policy`) | `train_proc` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `curtain / b8_m18k` | `pol` mean / max | Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`v5_econp_proc`** (`supervisory_v5` locked kwargs) | **`0.025415`** | `0.045620` | `-0.001144` | `0.024272` | `3.10%` | `10.79` | `0.04168 / 0.04956` | `2.51 / 6.70 ms` | **Slot A (Locked)** |
-| `v5_def_proc` (`supervisory_v5`) | `0.025449` | `0.045629` | `-0.000942` | `0.024507` | `2.67%` | `9.37` | `0.04177 / 0.04949` | `1.97 / 3.02 ms` | Slot A Candidate |
-| `v5_tcold_proc` (`supervisory_v5` tcold kwargs) | `0.025457` | `0.045603` | `-0.000827` | `0.024630` | `2.32%` | `9.35` | `0.04182 / 0.04938` | `1.92 / 3.05 ms` | Slot A Candidate |
-| **`v4_tight_proc`** (`supervisory_v4_tight`) | `0.025572` | **`0.045204`** | `-0.000539` | `0.025034` | `0.71%` | `8.20` | `0.03992 / 0.05049` | `1.67 / 3.06 ms` | **Slot B (Locked)** |
+| **`v5_econp_proc`** (`supervisory_v5` locked kwargs) | **`0.025415`** | `0.045620` | `-0.001144` | `0.024272` | `3.10%` | `10.79` | `0.04168 / 0.04956` | `2.51 / 6.70 ms` | **Final Slot B (pre-conf A)** |
+| `v5_def_proc` (`supervisory_v5`) | `0.025449` | `0.045629` | `-0.000942` | `0.024507` | `2.67%` | `9.37` | `0.04177 / 0.04949` | `1.97 / 3.02 ms` | Pre-conf Candidate |
+| `v5_tcold_proc` (`supervisory_v5` tcold kwargs) | `0.025457` | `0.045603` | `-0.000827` | `0.024630` | `2.32%` | `9.35` | `0.04182 / 0.04938` | `1.92 / 3.05 ms` | Pre-conf Candidate |
+| **`v4_tight_proc`** (`supervisory_v4_tight`) | `0.025572` | **`0.045204`** | `-0.000539` | `0.025034` | `0.71%` | `8.20` | `0.03992 / 0.05049` | `1.67 / 3.06 ms` | **Final Slot A (pre-conf B)** |
 | `sup_hedge_proc` (`supervisory_hedge`) | `0.025946` | `0.046112` | `-0.000432` | `0.025514` | `0.38%` | `8.20` | `0.04101 / 0.05121` | `2.65 / 5.07 ms` | Slot B Alt |
 
 - **Phase 4 One-Time `conf-15` Confirmation (`Speed HPC`, `15` held-out scenarios × `8,640` steps, `pid_water` anchor = `0.060621`):**
@@ -90,15 +90,15 @@
 | **`v5_econp_conf15`** (`supervisory_v5` locked kwargs) | `0.008927` | `0.026003` | `-0.001253` | **`0.007674`** | `2.06%` | `11.36` | `0.01635 / 0.00441 / 0.00602` | `15/15` | `2.56 / 5.13 ms` | **Slot B (Hedge)** |
 
 - **Portfolio Selection (`reports/submission_decision.md`, `CLAUDE_PLAN_REVIEW.md` §5.3):**
-  - **Slot A (`v4_tight`):** Won held-out `conf-15` overall (`0.008289`, `7.31×` better than `pid_water`, `9/15` wins vs `v5_econp`), won `conf-15` `CVaR20` (`0.022769`), won `train_proc` `CVaR20` (`0.045204`, `0.71% >5K`), and held `b1/fairbanks_1` (`-42 °C`) to `0.04541` (`p = -0.00218`).
-  - **Slot B (`v5_econp`):** Orthogonal calibrated `tau`-bank + UA + `vent_debt_weight=0.50` controller (`comfort_margin_k=0.14`, `elec_weight_scale=0.85`, `gas_weight_scale=0.90`, `slab_rec_frac=0.08`, `max_cold_lead_h=3.0`); won `tune-15` (`0.006346`), `train_proc` mean (`0.025415`, `6/8` vs `v4_tight`), and all `conf` `phoenix`/`singapore` scenarios (`14/15` non-arctic `conf` mean `0.005602` vs `0.005637`).
-  - **Phase 5 Untouched `audit-18` Generalization (`Speed HPC`, `6` unseen procedural buildings × `18` unused weather strips incl. `minneapolis_{1..8}`):**
+  - **Slot A (`v4_tight`):** Promoted from pre-`conf` Slot B after winning held-out `conf-15` overall (`0.008289`, `7.31×` better than `pid_water`, `9/15` wins vs `v5_econp`), winning `conf-15` `CVaR20` (`0.022769`), winning `train_proc` `CVaR20` (`0.045204`, `0.71% >5K`), and holding `b1/fairbanks_1` (`-42 °C`) to `0.04541` (`p = -0.00218`, `3.14% >5K` vs `30.9%` for `v5_econp`).
+  - **Slot B (`v5_econp`):** Calibrated `tau`-bank + UA + `vent_debt_weight=0.50` controller (pre-`conf` Slot A -> final Slot B; shares core topology/occupancy/solver stack with Slot A; ASHP detector falsely latches on boilers—already reflected in all logged scores; `comfort_margin_k=0.14`, `elec_weight_scale=0.85`, `gas_weight_scale=0.90`, `slab_rec_frac=0.08`, `max_cold_lead_h=3.0`); won `tune-15` (`0.006346`), `train_proc` mean (`0.025415`, `6/8` vs `v4_tight`), and `5/6` `conf` `phoenix`/`singapore` scenarios (Slot A wins `b4/phoenix_8`: `0.00172` vs `0.00176`; `14/15` non-arctic `conf` mean `0.005602` vs `0.005638`).
+  - **Phase 5 Untouched `audit-18` Generalization (`Speed HPC`, `6` unseen procedural buildings × `18` unused weather strips incl. `minneapolis_{1..8}`, unseen geometries in mild-to-cold climates, `minneapolis_1` mean `-8.6 °C`, no Phoenix summer; deep-cold tail evidence comes from `conf` and `train_proc`):**
 
 | Run (`policy`) | `audit-18` MAE | `CVaR20` | `0.6*p` | `0.2*(c+e)` | `>5K` | `worstK` | `b_audit_1 / 2 / 3 / 4 / 5 / 6` | `pol` mean / max | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`v4_tight_audit18`** (Slot A) | **`0.006668`** | **`0.015286`** | `-0.000179` | `0.006489` | **`0.00%`** | `1.78` | `0.00880 / 0.01326 / 0.00530 / 0.00369 / 0.00225 / 0.00671` | `2.32 / 3.29 ms` | **`GO`** |
 | **`v5_econp_audit18`** (Slot B) | `0.006847` | `0.016021` | `-0.000186` | `0.006661` | **`0.00%`** | **`1.13`** | `0.00873 / 0.01393 / 0.00537 / 0.00367 / 0.00231 / 0.00707` | `1.55 / 3.82 ms` | **`GO`** |
 
-  - **Core Suite, Standalone Parity & Pre-Submission Audit:** [`scripts/test_core.py`](scripts/test_core.py) `5/5 PASS`; dedicated `(K=12, V=120)` active latency `1.15 ms/step` (Slot A) and `1.76 ms/step` (Slot B); full `8,641`-step standalone gateway parity on `b8/atlanta_1`: Slot A `abs_diff = 3.64e-11` (`projected 2.814 h <= 9 h`), Slot B `abs_diff = 9.42e-11` (`projected 2.788 h <= 9 h`); [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md) **`GO`**.
+  - **Core Suite, Standalone Parity & Audits:** [`scripts/test_core.py`](scripts/test_core.py) `5/5 PASS`; dedicated `(K=12, V=120)` active latency `1.15 ms/step` (Slot A) and `1.76 ms/step` (Slot B); full `8,641`-step parity on smallest building `b8/atlanta_1`: Slot A `abs_diff = 3.64e-11` (`gateway 337.72 s / standalone 338.15 s`, `b8`-scaled `2.814 h`), Slot B `abs_diff = 9.42e-11` (`gateway 334.56 s / standalone 337.24 s`, `b8`-scaled `2.788 h`); independent building-mix local estimate `5.3–6.0 h` for `30` training-like scenarios (`4.68 h` audit-mix, policy `<= 3%` of step time; Kaggle hardware timing checked on commit run `building_train_1/atlanta_2`); [`PRE_SUBMISSION_REVIEW.md`](PRE_SUBMISSION_REVIEW.md) **`GO`**, [`CLAUDE_FINAL_AUDIT_REVIEW.md`](CLAUDE_FINAL_AUDIT_REVIEW.md) **`GO_UPLOAD`**.
 
 

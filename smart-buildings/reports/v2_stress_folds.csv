@@ -1,0 +1,7 @@
+scenario_id,tier,is_tune_fast,building,weather,station,scenario_dir,is_locked
+v2_stress/v2_ashp_fairbanks,v2_stress,False,v2_stress,v2_ashp_fairbanks,fairbanks_ashp,data/generated/v2_stress/v2_stress/v2_ashp_fairbanks,False
+v2_stress/v2_ashp_atlanta,v2_stress,False,v2_stress,v2_ashp_atlanta,atlanta_ashp,data/generated/v2_stress/v2_stress/v2_ashp_atlanta,False
+v2_stress/v2_hot_riyadh_p10k,v2_stress,False,v2_stress,v2_hot_riyadh_p10k,phoenix_p10k,data/generated/v2_stress/v2_stress/v2_hot_riyadh_p10k,False
+v2_stress/v2_shift_sched_0820,v2_stress,False,v2_stress,v2_shift_sched_0820,denver_0820,data/generated/v2_stress/v2_stress/v2_shift_sched_0820,False
+v2_stress/v2_cold_heavy_m15k,v2_stress,False,v2_stress,v2_cold_heavy_m15k,fairbanks_m15k,data/generated/v2_stress/v2_stress/v2_cold_heavy_m15k,False
+v2_stress/v2_light_steel_minn,v2_stress,False,v2_stress,v2_light_steel_minn,minneapolis,data/generated/v2_stress/v2_stress/v2_light_steel_minn,False

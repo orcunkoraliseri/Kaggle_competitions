@@ -1,0 +1,15 @@
+{
+  "id": "orcunkoraliseri/sb-final-slotb-v5-econp",
+  "title": "SB Final SlotB v5 econp",
+  "code_file": "sub_final_slotB_v5_econp.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["neurips-2026-smart-buildings"],
+  "kernel_sources": [],
+  "model_sources": []
+}
