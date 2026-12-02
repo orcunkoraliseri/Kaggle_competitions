@@ -1,0 +1,65 @@
+{
+  "verdict": "PASS",
+  "code_hash": "2992711848bcfa11",
+  "sb_git_clean": true,
+  "folds_total": 48,
+  "immutable_manifest": {
+    "manifest_path": "reports/v2_immutable_sha256_manifest.json",
+    "files_verified": 170,
+    "all_sha256_exact": true
+  },
+  "raw_files_verified": 5,
+  "bundle_checks": [
+    {
+      "py": "sub_v2_slotA_switched_mpc.py",
+      "ipynb": "sub_v2_slotA_switched_mpc.ipynb",
+      "modules": 9,
+      "byte_exact_src_match": true,
+      "ipynb_bundle_exact": true,
+      "offline_ast_pass": true,
+      "crc32": {
+        "__init__.py": "f3126b42",
+        "topology.py": "07ade4d6",
+        "observer.py": "acf1d57b",
+        "observer_v2.py": "65670edc",
+        "policies/__init__.py": "692ed61d",
+        "policies/supervisory.py": "e6953658",
+        "policies/hedge.py": "449fc1a2",
+        "policies/mpc.py": "eaecc3a2",
+        "policies/switched_mpc.py": "9ff653e7"
+      }
+    }
+  ],
+  "v2_ledger_rows": 21,
+  "v2_promotion_rows_verified": 16,
+  "v2_promotion_hash_mismatches": [],
+  "v2_ledger_historical_prelock_runs": [
+    "v6_ab1_l1_tfast",
+    "v6_ab1_l1_tfast_r2",
+    "v6_ab2_admm_tfast",
+    "v6_ab2_admm_r2_tfast",
+    "v6_admm_v3_tfast"
+  ],
+  "stress": {
+    "v6_switched_mpc": {
+      "k1_v1_single_ahu": {
+        "init_plus_step_ms": 1.0451,
+        "pass": true
+      },
+      "k1_v10_ashp": {
+        "init_plus_step_ms": 1.0164,
+        "pass": true
+      },
+      "non_contig_mismatch_zm": {
+        "init_plus_step_ms": 1.0367,
+        "pass": true
+      },
+      "k12_v120_ms_per_step": 0.7771,
+      "k12_v120_active_ms_per_step": 1.1299,
+      "k12_v120_20kpa": {
+        "init_plus_step_ms": 2.2868,
+        "pass": true
+      }
+    }
+  }
+}
