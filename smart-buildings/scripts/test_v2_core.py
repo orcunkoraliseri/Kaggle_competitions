@@ -43,7 +43,7 @@ def test_1_isolation_and_registry() -> None:
         assert_no_smart_buildings_import(py_file)
     reg = get_policy_registry()
     assert "v6_switched_mpc" in reg and reg["v6_switched_mpc"] is SwitchedMPCV6Policy
-    print("[1/7] AST isolation & v6 registry PASS")
+    print("[1/8] AST isolation & v6 registry PASS")
 
 
 def test_2_ashp_tp_and_boiler_fp() -> None:
@@ -124,7 +124,7 @@ def test_2_ashp_tp_and_boiler_fp() -> None:
             obs, _, _, _, _ = env.step(act)
             assert not pol.observer._is_ashp, f"False positive ASHP trigger on Boiler {scen_rel}!"
 
-    print("[2/7] ASHP (100% TP) vs Boiler (0% FP over 576 steps) PASS")
+    print("[2/8] ASHP (100% TP) vs Boiler (0% FP over 576 steps) PASS")
 
 
 def test_3_boiler_310k_standby() -> None:
@@ -157,7 +157,7 @@ def test_3_boiler_310k_standby() -> None:
     gas_at_342 = sum(float(v.natural_gas_heating_energy_rate) for v in ri_hi.boiler_reward_infos.values())
 
     assert gas_at_310 < 1e-3 and gas_at_342 > 100.0, f"gas_at_310={gas_at_310}, gas_at_342={gas_at_342}"
-    print(f"[3/7] Boiler 310 K zero-burner verified (310 K: {gas_at_310:.2f} W vs 342 K: {gas_at_342:.1f} W) PASS")
+    print(f"[3/8] Boiler 310 K cooling-transient zero-burner verified (310 K: {gas_at_310:.2f} W vs 342 K: {gas_at_342:.1f} W) PASS")
 
 
 def test_4_b1_occupancy_invariance() -> None:
@@ -203,7 +203,7 @@ def test_4_b1_occupancy_invariance() -> None:
         obs0, _, _, _, _ = env0.step(a0)
 
     assert max_cont_diff < 1e-6 and max_disc_diff == 0, f"B1 failure: cont_diff={max_cont_diff}, disc_diff={max_disc_diff}"
-    print(f"[4/7] Exact B1 (c in {{0, 125}}) action invariance verified (max_diff={max_cont_diff:.2e}) PASS")
+    print(f"[4/8] Exact B1 (c in {{0, 125}}) action invariance verified (max_diff={max_cont_diff:.2e}) PASS")
 
 
 def test_5_shifted_schedule_and_determinism() -> None:
@@ -222,13 +222,13 @@ def test_5_shifted_schedule_and_determinism() -> None:
         validate_policy_action(a, spec)
         obs, _, _, _, _ = env.step(a)
 
-    print("[5/7] Shifted 08:00-20:00 schedule + bit-exact determinism PASS")
+    print("[5/8] Shifted 08:00-20:00 schedule + bit-exact determinism PASS")
 
 
 def test_6_topology_stress_and_nan_safety() -> None:
     res = stress_test_policy_topology(SwitchedMPCV6Policy, max_active_ms=5.0)
     assert res["k12_v120_active_ms_per_step"] <= 2.5, f"Latency too slow: {res}"
-    print(f"[6/7] Topology stress (K=2..12, V=7..120, omit_fp, mismatch_zm, NaN/Inf) PASS: {res['k12_v120_active_ms_per_step']:.3f} ms/step")
+    print(f"[6/8] Topology stress (K=2..12, V=7..120, omit_fp, mismatch_zm, NaN/Inf) PASS: {res['k12_v120_active_ms_per_step']:.3f} ms/step")
 
 
 def test_7_uncontended_p95_latency() -> None:
@@ -258,7 +258,7 @@ def test_7_uncontended_p95_latency() -> None:
         f"Latency failed gate: mean85={mean_85_ms:.3f}ms, p95_85={p95_85_ms:.3f}ms"
     )
     print(
-        f"[7/7] Uncontended active latency PASS: K12_V120_mean={k12_mean_ms:.3f} ms/step, "
+        f"[7/8] Uncontended active latency PASS: K12_V120_mean={k12_mean_ms:.3f} ms/step, "
         f"b2_85z_mean={mean_85_ms:.3f} ms/step, b2_85z_p95={p95_85_ms:.3f} ms/step"
     )
 

@@ -56,6 +56,8 @@ def _select_rows(split: str) -> pd.DataFrame:
     folds = load_folds(FOLDS_PATH, include_locked=(split == "audit"))
     if split == "tune_fast":
         sub = folds[folds["is_tune_fast"]].copy()
+    elif split == "tune_heldout":
+        sub = folds[(folds["tier"] == "tune") & (~folds["is_tune_fast"])].copy()
     elif split == "tune":
         sub = folds[folds["tier"] == "tune"].copy()
     elif split == "conf":
@@ -239,7 +241,7 @@ def main() -> None:
     parser.add_argument(
         "--split",
         default="tune_fast",
-        choices=["tune_fast", "tune", "conf", "full30", "train_proc", "audit", "v2_stress"],
+        choices=["tune_fast", "tune_heldout", "tune", "conf", "full30", "train_proc", "audit", "v2_stress"],
     )
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--workers", type=int, default=6)

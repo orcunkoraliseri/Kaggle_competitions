@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
 import pathlib
+import subprocess
 import sys
 import zlib
 from typing import Any
@@ -23,6 +25,9 @@ from sb_ctrl.io import SB_ROOT, assert_no_smart_buildings_import, stress_test_po
 from sb_ctrl.policies import get_policy_registry
 
 FORBIDDEN_NET_IMPORTS = {"urllib", "requests", "http", "httpx", "aiohttp", "socket", "subprocess"}
+IMMUTABLE_MANIFEST_PATH = REPO_ROOT / "reports" / "v2_immutable_sha256_manifest.json"
+PROMOTION_DECISIONS = {"FINAL_CANDIDATE", "PROMOTED", "CONFIRMED", "SLOT_A", "SLOT_B"}
+PROMOTION_PREFIXES = ("v6_m4_", "v6_slot", "v6_s1_", "v6_s2_", "v6_s3_", "v6_conf", "v6_audit")
 CRITICAL_SB_FILES = (
     "smart_control/simulator/boiler.py",
     "smart_control/simulator/air_handler.py",
@@ -104,12 +109,50 @@ def verify_submission_pair(py_path: pathlib.Path, ipynb_path: pathlib.Path, expe
     }
 
 
-def run_v2_audit(*, candidates: list[tuple[str, pathlib.Path, pathlib.Path]] | None = None) -> dict[str, Any]:
+def _verify_immutable_manifest() -> dict[str, Any]:
+    assert IMMUTABLE_MANIFEST_PATH.exists(), f"Missing immutable SHA-256 manifest: {IMMUTABLE_MANIFEST_PATH}"
+    manifest: dict[str, str] = json.loads(IMMUTABLE_MANIFEST_PATH.read_text(encoding="utf-8"))
+    assert len(manifest) >= 100, f"Immutable manifest unexpectedly small: {len(manifest)}"
+    mismatches: list[str] = []
+    for rel, expected_sha in manifest.items():
+        p = REPO_ROOT / rel
+        if not p.exists():
+            mismatches.append(f"MISSING:{rel}")
+            continue
+        actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual_sha != expected_sha:
+            mismatches.append(f"SHA_DIFF:{rel}:{actual_sha[:12]}!={expected_sha[:12]}")
+    assert not mismatches, f"Immutable file integrity violation: {mismatches[:10]}"
+    return {
+        "manifest_path": str(IMMUTABLE_MANIFEST_PATH.relative_to(REPO_ROOT).as_posix()),
+        "files_verified": len(manifest),
+        "all_sha256_exact": True,
+    }
+
+
+def _check_sb_git_clean() -> tuple[bool, list[str]]:
+    out = subprocess.check_output(
+        ["git", "status", "--porcelain", "--", "."],
+        cwd=str(REPO_ROOT),
+        text=True,
+        timeout=5,
+    )
+    dirty_lines = [line for line in out.splitlines() if line.strip()]
+    return len(dirty_lines) == 0, dirty_lines
+
+
+def run_v2_audit(
+    *,
+    candidates: list[tuple[str, pathlib.Path, pathlib.Path]] | None = None,
+    require_bundle: bool = False,
+    require_clean_git: bool = False,
+) -> dict[str, Any]:
     cur_hash = compute_sb_ctrl_hash()
     folds = load_folds(FOLDS_PATH, include_locked=True)
     assert len(folds) == 48
 
-    # 1. Data/raw integrity checks
+    # 1. Cryptographic SHA-256 manifest check over V1 locked files, kaggle_push/, folds.csv, V1 src, data/raw
+    manifest_res = _verify_immutable_manifest()
     for rel in CRITICAL_SB_FILES:
         p = SB_ROOT / rel
         assert p.exists() and p.stat().st_size > 0, f"Missing raw simulator file: {p}"
@@ -135,11 +178,21 @@ def run_v2_audit(*, candidates: list[tuple[str, pathlib.Path, pathlib.Path]] | N
     if candidates:
         for _key, py_p, nb_p in candidates:
             bundle_checks.append(verify_submission_pair(py_p, nb_p, cur_hash))
+    if require_bundle:
+        assert len(bundle_checks) >= 1, "--require-bundle passed but no --v2-bundle was verified"
 
-    # 4. Ledger hash consistency for V2 runs (`v6_*`)
+    # 4. Ledger hash consistency for V2 runs (`v6_*`) — strict assertion on promotion / M4 / holdout rows
     ledger = pd.read_csv(EXPERIMENT_LOG_PATH, dtype={"run_id": str})
     v2_rows = ledger[ledger["run_id"].astype(str).str.startswith("v6_")]
-    mismatched = v2_rows[v2_rows["code_hash"].astype(str) != cur_hash]["run_id"].tolist()
+    is_promo = (
+        v2_rows["run_id"].astype(str).str.startswith(PROMOTION_PREFIXES)
+        | v2_rows["split"].astype(str).isin(["conf", "audit"])
+        | v2_rows["decision"].astype(str).isin(PROMOTION_DECISIONS)
+    )
+    promo_rows = v2_rows[is_promo]
+    promo_mismatched = promo_rows[promo_rows["code_hash"].astype(str) != cur_hash]["run_id"].tolist()
+    assert not promo_mismatched, f"Promotion/M4/holdout ledger hash mismatch: {promo_mismatched}"
+    hist_mismatched = v2_rows[~is_promo & (v2_rows["code_hash"].astype(str) != cur_hash)]["run_id"].tolist()
 
     # 5. Latency & topology stress check on registered v6 policies (when present)
     reg = get_policy_registry()
@@ -152,14 +205,22 @@ def run_v2_audit(*, candidates: list[tuple[str, pathlib.Path, pathlib.Path]] | N
     stray = [p.name for p in (REPO_ROOT / "submission.parquet", REPO_ROOT / "data" / "raw" / "submission.parquet") if p.exists()]
     assert not stray, f"Stray submission.parquet found: {stray}"
 
+    sb_git_clean, sb_dirty = _check_sb_git_clean()
+    if require_clean_git:
+        assert sb_git_clean, f"smart-buildings/ git tree is dirty: {sb_dirty[:10]}"
+
     return {
         "verdict": "PASS",
         "code_hash": cur_hash,
+        "sb_git_clean": sb_git_clean,
         "folds_total": int(len(folds)),
+        "immutable_manifest": manifest_res,
         "raw_files_verified": len(CRITICAL_SB_FILES),
         "bundle_checks": bundle_checks,
         "v2_ledger_rows": int(len(v2_rows)),
-        "v2_ledger_stale_hash_runs": mismatched,
+        "v2_promotion_rows_verified": int(len(promo_rows)),
+        "v2_promotion_hash_mismatches": promo_mismatched,
+        "v2_ledger_historical_prelock_runs": hist_mismatched,
         "stress": stress_results,
     }
 
@@ -167,12 +228,18 @@ def run_v2_audit(*, candidates: list[tuple[str, pathlib.Path, pathlib.Path]] | N
 def main() -> None:
     ap = argparse.ArgumentParser(description="Hardened Version 2 submission & artifact audit.")
     ap.add_argument("--v2-bundle", action="append", default=[], help="Optional submission basename under submissions/")
+    ap.add_argument("--require-bundle", action="store_true", help="Fail unless >= 1 --v2-bundle is passed and verified.")
+    ap.add_argument("--require-clean-git", action="store_true", help="Fail if smart-buildings/ has uncommitted changes.")
     ap.add_argument("--write-report", action="store_true")
     args = ap.parse_args()
 
     sub_dir = REPO_ROOT / "submissions"
     cands = [("cli", sub_dir / f"{b}.py", sub_dir / f"{b}.ipynb") for b in args.v2_bundle]
-    res = run_v2_audit(candidates=cands or None)
+    res = run_v2_audit(
+        candidates=cands or None,
+        require_bundle=args.require_bundle,
+        require_clean_git=args.require_clean_git,
+    )
     if args.write_report:
         out = REPO_ROOT / "reports" / "v2_audit_summary.json"
         out.parent.mkdir(parents=True, exist_ok=True)

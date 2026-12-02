@@ -8,6 +8,7 @@
 #SBATCH -e logs/eval_%A_%a.err
 
 set -euo pipefail
+umask 077
 cd /speed-scratch/o_iseri/smart-buildings
 export PATH="$HOME/.local/bin:$PATH"
 

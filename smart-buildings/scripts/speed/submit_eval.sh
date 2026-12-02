@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+umask 077
 
 cd /speed-scratch/o_iseri/smart-buildings
 mkdir -p logs
@@ -21,6 +22,7 @@ case "$SPLIT" in
   conf)      N_SCEN=15 ;;
   full30)    N_SCEN=30 ;;
   train_proc) N_SCEN=8 ;;
+  v2_stress)  N_SCEN=6 ;;
   audit)     N_SCEN=18 ;;
   *)
     echo "Unsupported split: $SPLIT" >&2

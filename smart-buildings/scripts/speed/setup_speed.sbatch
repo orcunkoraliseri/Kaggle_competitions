@@ -8,7 +8,13 @@
 #SBATCH -e logs/setup_%j.err
 
 set -euo pipefail
+umask 077
 cd /speed-scratch/o_iseri/smart-buildings
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export NUMBA_NUM_THREADS=1
 mkdir -p logs data/raw reports/rollout_cache reports/rollouts
 
 if [ ! -d data/raw/smart_buildings ]; then
@@ -26,6 +32,7 @@ uv sync
 
 SCRATCH_CACHE="${SLURM_TMPDIR:-/tmp}/sb_setup_${SLURM_JOB_ID}"
 mkdir -p "$SCRATCH_CACHE/numba" "$SCRATCH_CACHE/matplotlib"
+trap 'rm -rf "$SCRATCH_CACHE"' EXIT
 export NUMBA_CACHE_DIR="$SCRATCH_CACHE/numba"
 export MPLCONFIGDIR="$SCRATCH_CACHE/matplotlib"
 

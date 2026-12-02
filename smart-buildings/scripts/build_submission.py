@@ -117,8 +117,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build standalone Kaggle `.py` and `.ipynb` submission.")
     parser.add_argument("--policy", default="supervisory_v4_tight")
     parser.add_argument("--kwargs-json", default="{}")
-    parser.add_argument("--name", default="sub_phase3d_supervisory_v4_tight")
+    parser.add_argument("--name", default="sub_v2_candidate")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting an existing submission artifact or a locked sub_final_* name.",
+    )
     args = parser.parse_args()
+
+    if args.name.startswith("sub_final_") and not args.force:
+        raise ValueError(
+            f"Refusing to write locked final name {args.name!r} without --force. "
+            "Use a versioned name (e.g. sub_v2_slotA_switched_mpc)."
+        )
 
     reg = get_policy_registry()
     if args.policy not in reg:
@@ -139,6 +150,11 @@ def main() -> None:
     sub_dir.mkdir(parents=True, exist_ok=True)
 
     py_path = sub_dir / f"{args.name}.py"
+    ipynb_path = sub_dir / f"{args.name}.ipynb"
+    if not args.force and (py_path.exists() or ipynb_path.exists()):
+        raise FileExistsError(
+            f"Refusing to overwrite existing submission artifact ({py_path.name} / {ipynb_path.name}) without --force."
+        )
     py_content = "\n\n".join(
         [
             '"""Self-contained Kaggle Smart Buildings submission script."""',
@@ -187,7 +203,6 @@ def main() -> None:
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    ipynb_path = sub_dir / f"{args.name}.ipynb"
     ipynb_path.write_text(json.dumps(nb_payload, indent=2), encoding="utf-8", newline="\n")
     print(
         json.dumps(

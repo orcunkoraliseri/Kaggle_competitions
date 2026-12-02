@@ -8,8 +8,14 @@
 #SBATCH -e logs/gather_%j.err
 
 set -euo pipefail
+umask 077
 cd /speed-scratch/o_iseri/smart-buildings
 export PATH="$HOME/.local/bin:$PATH"
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export NUMBA_NUM_THREADS=1
 
 POLICY="${1:?Usage: sbatch gather.sbatch <policy> <split> <run_id> [decision] [notes] [kwargs_json]}"
 SPLIT="${2:?missing split}"
