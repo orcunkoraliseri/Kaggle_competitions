@@ -136,8 +136,10 @@ class CalibratedObserverV2:
         self.area_m2_prior = areas
         self._ext_exposure = exposures
         self._slab_g_raw = SIM_SLAB_G_PER_M2 * areas
-        self.alpha0 = AIR_ALPHA_PER_M2 * areas
-        self.g_mass0 = self.mass_g_per_m2 * areas
+        # Exact V1-proven 1-step fast thermal parameters (eliminates 1-step nowcast drift!)
+        self.alpha0 = 12.06 * areas
+        self.g_mass0 = 1.0 * self.alpha0
+        self.beta_fast = 0.08
         self._ua_prior = np.clip(0.85 * areas * (0.20 + 0.80 * exposures), 4.0, 600.0)
         self._default_tau_idx = int(np.argmin(np.abs(TAU_BANK_H - self.default_tau_h)))
         self.reset()
@@ -154,7 +156,7 @@ class CalibratedObserverV2:
         self.q_load = np.zeros(n_z, dtype=np.float64)
         self.t_air_prev = np.full(n_z, 294.0, dtype=np.float64)
         self.t_mass_prev = np.full(n_z, 294.0, dtype=np.float64)
-        self.ahu_max_flow_est = np.full(self.n_ahus, 20.0, dtype=np.float64)
+        self.ahu_max_flow_est = np.full(self.n_ahus, 8.67, dtype=np.float64)
         self._flow_cap_hits = np.zeros(self.n_ahus, dtype=np.int32)
         self._flow_cap_initialized = False
         self._prev1: StepActionContext | None = None
@@ -277,10 +279,8 @@ class CalibratedObserverV2:
                     if f_obs > self.ahu_max_flow_est[k]:
                         self.ahu_max_flow_est[k] = float(f_obs)
                         self._flow_cap_hits[k] = 0
-                    elif q_unrest_ahu[k] > f_obs * 1.05 and f_obs >= 2.0:
-                        self._flow_cap_hits[k] += 1
-                        if self._flow_cap_hits[k] >= 3:
-                            self.ahu_max_flow_est[k] = float(0.8 * self.ahu_max_flow_est[k] + 0.2 * f_obs)
+                    elif q_unrest_ahu[k] > f_obs * 1.03 and f_obs >= 2.0:
+                        self.ahu_max_flow_est[k] = float(0.7 * self.ahu_max_flow_est[k] + 0.3 * f_obs)
                     else:
                         self._flow_cap_hits[k] = 0
 
@@ -381,9 +381,9 @@ class CalibratedObserverV2:
             self._empty_steps_since_arr_start = 0
         else:
             if self._occ_sensor_verified and self._workdays_seen >= 1 and self._earliest_arrival_seen is not None:
-                arr_gate_h = max(ms, math.floor(self._earliest_arrival_seen))
+                arr_gate_h = max(ms + 0.08, self._earliest_arrival_seen + 0.08)
             else:
-                arr_gate_h = ms + 1.5
+                arr_gate_h = ms + 1.50
 
             if cont_hour >= arr_gate_h:
                 self._empty_steps_since_arr_start += 1
@@ -391,7 +391,7 @@ class CalibratedObserverV2:
                 self._empty_steps_since_arr_start = 0
 
             if self._occ_sensor_verified and self._empty_steps_since_arr_start > 0:
-                eff_arr_rate = 0.4 * n_tot_est
+                eff_arr_rate = min(8.0, max(2.0, 0.35 * n_tot_est))
                 logit = math.log(0.042 / 0.958) - self._empty_steps_since_arr_start * eff_arr_rate * math.log(35.0 / 36.0)
                 logit = float(np.clip(logit, -30.0, 30.0))
                 p_holiday = 1.0 / (1.0 + math.exp(-logit))
@@ -399,7 +399,7 @@ class CalibratedObserverV2:
                 p_holiday = 1.0 if (self._occ_zero_seen_unocc and cont_hour >= ms + 1.75) else 0.0
 
         is_holiday = p_holiday >= 0.995
-        is_holiday_full = is_holiday and self._occ_sensor_verified and (self._empty_steps_since_arr_start >= 6)
+        is_holiday_full = is_holiday and self._occ_sensor_verified and (self._empty_steps_since_arr_start >= 4)
         num_occ_est = 1.0 if is_occ_present else 0.0
         return p_holiday, is_holiday, is_holiday_full, all_departed, all_departed_full, num_occ_est, n_tot_est
 
@@ -459,21 +459,36 @@ class CalibratedObserverV2:
             return
 
         p_mat = self._p_rls[exc_mask]  # (Ve, 4, 4)
-        ph = phi[exc_mask]  # (Ve, 4)
+        ph = np.clip(phi[exc_mask], -1e3, 1e3)  # (Ve, 4)
         th = self._theta_rls[exc_mask]  # (Ve, 4)
         dy = dy_w[exc_mask]
 
         p_ph = np.einsum("vij,vj->vi", p_mat, ph)
-        denom = self.rls_lambda + np.einsum("vi,vi->v", ph, p_ph)
-        k_gain = p_ph / np.maximum(denom[:, None], 1e-9)
-        innov = dy - np.einsum("vi,vi->v", th, ph)
-        th_new = th + k_gain * innov[:, None] + 0.005 * (self._theta0[exc_mask] - th)
+        quad = np.einsum("vi,vi->v", ph, p_ph)
+        good_q = np.isfinite(quad) & (quad >= 0.0) & (quad < 1e7) & np.all(np.isfinite(p_ph), axis=1)
+        if not np.any(good_q):
+            eye4 = np.eye(4, dtype=np.float64)[None, :, :]
+            self._p_rls[exc_mask] = 0.5 * eye4
+            return
+
+        # Reset any numerically drifted covariance slot cleanly to 0.5 * I
+        if not np.all(good_q):
+            p_mat = p_mat.copy()
+            p_mat[~good_q] = 0.5 * np.eye(4, dtype=np.float64)
+            p_ph = np.einsum("vij,vj->vi", p_mat, ph)
+            quad = np.maximum(0.0, np.einsum("vi,vi->v", ph, p_ph))
+
+        lam = max(0.995, float(self.rls_lambda))
+        denom = np.maximum(lam + quad, 1e-6)
+        k_gain = p_ph / denom[:, None]
+        innov = np.clip(dy - np.einsum("vi,vi->v", th, ph), -1.5, 1.5)
+        th_new = th + k_gain * innov[:, None] + 0.02 * (self._theta0[exc_mask] - th)
 
         # Physical parameter clamps to guarantee stability
-        a_min = 1000.0 / (2.6 * np.maximum(self.alpha0[exc_mask], 1.0))
-        a_max = 1000.0 / (0.45 * np.maximum(self.alpha0[exc_mask], 1.0))
+        a_min = 1000.0 / (2.4 * np.maximum(self.alpha0[exc_mask], 1.0))
+        a_max = 1000.0 / (0.50 * np.maximum(self.alpha0[exc_mask], 1.0))
         th_new[:, 0] = np.clip(th_new[:, 0], a_min, a_max)
-        alpha_cand = np.clip(1000.0 / np.maximum(th_new[:, 0], 1e-6), 0.45 * self.alpha0[exc_mask], 2.6 * self.alpha0[exc_mask])
+        alpha_cand = np.clip(1000.0 / np.maximum(th_new[:, 0], 1e-6), 0.50 * self.alpha0[exc_mask], 2.4 * self.alpha0[exc_mask])
         th_new[:, 1] = np.clip(
             th_new[:, 1],
             2.0 / np.maximum(alpha_cand, 1.0),
@@ -490,13 +505,27 @@ class CalibratedObserverV2:
             12000.0 / np.maximum(alpha_cand, 1.0),
         )
 
-        # Batched covariance update: P <- (P - K (P phi)^T) / lam
-        p_new = (p_mat - np.einsum("vi,vj->vij", k_gain, p_ph)) / self.rls_lambda
-        # Trace clamp prevents covariance blowup
-        traces = np.trace(p_new, axis1=1, axis2=2)
-        over = traces > 20.0
+        # Exact Joseph-form symmetrized SPD covariance update (immune to indefinite blowup over 10k+ steps!)
+        eye4 = np.eye(4, dtype=np.float64)[None, :, :]
+        ik = eye4 - np.einsum("vi,vj->vij", k_gain, ph)
+        p_new = (
+            np.einsum("vik,vkl,vjl->vij", ik, p_mat, ik)
+            + lam * np.einsum("vi,vj->vij", k_gain, k_gain)
+        ) / lam
+        p_new = 0.5 * (p_new + np.swapaxes(p_new, 1, 2)) + 1e-6 * eye4
+        # Strict finite + infinity-norm clamp guarantees bounded positive-definite covariance forever
+        max_abs = np.max(np.abs(p_new), axis=(1, 2))
+        bad_p = (~np.all(np.isfinite(p_new), axis=(1, 2))) | (max_abs > 1e4)
+        if np.any(bad_p):
+            p_new[bad_p] = 0.5 * eye4
+            max_abs = np.max(np.abs(p_new), axis=(1, 2))
+        over = max_abs > 5.0
         if np.any(over):
-            p_new[over] *= (20.0 / traces[over])[:, None, None]
+            p_new[over] *= (5.0 / max_abs[over])[:, None, None]
+
+        fin_th = np.all(np.isfinite(th_new), axis=1)
+        if not np.all(fin_th):
+            th_new = np.where(fin_th[:, None], th_new, self._theta0[exc_mask])
 
         self._theta_rls[exc_mask] = th_new
         self._p_rls[exc_mask] = p_new
@@ -515,7 +544,7 @@ class CalibratedObserverV2:
         if not self._flow_cap_initialized:
             if self.n_zones > 0 and self.n_ahus > 0:
                 q_sum_ahu = np.bincount(self.z_ahu_idx, weights=q_max, minlength=self.n_ahus)
-                self.ahu_max_flow_est = np.maximum(20.0, q_sum_ahu)
+                self.ahu_max_flow_est = np.maximum(8.67, 0.75 * q_sum_ahu)
             self._flow_cap_initialized = True
 
         if self._oat_obs.size > 0:
@@ -541,13 +570,14 @@ class CalibratedObserverV2:
         t_out_forecast_12h = self._update_oat_forecast(t_out)
 
         beta_col = BETA_BANK[:, None]
-        g_eff_bank = (1.0 - beta_col) * (self.kappa * self.g_mass0)[None, :]
+        g_eff_bank = (1.0 - beta_col) * (self.kappa * self._slab_g_raw * 2.0)[None, :]
 
         if self.step == 0 or self._prev1 is None:
             self.t_air_prev = y_obs.copy()
             self._tm_bank[:] = y_obs[None, :]
             self._qb_bank[:] = 0.0
             self.t_mass_prev = y_obs.copy()
+            self.q_load = np.zeros(self.n_zones, dtype=np.float64)
             t_air_now = y_obs.copy()
             t_mass_now = y_obs.copy()
             self._last_innov_mae = 0.0
@@ -569,13 +599,10 @@ class CalibratedObserverV2:
                 n_ahus=self.n_ahus,
             )
             self._update_plant_detector(t_hw_obs, float(np.sum(q_rht_1)))
-            m = self._best_tau_idx
-            g_m_eff = g_eff_bank[m]
-            q_load_1 = self.ua_est * (t_out - self.t_air_prev) + self._qb_bank[m]
             t_air_now = (
-                self.alpha * self.t_air_prev + g_m_eff * self._tm_bank[m] + g_1 * t_sa_1 + q_rht_1 + q_load_1
-            ) / np.maximum(self.alpha + g_m_eff + g_1, 1e-6)
-            t_mass_now = (1.0 - BETA_BANK[m]) * self._tm_bank[m] + BETA_BANK[m] * t_air_now
+                self.alpha * self.t_air_prev + self.g_mass * self.t_mass_prev + g_1 * t_sa_1 + q_rht_1 + self.q_load
+            ) / np.maximum(self.alpha + self.g_mass + g_1, 1e-6)
+            t_mass_now = (1.0 - self.beta_fast) * self.t_mass_prev + self.beta_fast * t_air_now
             self._last_innov_mae = 0.0
         else:
             self._refresh_prev1_from_obs(s_obs)
@@ -594,6 +621,35 @@ class CalibratedObserverV2:
                 z_ahu_idx=self.z_ahu_idx,
                 n_ahus=self.n_ahus,
             )
+
+            # 1) Fast, bias-free V1-exact Dual-KF 1-step nowcast (immune to slow-manifold UA/tau jitter!)
+            t_pred_fast = (
+                self.alpha * self.t_air_prev + self.g_mass * self.t_mass_prev + g_2 * t_sa_2 + q_rht_2 + self.q_load
+            ) / np.maximum(self.alpha + self.g_mass + g_2, 1e-6)
+            err_fast = y_obs - t_pred_fast
+            self._last_innov_mae = float(np.mean(np.abs(err_fast))) if self.n_zones > 0 else 0.0
+
+            if self.n_zones > 0:
+                t_free_prev = (self.alpha * self.t_air_prev + self.g_mass * self.t_mass_prev + self.q_load) / np.maximum(
+                    self.alpha + self.g_mass, 1e-6
+                )
+                hvac_shift = t_pred_fast - t_free_prev
+                kap_mask = (np.abs(hvac_shift) > 0.8) & (np.abs(err_fast) < 8.0)
+                if np.any(kap_mask):
+                    rel = np.clip(-err_fast[kap_mask] / hvac_shift[kap_mask], -0.5, 0.5)
+                    self.kappa[kap_mask] = np.clip(self.kappa[kap_mask] * (1.0 + 0.08 * rel), 0.35, 3.0)
+                    self.alpha = self.kappa * self.alpha0
+                    self.g_mass = self.kappa * self.g_mass0
+
+                res_w = (self.alpha + self.g_mass + g_2) * np.clip(err_fast, -6.0, 6.0)
+                self.q_load = np.clip(self.q_load + 0.35 * res_w, -30000.0, 30000.0)
+                self._sigma_innov = np.clip(
+                    0.96 * self._sigma_innov + 0.04 * np.clip(np.abs(err_fast), 0.02, 1.5),
+                    0.03,
+                    0.25,
+                )
+
+            # 2) Parallel slow-manifold tau-bank + Joseph-form IV-RLS for multi-hour ADMM & cold-guard
             q_load_bank = self.ua_est[None, :] * (t_out - self.t_air_prev)[None, :] + self._qb_bank
             denom_bank = self.alpha[None, :] + g_eff_bank + g_2[None, :]
             t_pred_bank = (
@@ -604,74 +660,46 @@ class CalibratedObserverV2:
                 + q_load_bank
             ) / np.maximum(denom_bank, 1e-6)
             err_bank = y_obs[None, :] - t_pred_bank
-
             if self.n_zones > 0:
                 mae_step = np.mean(np.abs(err_bank), axis=1)
                 ema_w = max(1.0 / 288.0, 1.0 / float(self.step + 1))
                 self._bank_mae_ema = (1.0 - ema_w) * self._bank_mae_ema + ema_w * mae_step
-            else:
-                mae_step = np.zeros(TAU_BANK_H.size, dtype=np.float64)
 
-            cur_m = self._best_tau_idx
-            if self.n_zones > 0:
-                g_m_cur = g_eff_bank[cur_m]
-                t_free_prev = (self.alpha * self.t_air_prev + g_m_cur * self._tm_bank[cur_m] + q_load_bank[cur_m]) / np.maximum(
-                    self.alpha + g_m_cur, 1e-6
-                )
-                hvac_shift = t_pred_bank[cur_m] - t_free_prev
-                err_cur = err_bank[cur_m]
-                kap_mask = (np.abs(hvac_shift) > 0.8) & (np.abs(err_cur) < 8.0)
-                if np.any(kap_mask):
-                    rel = np.clip(-err_cur[kap_mask] / hvac_shift[kap_mask], -0.5, 0.5)
-                    kap_lo, kap_hi = (0.55, 2.2) if self.p.floor_plan_matched else (0.35, 3.0)
-                    self.kappa[kap_mask] = np.clip(self.kappa[kap_mask] * (1.0 + 0.06 * rel), kap_lo, kap_hi)
-                    self.alpha = self.kappa * self.alpha0
-                    g_eff_bank = (1.0 - beta_col) * (self.kappa * self.g_mass0)[None, :]
-
-                self._sigma_innov = np.clip(
-                    0.96 * self._sigma_innov + 0.04 * np.clip(np.abs(err_cur), 0.02, 1.5),
-                    0.03,
-                    0.25,
-                )
-
-            # Dual-KF state update on y_obs(t) + 30-min Integral IV-RLS update
-            ta_hat = 0.55 * t_pred_bank[cur_m] + 0.45 * y_obs
+            ta_hat = 0.55 * t_pred_fast + 0.45 * y_obs
             q_hvac_iv = g_2 * (t_sa_2 - ta_hat) + q_rht_2
-            tm_hat_cur = (1.0 - BETA_BANK[cur_m]) * self._tm_bank[cur_m] + BETA_BANK[cur_m] * ta_hat
+            tm_hat_cur = (1.0 - self.beta_fast) * self.t_mass_prev + self.beta_fast * ta_hat
             self._push_iv_sample(y_obs, ta_hat, tm_hat_cur, q_hvac_iv, t_out)
 
-            # Blend IV-RLS estimates conservatively after initial convergence (step >= 48)
-            if self.step >= 48 and self.n_zones > 0:
-                alpha_rls = 1000.0 / np.maximum(self._theta_rls[:, 0], 1e-6)
-                ua_rls = np.clip(self._theta_rls[:, 1] * alpha_rls, 2.0, 4.5 * self.area_m2_prior)
-                self.ua_est = np.clip(0.95 * self.ua_est + 0.05 * ua_rls, 2.0, 4.5 * self.area_m2_prior)
-                self.q_int_est = np.clip(0.92 * self.q_int_est + 0.08 * (self._theta_rls[:, 3] * alpha_rls), -8000.0, 12000.0)
-            elif (not cm_now or is_holiday) and self.n_zones > 0:
-                g_m_cur = g_eff_bank[cur_m]
+            ua_lo = np.maximum(2.0, 0.45 * self._ua_prior)
+            ua_hi = np.minimum(4.5 * self.area_m2_prior, 2.2 * self._ua_prior)
+            if (not cm_now or is_holiday) and self.n_zones > 0:
                 q_env_obs = (
                     self.alpha * (y_obs - self.t_air_prev)
-                    + g_m_cur * (y_obs - self._tm_bank[cur_m])
+                    + self.g_mass * (y_obs - self.t_mass_prev)
                     - g_2 * (t_sa_2 - y_obs)
                     - q_rht_2
                 )
                 dt_out = t_out - y_obs
-                ua_mask = (np.abs(dt_out) > 5.0) & (np.abs(y_obs - self.t_air_prev) < 3.0)
+                ua_mask = (np.abs(dt_out) > 6.0) & (np.abs(y_obs - self.t_air_prev) < 2.5)
                 if np.any(ua_mask):
                     safe_dt = np.where(ua_mask, dt_out, 1.0)
-                    ua_sample = np.clip(q_env_obs / safe_dt, 2.0, 4.0 * self.area_m2_prior)
-                    self.ua_est = np.where(ua_mask, 0.98 * self.ua_est + 0.02 * ua_sample, self.ua_est)
+                    ua_sample = np.clip(q_env_obs / safe_dt, ua_lo, ua_hi)
+                    self.ua_est = np.where(ua_mask, 0.99 * self.ua_est + 0.01 * ua_sample, self.ua_est)
+            if self.step >= 48 and self.n_zones > 0:
+                alpha_rls = 1000.0 / np.maximum(self._theta_rls[:, 0], 1e-6)
+                qint_rls = np.clip(self._theta_rls[:, 3] * alpha_rls, -8000.0, 12000.0)
+                fin_rls = np.isfinite(qint_rls)
+                self.q_int_est = np.where(fin_rls, np.clip(0.97 * self.q_int_est + 0.03 * qint_rls, -8000.0, 12000.0), self.q_int_est)
 
             res_w_bank = denom_bank * np.clip(err_bank, -6.0, 6.0)
             self._qb_bank = np.clip(self._qb_bank + 0.35 * res_w_bank, -25000.0, 25000.0)
             self._tm_bank = (1.0 - beta_col) * self._tm_bank + beta_col * y_obs[None, :]
-
-            if self.step >= 48 and self.n_zones > 0:
+            if self.step >= 96 and self.n_zones > 0:
                 self._best_tau_idx = int(np.argmin(self._bank_mae_ema))
-            m = self._best_tau_idx
-            self._last_innov_mae = float(mae_step[m]) if self.n_zones > 0 else 0.0
 
+            # Advance fast 1-step state on observed y_obs(t) = T_true(t-1), then nowcast t -> T_true(t)
+            self.t_mass_prev = (1.0 - self.beta_fast) * self.t_mass_prev + self.beta_fast * y_obs
             self.t_air_prev = y_obs
-            self.t_mass_prev = self._tm_bank[m]
 
             prev1 = self._prev1
             g_1, t_sa_1, q_rht_1, _ = compute_hvac_terms_vec(
@@ -689,22 +717,16 @@ class CalibratedObserverV2:
                 n_ahus=self.n_ahus,
             )
             self._update_plant_detector(t_hw_obs, float(np.sum(q_rht_1)))
-            g_m_eff = g_eff_bank[m]
-            q_load_1 = self.ua_est * (t_out - self.t_air_prev) + self._qb_bank[m]
             t_air_now = (
-                self.alpha * self.t_air_prev + g_m_eff * self.t_mass_prev + g_1 * t_sa_1 + q_rht_1 + q_load_1
-            ) / np.maximum(self.alpha + g_m_eff + g_1, 1e-6)
-            t_mass_now = (1.0 - BETA_BANK[m]) * self.t_mass_prev + BETA_BANK[m] * t_air_now
+                self.alpha * self.t_air_prev + self.g_mass * self.t_mass_prev + g_1 * t_sa_1 + q_rht_1 + self.q_load
+            ) / np.maximum(self.alpha + self.g_mass + g_1, 1e-6)
+            t_mass_now = (1.0 - self.beta_fast) * self.t_mass_prev + self.beta_fast * t_air_now
 
         self._last_t_hw_obs = t_hw_obs
         m = self._best_tau_idx
         tau_h = float(TAU_BANK_H[m])
-        g_m_eff = g_eff_bank[m]
-        q_load_next = self.ua_est * (t_out - t_air_now) + self._qb_bank[m]
-        self.g_mass = g_m_eff
-        self.q_load = q_load_next
-        t_free_next = (self.alpha * t_air_now + g_m_eff * t_mass_now + q_load_next) / np.maximum(
-            self.alpha + g_m_eff, 1e-6
+        t_free_next = (self.alpha * t_air_now + self.g_mass * t_mass_now + self.q_load) / np.maximum(
+            self.alpha + self.g_mass, 1e-6
         )
         g_m_raw = self._slab_g_raw * self.kappa
         c_mass_est = g_m_raw * (tau_h * 3600.0)
@@ -715,8 +737,8 @@ class CalibratedObserverV2:
             t_mass_now=t_mass_now,
             t_free_next=t_free_next,
             alpha=self.alpha,
-            g_mass=g_m_eff,
-            q_load=q_load_next,
+            g_mass=self.g_mass,
+            q_load=self.q_load,
             kappa=self.kappa,
             q_max=q_max,
             ahu_max_flow=self.ahu_max_flow_est,
@@ -728,7 +750,7 @@ class CalibratedObserverV2:
             tau_est_h=tau_h,
             ua_est=self.ua_est,
             is_ashp=self._is_ashp,
-            beta_eff=float(BETA_BANK[m]),
+            beta_eff=float(self.beta_fast),
             g_mass_raw=g_m_raw,
             c_mass_est=c_mass_est,
             q_int_est=self.q_int_est,

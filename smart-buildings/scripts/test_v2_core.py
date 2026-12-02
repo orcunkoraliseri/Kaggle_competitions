@@ -263,6 +263,35 @@ def test_7_uncontended_p95_latency() -> None:
     )
 
 
+def test_8_rls_10k_step_numerical_stability() -> None:
+    """Verify Joseph-form IV-RLS stays finite, SPD, and warning-free over 10,000 excited steps."""
+    import warnings
+    from sb_ctrl.observer_v2 import CalibratedObserverV2
+    from sb_ctrl.topology import BuildingTopologyParser
+
+    ensure_simulator_paths()
+    env, meta, spec = load_scenario_env(REPO_ROOT / "data/raw/smart_buildings/training_scenarios/building_train_8/fairbanks_8")
+    p = BuildingTopologyParser(meta, spec)
+    obs_v2 = CalibratedObserverV2(p)
+    rng = np.random.default_rng(12345)
+    V = obs_v2.n_zones
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        for step in range(10000):
+            obs_v2.step = step + 20
+            y = 294.0 + 3.0 * np.sin(step / 50.0) + rng.normal(0.0, 0.3, size=V)
+            ta = y + rng.normal(0.0, 0.1, size=V)
+            tm = 294.0 + 1.5 * np.sin(step / 80.0) + np.zeros(V)
+            qh = rng.uniform(-5000.0, 15000.0, size=V)
+            tout = 240.0 + 15.0 * np.cos(step / 144.0)
+            obs_v2._push_iv_sample(y, ta, tm, qh, tout)
+    assert np.all(np.isfinite(obs_v2._theta_rls)), "Non-finite theta_rls after 10k steps"
+    assert np.all(np.isfinite(obs_v2._p_rls)), "Non-finite p_rls after 10k steps"
+    eigs = np.linalg.eigvalsh(obs_v2._p_rls)
+    assert float(np.min(eigs)) > 0.0, f"Non-SPD covariance after 10k steps: min_eig={np.min(eigs)}"
+    print(f"[8/8] 10,000-step Joseph-form IV-RLS SPD stability PASS (min_eig={float(np.min(eigs)):.2e}, max_P={float(np.max(np.abs(obs_v2._p_rls))):.2f})")
+
+
 def main() -> None:
     test_1_isolation_and_registry()
     test_2_ashp_tp_and_boiler_fp()
@@ -271,7 +300,8 @@ def main() -> None:
     test_5_shifted_schedule_and_determinism()
     test_6_topology_stress_and_nan_safety()
     test_7_uncontended_p95_latency()
-    print("ALL 7/7 V2 CORE TESTS PASSED!")
+    test_8_rls_10k_step_numerical_stability()
+    print("ALL 8/8 V2 CORE TESTS PASSED!")
 
 
 if __name__ == "__main__":

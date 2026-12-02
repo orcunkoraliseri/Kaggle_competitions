@@ -1,0 +1,44 @@
+[
+ {
+  "n_heat": 1906,
+  "gas": 26875.635853946522,
+  "reheat_coils": 28007.186170156885,
+  "excess_flow_reheat": 51.24498065822254,
+  "excess_vs_200pa": 51.24498065822254,
+  "oa_load": 12510.35534373105,
+  "oa_load_min200": 8205.851335878042,
+  "frac_vav_min_damper": 0.7479538300104938,
+  "mean_p_on": 200.16446190774337,
+  "n_heat_vav": 31410,
+  "mean_discharge_c": 29.60413797094048,
+  "scenario": "building_train_8/atlanta_1"
+ },
+ {
+  "n_heat": 2823,
+  "gas": 110643.51384375934,
+  "reheat_coils": 108070.08475239841,
+  "excess_flow_reheat": 229.8516832939821,
+  "excess_vs_200pa": 240.78089516348012,
+  "oa_load": 49982.17361748778,
+  "oa_load_min200": 21067.063886509215,
+  "frac_vav_min_damper": 0.44688865273349926,
+  "mean_p_on": 208.9727020353757,
+  "n_heat_vav": 72591,
+  "mean_discharge_c": 31.578417454552564,
+  "scenario": "building_train_8/fairbanks_8"
+ },
+ {
+  "n_heat": 2878,
+  "gas": 155293.66594496166,
+  "reheat_coils": 153623.53198655113,
+  "excess_flow_reheat": 309.10933576067254,
+  "excess_vs_200pa": 353.8584734255444,
+  "oa_load": 102349.23640484939,
+  "oa_load_min200": 53960.693323565916,
+  "frac_vav_min_damper": 0.5362119663709812,
+  "mean_p_on": 202.88236634645205,
+  "n_heat_vav": 132465,
+  "mean_discharge_c": 30.18882817661721,
+  "scenario": "building_train_2/fairbanks_2"
+ }
+]

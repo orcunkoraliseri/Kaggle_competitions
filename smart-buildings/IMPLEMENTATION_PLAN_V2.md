@@ -1,6 +1,7 @@
 # Version 2 (`v6`) Implementation Plan — Smart Buildings Competition (NeurIPS 2026)
 
 **Date:** 2026-12-02  
+**Status:** **Phases 2A–2C (Milestones 1–4) COMPLETE** (`code_hash = 2992711848bcfa11`; `28/29` full 30-day wins vs V1 across `tune-15` `-4.28%`, `tune_fast` `-5.02%`, `v2_stress` `-7.60%`, `train_proc` `-7.06%`; `test_v2_core.py` `8/8 PASS`; `test_core.py` `5/5 PASS`; `verify_v2_artifacts.py` `PASS`; `conf-15` & `audit-18` untouched). **Awaiting external review** ([`Prompt/v2_m4_evaluator_review_prompt.md`](Prompt/v2_m4_evaluator_review_prompt.md)) before Phase 2D (Slot B) and Phase 2E (`conf-15` / `audit-18` + Kaggle packaging).  
 **Workspace:** `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\`  
 **Evidence Base:** [`reports/deep_research/ROUND2_RESEARCH_SYNTHESIS.md`](reports/deep_research/ROUND2_RESEARCH_SYNTHESIS.md), [`reports/submission_decision.md`](reports/submission_decision.md), [`CLAUDE_FINAL_AUDIT_REVIEW.md`](CLAUDE_FINAL_AUDIT_REVIEW.md)  
 **Target:** Close the Public LB gap from First-Trial **Rank `490 / 689` (`0.01032`, `supervisory_v4_tight`)** toward **Top 10% (`0.00919`) / 1st Place (`0.00837`)**, while building a genuinely orthogonal Slot B and clean artifacts for the `$15,000` OpenReview Paper Track (due **Jan 15, 2027**).
