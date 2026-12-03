@@ -20,7 +20,15 @@ Account: `chachemv` / `o_iseri` | Live Limits: `cpu=32, gres/gpu=4` | Partition:
 | `1741792` | `climx_famB_gpu` | `CANCELLED` (`01:03:51`, 73.1G) | 8 CPU, 1 A100, 96G | Replaced by `bfloat16` lazy-QDM `1742332` | Upgraded host tensor + seek-based batch synthesis |
 | `1741794` | `climx_famC` | `CANCELLED` | 12 CPU, 96G RAM | Replaced by `1742333` | Cancelled cleanly |
 | `1741795` | `climx_phase4` | `CANCELLED` | 12 CPU, 96G RAM | Replaced by `1742337` | Cancelled cleanly |
-| `1742331` | `climx_famA_v2` | `RUNNING` (`speed-42`, `02:29:09`, `MaxRSS 78.4G`) | 12 CPU, 96G RAM | Zero-mmap pool-grouped Family A v2 (`ghg2`, `alpha=50`, `M=80`) | Exact `0.0` disk parity; `oof_famA_v2_ssp126.npz` (`4.9G`) saved, empty `.err` |
-| `1742332` | `climx_famB_gpu` | `RUNNING` (`speed-42`, `02:29:09`, `MaxRSS 68.9G`) | 8 CPU, 1 A100 `2g.20gb`, 96G | `bfloat16` Family B v2 PeriodicResUNet (`ghg2`, 25 ep, `M=60`) | Both seeds trained (`2455s`, `2521s`); `oof_famB_v2_ssp126.npz` (`4.9G`) saved, empty `.err` |
-| `1742333` | `climx_famC` | `PENDING` (`afterok:1742331`) | 12 CPU, 96G RAM | Zero-mmap pool-grouped Family C (`ghg2`, `24 EOFs`, `M=60`) | Exact `0.0` disk parity; reads each pool year once |
-| `1742337` | `climx_phase4` | `PENDING` (`afterok:1742332:1742333`) | 12 CPU, 96G RAM | Phase 4 7-point simplex `M=40` + `M=80` CONFIRM/AUDIT + `M=100` final parquets | Includes 5-realization full 7-variable spot audit |
+| `1742331` | `climx_famA_v2` | `CANCELLED` (`04:27:00`, `MaxRSS 90.58G`) | 12 CPU, 96G RAM | Replaced by fused Numba kernel `1742983` | Fold 1 took >4.3h with `MaxRSS` climbing toward 96G; fused kernel cuts synthesis >15x & removes 11-14 GB `buf` |
+| `1742332` | `climx_famB_gpu` | `CANCELLED` (`04:27:00`, `MaxRSS 68.88G`) | 8 CPU, 1 A100 `2g.20gb`, 96G | Replaced by fused Numba + cached-OOF `1742984` | `oof_famB_v2_ssp126.npz` (`4.9G`) preserved & verified on disk |
+| `1742333` | `climx_famC` | `CANCELLED` | 12 CPU, 96G RAM | Replaced by fused Numba `1742985` | Cancelled cleanly before start |
+| `1742337` | `climx_phase4` | `CANCELLED` | 12 CPU, 96G RAM | Replaced by fused Numba `1742986` | Cancelled cleanly before start (avoids 70h+ runtime & `M=100` `buf` OOM) |
+| `1742983` | `climx_famA_v2` | `CANCELLED` | 12 CPU, 96G RAM | Fused pixel-parallel Family A v2 (`ghg2`, `alpha=50`, `M=80`) | Replaced after L1 cache layout + `float32` peak memory fix (`56s/fold` vs `25m/fold`) |
+| `1742984` | `climx_famB_gpu` | `CANCELLED` | 8 CPU, 1 A100 `2g.20gb`, 96G | Fused Numba Family B v2 (`ghg2`, 25 ep, `M=60`) | Replaced by `1743358` with L1-hot `float32` synthesis |
+| `1742985` | `climx_famC` | `CANCELLED` | 12 CPU, 96G RAM | Fused Numba Family C (`ghg2`, `24 EOFs`, `M=60`) | Replaced by `1743359` |
+| `1742986` | `climx_phase4` | `CANCELLED` | 12 CPU, 96G RAM | Phase 4 fused simplex + CONFIRM/AUDIT + `M=100` final | Replaced by `1743360` |
+| `1743357` | `climx_famA_v2` | `COMPLETED` (`0:0`, `02:52:00`) | 12 CPU, 96G RAM | L1-hot `float32` Family A v2 (`ghg2`, `alpha=50`, `M=80`) | `main=+0.1355` (`126=+0.0354`, `370=+0.1669`, `585=+0.2041`), `uq=+0.2942`; `M=80` parquets saved |
+| `1743358` | `climx_famB_gpu` | `COMPLETED` (`0:0`, `07:08:49`) | 8 CPU, 1 A100 `2g.20gb`, 96G | L1-hot `float32` Family B v2 (`ghg2`, 25 ep, `M=60`) | `main=+0.0672` (`126=-0.0654`, `370=+0.0989`, `585=+0.1680`), `uq=+0.2559`; `M=60` parquets saved |
+| `1743359` | `climx_famC` | `COMPLETED` (`0:0`, `02:25:57`) | 12 CPU, 96G RAM | L1-hot `float32` Family C (`ghg2`, `24 EOFs`, `M=60`) | `main=+0.1342` (`126=+0.0350`, `370=+0.1646`, `585=+0.2029`), `uq=+0.2931`; `M=60` parquets saved |
+| `1743360` | `climx_phase4` | `COMPLETED` (`0:0`, `08:47:12`) | 12 CPU, 128G RAM | Phase 4 L1-hot `float32` simplex + CONFIRM/AUDIT + `M=100` | `MaxRSS 128.0G`; `M=40` best `(1.0,0.0,0.0)` `+0.1305`; `CONFIRM M=80` `+0.1357` / `AUDIT` `+0.1355`; `M=100` finals (`0` invariant viol) |

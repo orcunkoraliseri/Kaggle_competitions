@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 import time
@@ -23,7 +24,7 @@ from climx_emu.metrics import (
     score_main_detailed,
     score_uq_detailed,
 )
-from climx_emu.models.family_a_qdm import FamilyAQDMEmulator
+from climx_emu.models.family_a_qdm import FamilyAQDMEmulator, _malloc_trim
 from climx_emu.verify_submission import (
     MAIN_COLUMNS,
     QUANTILE_LEVELS,
@@ -54,6 +55,8 @@ def _save_submissions(
     out_main.parent.mkdir(parents=True, exist_ok=True)
     df_main.to_parquet(out_main, index=False, compression="snappy", engine="pyarrow")
     del df_main, main_data
+    gc.collect()
+    _malloc_trim()
 
     time_strs = np.array([f"{int(y):04d}-01-01" for y in years_unique], dtype=object)
     time_col = np.repeat(time_strs, n_lat * n_lon)

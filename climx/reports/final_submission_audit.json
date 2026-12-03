@@ -1,0 +1,98 @@
+{
+  "winning_weights": {
+    "wA": 1.0,
+    "wB": 0.0,
+    "wC": 0.0
+  },
+  "available_families": {
+    "famA_v2": true,
+    "famB_v2": true,
+    "famC": true
+  },
+  "M_final": 100,
+  "daily_invariants": {
+    "total_realizations": 100,
+    "nonfinite_count": 0,
+    "temp_order_violations": 0,
+    "neg_pr_count": 0,
+    "neg_huss_count": 0,
+    "neg_sfcWind_count": 0,
+    "spot_7var_audit": {
+      "spot_realizations": 5,
+      "nonfinite_count": 0,
+      "temp_order_violations": 0,
+      "neg_pr_count": 0,
+      "neg_huss_count": 0,
+      "neg_sfcWind_count": 0
+    }
+  },
+  "confirm_M80": {
+    "mean_rnNSE": 0.13572336636719917,
+    "mean_uq_crps_nNSE": 0.29434897439972035,
+    "per_ssp": {
+      "ssp126": 0.03512378820789896,
+      "ssp370": 0.16694544653721413,
+      "ssp585": 0.20510086435648442
+    }
+  },
+  "audit_M80": {
+    "mean_rnNSE": 0.13548288205839254,
+    "mean_uq_crps_nNSE": 0.29429199566984243,
+    "per_ssp": {
+      "ssp126": 0.03617167949387478,
+      "ssp370": 0.16600400956020606,
+      "ssp585": 0.2042729571210968
+    }
+  },
+  "seed_gap": 0.00024048430880663219,
+  "verification": {
+    "main": {
+      "path": "/speed-scratch/o_iseri/climx/submissions/full_main_final_M100.parquet",
+      "track": "main",
+      "rows": 4755456,
+      "cols": 16,
+      "size_mb": 194.19,
+      "means": {
+        "TXx": 291.8629150390625,
+        "TNn": 264.41748046875,
+        "SU": 98.466552734375,
+        "TR": 112.7831802368164,
+        "FD": 120.74878692626953,
+        "ID": 101.9275131225586,
+        "WSDI": 78.99552154541016,
+        "CSDI": 1.2168605327606201,
+        "GSL": 218.7428741455078,
+        "Rx5day": 73.74829864501953,
+        "CDD": 47.367523193359375,
+        "CWD": 13.790515899658203,
+        "R95p": 302.5675048828125,
+        "R10mm": 21.729158401489258,
+        "SDII": 5.329768180847168
+      }
+    },
+    "uq": {
+      "path": "/speed-scratch/o_iseri/climx/submissions/full_uq_final_M100.parquet",
+      "track": "uq",
+      "rows": 4755456,
+      "cols": 139,
+      "size_mb": 1300.51,
+      "q50_means": {
+        "TXx": 291.8200988769531,
+        "TNn": 264.48529052734375,
+        "SU": 98.48214721679688,
+        "TR": 112.81195068359375,
+        "FD": 120.7817611694336,
+        "ID": 101.85336303710938,
+        "WSDI": 76.06303405761719,
+        "CSDI": 0.1986771672964096,
+        "GSL": 218.87893676757812,
+        "Rx5day": 69.3861083984375,
+        "CDD": 45.277587890625,
+        "CWD": 12.805150985717773,
+        "R95p": 285.51312255859375,
+        "R10mm": 21.231670379638672,
+        "SDII": 5.260080814361572
+      }
+    }
+  }
+}

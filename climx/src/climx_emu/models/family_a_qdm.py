@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ctypes
 from pathlib import Path
 from typing import Mapping
 
@@ -14,6 +15,15 @@ from climx_emu.io import (
     TARGET_VARS,
     enforce_physical_invariants,
 )
+
+
+def _malloc_trim() -> None:
+    """Release free glibc heap arenas back to the Linux kernel (safe no-op elsewhere)."""
+    try:
+        libc = ctypes.CDLL("libc.so.6")
+        libc.malloc_trim(0)
+    except Exception:
+        pass
 
 
 def _load_daily_slice(src: object, t0: int, t1: int) -> np.ndarray:
@@ -252,12 +262,471 @@ def _precip_spell_preserving_numba(
     return out
 
 
+@nb.njit(inline="always")
+def _qdm_scalar(
+    x: float,
+    p0: float, p1: float, p2: float, p3: float, p4: float,
+    t0: float, t1: float, t2: float, t3: float, t4: float,
+) -> np.float32:
+    if x <= p0:
+        d = p1 - p0
+        if d < 1e-3:
+            d = 1e-3
+        s_lo = (t1 - t0) / d
+        if s_lo < 0.7:
+            s_lo = 0.7
+        elif s_lo > 1.4:
+            s_lo = 1.4
+        y = t0 + s_lo * (x - p0)
+    elif x <= p1:
+        d = p1 - p0
+        if d < 1e-4:
+            d = 1e-4
+        y = t0 + ((x - p0) / d) * (t1 - t0)
+    elif x <= p2:
+        d = p2 - p1
+        if d < 1e-4:
+            d = 1e-4
+        y = t1 + ((x - p1) / d) * (t2 - t1)
+    elif x <= p3:
+        d = p3 - p2
+        if d < 1e-4:
+            d = 1e-4
+        y = t2 + ((x - p2) / d) * (t3 - t2)
+    elif x <= p4:
+        d = p4 - p3
+        if d < 1e-4:
+            d = 1e-4
+        y = t3 + ((x - p3) / d) * (t4 - t3)
+    else:
+        d = p4 - p3
+        if d < 1e-3:
+            d = 1e-3
+        s_hi = (t4 - t3) / d
+        if s_hi < 0.7:
+            s_hi = 0.7
+        elif s_hi > 1.4:
+            s_hi = 1.4
+        y = t4 + s_hi * (x - p4)
+    return np.float32(y)
+
+
+@nb.njit(parallel=True, cache=True)
+def _synthesize_pidx_batch_numba(
+    anom_tas_p: np.ndarray,    # (npix, n_tmpl) float32
+    anom_tmax_p: np.ndarray,   # (npix, n_tmpl) float32
+    anom_tmin_p: np.ndarray,   # (npix, n_tmpl) float32
+    pr_base_p: np.ndarray,     # (npix, n_tmpl) float32 mm/day
+    last_tas_p: np.ndarray,    # (npix,) float32
+    last_tmax_p: np.ndarray,   # (npix,) float32
+    last_tmin_p: np.ndarray,   # (npix,) float32
+    clim_tas_p: np.ndarray,    # (npix, 365) float32
+    clim_tmax_p: np.ndarray,   # (npix, 365) float32
+    clim_tmin_p: np.ndarray,   # (npix, 365) float32
+    pq_tas: np.ndarray,        # (12, 5, H, W)
+    pq_tmax: np.ndarray,       # (12, 5, H, W)
+    pq_tmin: np.ndarray,       # (12, 5, H, W)
+    p_pr_mean: np.ndarray,     # (12, H, W)
+    p_pr_p95: np.ndarray,      # (12, H, W)
+    tgt_tas: np.ndarray,       # (n_years, 12, 5, H, W) float32
+    tgt_tmax: np.ndarray,      # (n_years, 12, 5, H, W) float32
+    tgt_tmin: np.ndarray,      # (n_years, 12, 5, H, W) float32
+    tgt_pr_mean: np.ndarray,   # (n_years, 12, H, W) float32
+    tgt_pr_p95: np.ndarray,    # (n_years, 12, H, W) float32
+    pair_mi: np.ndarray,       # (K,) int32
+    pair_yi: np.ndarray,       # (K,) int32
+    yr_nd: np.ndarray,         # (n_years,) int32
+    yr_month: np.ndarray,      # (n_years, max_nd) int32
+    yr_doy0: np.ndarray,       # (n_years, max_nd) int32
+    yr_doy_idx: np.ndarray,    # (n_years, max_nd) int32
+    yr_july1: np.ndarray,      # (n_years,) int32
+    tx90p_p: np.ndarray,       # (npix, 365) float64
+    tn10p_p: np.ndarray,       # (npix, 365) float64
+    pr95p_p: np.ndarray,       # (npix, 365) float64
+    tail_mode: int,
+    same_cal: int,
+    reals_out: np.ndarray,     # (15, M, n_years, H, W) float32
+    pr_head4: np.ndarray,      # (M, n_years, 4, H, W) float32
+    pr_tail4: np.ndarray,      # (M, n_years, 4, H, W) float32
+) -> tuple[int, int, int]:
+    """L1-cache-local pixel-parallel QDM + precip + invariants + 15 ETCCDI indices."""
+    npix, n_tmpl = anom_tas_p.shape
+    _, _, H, W = tgt_pr_mean.shape
+    K = pair_mi.shape[0]
+    kg_factor = np.float32(KG_M2_S_TO_MM_DAY)
+    nonfinite_cnt = 0
+    temp_viol_cnt = 0
+    neg_pr_cnt = 0
+
+    for p in nb.prange(npix):
+        ilat = p // W
+        ilon = p % W
+
+        pq_t0 = np.empty((12, 5), dtype=np.float64)
+        pq_tx = np.empty((12, 5), dtype=np.float64)
+        pq_tn = np.empty((12, 5), dtype=np.float64)
+        ppm = np.empty(12, dtype=np.float64)
+        ppp = np.empty(12, dtype=np.float64)
+        for m in range(12):
+            ppm[m] = float(p_pr_mean[m, ilat, ilon])
+            if ppm[m] < 1e-3:
+                ppm[m] = 1e-3
+            ppp[m] = float(p_pr_p95[m, ilat, ilon])
+            if ppp[m] < 1e-3:
+                ppp[m] = 1e-3
+            for q in range(5):
+                pq_t0[m, q] = float(pq_tas[m, q, ilat, ilon])
+                pq_tx[m, q] = float(pq_tmax[m, q, ilat, ilon])
+                pq_tn[m, q] = float(pq_tmin[m, q, ilat, ilon])
+
+        tas_buf = np.empty(366, dtype=np.float32)
+        pr_buf = np.empty(366, dtype=np.float32)
+        pr_col = np.empty(32, dtype=np.float64)
+        q80_m = np.empty(12, dtype=np.float64)
+        denom_m = np.empty(12, dtype=np.float64)
+        rm_m = np.empty(12, dtype=np.float64)
+        rp_m = np.empty(12, dtype=np.float64)
+        tq_t0 = np.empty((12, 5), dtype=np.float64)
+        tq_tx = np.empty((12, 5), dtype=np.float64)
+        tq_tn = np.empty((12, 5), dtype=np.float64)
+
+        at_row = anom_tas_p[p]
+        ax_row = anom_tmax_p[p]
+        an_row = anom_tmin_p[p]
+        pr_row = pr_base_p[p]
+        ct_row = clim_tas_p[p]
+        cx_row = clim_tmax_p[p]
+        cn_row = clim_tmin_p[p]
+        tx90_row = tx90p_p[p]
+        tn10_row = tn10p_p[p]
+        pr95_row = pr95p_p[p]
+        ltas = last_tas_p[p]
+        ltmax = last_tmax_p[p]
+        ltmin = last_tmin_p[p]
+        cal_cached = 0
+
+        for kp in range(K):
+            mi = pair_mi[kp]
+            yi = pair_yi[kp]
+            nd = yr_nd[yi]
+
+            for m in range(12):
+                for q in range(5):
+                    tq_t0[m, q] = float(tgt_tas[yi, m, q, ilat, ilon])
+                    tq_tx[m, q] = float(tgt_tmax[yi, m, q, ilat, ilon])
+                    tq_tn[m, q] = float(tgt_tmin[yi, m, q, ilat, ilon])
+                rm = float(tgt_pr_mean[yi, m, ilat, ilon]) / ppm[m]
+                if rm < 0.6:
+                    rm = 0.6
+                elif rm > 1.8:
+                    rm = 1.8
+                rm_m[m] = rm
+                rp = float(tgt_pr_p95[yi, m, ilat, ilon]) / ppp[m]
+                if rp < 0.6:
+                    rp = 0.6
+                elif rp > 2.0:
+                    rp = 2.0
+                rp_m[m] = rp
+
+            if tail_mode == 1 and (same_cal == 0 or cal_cached == 0):
+                for m in range(12):
+                    cnt = 0
+                    for d in range(nd):
+                        if yr_month[yi, d] == m:
+                            pr_col[cnt] = float(pr_row[d if d < n_tmpl else n_tmpl - 1])
+                            cnt += 1
+                    if cnt > 0:
+                        for ii in range(1, cnt):
+                            key = pr_col[ii]
+                            jj = ii - 1
+                            while jj >= 0 and pr_col[jj] > key:
+                                pr_col[jj + 1] = pr_col[jj]
+                                jj -= 1
+                            pr_col[jj + 1] = key
+                        pos80 = 0.80 * (cnt - 1)
+                        i0 = int(pos80)
+                        i1 = i0 + 1 if i0 + 1 < cnt else i0
+                        q80 = pr_col[i0] + (pos80 - i0) * (pr_col[i1] - pr_col[i0])
+                        pos98 = 0.98 * (cnt - 1)
+                        j0 = int(pos98)
+                        j1 = j0 + 1 if j0 + 1 < cnt else j0
+                        q98 = pr_col[j0] + (pos98 - j0) * (pr_col[j1] - pr_col[j0])
+                        q80_m[m] = q80
+                        dm = q98 - q80
+                        denom_m[m] = dm if dm >= 1.0 else 1.0
+                    else:
+                        q80_m[m] = 0.0
+                        denom_m[m] = 1.0
+                if same_cal == 1:
+                    cal_cached = 1
+
+            txx_y = -1e30
+            tnn_y = 1e30
+            su_y = 0
+            tr_y = 0
+            fd_y = 0
+            id_y = 0
+            r10_y = 0
+            r95_y = 0.0
+            sdii_sum = 0.0
+            sdii_cnt = 0
+            rx5_y = 0.0
+            cdd_max = 0
+            cdd_cur = 0
+            cwd_max = 0
+            cwd_cur = 0
+            wsdi_sum = 0
+            wsdi_run = 0
+            csdi_sum = 0
+            csdi_run = 0
+
+            for k in range(nd):
+                m = yr_month[yi, k]
+                d0 = yr_doy0[yi, k]
+
+                if k < n_tmpl:
+                    at = float(at_row[k])
+                    ax = float(ax_row[k])
+                    an = float(an_row[k])
+                    pr_in = float(pr_row[k])
+                else:
+                    at = float(ltas - ct_row[d0])
+                    ax = float(ltmax - cx_row[d0])
+                    an = float(ltmin - cn_row[d0])
+                    pr_in = float(pr_row[n_tmpl - 1])
+
+                vtas = np.float32(
+                    _qdm_scalar(
+                        at,
+                        pq_t0[m, 0], pq_t0[m, 1], pq_t0[m, 2], pq_t0[m, 3], pq_t0[m, 4],
+                        tq_t0[m, 0], tq_t0[m, 1], tq_t0[m, 2], tq_t0[m, 3], tq_t0[m, 4],
+                    ) + ct_row[d0]
+                )
+
+                vtmax = np.float32(
+                    _qdm_scalar(
+                        ax,
+                        pq_tx[m, 0], pq_tx[m, 1], pq_tx[m, 2], pq_tx[m, 3], pq_tx[m, 4],
+                        tq_tx[m, 0], tq_tx[m, 1], tq_tx[m, 2], tq_tx[m, 3], tq_tx[m, 4],
+                    ) + cx_row[d0]
+                )
+
+                vtmin = np.float32(
+                    _qdm_scalar(
+                        an,
+                        pq_tn[m, 0], pq_tn[m, 1], pq_tn[m, 2], pq_tn[m, 3], pq_tn[m, 4],
+                        tq_tn[m, 0], tq_tn[m, 1], tq_tn[m, 2], tq_tn[m, 3], tq_tn[m, 4],
+                    ) + cn_row[d0]
+                )
+
+                rm = rm_m[m]
+                if tail_mode == 0:
+                    pr_out = np.float32(pr_in * rm)
+                else:
+                    q80 = q80_m[m]
+                    if pr_in <= q80 or q80 <= 0.0:
+                        pr_out = np.float32(pr_in * rm)
+                    else:
+                        alpha = (pr_in - q80) / denom_m[m]
+                        if alpha > 1.0:
+                            alpha = 1.0
+                        pr_out = np.float32(pr_in * (rm + alpha * (rp_m[m] - rm)))
+
+                pr_kg = pr_out / kg_factor
+                if not np.isfinite(vtas):
+                    nonfinite_cnt += 1
+                if not np.isfinite(vtmax):
+                    nonfinite_cnt += 1
+                if not np.isfinite(vtmin):
+                    nonfinite_cnt += 1
+                if not np.isfinite(pr_kg):
+                    nonfinite_cnt += 1
+
+                if pr_kg < np.float32(0.0):
+                    pr_kg = np.float32(0.0)
+                pr_v32 = pr_kg * kg_factor
+
+                if vtmin > vtmax:
+                    tmp = vtmin
+                    vtmin = vtmax
+                    vtmax = tmp
+                if vtas < vtmin:
+                    vtas = vtmin
+                elif vtas > vtmax:
+                    vtas = vtmax
+
+                if vtmin > vtas or vtas > vtmax:
+                    temp_viol_cnt += 1
+                if pr_kg < np.float32(0.0):
+                    neg_pr_cnt += 1
+
+                tas_buf[k] = vtas
+                pr_buf[k] = pr_v32
+
+                if k < 4:
+                    pr_head4[mi, yi, k, ilat, ilon] = pr_v32
+                if k >= nd - 4:
+                    pr_tail4[mi, yi, k - (nd - 4), ilat, ilon] = pr_v32
+
+                tx = float(vtmax)
+                tn = float(vtmin)
+                pr_v = float(pr_v32)
+                di = yr_doy_idx[yi, k]
+
+                if tx > txx_y:
+                    txx_y = tx
+                if tn < tnn_y:
+                    tnn_y = tn
+                if vtmax > np.float32(298.15):
+                    su_y += 1
+                if vtmin > np.float32(293.15):
+                    tr_y += 1
+                if vtmin < np.float32(273.15):
+                    fd_y += 1
+                if vtmax < np.float32(273.15):
+                    id_y += 1
+
+                if pr_v >= 10.0:
+                    r10_y += 1
+                if pr_v >= 1.0:
+                    sdii_sum += pr_v
+                    sdii_cnt += 1
+                    cwd_cur += 1
+                    if cwd_cur > cwd_max:
+                        cwd_max = cwd_cur
+                    cdd_cur = 0
+                else:
+                    cdd_cur += 1
+                    if cdd_cur > cdd_max:
+                        cdd_max = cdd_cur
+                    cwd_cur = 0
+
+                if pr_v > pr95_row[di]:
+                    r95_y += pr_v
+
+                if tx > tx90_row[di]:
+                    wsdi_run += 1
+                else:
+                    if wsdi_run >= 6:
+                        wsdi_sum += wsdi_run
+                    wsdi_run = 0
+
+                if tn < tn10_row[di]:
+                    csdi_run += 1
+                else:
+                    if csdi_run >= 6:
+                        csdi_sum += csdi_run
+                    csdi_run = 0
+
+                if k >= 4:
+                    r5 = (((pr_buf[k - 4] + pr_buf[k - 3]) + pr_buf[k - 2]) + pr_buf[k - 1]) + pr_buf[k]
+                    if float(r5) > rx5_y:
+                        rx5_y = float(r5)
+
+            if wsdi_run >= 6:
+                wsdi_sum += wsdi_run
+            if csdi_run >= 6:
+                csdi_sum += csdi_run
+
+            mid_off = yr_july1[yi]
+            gsl_start = -1
+            gsl_run_true = 0
+            limit_start_end = nd if nd < mid_off + 5 else mid_off + 5
+            for k in range(limit_start_end):
+                if float(tas_buf[k]) >= 278.15:
+                    gsl_run_true += 1
+                    if gsl_run_true == 6:
+                        gsl_start = k - 5
+                        break
+                else:
+                    gsl_run_true = 0
+
+            gsl_len = 0
+            if gsl_start >= 0:
+                search_from = mid_off if mid_off > gsl_start else gsl_start
+                gsl_end = -1
+                gsl_run_false = 0
+                for k in range(search_from, nd):
+                    if float(tas_buf[k]) < 278.15:
+                        gsl_run_false += 1
+                        if gsl_run_false == 6:
+                            gsl_end = k - 5
+                            break
+                    else:
+                        gsl_run_false = 0
+                if gsl_end >= 0:
+                    gsl_len = gsl_end - gsl_start
+                else:
+                    gsl_len = nd - gsl_start
+
+            reals_out[0, mi, yi, ilat, ilon] = np.float32(txx_y)
+            reals_out[1, mi, yi, ilat, ilon] = np.float32(tnn_y)
+            reals_out[2, mi, yi, ilat, ilon] = np.float32(su_y)
+            reals_out[3, mi, yi, ilat, ilon] = np.float32(tr_y)
+            reals_out[4, mi, yi, ilat, ilon] = np.float32(fd_y)
+            reals_out[5, mi, yi, ilat, ilon] = np.float32(id_y)
+            reals_out[6, mi, yi, ilat, ilon] = np.float32(wsdi_sum)
+            reals_out[7, mi, yi, ilat, ilon] = np.float32(csdi_sum)
+            reals_out[8, mi, yi, ilat, ilon] = np.float32(gsl_len)
+            reals_out[9, mi, yi, ilat, ilon] = np.float32(rx5_y)
+            reals_out[10, mi, yi, ilat, ilon] = np.float32(cdd_max)
+            reals_out[11, mi, yi, ilat, ilon] = np.float32(cwd_max)
+            reals_out[12, mi, yi, ilat, ilon] = np.float32(r95_y)
+            reals_out[13, mi, yi, ilat, ilon] = np.float32(r10_y)
+            reals_out[14, mi, yi, ilat, ilon] = np.float32(sdii_sum / float(sdii_cnt) if sdii_cnt > 0 else 0.0)
+
+    return nonfinite_cnt, temp_viol_cnt, neg_pr_cnt
+
+
+@nb.njit(parallel=True, cache=True)
+def _fix_cross_year_rx5day_numba(
+    rx5_arr: np.ndarray,   # (M, n_years, H, W) float32
+    pr_tail4: np.ndarray,  # (M, n_years, 4, H, W) float32
+    pr_head4: np.ndarray,  # (M, n_years, 4, H, W) float32
+) -> None:
+    """In-place cross-year 5-day precipitation rolling max update without intermediate concatenated buffer."""
+    M, n_years, H, W = rx5_arr.shape
+    npix = H * W
+    for p in nb.prange(npix):
+        ilat = p // W
+        ilon = p % W
+        for mi in range(M):
+            for yi in range(1, n_years):
+                best = rx5_arr[mi, yi, ilat, ilon]
+                t0 = pr_tail4[mi, yi - 1, 0, ilat, ilon]
+                t1 = pr_tail4[mi, yi - 1, 1, ilat, ilon]
+                t2 = pr_tail4[mi, yi - 1, 2, ilat, ilon]
+                t3 = pr_tail4[mi, yi - 1, 3, ilat, ilon]
+                h0 = pr_head4[mi, yi, 0, ilat, ilon]
+                h1 = pr_head4[mi, yi, 1, ilat, ilon]
+                h2 = pr_head4[mi, yi, 2, ilat, ilon]
+                h3 = pr_head4[mi, yi, 3, ilat, ilon]
+                r0 = (((t0 + t1) + t2) + t3) + h0
+                r1 = (((t1 + t2) + t3) + h0) + h1
+                r2 = (((t2 + t3) + h0) + h1) + h2
+                r3 = (((t3 + h0) + h1) + h2) + h3
+                if r0 > best:
+                    best = r0
+                if r1 > best:
+                    best = r1
+                if r2 > best:
+                    best = r2
+                if r3 > best:
+                    best = r3
+                rx5_arr[mi, yi, ilat, ilon] = best
+
+
+def _enforce_q5_monotonicity_inplace(q5: np.ndarray) -> np.ndarray:
+    """Ensure q5 (..., 5, nlat, nlon) is non-decreasing along quantile axis -3 in place."""
+    step = np.float32(1e-4)
+    for qi in range(1, 5):
+        np.maximum(q5[..., qi, :, :], q5[..., qi - 1, :, :] + step, out=q5[..., qi, :, :])
+    return q5
+
+
 def _enforce_q5_monotonicity(q5: np.ndarray) -> np.ndarray:
     """Ensure q5 (..., 5, nlat, nlon) is non-decreasing along quantile axis -3."""
-    out = q5.copy()
-    for qi in range(1, 5):
-        out[..., qi, :, :] = np.maximum(out[..., qi, :, :], out[..., qi - 1, :, :] + 1e-4)
-    return out
+    return _enforce_q5_monotonicity_inplace(q5.copy())
 
 
 class FamilyAQDMEmulator:
@@ -276,6 +745,7 @@ class FamilyAQDMEmulator:
         temp_kernel_sigma: float = 0.8,
         forcing_mode: str = "ghg4",
         sampling_mode: str = "iid",
+        keep_ls_pool: bool = True,
     ) -> None:
         if forcing_mode not in {"ghg4", "ghg2", "ghg2_quad"}:
             raise ValueError(f"Unsupported forcing_mode: {forcing_mode}")
@@ -289,6 +759,7 @@ class FamilyAQDMEmulator:
         self.temp_kernel_sigma = float(temp_kernel_sigma)
         self.forcing_mode = forcing_mode
         self.sampling_mode = sampling_mode
+        self.keep_ls_pool = bool(keep_ls_pool)
 
         self.doy_clim: dict[str, np.ndarray] = {}
         self.coef_q5: dict[str, np.ndarray] = {}  # (12, 5, F, nlat, nlon)
@@ -332,7 +803,7 @@ class FamilyAQDMEmulator:
     def _predict_ridge(X_std: np.ndarray, W: np.ndarray) -> np.ndarray:
         A = np.column_stack([np.ones(X_std.shape[0], dtype=np.float64), X_std])
         nlat, nlon = W.shape[1], W.shape[2]
-        return (A @ W.reshape(W.shape[0], nlat * nlon)).reshape(X_std.shape[0], nlat, nlon)
+        return (A @ W.reshape(W.shape[0], nlat * nlon)).reshape(X_std.shape[0], nlat, nlon).astype(np.float32)
 
     def fit(
         self,
@@ -409,7 +880,7 @@ class FamilyAQDMEmulator:
             if not np.any(keep_mask):
                 continue
             X_sc = X_list[si][keep_mask]
-            dist_sc = self.predict_distributional_params(X_sc)
+            dist_sc = self.predict_distributional_params(X_sc, include_ls=self.keep_ls_pool)
             kept_years = rf_years[keep_mask]
             kept_f_fast = np.asarray(sc["rf"]["f_fast_4yr"])[keep_mask]
             years_d = sc["years"]
@@ -434,9 +905,10 @@ class FamilyAQDMEmulator:
                 pool_ff_list.append(float(kept_f_fast[sub_i]))
                 for v in CONT_QDM_VARS:
                     pool_q5_list[v].append(dist_sc[f"{v}_q5"][sub_i])
-                for v in CONT_LS_VARS:
-                    pool_mu_list[v].append(dist_sc[f"{v}_mean"][sub_i])
-                    pool_sd_list[v].append(dist_sc[f"{v}_sd"][sub_i])
+                if self.keep_ls_pool:
+                    for v in CONT_LS_VARS:
+                        pool_mu_list[v].append(dist_sc[f"{v}_mean"][sub_i])
+                        pool_sd_list[v].append(dist_sc[f"{v}_sd"][sub_i])
                 pool_pm_list.append(dist_sc["pr_mean"][sub_i])
                 pool_pp_list.append(dist_sc["pr_p95"][sub_i])
             del dist_sc
@@ -444,39 +916,44 @@ class FamilyAQDMEmulator:
         self.pool_f_fast = np.asarray(pool_ff_list, dtype=np.float64)
         for v in CONT_QDM_VARS:
             self.pool_q5[v] = np.stack(pool_q5_list[v], axis=0)
-        for v in CONT_LS_VARS:
-            self.pool_mu[v] = np.stack(pool_mu_list[v], axis=0)
-            self.pool_sd[v] = np.stack(pool_sd_list[v], axis=0)
+        if self.keep_ls_pool:
+            for v in CONT_LS_VARS:
+                self.pool_mu[v] = np.stack(pool_mu_list[v], axis=0)
+                self.pool_sd[v] = np.stack(pool_sd_list[v], axis=0)
         self.pool_pr_mean = np.stack(pool_pm_list, axis=0)
         self.pool_pr_p95 = np.stack(pool_pp_list, axis=0)
+        del stats_list, raw_feats, F_all, X_list, X_all, pool_q5_list, pool_mu_list, pool_sd_list, pool_pm_list, pool_pp_list
+        _malloc_trim()
         return self
 
-    def predict_distributional_params(self, X_std: np.ndarray) -> dict[str, np.ndarray]:
-        """Predict forced monthly distributional parameters for standardized forcing rows."""
+    def predict_distributional_params(self, X_std: np.ndarray, *, include_ls: bool = True) -> dict[str, np.ndarray]:
+        """Predict forced monthly distributional parameters directly into float32 arrays (low RAM)."""
+        n_rows = X_std.shape[0]
+        _, nlat, nlon = self.doy_clim["tas"].shape
         out: dict[str, np.ndarray] = {}
         for v in CONT_QDM_VARS:
-            q5 = np.stack(
-                [
-                    np.stack([self._predict_ridge(X_std, self.coef_q5[v][m, qi]) for qi in range(5)], axis=1)
-                    for m in range(12)
-                ],
-                axis=1,
-            )  # (Y, 12, 5, nlat, nlon)
-            out[f"{v}_q5"] = _enforce_q5_monotonicity(q5).astype(np.float32)
-        for v in CONT_LS_VARS:
-            out[f"{v}_mean"] = np.stack(
-                [self._predict_ridge(X_std, self.coef_mean[v][m]) for m in range(12)], axis=1
-            ).astype(np.float32)
-            out[f"{v}_sd"] = np.exp(
-                np.stack([self._predict_ridge(X_std, self.coef_logstd[v][m]) for m in range(12)], axis=1)
-            ).astype(np.float32)
+            q5 = np.empty((n_rows, 12, 5, nlat, nlon), dtype=np.float32)
+            for m in range(12):
+                for qi in range(5):
+                    q5[:, m, qi] = self._predict_ridge(X_std, self.coef_q5[v][m, qi])
+            out[f"{v}_q5"] = _enforce_q5_monotonicity_inplace(q5)
+        if include_ls:
+            for v in CONT_LS_VARS:
+                mu = np.empty((n_rows, 12, nlat, nlon), dtype=np.float32)
+                sd = np.empty((n_rows, 12, nlat, nlon), dtype=np.float32)
+                for m in range(12):
+                    mu[:, m] = self._predict_ridge(X_std, self.coef_mean[v][m])
+                    sd[:, m] = np.exp(self._predict_ridge(X_std, self.coef_logstd[v][m]), dtype=np.float32)
+                out[f"{v}_mean"] = mu
+                out[f"{v}_sd"] = sd
         assert self.coef_pr_lmean is not None and self.coef_pr_lp95 is not None
-        out["pr_mean"] = np.exp(
-            np.stack([self._predict_ridge(X_std, self.coef_pr_lmean[m]) for m in range(12)], axis=1)
-        ).astype(np.float32)
-        out["pr_p95"] = np.exp(
-            np.stack([self._predict_ridge(X_std, self.coef_pr_lp95[m]) for m in range(12)], axis=1)
-        ).astype(np.float32)
+        pm = np.empty((n_rows, 12, nlat, nlon), dtype=np.float32)
+        pp = np.empty((n_rows, 12, nlat, nlon), dtype=np.float32)
+        for m in range(12):
+            pm[:, m] = np.exp(self._predict_ridge(X_std, self.coef_pr_lmean[m]), dtype=np.float32)
+            pp[:, m] = np.exp(self._predict_ridge(X_std, self.coef_pr_lp95[m]), dtype=np.float32)
+        out["pr_mean"] = pm
+        out["pr_p95"] = pp
         return out
 
     def predict_for_forcing(self, rf: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -770,12 +1247,12 @@ class FamilyAQDMEmulator:
         inv_audit: dict[str, int] | None = None,
     ) -> dict[str, np.ndarray]:
         """
-        Pool-grouped batch synthesis over (M, n_years):
+        Pool-grouped fused Numba batch synthesis over (M, n_years):
           - Reads each unique pool year AT MOST ONCE across all M realizations (zero mmap page-cache bloat).
-          - Synthesizes only the 4 ETCCDI variables (tas, tasmax, tasmin, pr), precomputing pool anomalies once per pidx.
-          - Exact 4-day cross-year Rx5day 5-day rolling sum correction matching full-series compute_indices_fast.
+          - Runs one pixel-parallel fused Numba kernel per unique pool year (eliminates >99% Python/Numba barriers & temp arrays).
+          - In-place 4-day cross-year Rx5day rolling sum correction without extra 11-14 GB concat buffer.
         """
-        from climx_emu.indices import OFFICIAL_15, compute_indices_fast
+        from climx_emu.indices import OFFICIAL_15
 
         assert self.pool_pr_mean is not None and self.pool_pr_p95 is not None
         pool_mat = np.asarray(pool_mat, dtype=np.int64)
@@ -785,14 +1262,45 @@ class FamilyAQDMEmulator:
 
         _, nlat, nlon = self.doy_clim["tas"].shape
         tail_mode = 1 if self.precip_mode == "P2" else 0
-        reals_arr = {k: np.empty((M, n_years, nlat, nlon), dtype=np.float32) for k in OFFICIAL_15}
+        reals_raw = np.empty((len(OFFICIAL_15), M, n_years, nlat, nlon), dtype=np.float32)
         pr_head4 = np.empty((M, n_years, 4, nlat, nlon), dtype=np.float32)
         pr_tail4 = np.empty((M, n_years, 4, nlat, nlon), dtype=np.float32)
 
         y_indices = [np.where(years_d == yr)[0] for yr in rf_years]
-        m_years = [months_d[idx] for idx in y_indices]
-        d_years = [doys_d[idx] for idx in y_indices]
-        month_masks_by_yr = [[(m_years[yi] == (m_idx + 1)) for m_idx in range(12)] for yi in range(n_years)]
+        max_nd = max(len(idx) for idx in y_indices)
+        if max_nd > 366:
+            raise ValueError(f"Year length {max_nd} exceeds fused kernel buffer 366")
+        yr_nd = np.array([len(idx) for idx in y_indices], dtype=np.int32)
+        yr_month = np.zeros((n_years, max_nd), dtype=np.int32)
+        yr_doy0 = np.zeros((n_years, max_nd), dtype=np.int32)
+        yr_doy_idx = np.zeros((n_years, max_nd), dtype=np.int32)
+        doy_idx_all = time_meta["doy_idx"]
+        for yi, idx in enumerate(y_indices):
+            nd = len(idx)
+            yr_month[yi, :nd] = months_d[idx] - 1
+            yr_doy0[yi, :nd] = doys_d[idx] - 1
+            yr_doy_idx[yi, :nd] = doy_idx_all[idx]
+        yr_july1 = np.asarray(time_meta["july1_offset"], dtype=np.int32)
+
+        clim_tas_orig = np.ascontiguousarray(self.doy_clim["tas"], dtype=np.float32)
+        clim_tmax_orig = np.ascontiguousarray(self.doy_clim["tasmax"], dtype=np.float32)
+        clim_tmin_orig = np.ascontiguousarray(self.doy_clim["tasmin"], dtype=np.float32)
+
+        npix = nlat * nlon
+        clim_tas_p = np.ascontiguousarray(clim_tas_orig.reshape(365, npix).T, dtype=np.float32)
+        clim_tmax_p = np.ascontiguousarray(clim_tmax_orig.reshape(365, npix).T, dtype=np.float32)
+        clim_tmin_p = np.ascontiguousarray(clim_tmin_orig.reshape(365, npix).T, dtype=np.float32)
+
+        tgt_tas = np.ascontiguousarray(dist_tgt["tas_q5"], dtype=np.float32)
+        tgt_tmax = np.ascontiguousarray(dist_tgt["tasmax_q5"], dtype=np.float32)
+        tgt_tmin = np.ascontiguousarray(dist_tgt["tasmin_q5"], dtype=np.float32)
+        tgt_pm = np.ascontiguousarray(dist_tgt["pr_mean"], dtype=np.float32)
+        tgt_pp = np.ascontiguousarray(dist_tgt["pr_p95"], dtype=np.float32)
+
+        tx90p_p = np.ascontiguousarray(thresholds["tx90p"].reshape(-1, npix).T, dtype=np.float64)
+        tn10p_p = np.ascontiguousarray(thresholds["tn10p"].reshape(-1, npix).T, dtype=np.float64)
+        pr95p_p = np.ascontiguousarray(thresholds["pr95p_mm"].reshape(-1, npix).T, dtype=np.float64)
+        same_cal = 1 if (np.all(yr_nd == yr_nd[0]) and np.all(yr_month == yr_month[:1])) else 0
 
         for pidx in range(len(self.pool_refs)):
             pairs = np.argwhere(pool_mat == pidx)
@@ -801,118 +1309,45 @@ class FamilyAQDMEmulator:
             pref = self.pool_refs[pidx]
             sc_name = pref["sc"]
             t0, t1 = pref["t0"], pref["t1"]
-            tmpl_d_base = pref["doys"]
-
-            # Load and deseasonalize all 4 required ETCCDI vars ONCE per pool year
             n_tmpl = t1 - t0
-            raw_last = {
-                v: _load_daily_slice(daily_sources[sc_name][v], t1 - 1, t1)
-                for v in CONT_QDM_VARS
-            }
-            clim_base = {v: self.doy_clim[v][tmpl_d_base[:n_tmpl] - 1] for v in CONT_QDM_VARS}
-            anom_base = {
-                v: _load_daily_slice(daily_sources[sc_name][v], t0, t1) - clim_base[v]
-                for v in CONT_QDM_VARS
-            }
-            pr_base = _load_daily_slice(daily_sources[sc_name]["pr"], t0, t1) * np.float32(KG_M2_S_TO_MM_DAY)
-            del clim_base
+            td0 = pref["doys"][:n_tmpl] - 1
 
-            for mi_np, yi_np in pairs:
-                mi = int(mi_np)
-                yi = int(yi_np)
-                y_idx = y_indices[yi]
-                nd = len(y_idx)
-                d_yr = d_years[yi]
-                mm_list = month_masks_by_yr[yi]
+            last_tas_p = np.ascontiguousarray(_load_daily_slice(daily_sources[sc_name]["tas"], t1 - 1, t1)[0].reshape(-1), dtype=np.float32)
+            last_tmax_p = np.ascontiguousarray(_load_daily_slice(daily_sources[sc_name]["tasmax"], t1 - 1, t1)[0].reshape(-1), dtype=np.float32)
+            last_tmin_p = np.ascontiguousarray(_load_daily_slice(daily_sources[sc_name]["tasmin"], t1 - 1, t1)[0].reshape(-1), dtype=np.float32)
 
-                yr_fields: dict[str, np.ndarray] = {}
-                for v in CONT_QDM_VARS:
-                    anom = anom_base[v]
-                    if anom.shape[0] < nd:
-                        pad_day = raw_last[v] - self.doy_clim[v][d_yr[-1:] - 1]
-                        anom = np.concatenate([anom, pad_day], axis=0)
-                    else:
-                        anom = anom[:nd]
-                    pred_anom = np.empty_like(anom, dtype=np.float32)
-                    for m_idx in range(12):
-                        mm = mm_list[m_idx]
-                        if np.any(mm):
-                            pred_anom[mm] = _qdm_map_month_numba(
-                                anom[mm],
-                                self.pool_q5[v][pidx, m_idx],
-                                dist_tgt[f"{v}_q5"][yi, m_idx],
-                            )
-                    yr_fields[v] = pred_anom + self.doy_clim[v][d_yr - 1]
+            anom_tas_p = np.ascontiguousarray((_load_daily_slice(daily_sources[sc_name]["tas"], t0, t1) - clim_tas_orig[td0]).reshape(n_tmpl, npix).T, dtype=np.float32)
+            anom_tmax_p = np.ascontiguousarray((_load_daily_slice(daily_sources[sc_name]["tasmax"], t0, t1) - clim_tmax_orig[td0]).reshape(n_tmpl, npix).T, dtype=np.float32)
+            anom_tmin_p = np.ascontiguousarray((_load_daily_slice(daily_sources[sc_name]["tasmin"], t0, t1) - clim_tmin_orig[td0]).reshape(n_tmpl, npix).T, dtype=np.float32)
+            pr_base_p = np.ascontiguousarray((_load_daily_slice(daily_sources[sc_name]["pr"], t0, t1) * np.float32(KG_M2_S_TO_MM_DAY)).reshape(n_tmpl, npix).T, dtype=np.float32)
 
-                pr_tmpl = pr_base
-                if pr_tmpl.shape[0] < nd:
-                    pr_tmpl = np.concatenate([pr_tmpl, pr_tmpl[-1:]], axis=0)
-                else:
-                    pr_tmpl = pr_tmpl[:nd]
-                pr_out = np.empty_like(pr_tmpl, dtype=np.float32)
-                for m_idx in range(12):
-                    mm = mm_list[m_idx]
-                    if np.any(mm):
-                        rm = np.clip(
-                            dist_tgt["pr_mean"][yi, m_idx] / np.maximum(self.pool_pr_mean[pidx, m_idx], 1e-3),
-                            0.6,
-                            1.8,
-                        )
-                        rp = np.clip(
-                            dist_tgt["pr_p95"][yi, m_idx] / np.maximum(self.pool_pr_p95[pidx, m_idx], 1e-3),
-                            0.6,
-                            2.0,
-                        )
-                        pr_out[mm] = _precip_spell_preserving_numba(pr_tmpl[mm], rm, rp, tail_mode)
-                yr_fields["pr"] = pr_out / np.float32(KG_M2_S_TO_MM_DAY)
+            pair_mi = np.ascontiguousarray(pairs[:, 0], dtype=np.int32)
+            pair_yi = np.ascontiguousarray(pairs[:, 1], dtype=np.int32)
+            nf_cnt, tv_cnt, np_cnt = _synthesize_pidx_batch_numba(
+                anom_tas_p, anom_tmax_p, anom_tmin_p, pr_base_p,
+                last_tas_p, last_tmax_p, last_tmin_p,
+                clim_tas_p, clim_tmax_p, clim_tmin_p,
+                self.pool_q5["tas"][pidx], self.pool_q5["tasmax"][pidx], self.pool_q5["tasmin"][pidx],
+                self.pool_pr_mean[pidx], self.pool_pr_p95[pidx],
+                tgt_tas, tgt_tmax, tgt_tmin, tgt_pm, tgt_pp,
+                pair_mi, pair_yi, yr_nd, yr_month, yr_doy0, yr_doy_idx, yr_july1,
+                tx90p_p, tn10p_p, pr95p_p, tail_mode, same_cal,
+                reals_raw, pr_head4, pr_tail4,
+            )
+            if inv_audit is not None:
+                inv_audit["nonfinite_count"] += int(nf_cnt)
+                inv_audit["temp_order_violations"] += int(tv_cnt)
+                inv_audit["neg_pr_count"] += int(np_cnt)
+            if nf_cnt > 0:
+                raise ValueError("Non-finite values detected in batch daily synthesis")
+            del anom_tas_p, anom_tmax_p, anom_tmin_p, pr_base_p, last_tas_p, last_tmax_p, last_tmin_p
 
-                # Exact elementwise physical invariants matching enforce_physical_invariants
-                if inv_audit is not None:
-                    for v_arr in yr_fields.values():
-                        inv_audit["nonfinite_count"] += int(np.sum(~np.isfinite(v_arr)))
-                for v_arr in yr_fields.values():
-                    if not np.isfinite(v_arr).all():
-                        raise ValueError("Non-finite values detected in batch daily synthesis")
-                yr_fields["pr"] = np.maximum(yr_fields["pr"], np.float32(0.0))
-                tmin = np.minimum(yr_fields["tasmin"], yr_fields["tasmax"])
-                tmax = np.maximum(yr_fields["tasmin"], yr_fields["tasmax"])
-                yr_fields["tasmin"] = tmin
-                yr_fields["tasmax"] = tmax
-                yr_fields["tas"] = np.clip(yr_fields["tas"], tmin, tmax)
-                if inv_audit is not None:
-                    inv_audit["temp_order_violations"] += int(
-                        np.sum((yr_fields["tasmin"] > yr_fields["tas"]) | (yr_fields["tas"] > yr_fields["tasmax"]))
-                    )
-                    inv_audit["neg_pr_count"] += int(np.sum(yr_fields["pr"] < 0.0))
-
-                sub_meta = {
-                    "year_starts": np.array([0], dtype=np.int32),
-                    "year_ends": np.array([nd], dtype=np.int32),
-                    "doy_idx": time_meta["doy_idx"][y_idx],
-                    "july1_offset": time_meta["july1_offset"][yi : yi + 1],
-                }
-                yr_res = compute_indices_fast(yr_fields, sub_meta, thresholds)
-                for k in OFFICIAL_15:
-                    reals_arr[k][mi, yi] = yr_res[k][0].astype(np.float32)
-
-                pr_mm_yr = yr_fields["pr"] * np.float32(KG_M2_S_TO_MM_DAY)
-                pr_head4[mi, yi] = pr_mm_yr[:4]
-                pr_tail4[mi, yi] = pr_mm_yr[-4:]
-                del yr_fields, yr_res, pr_mm_yr
-
-            del anom_base, pr_base
-
-        # Exact cross-year 5-day boundary Rx5day correction matching left-to-right float32 sum in indices.py
+        del clim_tas_p, clim_tmax_p, clim_tmin_p, tx90p_p, tn10p_p, pr95p_p
         if n_years > 1:
-            buf = np.concatenate([pr_tail4[:, :-1], pr_head4[:, 1:]], axis=2)  # (M, n_years-1, 8, H, W)
-            rx5_bnd = reals_arr["Rx5day"][:, 1:].copy()
-            for off in range(4):
-                r5 = (((buf[:, :, off] + buf[:, :, off + 1]) + buf[:, :, off + 2]) + buf[:, :, off + 3]) + buf[:, :, off + 4]
-                rx5_bnd = np.maximum(rx5_bnd, r5)
-            reals_arr["Rx5day"][:, 1:] = rx5_bnd
-            del buf, rx5_bnd
+            _fix_cross_year_rx5day_numba(reals_raw[9], pr_tail4, pr_head4)
         del pr_head4, pr_tail4
-        return reals_arr
+        _malloc_trim()
+        return {k: reals_raw[i] for i, k in enumerate(OFFICIAL_15)}
 
     def generate_realization(
         self,

@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "mit_and_repo_hygiene": {
+      "ok": true,
+      "detail": {
+        "mit_license": true,
+        "pyproject_toml": true,
+        "uv_lock": true,
+        "gitignore_rules": true,
+        "tracked_binary_count": 0
+      }
+    },
+    "zero_leakage_structure": {
+      "ok": true,
+      "detail": {
+        "loso_train_scenarios": [
+          "hist",
+          "ssp126",
+          "ssp370",
+          "ssp585"
+        ],
+        "loso_val_scenarios": [
+          "ssp126",
+          "ssp370",
+          "ssp585"
+        ],
+        "thresholds_strictly_1961_1990": true
+      }
+    },
+    "index_and_metric_parity": {
+      "ok": true,
+      "detail": {
+        "returncode": 0,
+        "stdout_tail": [
+          "  R10mm : max_abs=0.000000e+00, rel=0.000e+00",
+          "  SDII  : max_abs=6.849265e-06, rel=6.622e-07",
+          "Chunked 20-yr parity: 0.0 diff across all 15 indices",
+          "Main rnNSE parity: official=0.6162022207, detailed=0.6162022207, diff=0.000e+00",
+          "UQ crps_nNSE parity: official=0.84184730, fast=0.84184730, diff=1.365e-10",
+          "ALL PARITY TESTS PASSED!"
+        ],
+        "stderr_tail": []
+      }
+    },
+    "main_submission_schema": {
+      "ok": true,
+      "detail": {
+        "path": "C:\\Users\\o_iseri\\Desktop\\kaggle\\climx\\submissions\\full_main_final_M100.parquet",
+        "track": "main",
+        "rows": 4755456,
+        "cols": 16,
+        "size_mb": 194.19,
+        "means": {
+          "TXx": 291.8629150390625,
+          "TNn": 264.41748046875,
+          "SU": 98.466552734375,
+          "TR": 112.7831802368164,
+          "FD": 120.74878692626953,
+          "ID": 101.9275131225586,
+          "WSDI": 78.99552154541016,
+          "CSDI": 1.2168605327606201,
+          "GSL": 218.7428741455078,
+          "Rx5day": 73.74829864501953,
+          "CDD": 47.367523193359375,
+          "CWD": 13.790515899658203,
+          "R95p": 302.5675048828125,
+          "R10mm": 21.729158401489258,
+          "SDII": 5.329768180847168
+        }
+      }
+    },
+    "uq_submission_schema": {
+      "ok": true,
+      "detail": {
+        "path": "C:\\Users\\o_iseri\\Desktop\\kaggle\\climx\\submissions\\full_uq_final_M100.parquet",
+        "track": "uq",
+        "rows": 4755456,
+        "cols": 139,
+        "size_mb": 1300.51,
+        "q50_means": {
+          "TXx": 291.8200988769531,
+          "TNn": 264.48529052734375,
+          "SU": 98.48214721679688,
+          "TR": 112.81195068359375,
+          "FD": 120.7817611694336,
+          "ID": 101.85336303710938,
+          "WSDI": 76.06303405761719,
+          "CSDI": 0.1986771672964096,
+          "GSL": 218.87893676757812,
+          "Rx5day": 69.3861083984375,
+          "CDD": 45.277587890625,
+          "CWD": 12.805150985717773,
+          "R95p": 285.51312255859375,
+          "R10mm": 21.231670379638672,
+          "SDII": 5.260080814361572
+        }
+      }
+    }
+  },
+  "passed": true
+}

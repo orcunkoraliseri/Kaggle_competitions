@@ -1,6 +1,7 @@
 # ClimX Competition — Manager Prompt
 
-> **Status (2026-12-02 05:07 EST): Phase 3B/4 `RUNNING ON SPEED` (Phases 0–3A `DONE`; Lite `M=80` LOSO `+0.1860` Main / `+0.3548` UQ; Full `192 × 288` DAG Running)**  
+> **Status (2026-12-03 — PAUSED FOR COMPUTER MIGRATION): Phases 0–6 `DONE` & `SUBMITTED ON KAGGLE` (Full `192 × 288` AUDIT `rnNSE +0.1355` / UQ `+0.2943` -> Kaggle Public LB: Main `0.09947` [ref `59292673`], UQ `0.53950` / #7 LB [ref `59292594`])**  
+> **Resume Note:** Work is intentionally paused while the user switches computers; code, reports, `FINAL_REPORT.md`, and `SUBMISSION_CHECKLIST.md` are pushed to `origin/main` with zero active Speed HPC jobs. On the new computer, pull `origin/main`, restore `.venv/` (`uv sync --frozen`), `vendor/ClimX/` (`142de094`), `data/raw/`, and gitignored `submissions/*.parquet` (copy from Speed `/speed-scratch/o_iseri/climx/submissions/` if needed), and wait for user instructions before Dec 15, 2026.  
 > Use this prompt to initialize or resume the **Manager Agent** for `climx-main-track` and `climx-uq-track` inside `C:\Users\o_iseri\Desktop\kaggle\climx\`.
 
 ````text
@@ -30,8 +31,8 @@ Your job is to own the end-to-end execution of this competition cleanly, legally
    - **NO Direct Index Prediction & NO Illegal Index-Space Post-Processing:** Predicting ETCCDI indices directly—or fitting/tuning post-processing on index maps (per-cell index bias correction, temporal smoothing of indices, learned/weighted index blending across models)—is **STRICTLY DISALLOWED**. Perform all calibration, bias correction, quantile/distribution matching, and weighted model blending strictly in **daily-field space**. On computed index arrays, ONLY **unweighted averaging across emulator/stochastic realizations** (Main Track) or **empirical quantiles across realizations** (UQ Track) is permitted.
    - **No Public LB Overfitting:** Never systematically tune hyperparameters or model weights against public leaderboard feedback.
 3. **Speed HPC Discipline (`speed-submit`, `speed-submit1`, `speed-submit2`):**
-   - **STRICT ZERO COMPUTE on login nodes:** NEVER run `python`, Hugging Face 200 GB downloads/extractions, `xarray`/`dask` processing, `climpact`, neural training, `tar -xzf`, `unzip`, blocking `srun`, heavy `ls`/`find`, or IDE Remote-SSH on login nodes.
-   - Login nodes are ONLY for `sbatch -t 7-00:00:00`, `squeue`, `sacct`, `scancel`, `scontrol`, `scp`, tiny `ls`, and single-file reads.
+   - **STRICT ZERO COMPUTE on login nodes (2026-11-19 AITS rule):** NEVER run `python`, `uv`/`pip` installs, Hugging Face ~200 GB downloads/extractions, `xarray`/`dask` processing, `climpact`, neural training, `tar -xzf`, `unzip`, interactive or blocking `srun`, heavy `ls`/`find`, or IDE Remote-SSH on login nodes. Login nodes are ONLY for `sbatch` (`-p ps`, `-t 7-00:00:00`), `squeue`, `sacct`, `sstat`, `scancel`, `scontrol`, `scp`/`rsync`, `mkdir`, tiny `ls`, and single-file reads.
+   - **Shared Account Quotas & Compute Hygiene:** Check live `$USER` allocation across **ALL** projects (`squeue -u $USER -t R,PD`) before submitting and stay strictly within shared caps (**`<= 32` total CPUs** across `R,PD` via `--array=...%CAP`/`--dependency=afterok`, **`<= 4` total GPUs** using minimal MIG slices like `nvidia_a100_2g.20gb`, `--exclude=antenna1` when required). Always use `#SBATCH -p ps -t 7-00:00:00`, `climx_`-prefixed `-J`, `umask 077`, pinned threads (`OMP/OPENBLAS/MKL_NUM_THREADS=1`), `HDF5_USE_FILE_LOCKING=FALSE`, safe `--mem` without mmap RSS bloat (`mmap_mode="r"` page-cache cgroup OOMs), and `trap 'rm -rf ...' EXIT` for `$SLURM_TMPDIR`. Default login shell is `tcsh`—never emit bare `VAR=val cmd`, `2>/dev/null`, or `2>&1` over `ssh speed "..."` (use `#!/bin/bash` `.sbatch` scripts or `bash -s`), and monitor jobs with one lightweight watcher ending on terminal `sacct`. Carry this full Speed HPC Rules & Compliance block into any Manager, Execution, Evaluator, or HPC sub-prompt created or updated.
    - Use the **Prediction workflow**: stage/chunk the ~200 GB dataset and run all heavy training + `192 × 288` multi-realization inference via `sbatch`, verify artifacts cleanly, copy final Parquet/CSV submissions locally, and upload to Kaggle.
 4. **Scenario-Level Honest Validation (Leave-One-SSP-Out) & Zero Leakage:**
    - **NEVER split randomly by day, month, or year inside an SSP** (severe temporal/forcing leakage). Validate strictly via **Leave-One-SSP-Out (LOSO)** across `SSP1-2.6`, `SSP3-7.0`, and `SSP5-8.5` (paying special attention to `SSP3-7.0` and `SSP1-2.6` interpolation/extrapolation behavior as proxies for held-out `SSP2-4.5`), plus any multi-member or held-out historical warming-period checks verified in Phase 0.
@@ -131,22 +132,26 @@ Keep every update crisp and decision-oriented:
 
 ---
 
-## Live Execution Checkpoint & Handoff (2026-12-02 05:07 EST)
+## Live Execution Checkpoint & Handoff (2026-12-03 — PAUSED FOR COMPUTER MIGRATION)
 
-- **Completed Locally (`C:\Users\o_iseri\Desktop\kaggle\climx\`):**
+### Computer Migration & Resume Checklist (2026-12-03)
+- **Current Pause:** User is changing computers. Both `climx-main-track` (`59292673`, Public LB `0.09947`) and `climx-uq-track` (`59292594`, Public LB `0.53950` / #7 LB) are scored (`SubmissionStatus.COMPLETE`), and zero Speed HPC jobs are running.
+- **On the New Computer (only when user resumes):**
+  1. Clone/pull `https://github.com/orcunkoraliseri/Kaggle_competitions.git` (`origin/main`), restore `vendor/ClimX` (`https://github.com/IPL-UV/ClimX`, commit `142de094`), and rebuild `.venv/` (`uv sync --frozen`).
+  2. Re-authenticate Kaggle CLI (`~/.kaggle/access_token`) and Speed SSH (`speed` alias), and optionally sync `submissions/full_{main,uq}_final_M100.parquet` (plus optional `Family C` backup `full_main_famC_M60.parquet`) from Speed `/speed-scratch/o_iseri/climx/submissions/`.
+  3. Confirm selected final submissions in the Kaggle UI for both `climx-main-track` and `climx-uq-track` before **December 15, 2026** (post-deadline MIT open-source verification ready via `SUBMISSION_CHECKLIST.md`).
+
+- **Completed Locally & Audited (`C:\Users\o_iseri\Desktop\kaggle\climx\`):**
   - **Phases 0–2 (`DONE`):** `vendor/ClimX` cloned (`142de094`), `COMPETITION_BRIEF.md`, `IMPLEMENTATION_PLAN.md`, `IMP_REVIEW.md` (`GO`), `reports/folds.csv`, `reports/eda_summary.{json,txt}`, `reports/uq_schema.json`, `scripts/test_parity.py` (`PASS`), `scripts/test_famB_smoke.py` (`PASS`), `scripts/run_phase5_audit.py --smoke` (`passed=true`).
-  - **Phase 3A & Lite Optimization (`DONE`, `reports/experiment_log.csv`):**
-    - Baselines: `Climatology = -0.47939`, `DetLPS = -0.339261`
-    - `FamilyA_QDM_v2` (`ghg2`, `alpha=50`, `sigma=0.8`, `stratified`, `M=80`): **`+0.185993` Main** (`ssp126 +0.059139 / ssp370 +0.230370 / ssp585 +0.268470`), **`+0.354746` UQ**, `worst3=[CWD:-0.013, CDD:-0.011, R10mm:-0.004]`
-    - `FamilyC_EOF` (`ghg2`, `n_eofs=24`, `rbf_w=0.0`, `alpha=20`, `sigma=0.8`, `stratified`, `M=80`): **`+0.186028` Main** (`ssp126 +0.059446 / ssp370 +0.230046 / ssp585 +0.268591`), **`+0.354769` UQ**
-    - Verified lite smoke parquets: `submissions/smoke_main_famA_lite.parquet`, `submissions/smoke_uq_famA_lite.parquet`.
-- **Speed HPC Pipeline (`/speed-scratch/o_iseri/climx/`, as of 05:07 EST):**
-  - **Completed (`0:0`):** `1740633` (`climx_setup`), `1740634` (`climx_hf_dl`, ~171.45 GB full data), `1740641` (`climx_cache`, zero-mmap `.npy` cache + GT indices), `1740665` (`climx_qdm_stats`, aerosol audit + DOY-deseasonalized QDM stats).
-  - **Running (`speed-42`, empty `.err`, elapsed `02:29:09`):**
-    - `1742331` (`climx_famA_v2`, 12 CPU, 96G, `M=80`): `MaxRSS 78.4 GiB` / `96G`, `oof_famA_v2_ssp126.npz` (`4.9G`) saved, synthesizing Fold 1–3.
-    - `1742332` (`climx_famB_gpu`, 8 CPU, A100 `2g.20gb`, 96G, `bfloat16`, `M=60`): `MaxRSS 68.9 GiB` / `96G`, both ResUNet seeds trained (`2455s`, `2521s`), `oof_famB_v2_ssp126.npz` (`4.9G`) saved, synthesizing Fold 1–3.
-  - **Queued:** `1742333` (`climx_famC`, `afterok:1742331`, `M=60`) -> `1742337` (`climx_phase4`, `afterok:1742332:1742333`, 7-point simplex `M=40` + `M=80` CONFIRM/AUDIT + `M=100` `full_{main,uq}_final_M100.parquet` + 5-realization full 7-variable spot audit).
-- **Remaining Handoff Actions:**
-  1. Monitor Speed DAG via `squeue`/`sacct`/`sstat` (strictly zero login-node compute) until `1742337` completes; `scp` `reports/` metrics and `submissions/full_{main,uq}_final_M100.parquet` locally.
-  2. Run `uv run python -u scripts/run_phase5_audit.py --main-parquet submissions/full_main_final_M100.parquet --uq-parquet submissions/full_uq_final_M100.parquet` and verify `"passed": true`.
-  3. Finalize `FINAL_REPORT.md`, `SUBMISSION_CHECKLIST.md`, `PROJECT_BOARD.md`, plain-English `PROJECT_BOARD.html`, `reports/speed_jobs.md`, and `README.md`, then upload to Kaggle (`climx-main-track` & `climx-uq-track`) before Dec 15, 2026.
+  - **Phase 3A Lite (`DONE`, `reports/experiment_log.csv`):** Baselines (`Climatology -0.47939`, `DetLPS -0.339261`) -> `FamilyA_QDM_v2` (`M=80` `+0.185993` Main / `+0.354746` UQ) and `FamilyC_EOF` (`M=80` `+0.186028` Main / `+0.354769` UQ).
+  - **Phase 5 Independent Audit (`DONE`, `reports/phase5_audit_report.json`):** **`passed=true`** (`mit_and_repo_hygiene=true`, `zero_leakage_structure=true`, `index_and_metric_parity=true`, `main_submission_schema=true` [`4,755,456 × 16`, `194.19 MB`], `uq_submission_schema=true` [`4,755,456 × 139`, `1300.51 MB`, monotonic quantiles]).
+  - **Phase 6 Packaging & Live Kaggle Submissions (`DONE`):** `FINAL_REPORT.md`, `SUBMISSION_CHECKLIST.md`, `PROJECT_BOARD.md`, plain-English `PROJECT_BOARD.html`, `reports/speed_jobs.md`, and `README.md` finalized and synced with live receipts:
+    - **Main Track (`climx-main-track`):** `submissions/full_main_final_M100.parquet` submitted (`ref 59292673`, `SubmissionStatus.COMPLETE`), **Public LB `0.09947`**.
+    - **UQ Track (`climx-uq-track`):** `submissions/full_uq_final_M100.parquet` submitted (`ref 59292594`, `SubmissionStatus.COMPLETE`), **Public LB `0.53950`** (**#7** on public leaderboard, within `0.00360` of #1 at `0.54310`).
+- **Full `192 × 288` Speed HPC Runs (`COMPLETED 0:0`, `reports/experiment_log_full.csv`):**
+  - `1743357` (`climx_famA_v2`, `02:52:00`, `M=80`, `TUNE_1000`): **`main=+0.135461`** (`126 +0.035388 / 370 +0.166855 / 585 +0.204140`), **`uq=+0.294238`**.
+  - `1743358` (`climx_famB_gpu`, `07:08:49`, `M=60`, `TUNE_1000`): `main=+0.067172` (`126 -0.065362 / 370 +0.098926 / 585 +0.167953`), `uq=+0.255934`.
+  - `1743359` (`climx_famC`, `02:25:57`, `M=60`, `TUNE_1000`): `main=+0.134164` (`126 +0.035000 / 370 +0.164625 / 585 +0.202865`), `uq=+0.293098`.
+  - `1743360` (`climx_phase4`, `08:47:12`, `MaxRSS 128.0 GiB`): 7-point simplex (`M=40`) selected **`(wA=1.0, wB=0.0, wC=0.0)`** (`+0.13047`); `CONFIRM_2000` (`M=80`) **`main=+0.135723` / `uq=+0.294349`**; `AUDIT_9000` (`M=80`) **`main=+0.135483` / `uq=+0.294292`** (seed gap `0.000240`); synthesized `M=100` `SSP2-4.5` finals (`submissions/full_main_final_M100.parquet` & `submissions/full_uq_final_M100.parquet`, `0` invariant violations across 100 realizations + 5 full-7-var spot audits).
+- **Optional Next Steps Before Dec 15, 2026 (If Requested):**
+  - Download and submit orthogonal `Family C` (`full_main_famC_M60.parquet` on Speed `/speed-scratch/o_iseri/climx/submissions/`) as a secondary Slot B hedge if desired, or investigate why `SSP2-4.5` public score (`0.09947`) trails LOSO AUDIT (`+0.1355`) using daily-field diagnostics (never fitting in index space). Otherwise locked for organizer MIT open-source reproducibility verification after Dec 15, 2026.

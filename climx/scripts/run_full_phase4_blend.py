@@ -27,7 +27,7 @@ from climx_emu.metrics import (
     score_main_detailed,
     score_uq_detailed,
 )
-from climx_emu.models.family_a_qdm import FamilyAQDMEmulator
+from climx_emu.models.family_a_qdm import FamilyAQDMEmulator, _malloc_trim
 from climx_emu.models.family_c_eof import blend_3way_dist_params
 from run_full_famA import _save_submissions
 
@@ -100,6 +100,7 @@ def _run_and_score_fold(
     uq_val = float(score_uq_detailed(gt_vsc, base_crps_vsc, pred_q)["crps_nNSE"])
     del reals_arr, mean_pred, pred_q
     gc.collect()
+    _malloc_trim()
     return det, uq_val
 
 
@@ -154,6 +155,7 @@ def main() -> None:
         temp_kernel_sigma=0.8,
         forcing_mode="ghg2",
         sampling_mode="stratified",
+        keep_ls_pool=False,
     )
 
     hist_years = time_metas["hist"]["unique_years"]
@@ -326,7 +328,8 @@ def main() -> None:
 
     # 3. Generate final SSP2-4.5 test trajectories at M=100 stratified + full 7-variable & 100-realization physical audits
     M_FINAL = 100
-    pool_all = _fit_fold_pool(cache_dir, ("hist", "ssp126", "ssp370", "ssp585"), bundles, doy_clim, base_kw)
+    pool_all_kw = {**base_kw, "keep_ls_pool": True}
+    pool_all = _fit_fold_pool(cache_dir, ("hist", "ssp126", "ssp370", "ssp585"), bundles, doy_clim, pool_all_kw)
     test_a = _load_npz_if_exists(metrics_dir / "test_famA_v2_ssp245.npz")
     test_b = _load_npz_if_exists(metrics_dir / "test_famB_v2_ssp245.npz")
     test_c = _load_npz_if_exists(metrics_dir / "test_famC_ssp245.npz")
@@ -389,6 +392,7 @@ def main() -> None:
 
     del pool_all, dist_245
     gc.collect()
+    _malloc_trim()
 
     out_main = sub_dir / f"full_main_final_M{M_FINAL}.parquet"
     out_uq = sub_dir / f"full_uq_final_M{M_FINAL}.parquet"

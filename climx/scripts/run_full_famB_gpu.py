@@ -30,9 +30,26 @@ from climx_emu.metrics import (
     score_main_detailed,
     score_uq_detailed,
 )
-from climx_emu.models.family_a_qdm import FamilyAQDMEmulator
+from climx_emu.models.family_a_qdm import FamilyAQDMEmulator, _malloc_trim
 from climx_emu.models.family_b_unet import FamilyBResUNetEmulator
 from run_full_famA import _save_submissions
+
+
+def _try_load_cached_dist(path: Path, expected_years: int) -> dict[str, np.ndarray] | None:
+    if not path.exists():
+        return None
+    try:
+        with np.load(path) as zf:
+            if "tas_q5" not in zf.files or "pr_mean" not in zf.files:
+                return None
+            out = {k: zf[k].astype(np.float32) for k in zf.files}
+        if out["tas_q5"].shape[0] != expected_years:
+            return None
+        if not all(np.isfinite(v).all() for v in out.values()):
+            return None
+        return out
+    except Exception:
+        return None
 
 
 def _train_and_predict_famB_with_lazy_qdm(
@@ -46,6 +63,7 @@ def _train_and_predict_famB_with_lazy_qdm(
     ar6_mask: np.ndarray,
     args: argparse.Namespace,
     seed_list: list[int],
+    cached_dist_path: Path | None = None,
 ) -> tuple[FamilyAQDMEmulator, dict[str, np.ndarray]]:
     """Load qdm_stats only for `train_names`, fit pool helper + ResUNet ensemble, predict target, and free qdm_stats."""
     tr_temp = []
@@ -62,7 +80,17 @@ def _train_and_predict_famB_with_lazy_qdm(
         temp_kernel_sigma=0.8,
         forcing_mode=args.forcing_mode,
         sampling_mode="stratified",
+        keep_ls_pool=False,
     ).fit(tr_temp, doy_clim=doy_clim)
+
+    if cached_dist_path is not None:
+        cached = _try_load_cached_dist(cached_dist_path, len(rf_target["f_fast_4yr"]))
+        if cached is not None:
+            print(f"    Reusing verified cached ResUNet predictions from {cached_dist_path.name}", flush=True)
+            del tr_temp
+            gc.collect()
+            _malloc_trim()
+            return famA_pool, cached
 
     dist_accum: dict[str, np.ndarray] | None = None
     for s_i, seed_val in enumerate(seed_list):
@@ -94,6 +122,7 @@ def _train_and_predict_famB_with_lazy_qdm(
 
     del tr_temp
     gc.collect()
+    _malloc_trim()
     assert dist_accum is not None
     return famA_pool, dist_accum
 
@@ -150,13 +179,16 @@ def main() -> None:
         vb = bundles[vsc]
         seeds = [int(TUNE_SEEDS[s_i] + fi * 10) for s_i in range(args.n_ensemble_seeds)]
         print(f"  [{vsc}] Fitting FamilyB v2 ResUNet + pool helper...", flush=True)
+        oof_path = metrics_dir / f"oof_famB_v2_{vsc}.npz"
         famA_pool, dist_accum = _train_and_predict_famB_with_lazy_qdm(
-            cache_dir, fold.train_scenarios, bundles, doy_clim, vb["rf"], lats, lons, ar6_mask, args, seeds
+            cache_dir, fold.train_scenarios, bundles, doy_clim, vb["rf"], lats, lons, ar6_mask, args, seeds,
+            cached_dist_path=oof_path,
         )
-        np.savez(
-            metrics_dir / f"oof_famB_v2_{vsc}.npz",
-            **{k: v.astype(np.float32) for k, v in dist_accum.items()},
-        )
+        if not oof_path.exists():
+            np.savez(
+                oof_path,
+                **{k: v.astype(np.float32) for k, v in dist_accum.items()},
+            )
 
         pool_mat = famA_pool.sample_pool_matrix(vb["rf"], len(vb["rf_years"]), M, seed=int(TUNE_SEEDS[0] + fi * 1000))
         reals_arr = famA_pool.synthesize_batch_indices(
@@ -183,6 +215,7 @@ def main() -> None:
         )
         del reals_arr, dist_accum, famA_pool, mean_pred, pred_q
         gc.collect()
+        _malloc_trim()
 
     mean_m = float(np.mean(list(m_scores.values())))
     mean_uq = float(np.mean(list(uq_scores.values())))

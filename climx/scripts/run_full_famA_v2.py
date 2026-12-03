@@ -29,7 +29,7 @@ from climx_emu.metrics import (
     score_main_detailed,
     score_uq_detailed,
 )
-from climx_emu.models.family_a_qdm import FamilyAQDMEmulator
+from climx_emu.models.family_a_qdm import FamilyAQDMEmulator, _malloc_trim
 from run_full_famA import _save_submissions
 
 
@@ -141,6 +141,7 @@ def run_full_emulator_pipeline(
 
         del reals_arr, emu, dist_tgt
         gc.collect()
+        _malloc_trim()
 
     t_gen_total = time.perf_counter() - t_gen_start
     summary: dict[str, dict] = {}
@@ -207,6 +208,7 @@ def run_full_emulator_pipeline(
     )
     del emu_all, dist_245
     gc.collect()
+    _malloc_trim()
 
     ver = _save_submissions(
         reals_245,
@@ -241,6 +243,7 @@ def main() -> None:
             temp_kernel_sigma=args.temp_kernel_sigma,
             forcing_mode=args.forcing_mode,
             sampling_mode=args.sampling_mode,
+            keep_ls_pool=False,
         )
 
     notes = (

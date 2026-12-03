@@ -364,7 +364,7 @@
       <div class="header-title">
         <h1>
           ClimX — One-Page Project Board
-          <span class="status-pill"><span class="status-dot"></span>Running Full-Resolution Models</span>
+          <span class="status-pill"><span class="status-dot"></span>Audited &amp; Ready for Upload</span>
         </h1>
         <p>Predicting Future Daily Climate Extremes (Best-Estimate &amp; Uncertainty Tracks) &middot; 1850–2100</p>
       </div>
@@ -382,8 +382,8 @@
           <span class="kpi-value">Mean Accuracy &amp; Spread</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Low-Res Test Score</span>
-          <span class="kpi-value">+0.186 Main / +0.355 Range</span>
+          <span class="kpi-label">Kaggle Public Score</span>
+          <span class="kpi-value">0.09947 Main / 0.53950 UQ (#7)</span>
         </div>
       </div>
     </header>
@@ -411,19 +411,19 @@
           </div>
           <div class="pillar">
             <h3>Model 1 &mdash; Pattern Scaling &amp; Balanced Sampling</h3>
-            <p>Maps greenhouse gas levels to monthly shifts in temperature and rain distributions, then evenly draws matching past daily weather sequences to cut random sampling noise (<span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range in low-res tests).</p>
+            <p>Maps greenhouse gas levels to monthly shifts in temperature and rain distributions, then evenly draws matching past daily weather sequences to cut random sampling noise (<span class="code">+0.1355</span> Main / <span class="code">+0.2943</span> Range in full-grid audit).</p>
           </div>
           <div class="pillar">
             <h3>Models 2 &amp; 3 &mdash; Neural Net &amp; Global Patterns</h3>
-            <p><strong>Model 2:</strong> A wrap-around spatial neural network (GPU) learns smooth map-wide shifts. <strong>Model 3:</strong> A fast global-pattern model captures large-scale climate modes (<span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range low-res).</p>
+            <p><strong>Model 2:</strong> A wrap-around spatial neural network (GPU) scored <span class="code">+0.0672</span> Main. <strong>Model 3:</strong> A fast global-pattern model matched closely at <span class="code">+0.1342</span> Main / <span class="code">+0.2931</span> Range.</p>
           </div>
           <div class="pillar">
-            <h3>Safe Blending &amp; Physical Weather Laws</h3>
-            <p>Models are combined at the daily-distribution level before generating weather timelines. Every simulated day obeys physics: low &le; mean &le; high temperature, zero-or-positive rain/wind, and smooth year-end transitions.</p>
+            <h3>Mix Test &amp; Physical Weather Laws</h3>
+            <p>Tested seven daily-distribution mixes across held-out scenarios; standalone Model 1 won cleanly (<span class="code">+0.1357</span> confirm / <span class="code">+0.1355</span> audit). Every simulated day passed low &le; mean &le; high and zero-or-positive checks.</p>
           </div>
           <div class="pillar wide">
             <h3>Fast, Low-Memory Cluster Engineering</h3>
-            <p>Replaced huge full-grid memory loads (<span class="code">48–92 GB</span> spikes) with year-by-year streaming and grouped disk reads (~30&times; less disk traffic). Memory stays safely around <span class="code">33 GB</span> (under the <span class="code">96 GB</span> cluster limit) with exact numerical accuracy.</p>
+            <p>Replaced huge full-grid memory loads with year-by-year streaming and grouped disk reads inside <span class="code">96–128 GB</span> cluster limits, finishing all three full-resolution models and 100-run test outputs cleanly with zero errors.</p>
           </div>
         </div>
       </div>
@@ -453,20 +453,20 @@
           <h3>Low-Res Tests</h3>
           <p>Climbed from <span class="code">-0.479</span> to <span class="code">+0.186</span> Main / <span class="code">+0.355</span> Range; verified draft outputs.</p>
         </div>
-        <div class="step active">
-          <span class="step-badge">Phase 3B &middot; Running</span>
+        <div class="step done">
+          <span class="step-badge">Phase 3B &middot; Done</span>
           <h3>Full-Res 3 Models</h3>
-          <p>Pattern-scaling (<span class="code">80</span> runs) &amp; GPU neural net (<span class="code">60</span> runs) active at ~33 GB; Model 3 queued.</p>
+          <p>Trained &amp; scored Pattern-Scaling (<span class="code">+0.1355</span>), GPU Net (<span class="code">+0.0672</span>), and Global Modes (<span class="code">+0.1342</span>).</p>
         </div>
-        <div class="step">
-          <span class="step-badge">Phase 4 &middot; Queued</span>
+        <div class="step done">
+          <span class="step-badge">Phase 4 &middot; Done</span>
           <h3>Blend &amp; Build</h3>
-          <p>Pick best model mix on held-out scenarios, confirm on fresh seeds, build <span class="code">100</span>-run finals.</p>
+          <p>7-mix sweep selected Pattern-Scaling; confirmed on fresh seeds (<span class="code">0.0002</span> gap) and built <span class="code">100</span>-run finals.</p>
         </div>
-        <div class="step">
-          <span class="step-badge">Phase 5–6 &middot; Next</span>
-          <h3>Audit &amp; Package</h3>
-          <p>Run automated physics, rule &amp; format checks; finish final report and upload guide.</p>
+        <div class="step done">
+          <span class="step-badge">Phase 5–6 &middot; Done</span>
+          <h3>Audit &amp; Upload</h3>
+          <p>Independent audit passed (<span class="code">PASS</span>); both tracks scored live on Kaggle (<span class="code">0.09947</span> Main / <span class="code">0.53950</span> UQ, #7).</p>
         </div>
       </div>
     </section>
@@ -505,7 +505,7 @@
       </div>
     </section>
 
-    <div class="footer">ClimX Project &middot; Reference layout: house-prices/PROJECT_BOARD.html &middot; Updated 2026-12-02</div>
+    <div class="footer">ClimX Project &middot; Reference layout: house-prices/PROJECT_BOARD.html &middot; Updated 2026-12-03</div>
   </main>
 </body>
 </html>
