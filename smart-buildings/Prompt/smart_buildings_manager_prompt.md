@@ -1,6 +1,7 @@
 # Smart Buildings Competition — Manager Prompt
 
-> **Status (2026-12-03): V2 Phases 2A–2E COMPLETE & SCORED — V2 Slot A (`orcunkoraliseri/sb-v2-slota-switched-mpc` v1, ref `59272988`, Public LB `0.01013`) | V1 Locked Slot A (`59216721`, Public LB `0.01032`) Kept as Slot B Backup (`NO_GO:KEEP_V1_SLOTB`)**  
+> **Status (2026-12-03 — PAUSED FOR COMPUTER MIGRATION): V2 Phases 2A–2E COMPLETE & SCORED (`0.01013`) | V1 Backup (`0.01032`) | Will Return Later**  
+> **Resume Note:** Work is intentionally paused while the user switches to a new computer; everything is locked, scored on Kaggle, and pushed cleanly to GitHub (`main` + tag `v2-m4-slotA-2992711848bcfa11`). On the new computer, do NOT run or change anything automatically—restore `data/raw/` (`kaggle competitions download -c neurips-2026-smart-buildings`) and `.venv/` (`uv sync`), verify via `verify_v2_artifacts.py`, and wait for user instructions (e.g., Paper Track or optional follow-up).  
 > **V2 (`v6_switched_mpc`, `code_hash = 2992711848bcfa11`, tag `v2-m4-slotA-2992711848bcfa11`):** Independent external review (`V2_M4_EVALUATOR_REVIEW.md` = `GO_PHASE2D`), Phase 2D Slot B (`NO_GO:KEEP_V1_SLOTB`), and Phase 2E one-shot holdout (`conf-15 = 0.008051` `-2.88%` `13/15` wins, `audit-18 = 0.006333` `-5.02%` `17/18` wins, `0.00% >5K` on both) are complete; Kaggle ref **`59272988`** finished scoring at Public LB **`0.01013`**. **ACTION BEFORE `2027-01-15 23:59 UTC`:** Manually select the top 2 finals (**`59272988`** `0.01013` + **`59216721`** `0.01032`) in the Kaggle UI. V1 (`code_hash = 153a43253d69995a`) remains bit-for-bit locked and untouched. Use [`Prompt/smart_buildings_prediction_prompt.md`](smart_buildings_prediction_prompt.md) and [`PROJECT_BOARD.md`](../PROJECT_BOARD.md) for verification and tracking.
 
 Use this prompt to initialize a **Manager Agent** for `neurips-2026-smart-buildings` inside `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\`.
@@ -18,7 +19,15 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 
 ---
 
-## LIVE HANDOFF STATE — START HERE (2026-12-03 — V2 & V1 LOCKED & SCORED)
+## LIVE HANDOFF STATE — START HERE (2026-12-03 — PAUSED FOR COMPUTER MIGRATION | V2 & V1 LOCKED & SCORED)
+
+### Computer Migration & Resume Checklist (2026-12-03)
+- **Current Pause:** User is changing computers and will return to this project later. No local runs, HPC jobs, or pending code edits remain open (`origin/main` is fully up to date and V2 Slot A `0.01013` + V1 Slot A `0.01032` are safely scored on Kaggle).
+- **On the New Computer (only when user resumes):**
+  1. Clone/pull `https://github.com/orcunkoraliseri/Kaggle_competitions.git` (and fetch tag `v2-m4-slotA-2992711848bcfa11`).
+  2. Re-authenticate Kaggle CLI (`~/.kaggle/access_token` or `kaggle.json`) and re-download raw competition data into `smart-buildings/data/raw/` (`kaggle competitions download -c neurips-2026-smart-buildings`).
+  3. Rebuild the Python environment in `smart-buildings/` (`uv sync` -> `.venv`) and verify locked integrity via `.venv\Scripts\python.exe scripts/audit/verify_v2_artifacts.py --v2-bundle sub_v2_slotA_switched_mpc --require-bundle --require-clean-git`.
+  4. **Before `2027-01-15 23:59 UTC`:** Ensure the top 2 final submissions (**`59272988` V2 `0.01013`** + **`59216721` V1 `0.01032`**) are manually selected in the Kaggle UI.
 
 ### Submission Record (Kaggle-confirmed 2026-12-01..2026-12-03)
 | Version / Slot | Notebook | Version | Ref | Submitted (UTC) | Commit `atlanta_2` | Public LB |
