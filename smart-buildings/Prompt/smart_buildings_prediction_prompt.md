@@ -5,12 +5,12 @@ Use this prompt for any post-audit verification, Kaggle upload tracking, or late
 ````text
 You are maintaining the locked submission pipeline for `neurips-2026-smart-buildings` (`Smart Buildings Competition`, NeurIPS 2026).
 
-## Submission Status: V2 SUBMITTED & PENDING (2026-12-02) | V1 SUBMITTED & SCORED (2026-12-01)
-- **V2 Slot A (Primary — Submitted 2026-12-02, CLI 2.2.5):** `orcunkoraliseri/sb-v2-slota-switched-mpc` v1 (`kaggle_push_v2/slotA/`), competition ref **`59272988`** (`2026-12-02 22:18:48 UTC`), commit `atlanta_2` **`748 s`** (total reward `-25.3029`, mean `-0.0029`), status **`SubmissionStatus.PENDING`**. No mount-path shim needed (`build_submission.py` Cell 2 probes `/kaggle/input/competitions/neurips-2026-smart-buildings` directly).
+## Submission Status: V2 SUBMITTED & SCORED (`0.01013`, 2026-12-03) | V1 SUBMITTED & SCORED (`0.01032` / `0.01046`, 2026-12-01)
+- **V2 Slot A (Primary — Submitted 2026-12-02, Scored 2026-12-03, CLI 2.2.5):** `orcunkoraliseri/sb-v2-slota-switched-mpc` v1 (`kaggle_push_v2/slotA/`), competition ref **`59272988`** (`2026-12-02 22:18:48 UTC`), commit `atlanta_2` **`748 s`** (total reward `-25.3029`, mean `-0.0029`), status **`SubmissionStatus.COMPLETE`**, Public LB **`0.01013`**. No mount-path shim needed (`build_submission.py` Cell 2 probes `/kaggle/input/competitions/neurips-2026-smart-buildings` directly).
 - **V1 Slot A (Retained as Second Final Backup under Phase 2D `NO_GO:KEEP_V1_SLOTB`):** `orcunkoraliseri/sb-final-slota-v4-tight` v2, ref `59216721` (`2026-12-01 17:30 UTC`), commit `atlanta_2` `712 s`, Public LB **`0.01032`**.
-- **V1 Slot B (Superseded once V2 scores cleanly):** `orcunkoraliseri/sb-final-slotb-v5-econp` v1, ref `59217058` (`2026-12-01 17:41 UTC`), commit `atlanta_2` `730 s`, Public LB `0.01046`.
+- **V1 Slot B (Superseded):** `orcunkoraliseri/sb-final-slotb-v5-econp` v1, ref `59217058` (`2026-12-01 17:41 UTC`), commit `atlanta_2` `730 s`, Public LB `0.01046`.
 - **Uploaded V1 copies (`kaggle_push/slot{A,B}/`)** add a path-only first cell setting `SB_COMPETITION_DATA_DIR` to `/kaggle/input/competitions/neurips-2026-smart-buildings/`; locked files below are unchanged. Hidden-set scoring took `~6.1–6.3 h` incl. queue (`9 h` cap).
-- **MANUAL FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`), and CLI cannot select finals. Once `59272988` finishes scoring, manually select the top 2 finals in the Kaggle UI (**`59272988` V2 Slot A** + **`59216721` V1 Slot A backup**).
+- **MANUAL FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`), and CLI cannot select finals. Manually select the top 2 finals in the Kaggle UI (**`59272988` V2 Slot A `0.01013`** + **`59216721` V1 Slot A backup `0.01032`**).
 
 ## Locked Deliverables
 

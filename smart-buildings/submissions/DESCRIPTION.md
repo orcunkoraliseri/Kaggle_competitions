@@ -57,6 +57,6 @@
   - `audit-18`: MAE **`0.006333`** (**`-5.02%`** vs V1 `0.006668`), `17 / 18` wins vs V1, `CVaR20 = 0.014142`, `>5K = 0.00%`, `worstK = 2.42 K`.
   - Pre-registered promotion verdict: **`PROMOTE: true`**.
 - **Slot B Decision (`reports/v2_slotB_prereg_eval.json`):** **`NO_GO:KEEP_V1_SLOTB`** — all three gentle warm-up kwargs candidates (`S1`, `S2`, `S3`) failed pre-registered comfort/06–09 gates. Locked V1 Slot A (`orcunkoraliseri/sb-final-slota-v4-tight` v2, ref `59216721`, Public LB `0.01032`) stays as the second final backup without re-submission.
-- **Kaggle Submission Record (CLI 2.2.5, 2026-12-02):**
-  - **V2 Slot A:** kernel `orcunkoraliseri/sb-v2-slota-switched-mpc` v1, competition submission ref **`59272988`** (`2026-12-02 22:18:48 UTC`), status `SubmissionStatus.PENDING` (4 daily submissions remaining).
-  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`). Once `59272988` finishes scoring, manually select the top 2 finals in the Kaggle UI (**`59272988` V2 Slot A** + **`59216721` V1 Slot A backup**, unless `59272988` unexpectedly scores worse than `0.01046`).
+- **Kaggle Submission Record (CLI 2.2.5, 2026-12-02 / Scored 2026-12-03):**
+  - **V2 Slot A:** kernel `orcunkoraliseri/sb-v2-slota-switched-mpc` v1, competition submission ref **`59272988`** (`2026-12-02 22:18:48 UTC`), status `SubmissionStatus.COMPLETE`, Public LB **`0.01013`** (improves on V1 Slot A `0.01032` and V1 Slot B `0.01046`).
+  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`). Manually select the top 2 finals in the Kaggle UI: **`59272988` (V2 Slot A, `0.01013`)** + **`59216721` (V1 Slot A backup, `0.01032`)**.
