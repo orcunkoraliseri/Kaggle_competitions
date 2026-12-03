@@ -1,7 +1,7 @@
 # ClimX Competition — Manager Prompt
 
 > **Status (2026-12-03 — PAUSED FOR COMPUTER MIGRATION): Phases 0–6 `DONE` & `SUBMITTED ON KAGGLE` (Full `192 × 288` AUDIT `rnNSE +0.1355` / UQ `+0.2943` -> Kaggle Public LB: Main `0.09947` [ref `59292673`], UQ `0.53950` / #7 LB [ref `59292594`])**  
-> **Resume Note:** Work is intentionally paused while the user switches computers; code, reports, `FINAL_REPORT.md`, and `SUBMISSION_CHECKLIST.md` are pushed to `origin/main` with zero active Speed HPC jobs. On the new computer, pull `origin/main`, restore `.venv/` (`uv sync --frozen`), `vendor/ClimX/` (`142de094`), `data/raw/`, and gitignored `submissions/*.parquet` (copy from Speed `/speed-scratch/o_iseri/climx/submissions/` if needed), and wait for user instructions before Dec 15, 2026.  
+> **Resume Note:** Work is intentionally paused while the user switches computers; code, reports, `FINAL_REPORT.md`, and `SUBMISSION_CHECKLIST.md` are pushed to `origin/main` (Speed HPC will no longer be accessible, and both final `M=100` parquets are already uploaded/scored on Kaggle). On the new computer, pull `origin/main`, restore `.venv/` (`uv sync --frozen`), `vendor/ClimX/` (`142de094`), and `data/raw/` (plus `isp-uv-es/ClimX` from Hugging Face only if regenerating/reproducing `M=100` outputs), and wait for user instructions before Dec 15, 2026.  
 > Use this prompt to initialize or resume the **Manager Agent** for `climx-main-track` and `climx-uq-track` inside `C:\Users\o_iseri\Desktop\kaggle\climx\`.
 
 ````text
@@ -135,11 +135,11 @@ Keep every update crisp and decision-oriented:
 ## Live Execution Checkpoint & Handoff (2026-12-03 — PAUSED FOR COMPUTER MIGRATION)
 
 ### Computer Migration & Resume Checklist (2026-12-03)
-- **Current Pause:** User is changing computers. Both `climx-main-track` (`59292673`, Public LB `0.09947`) and `climx-uq-track` (`59292594`, Public LB `0.53950` / #7 LB) are scored (`SubmissionStatus.COMPLETE`), and zero Speed HPC jobs are running.
+- **Current Pause:** User is changing computers and Speed HPC will no longer be accessible. Both `climx-main-track` (`59292673`, Public LB `0.09947`) and `climx-uq-track` (`59292594`, Public LB `0.53950` / #7 LB) are already uploaded and scored (`SubmissionStatus.COMPLETE`) on Kaggle, and all MIT code/reports are pushed to GitHub (`origin/main`).
 - **On the New Computer (only when user resumes):**
   1. Clone/pull `https://github.com/orcunkoraliseri/Kaggle_competitions.git` (`origin/main`), restore `vendor/ClimX` (`https://github.com/IPL-UV/ClimX`, commit `142de094`), and rebuild `.venv/` (`uv sync --frozen`).
-  2. Re-authenticate Kaggle CLI (`~/.kaggle/access_token`) and Speed SSH (`speed` alias), and optionally sync `submissions/full_{main,uq}_final_M100.parquet` (plus optional `Family C` backup `full_main_famC_M60.parquet`) from Speed `/speed-scratch/o_iseri/climx/submissions/`.
-  3. Confirm selected final submissions in the Kaggle UI for both `climx-main-track` and `climx-uq-track` before **December 15, 2026** (post-deadline MIT open-source verification ready via `SUBMISSION_CHECKLIST.md`).
+  2. Re-authenticate Kaggle CLI (`~/.kaggle/access_token`); only re-download `isp-uv-es/ClimX` from Hugging Face and re-run `scripts/` if regenerating parquets or performing MIT reproducibility verification (`SUBMISSION_CHECKLIST.md`).
+  3. Confirm selected final submissions in the Kaggle UI for both `climx-main-track` and `climx-uq-track` before **December 15, 2026**.
 
 - **Completed Locally & Audited (`C:\Users\o_iseri\Desktop\kaggle\climx\`):**
   - **Phases 0–2 (`DONE`):** `vendor/ClimX` cloned (`142de094`), `COMPETITION_BRIEF.md`, `IMPLEMENTATION_PLAN.md`, `IMP_REVIEW.md` (`GO`), `reports/folds.csv`, `reports/eda_summary.{json,txt}`, `reports/uq_schema.json`, `scripts/test_parity.py` (`PASS`), `scripts/test_famB_smoke.py` (`PASS`), `scripts/run_phase5_audit.py --smoke` (`passed=true`).
