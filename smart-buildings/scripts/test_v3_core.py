@@ -343,6 +343,11 @@ def test_7_manifest_and_sweep_smoke() -> None:
     r261 = run_task(mpath, 261, steps=10)
     assert r0["config_id"] == "v7_00_v2_anchor"
     assert r261["config_id"] == "v7_09_all_L1_L5"
+    mpath_v2 = REPO_ROOT / "reports" / "sweeps" / "v3_stage3b_v2" / "manifest.json"
+    if mpath_v2.exists():
+        m2 = json.loads(mpath_v2.read_text(encoding="utf-8"))
+        assert int(m2["n_total"]) == 290, f"Expected 290 tasks, got {m2['n_total']}"
+        assert_manifest_safe(m2["scenarios"])
     print(
         f"[7/8] Stage 3B manifest (319 tasks, 0 holdouts) & 10-step sweep smoke PASS"
     )
@@ -353,6 +358,7 @@ def test_8_pep8_and_compile() -> None:
     files = [
         *sorted((SRC_DIR / "sb_ctrl_v3").glob("*.py")),
         SCRIPTS_DIR / "build_v3_stage3b_manifest.py",
+        SCRIPTS_DIR / "build_v3_stage3b_v2_manifest.py",
         SCRIPTS_DIR / "run_sweep_task.py",
         SCRIPTS_DIR / "test_v3_core.py",
     ]

@@ -1,0 +1,549 @@
+{
+  "sweep_id": "v3_stage3b_loi",
+  "anchor_config_id": "v7_00_v2_anchor",
+  "total_configs": 11,
+  "complete_configs": 11,
+  "incomplete": {},
+  "anchor_parity": {
+    "checked_scenarios": 29,
+    "max_abs_mae_diff": 0.0
+  },
+  "rows": [
+    {
+      "config_id": "v7_04_L4_only",
+      "description": "L4 only: Soft outlier P_static trim + symmetric ADMM",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l4_outlier_p_and_admm": true
+      },
+      "n_scenarios": 29,
+      "status": "PASS",
+      "reject_reasons": [],
+      "j_bal_abs_mae": 0.012148325822569722,
+      "j_bal_abs_delta_pct": -0.05278984760772095,
+      "j_bal_rel_delta_pct": -0.04630014198607813,
+      "tune15_mae": 0.006076711632131554,
+      "tune15_delta_pct": 0.018853071599052803,
+      "regime_deltas_pct": {
+        "hot_cooling": -0.0077838382817536755,
+        "mild_shoulder": -0.05888690791133697,
+        "cold_boiler": -0.0754847937008365,
+        "ashp_ood": -0.04304502805038538
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": -0.22347870535876502,
+        "denver": 0.15127934475927396,
+        "fairbanks": 0.0576550781224402,
+        "phoenix": 0.01890950185916675,
+        "singapore": 0.025945556580760837
+      },
+      "hot_ce_delta_pct": -0.0367224867019872,
+      "unocc_ce_delta_pct": -0.27858871249650774,
+      "regret_06_09_delta_pct": 0.8440564843066378,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 0,
+      "worst_k_delta_max": 0.132659912109375,
+      "max_worst_k": 8.0552978515625,
+      "wins_29": 17,
+      "wins_tune15": 7,
+      "policy_ms_per_step": 2.3221273707749712,
+      "projected_259200_h": 5.808635298710033,
+      "prob_beats_anchor": 0.9067,
+      "delta_p05": -0.13114538528831796,
+      "delta_p50": -0.053250521800077125,
+      "delta_p95": 0.009954500904730832
+    },
+    {
+      "config_id": "v7_00_v2_anchor",
+      "description": "V7 with L1..L5 False (V2 parity anchor)",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {},
+      "n_scenarios": 29,
+      "status": "PASS",
+      "reject_reasons": [],
+      "j_bal_abs_mae": 0.012154742292503046,
+      "j_bal_abs_delta_pct": 0.0,
+      "j_bal_rel_delta_pct": 0.0,
+      "tune15_mae": 0.006075566201285578,
+      "tune15_delta_pct": 0.0,
+      "regime_deltas_pct": {
+        "hot_cooling": 0.0,
+        "mild_shoulder": 0.0,
+        "cold_boiler": 0.0,
+        "ashp_ood": 0.0
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 0.0,
+        "denver": 0.0,
+        "fairbanks": 0.0,
+        "phoenix": 0.0,
+        "singapore": 0.0
+      },
+      "hot_ce_delta_pct": 0.0,
+      "unocc_ce_delta_pct": 0.0,
+      "regret_06_09_delta_pct": 0.0,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 0,
+      "worst_k_delta_max": 0.0,
+      "max_worst_k": 8.0552978515625,
+      "wins_29": 0,
+      "wins_tune15": 0,
+      "policy_ms_per_step": 2.572918462840509,
+      "projected_259200_h": 6.986921885520034,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 0.0,
+      "delta_p50": 0.0,
+      "delta_p95": 0.0
+    },
+    {
+      "config_id": "v7_05_L5_only",
+      "description": "L5 only: 1/V Two-Stage holiday gate + freeze-guard m7",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l5_safe_holiday": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:NEW_GT5K",
+      "reject_reasons": [
+        "NEW_GT5K"
+      ],
+      "j_bal_abs_mae": 0.012109440573130834,
+      "j_bal_abs_delta_pct": -0.3727081848551732,
+      "j_bal_rel_delta_pct": -0.37001892373990486,
+      "tune15_mae": 0.006047986699305477,
+      "tune15_delta_pct": -0.45394126351984687,
+      "regime_deltas_pct": {
+        "hot_cooling": -0.22775356563372123,
+        "mild_shoulder": -0.4712194164116994,
+        "cold_boiler": -0.4190035438517193,
+        "ashp_ood": -0.3620991690624796
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": -0.48100546268121797,
+        "denver": -0.5733153923607389,
+        "fairbanks": -0.5742583878733598,
+        "phoenix": -0.2056633726836552,
+        "singapore": -0.40541519865327963
+      },
+      "hot_ce_delta_pct": -0.23609436350532628,
+      "unocc_ce_delta_pct": -1.5516686303725316,
+      "regret_06_09_delta_pct": 0.394284582645049,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 1,
+      "worst_k_delta_max": 0.240570068359375,
+      "max_worst_k": 8.0552978515625,
+      "wins_29": 26,
+      "wins_tune15": 12,
+      "policy_ms_per_step": 2.4376174323863053,
+      "projected_259200_h": 6.070254095534485,
+      "prob_beats_anchor": 1.0,
+      "delta_p05": -0.46629014626863174,
+      "delta_p50": -0.3795157592612175,
+      "delta_p95": -0.2978560543545747
+    },
+    {
+      "config_id": "v7_03_L3_only",
+      "description": "L3 only: Strictly-200Pa regime-gated shallow duty-cycle",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l3_200pa_duty_cycle": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:HOT_CE_REGRESS",
+      "reject_reasons": [
+        "HOT_CE_REGRESS"
+      ],
+      "j_bal_abs_mae": 0.012154951959529403,
+      "j_bal_abs_delta_pct": 0.0017249812567919217,
+      "j_bal_rel_delta_pct": 0.008102235139561391,
+      "tune15_mae": 0.006075906452830122,
+      "tune15_delta_pct": 0.0056003265090332046,
+      "regime_deltas_pct": {
+        "hot_cooling": -0.007075369731702399,
+        "mild_shoulder": 0.0395640098264846,
+        "cold_boiler": -7.96995365366381e-05,
+        "ashp_ood": 0.0
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": -0.007504812873020075,
+        "denver": 0.10137729984329444,
+        "fairbanks": -0.0005824610386194773,
+        "phoenix": -0.024730199919716724,
+        "singapore": 0.0
+      },
+      "hot_ce_delta_pct": 0.0025752237631920436,
+      "unocc_ce_delta_pct": 0.004541141216559241,
+      "regret_06_09_delta_pct": 0.0009496478805618748,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 0,
+      "worst_k_delta_max": 0.000457763671875,
+      "max_worst_k": 8.0552978515625,
+      "wins_29": 4,
+      "wins_tune15": 4,
+      "policy_ms_per_step": 2.6280202466848785,
+      "projected_259200_h": 6.745803737936561,
+      "prob_beats_anchor": 0.404,
+      "delta_p05": -0.003446151540786883,
+      "delta_p50": 0.0012106210285539804,
+      "delta_p95": 0.007851085503214669
+    },
+    {
+      "config_id": "v7_02_L2_only",
+      "description": "L2 only: EoD coast-down + boiler drain + ASHP cap fix",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l2_eod_coast": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.012644919526686503,
+      "j_bal_abs_delta_pct": 4.03280647493279,
+      "j_bal_rel_delta_pct": 4.3008685873555,
+      "tune15_mae": 0.0062166796409238575,
+      "tune15_delta_pct": 2.3226384992467115,
+      "regime_deltas_pct": {
+        "hot_cooling": 1.8587552983554179,
+        "mild_shoulder": 4.21296723056737,
+        "cold_boiler": 0.5405627080542738,
+        "ashp_ood": 10.591189112444937
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.7100364991389765,
+        "denver": 4.992072008501888,
+        "fairbanks": 1.3281962026392284,
+        "phoenix": 2.1132803664946116,
+        "singapore": 2.546840457844474
+      },
+      "hot_ce_delta_pct": 1.8659115812693199,
+      "unocc_ce_delta_pct": 7.428870289761784,
+      "regret_06_09_delta_pct": 4.544545196414454,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 0,
+      "worst_k_delta_max": 1.279022216796875,
+      "max_worst_k": 8.0552978515625,
+      "wins_29": 0,
+      "wins_tune15": 0,
+      "policy_ms_per_step": 2.195285460992645,
+      "projected_259200_h": 5.41100047938052,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 0.8823441169817767,
+      "delta_p50": 2.072592679218297,
+      "delta_p95": 4.429530464251563
+    },
+    {
+      "config_id": "v7_01_L1_only",
+      "description": "L1 only: Pontryagin Graph-2R2C preheat + ObserverV3 load",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013257568602803211,
+      "j_bal_abs_delta_pct": 9.073218368277377,
+      "j_bal_rel_delta_pct": 6.972455019884883,
+      "tune15_mae": 0.006309443564049675,
+      "tune15_delta_pct": 3.8494743537583207,
+      "regime_deltas_pct": {
+        "hot_cooling": 3.244513911812598,
+        "mild_shoulder": 1.0686557841137099,
+        "cold_boiler": 9.136997072258481,
+        "ashp_ood": 14.439653311354741
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 0.005288483399351957,
+        "denver": 3.242577245362119,
+        "fairbanks": 10.226654114865902,
+        "phoenix": 1.2047081551657544,
+        "singapore": -2.910028030317096
+      },
+      "hot_ce_delta_pct": 5.2039642631085075,
+      "unocc_ce_delta_pct": 56.525195357440275,
+      "regret_06_09_delta_pct": 32.51292224841443,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 1,
+      "worst_k_delta_max": 1.2152099609375,
+      "max_worst_k": 8.028564453125,
+      "wins_29": 9,
+      "wins_tune15": 8,
+      "policy_ms_per_step": 2.210087982455552,
+      "projected_259200_h": 5.480177831904332,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 6.377108917622447,
+      "delta_p50": 8.084921944711132,
+      "delta_p95": 9.72662885584045
+    },
+    {
+      "config_id": "v7_09_all_L1_L5",
+      "description": "All L1..L5 enabled (default knobs)",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true,
+        "enable_l2_eod_coast": true,
+        "enable_l3_200pa_duty_cycle": true,
+        "enable_l4_outlier_p_and_admm": true,
+        "enable_l5_safe_holiday": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013345285056975888,
+      "j_bal_abs_delta_pct": 9.794882818759225,
+      "j_bal_rel_delta_pct": 8.315473783921531,
+      "tune15_mae": 0.00642017597635259,
+      "tune15_delta_pct": 5.672060243440251,
+      "regime_deltas_pct": {
+        "hot_cooling": 5.182868755449369,
+        "mild_shoulder": 4.131875204063375,
+        "cold_boiler": 9.404541868230455,
+        "ashp_ood": 14.542609307942925
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.541936571008293,
+        "denver": 6.141240710288014,
+        "fairbanks": 10.669208328255124,
+        "phoenix": 3.549445448883158,
+        "singapore": -0.11509095202426989
+      },
+      "hot_ce_delta_pct": 6.677210087875304,
+      "unocc_ce_delta_pct": 56.54666475219149,
+      "regret_06_09_delta_pct": 31.73115935602234,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 2,
+      "worst_k_delta_max": 1.348602294921875,
+      "max_worst_k": 8.028564453125,
+      "wins_29": 3,
+      "wins_tune15": 3,
+      "policy_ms_per_step": 2.999915723840274,
+      "projected_259200_h": 6.406824173769737,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 7.38717923640761,
+      "delta_p50": 8.82475678262005,
+      "delta_p95": 10.296395035493706
+    },
+    {
+      "config_id": "v7_10_all_L1_L5_tight",
+      "description": "All L1..L5 + lead_steps=0.0, eod_coast_horizon_h=1.5",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true,
+        "enable_l2_eod_coast": true,
+        "enable_l3_200pa_duty_cycle": true,
+        "enable_l4_outlier_p_and_admm": true,
+        "enable_l5_safe_holiday": true,
+        "precond_safety_lead_steps": 0.0,
+        "eod_coast_horizon_h": 1.5
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013345106057693013,
+      "j_bal_abs_delta_pct": 9.793410148433788,
+      "j_bal_rel_delta_pct": 8.345841625252596,
+      "tune15_mae": 0.00642136431139076,
+      "tune15_delta_pct": 5.691619491069198,
+      "regime_deltas_pct": {
+        "hot_cooling": 5.245334637796523,
+        "mild_shoulder": 4.193851912577065,
+        "cold_boiler": 9.300887567318114,
+        "ashp_ood": 14.643292383318684
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.5592202941804434,
+        "denver": 6.267128719711117,
+        "fairbanks": 10.645118713390186,
+        "phoenix": 3.598907494035081,
+        "singapore": -0.11158270057395861
+      },
+      "hot_ce_delta_pct": 6.696085555755488,
+      "unocc_ce_delta_pct": 56.19213687009144,
+      "regret_06_09_delta_pct": 31.269507059469824,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 2,
+      "worst_k_delta_max": 1.36309814453125,
+      "max_worst_k": 8.01446533203125,
+      "wins_29": 3,
+      "wins_tune15": 3,
+      "policy_ms_per_step": 2.8226209005177085,
+      "projected_259200_h": 6.1050050249509065,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 7.359840205000673,
+      "delta_p50": 8.780893493073616,
+      "delta_p95": 10.283726863619885
+    },
+    {
+      "config_id": "v7_07_L1_L2_L3",
+      "description": "L1 + L2 + L3 cumulative (+ 200Pa duty-cycle)",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true,
+        "enable_l2_eod_coast": true,
+        "enable_l3_200pa_duty_cycle": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013366154251872108,
+      "j_bal_abs_delta_pct": 9.966578724719257,
+      "j_bal_rel_delta_pct": 8.495819894028699,
+      "tune15_mae": 0.006435700944198308,
+      "tune15_delta_pct": 5.9275914537237115,
+      "regime_deltas_pct": {
+        "hot_cooling": 5.224155243023483,
+        "mild_shoulder": 4.488637234666297,
+        "cold_boiler": 9.670359900409824,
+        "ashp_ood": 14.600127198015192
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.8619345669933636,
+        "denver": 6.585558185486972,
+        "fairbanks": 11.036508789321523,
+        "phoenix": 3.5330618828470004,
+        "singapore": 0.0640852389079878
+      },
+      "hot_ce_delta_pct": 6.854960047617775,
+      "unocc_ce_delta_pct": 57.62453130602374,
+      "regret_06_09_delta_pct": 33.13410764073166,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 2,
+      "worst_k_delta_max": 1.349090576171875,
+      "max_worst_k": 8.028564453125,
+      "wins_29": 3,
+      "wins_tune15": 3,
+      "policy_ms_per_step": 2.7112311641172746,
+      "projected_259200_h": 6.204098144185644,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 7.578274371427046,
+      "delta_p50": 9.03231152248903,
+      "delta_p95": 10.520755437393477
+    },
+    {
+      "config_id": "v7_06_L1_L2",
+      "description": "L1 + L2 cumulative (Pontryagin preheat + EoD coast)",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true,
+        "enable_l2_eod_coast": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013366372048843514,
+      "j_bal_abs_delta_pct": 9.968370592997207,
+      "j_bal_rel_delta_pct": 8.499204843297584,
+      "tune15_mae": 0.006436100421554053,
+      "tune15_delta_pct": 5.934166599850184,
+      "regime_deltas_pct": {
+        "hot_cooling": 5.230250814354778,
+        "mild_shoulder": 4.495480740452084,
+        "cold_boiler": 9.670568019163875,
+        "ashp_ood": 14.600519799219594
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.8528609810102674,
+        "denver": 6.611650881727026,
+        "fairbanks": 11.036794264252539,
+        "phoenix": 3.55436744048774,
+        "singapore": 0.0640852389079878
+      },
+      "hot_ce_delta_pct": 6.854344672346844,
+      "unocc_ce_delta_pct": 57.62268654920623,
+      "regret_06_09_delta_pct": 33.12874699967483,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 2,
+      "worst_k_delta_max": 1.349090576171875,
+      "max_worst_k": 8.028564453125,
+      "wins_29": 3,
+      "wins_tune15": 3,
+      "policy_ms_per_step": 2.603968664318052,
+      "projected_259200_h": 6.082639288687752,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 7.5801026205636,
+      "delta_p50": 9.03433596085704,
+      "delta_p95": 10.522482059914415
+    },
+    {
+      "config_id": "v7_08_L1_L2_L3_L4",
+      "description": "L1 + L2 + L3 + L4 cumulative (+ soft outlier P & ADMM)",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_pontryagin_preheat": true,
+        "enable_l2_eod_coast": true,
+        "enable_l3_200pa_duty_cycle": true,
+        "enable_l4_outlier_p_and_admm": true
+      },
+      "n_scenarios": 29,
+      "status": "REJECT:REGIME_REGRESS,HOT_CE_REGRESS,NEW_GT5K,WORSTK_TAIL",
+      "reject_reasons": [
+        "REGIME_REGRESS",
+        "HOT_CE_REGRESS",
+        "NEW_GT5K",
+        "WORSTK_TAIL"
+      ],
+      "j_bal_abs_mae": 0.013383063352625535,
+      "j_bal_abs_delta_pct": 10.10569397987244,
+      "j_bal_rel_delta_pct": 8.621720578562016,
+      "tune15_mae": 0.006438116461614291,
+      "tune15_delta_pct": 5.967349351769029,
+      "regime_deltas_pct": {
+        "hot_cooling": 5.338884573853711,
+        "mild_shoulder": 4.491058020373647,
+        "cold_boiler": 9.697107167850668,
+        "ashp_ood": 14.959832552170038
+      },
+      "tune_station_deltas_pct": {
+        "atlanta": 2.8485318955265746,
+        "denver": 6.6410980223346865,
+        "fairbanks": 11.002404911638578,
+        "phoenix": 3.6915282707174457,
+        "singapore": 0.1409515605075176
+      },
+      "hot_ce_delta_pct": 6.834007431792707,
+      "unocc_ce_delta_pct": 57.84727274892478,
+      "regret_06_09_delta_pct": 32.20784578247808,
+      "new_gt5k_scenarios": 0,
+      "worse_gt5k_scenarios": 2,
+      "worst_k_delta_max": 1.348602294921875,
+      "max_worst_k": 8.028564453125,
+      "wins_29": 3,
+      "wins_tune15": 3,
+      "policy_ms_per_step": 2.950985854293266,
+      "projected_259200_h": 6.224207092527815,
+      "prob_beats_anchor": 0.0,
+      "delta_p05": 7.6188159942263525,
+      "delta_p50": 9.10554508106458,
+      "delta_p95": 10.654920046581937
+    }
+  ]
+}

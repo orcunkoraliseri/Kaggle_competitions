@@ -429,8 +429,8 @@ class CalibratedObserverV3(CalibratedObserverV2):
             self._tm_bank[:] = y_obs[None, :]
             self._qb_bank[:] = 0.0
             self.t_mass_prev = y_obs.copy()
-            self._q_res.fill(0.0)
-            self.q_load = self.ua_est * (t_out - y_obs)
+            self._q_res = -self.ua_est * (t_out - y_obs)
+            self.q_load = np.zeros(self.n_zones, dtype=np.float64)
             t_air_now = y_obs.copy()
             t_mass_now = y_obs.copy()
             self._last_innov_mae = 0.0
@@ -522,22 +522,21 @@ class CalibratedObserverV3(CalibratedObserverV2):
 
                 res_w = (self.alpha + self.g_mass + g_2) * np.clip(err_fast, -6.0, 6.0)
                 upd_cm = np.abs(err_fast) < 2.0
-                if np.any(upd_cm):
-                    tgt_cm = np.clip(q_cm_prev + 0.25 * res_w, -8000.0, 12000.0)
-                    if self._prev_cm_now:
-                        self._q_occ_ema = np.where(
-                            upd_cm,
-                            0.95 * self._q_occ_ema + 0.05 * tgt_cm,
-                            self._q_occ_ema,
-                        )
-                    else:
-                        self._q_unocc_ema = np.where(
-                            upd_cm,
-                            0.95 * self._q_unocc_ema + 0.05 * tgt_cm,
-                            self._q_unocc_ema,
-                        )
+                dq_cm = np.where(
+                    upd_cm,
+                    0.05 * np.clip(0.25 * res_w, -400.0, 400.0),
+                    0.0,
+                )
+                if self._prev_cm_now:
+                    q_cm_new = np.clip(self._q_occ_ema + dq_cm, -8000.0, 12000.0)
+                    actual_dq = q_cm_new - self._q_occ_ema
+                    self._q_occ_ema = q_cm_new
+                else:
+                    q_cm_new = np.clip(self._q_unocc_ema + dq_cm, -8000.0, 12000.0)
+                    actual_dq = q_cm_new - self._q_unocc_ema
+                    self._q_unocc_ema = q_cm_new
                 self._q_res = np.clip(
-                    0.98 * self._q_res + 0.32 * res_w, -20000.0, 20000.0
+                    self._q_res + 0.35 * res_w - actual_dq, -25000.0, 25000.0
                 )
                 self._sigma_innov = np.clip(
                     0.96 * self._sigma_innov

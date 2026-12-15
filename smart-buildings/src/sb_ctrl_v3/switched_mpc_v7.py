@@ -43,12 +43,14 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         action_spec: Any,
         *,
         enable_l1_pontryagin_preheat: bool = False,
+        enable_l1_obs_decomp: bool = False,
+        enable_l1_pontryagin_wake: bool = False,
         enable_l2_eod_coast: bool = False,
         enable_l3_200pa_duty_cycle: bool = False,
         enable_l4_outlier_p_and_admm: bool = False,
         enable_l5_safe_holiday: bool = False,
         precond_safety_lead_steps: float = 1.0,
-        eod_coast_horizon_h: float = 1.25,
+        eod_coast_horizon_h: float = 1.00,
         pulse_200pa_depth_k: float = 0.25,
         boiler_drain_floor_margin_k: float = 2.5,
         soft_p_max_oob_k: float = 0.35,
@@ -59,15 +61,17 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         Args:
             building_meta_data: Scenario metadata from inference server / simulator.
             action_spec: Gym space specification for continuous & discrete actions.
-            enable_l1_pontryagin_preheat: Enable Pontryagin preheat & ObserverV3 load.
-            enable_l2_eod_coast: Enable EoD coast-down, boiler drain & ASHP cap fix.
+            enable_l1_pontryagin_preheat: Enable both L1 obs decomp and wakeup.
+            enable_l1_obs_decomp: Enable zero-bias ObserverV3 explicit load decomp.
+            enable_l1_pontryagin_wake: Enable bounded Pontryagin Bang-On wakeup.
+            enable_l2_eod_coast: Enable clean ALL-OFF EoD coast-down check.
             enable_l3_200pa_duty_cycle: Enable 200 Pa regime-gated duty-cycling.
             enable_l4_outlier_p_and_admm: Enable soft outlier P_static & ADMM relax.
             enable_l5_safe_holiday: Enable 1/V Two-Stage holiday & holiday freeze guard.
             precond_safety_lead_steps: Safety lead steps before Bang-On preheat.
             eod_coast_horizon_h: Pre-departure coast-down window in hours.
             pulse_200pa_depth_k: Deadband step depth (K) for 200 Pa duty cycles.
-            boiler_drain_floor_margin_k: Boiler drain floor margin above coil req.
+            boiler_drain_floor_margin_k: Reserved V3 drain floor knob.
             soft_p_max_oob_k: Post-step-0 max excursion veto (K) for outlier P trim.
             **v6_kwargs: Keyword arguments forwarded to `SwitchedMPCV6Policy`.
         """
@@ -75,6 +79,12 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         super().__init__(building_meta_data, action_spec, **v6_kwargs)
 
         self.enable_l1_pontryagin_preheat = bool(enable_l1_pontryagin_preheat)
+        self.enable_l1_obs_decomp = bool(
+            enable_l1_obs_decomp or enable_l1_pontryagin_preheat
+        )
+        self.enable_l1_pontryagin_wake = bool(
+            enable_l1_pontryagin_wake or enable_l1_pontryagin_preheat
+        )
         self.enable_l2_eod_coast = bool(enable_l2_eod_coast)
         self.enable_l3_200pa_duty_cycle = bool(enable_l3_200pa_duty_cycle)
         self.enable_l4_outlier_p_and_admm = bool(enable_l4_outlier_p_and_admm)
@@ -90,7 +100,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             self.p,
             building_meta_data=building_meta_data,
             default_tau_h=default_tau_h,
-            enable_explicit_load_decomp=self.enable_l1_pontryagin_preheat,
+            enable_explicit_load_decomp=self.enable_l1_obs_decomp,
             enable_safe_holiday_v3=self.enable_l5_safe_holiday,
         )
         self._ahu_zone_idx = self.observer.ahu_zone_indices
@@ -99,55 +109,13 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
     def _any_v3_lever_enabled(self) -> bool:
         """Return True if any V3 modular lever L1..L5 is active."""
         return (
-            self.enable_l1_pontryagin_preheat
+            self.enable_l1_obs_decomp
+            or self.enable_l1_pontryagin_wake
             or self.enable_l2_eod_coast
             or self.enable_l3_200pa_duty_cycle
             or self.enable_l4_outlier_p_and_admm
             or self.enable_l5_safe_holiday
         )
-
-    def _compute_plant_heat_cap_z(
-        self,
-        st: Any,
-        zlo_c: np.ndarray,
-        *,
-        t_out_ref: float | None = None,
-        t_hw_plan: float | None = None,
-        dp_plan: float = 16.0,
-    ) -> np.ndarray:
-        """Estimate zone heating capacity, avoiding 0.45x ASHP preheat throttling."""
-        if not (self.enable_l1_pontryagin_preheat or self.enable_l2_eod_coast):
-            return super()._compute_plant_heat_cap_z(
-                st, zlo_c, t_out_ref=t_out_ref, t_hw_plan=t_hw_plan, dp_plan=dp_plan
-            )
-        if self.n_zones == 0:
-            return np.zeros(0, dtype=np.float64)
-        t_out_r = float(st.t_out) if t_out_ref is None else float(t_out_ref)
-        t_hw_p = (
-            float(self.p.water_temp_range.max_native)
-            if st.is_ashp
-            else (344.0 if t_hw_plan is None else t_hw_plan)
-        )
-        dp_p = min(float(self.p.water_dp_range.max_native), max(1.0, dp_plan))
-        cw_max = WATER_RHO_CP * VAV_REHEAT_KV_SI * math.sqrt(dp_p)
-        ahu_share = self._ahu_simultaneous_share(st)
-        t_mix = 0.70 * zlo_c + 0.30 * t_out_r
-        ca_star = (
-            cw_max
-            * np.maximum(0.0, t_hw_p - t_mix)
-            / np.maximum(1.0, MAX_DISCHARGE_AIR_K - t_mix)
-        )
-        g_full = AIR_RHO_CP * st.q_max * ahu_share * math.sqrt(0.75)
-        ca_cap = np.minimum(ca_star, g_full)
-        q_zone_raw = ca_cap * np.maximum(1.0, MAX_DISCHARGE_AIR_K - zlo_c)
-        if st.is_ashp:
-            active = (zlo_c - st.t_air_now) > 0.05
-            act_sum = float(
-                np.sum(q_zone_raw[active]) if np.any(active) else np.sum(q_zone_raw)
-            )
-            if act_sum > 180_000.0:
-                q_zone_raw = q_zone_raw * (180_000.0 / act_sum)
-        return np.maximum(80.0, q_zone_raw)
 
     def _compute_pontryagin_wakeup_k(
         self,
@@ -160,7 +128,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         zlo_c: np.ndarray,
         zhi_c: np.ndarray,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, float, float]:
-        """Compute Bang-On wakeup reachability via Graph-2R2C plus freeze-guard."""
+        """Compute V2-bounded Bang-On wakeup reachability via Graph-2R2C."""
         fg_active_k, fg_floor_k, t_req_v2, t_pre_v2, t_pre_tgt = (
             super()._compute_cold_guard_and_wakeup(
                 st=st,
@@ -178,11 +146,22 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         n_rem = max(1, int(round(h_to * 12.0)))
         z_ahu = self._z_ahu_idx
         t_out = float(st.t_out)
+        v2_due_k = (t_req_v2 > 0.01) & (h_to <= t_req_v2)
+
+        if not np.any(v2_due_k):
+            return (
+                fg_active_k,
+                fg_floor_k,
+                np.zeros(k_ahus, dtype=np.float64),
+                t_pre_v2,
+                t_pre_tgt,
+            )
 
         if n_rem == 1:
             miss = (st.t_free_next < zlo_c + 0.06) | (st.t_free_next > zhi_c - 0.06)
             bang_k = np.zeros(k_ahus, dtype=bool)
             np.logical_or.at(bang_k, z_ahu, miss)
+            bang_k = bang_k & v2_due_k
         elif n_rem <= 48:
             idx_end = min(st.t_out_forecast_12h.size - 1, n_rem - 1)
             t_out_end = float(st.t_out_forecast_12h[idx_end])
@@ -208,7 +187,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             gw = st.g_wall_eff
             w_norm = st.w_wall_norm
             use_g = bool(st.use_graph_multistep)
-            q_base = st.q_unocc_ema
+            q_base = st.q_load - ua * (t_out - st.t_air_now)
             wait_steps = min(
                 n_rem - 1, 1 + int(round(max(0.0, self.precond_safety_lead_steps)))
             )
@@ -238,26 +217,14 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             bang_k = np.zeros(k_ahus, dtype=bool)
             np.logical_or.at(bang_k, z_ahu, miss_w)
             if t_out < 258.15:
-                bang_k = bang_k | (t_req_v2 >= h_to)
+                bang_k = v2_due_k
+            else:
+                bang_k = bang_k & v2_due_k
         else:
-            bang_k = t_req_v2 >= h_to
+            bang_k = v2_due_k
 
         t_req_eff = np.where(bang_k, h_to + 0.05, 0.0)
-        if not np.any(bang_k):
-            t_req_eff = np.where(t_req_v2 > h_to, t_req_v2, 0.0)
-
-        need_heat_soon = (float(np.max(zlo_c - st.t_air_now)) > 0.15) or (
-            float(np.max(zlo_c - st.t_mass_now)) > 0.50
-        )
-        if st.is_ashp or not need_heat_soon:
-            t_pre_h = 0.0
-        else:
-            max_heat_h = float(np.max(t_req_v2))
-            if np.any(bang_k):
-                max_heat_h = max(max_heat_h, h_to)
-            slew_h = max(0.0, (t_pre_tgt - st.t_hw_obs) / 28.0) + 0.10
-            t_pre_h = float(np.clip(max(max_heat_h, 0.15) + slew_h, 0.25, 9.0))
-        return fg_active_k, fg_floor_k, t_req_eff, t_pre_h, t_pre_tgt
+        return fg_active_k, fg_floor_k, t_req_eff, t_pre_v2, t_pre_tgt
 
     def _compute_admm_schedule_v3(
         self,
@@ -561,11 +528,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         dk = ak + gm
         qm = st.q_max
         beta = float(st.beta_eff)
-        q_int_cur = (
-            (st.q_occ_ema if is_active_occ else st.q_unocc_ema)
-            if self.enable_l1_pontryagin_preheat
-            else (st.q_load - ua * (t_out - st.t_air_now))
-        )
+        # Always use zero-bias non-envelope load matching st.t_free_next
+        q_int_cur = st.q_load - ua * (t_out - st.t_air_now)
 
         zlo_b = zlo[None, :]
         zhi_b = zhi[None, :]
@@ -782,45 +746,11 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
                 & (max_dev0_k[idx_l4 + 1] <= self.soft_p_max_oob_k)
             )
 
-        # L2 EoD passive coast-down rollout across remaining occupied steps (<= 45 min)
-        if self.enable_l2_eod_coast and is_active_occ and 0.0 < hours_left <= 0.75:
-            n_left = max(1, min(9, int(round(hours_left * 12.0))))
-            if n_left > 1:
-                inv_d_all = 1.0 / np.maximum(dk + ua, 1e-6)
-                ta_e = ta.copy()
-                tm_e = tm.copy()
-                reg_eod = np.zeros((C, K), dtype=np.float64)
-                max_oob_eod = np.zeros((C, K), dtype=np.float64)
-                use_g = bool(st.use_graph_multistep)
-                for _h in range(1, n_left):
-                    grad_w = (
-                        ((ta_e @ st.w_wall_norm.T) - ta_e) * st.g_wall_eff[None, :]
-                        if use_g
-                        else 0.0
-                    )
-                    ta_e = (
-                        ak[None, :] * ta_e
-                        + gm[None, :] * tm_e
-                        + (ua * t_out + q_int_cur)[None, :]
-                        + grad_w
-                    ) * inv_d_all[None, :]
-                    tm_e = (1.0 - beta) * tm_e + beta * ta_e
-                    dev_e = np.maximum(
-                        0.0, np.maximum(zlo_b - ta_e, ta_e - zhi_b)
-                    )
-                    reg_eod += (0.6 / V) * (self._regret_vec(dev_e) @ zone_mask_T)
-                    for k in range(K):
-                        zi = self._ahu_zone_idx[k]
-                        if zi.size > 0:
-                            max_oob_eod[:, k] = np.maximum(
-                                max_oob_eod[:, k], np.max(dev_e[:, zi], axis=1)
-                            )
-                total_loss_ck += reg_eod + np.where(max_oob_eod > 1.5, 1e6, 0.0)
-
         # L3 H=8 Graph-2R2C coasting rollout ONLY when at least one AHU has valid L3
-        elif (
+        if (
             c_l3_on
             and occ_w_fut > 0.0
+            and not (self.enable_l2_eod_coast and hours_left <= 0.42)
             and (np.any(~invalid[idx_l3]) or np.any(~invalid[idx_l3 + 1]))
         ):
             l3_ahu_active = (~invalid[idx_l3]) | (~invalid[idx_l3 + 1])
@@ -962,7 +892,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             total_loss_ck += np.where(l3_ahu_active[None, :], roll_loss, 0.0)
 
         if self.enable_admm_mpc and occ_w_fut > 0.0:
-            if not (self.enable_l2_eod_coast and hours_left <= 0.75):
+            if not (self.enable_l2_eod_coast and hours_left <= 0.50):
                 term_m = (
                     lambda_m[None, :] * (tm - st.t_mass_now[None, :])
                 ) @ zone_mask_T
@@ -972,6 +902,52 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         total_loss_ck[0, :] -= 1e-8
         best_c = np.argmin(total_loss_ck, axis=0)
         k_arange = np.arange(K, dtype=np.intp)
+
+        # L2 Clean EoD Coast-Down: compare ONLY c=0 (ALL-OFF) vs best_c[k] in last 25m
+        if (
+            self.enable_l2_eod_coast
+            and is_active_occ
+            and 0.0 < hours_left <= 0.42
+            and np.any(best_c != 0)
+        ):
+            n_left = max(1, min(5, int(round(hours_left * 12.0))))
+            if n_left > 1:
+                best_zv = best_c[z_ahu]
+                v_ar = np.arange(V, dtype=np.intp)
+                ta_p = np.stack([ta[0], ta[best_zv, v_ar]], axis=0)
+                tm_p = np.stack([tm[0], tm[best_zv, v_ar]], axis=0)
+                inv_dp = 1.0 / np.maximum(dk + ua, 1e-6)
+                reg_pair = np.zeros((2, K), dtype=np.float64)
+                max_oob_off = np.zeros(K, dtype=np.float64)
+                use_g = bool(st.use_graph_multistep)
+                for _h in range(1, n_left):
+                    grad_w = (
+                        ((ta_p @ st.w_wall_norm.T) - ta_p) * st.g_wall_eff[None, :]
+                        if use_g
+                        else 0.0
+                    )
+                    ta_p = (
+                        ak[None, :] * ta_p
+                        + gm[None, :] * tm_p
+                        + (ua * t_out + q_int_cur)[None, :]
+                        + grad_w
+                    ) * inv_dp[None, :]
+                    tm_p = (1.0 - beta) * tm_p + beta * ta_p
+                    dev_p = np.maximum(
+                        0.0, np.maximum(zlo_b - ta_p, ta_p - zhi_b)
+                    )
+                    reg_pair += (0.6 / V) * (self._regret_vec(dev_p) @ zone_mask_T)
+                    np.maximum.at(max_oob_off, z_ahu, dev_p[0])
+                off_better = (
+                    (best_c != 0)
+                    & (max_oob_off <= 0.80)
+                    & (
+                        (total_loss_ck[0] + reg_pair[0])
+                        < (total_loss_ck[best_c, k_arange] + reg_pair[1])
+                    )
+                )
+                best_c = np.where(off_better, 0, best_c)
+
         win_zv = best_c[z_ahu]
         v_arange = np.arange(V, dtype=np.intp)
         return (
@@ -1014,9 +990,13 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         h_to = float(self.p.hours_to_next_comfort(cont_hour, dow, cm_now))
 
         if self.enable_l5_safe_holiday:
-            full_shutoff = cm_now and (st.is_holiday_full or st.all_departed_full)
-            warm_standby = cm_now and (not full_shutoff) and (
-                st.stage1_holiday or st.all_departed
+            full_shutoff = cm_now and (
+                st.all_departed_full or (st.is_holiday_full and t_out >= 263.15)
+            )
+            warm_standby = (
+                cm_now
+                and (not full_shutoff)
+                and (st.stage1_holiday or st.is_holiday_full or st.all_departed)
             )
             active_occupied = cm_now and (not full_shutoff) and (not warm_standby)
         elif self.enable_full_unocc_shutoff:
@@ -1033,7 +1013,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         else:
             self._unocc_off_hours = min(120.0, self._unocc_off_hours + STEP_HOURS)
 
-        if self.enable_l1_pontryagin_preheat:
+        if self.enable_l1_pontryagin_wake:
             fg_active_k, fg_floor_k, t_req_k, t_precharge_h, t_pre_tgt = (
                 self._compute_pontryagin_wakeup_k(
                     st=st,
@@ -1060,7 +1040,9 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         is_precond_k = (not cm_now) & (t_req_k > 0.01) & (h_to <= t_req_k)
         if self.enable_l5_safe_holiday:
             freeze_guard_k = (
-                ((not cm_now) | full_shutoff) & (~is_precond_k) & fg_active_k
+                ((not cm_now) | full_shutoff | warm_standby)
+                & (~is_precond_k)
+                & fg_active_k
             )
         else:
             freeze_guard_k = (not cm_now) & (~is_precond_k) & fg_active_k
@@ -1136,8 +1118,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             if hours_left_m <= self.eod_coast_horizon_h:
                 taper_occ = float(
                     np.clip(
-                        (hours_left_m - 0.25)
-                        / max(0.1, self.eod_coast_horizon_h - 0.25),
+                        (hours_left_m - 0.15)
+                        / max(0.1, self.eod_coast_horizon_h - 0.15),
                         0.0,
                         1.0,
                     )
@@ -1198,7 +1180,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
                 if z_idx.size == 0:
                     continue
                 if is_precond_k[k]:
-                    if self.enable_l1_pontryagin_preheat:
+                    if self.enable_l1_pontryagin_wake:
                         zlo_now[z_idx] = zlo_c[z_idx]
                         zhi_now[z_idx] = zhi_c[z_idx]
                         occ_w_k[k] = 1.0
@@ -1296,8 +1278,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         lam_e_raw, lam_g_raw = exact_combined_marginal_weights(
             cont_hour, dow, self.n_ahus, is_holiday=st.is_holiday
         )
-        if self.enable_l2_eod_coast and active_occupied and hours_left <= 1.0:
-            w_ramp = float(np.clip((1.0 - hours_left) / 1.0, 0.0, 1.0))
+        if self.enable_l2_eod_coast and active_occupied and hours_left <= 0.75:
+            w_ramp = float(np.clip((0.75 - hours_left) / 0.75, 0.0, 1.0))
             eff_e_scale = self.elec_weight_scale + w_ramp * max(
                 0.0, 1.00 - self.elec_weight_scale
             )
@@ -1431,9 +1413,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
                         if self.n_zones > 0
                         else 0.0
                     )
-                    drain_win_h = (
-                        2.5 if self.enable_l2_eod_coast else self.boiler_drain_hours
-                    )
+                    drain_win_h = self.boiler_drain_hours
                     in_late_drain = active_occupied and (hours_left <= drain_win_h)
                     if in_late_drain:
                         cw_drain = (
@@ -1447,17 +1427,9 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
                             t_sa_z_cur + q_rht_all / max(cw_drain, 1e-6),
                             t_hw_min,
                         )
-                        if self.enable_l2_eod_coast:
-                            drain_floor = max(
-                                t_hw_min,
-                                float(np.max(t_hw_need_z))
-                                + self.boiler_drain_floor_margin_k,
-                            )
-                            def_lim = 0.60
-                        else:
-                            base_fl = 324.0 if t_out < 268.15 else 318.0
-                            drain_floor = max(base_fl, float(np.max(t_hw_need_z)) + 6.0)
-                            def_lim = 0.50
+                        base_fl = 324.0 if t_out < 268.15 else 318.0
+                        drain_floor = max(base_fl, float(np.max(t_hw_need_z)) + 6.0)
+                        def_lim = 0.50
                         if st.t_hw_obs > drain_floor and max_h_def < def_lim:
                             t_hw_cmd = float(np.clip(t_hw_min, t_hw_min, t_hw_max))
                     elif st.t_hw_obs > t_hw_cmd + 3.5 and max_h_def < 0.25:
