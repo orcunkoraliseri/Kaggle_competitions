@@ -52,6 +52,10 @@ class CalibratedObserverV3(CalibratedObserverV2):
         default_tau_h: float = 4.0,
         enable_explicit_load_decomp: bool = False,
         enable_safe_holiday_v3: bool = False,
+        enable_qcm_ff: bool = False,
+        qcm_ff_warm_gain: float = 0.85,
+        qcm_ff_cold_gain: float = 0.0,
+        l1_decomp_cold_safe: bool = False,
     ) -> None:
         """Initialize V3 observer with optional explicit decomp & safe holiday gate.
 
@@ -61,9 +65,17 @@ class CalibratedObserverV3(CalibratedObserverV2):
             default_tau_h: Initial slab time-constant prior in hours.
             enable_explicit_load_decomp: Enable explicit UA + q_int + h6 graph gate.
             enable_safe_holiday_v3: Enable 1/V Two-Stage holiday filter.
+            enable_qcm_ff: Enable transition-measured internal-gain feed-forward.
+            qcm_ff_warm_gain: Feed-forward gain on warm/cooling cm_now transitions.
+            qcm_ff_cold_gain: Feed-forward gain on cold heating cm_now transitions.
+            l1_decomp_cold_safe: Gate positive q_cm jump off during cold heating.
         """
         self.enable_explicit_load_decomp = bool(enable_explicit_load_decomp)
         self.enable_safe_holiday_v3 = bool(enable_safe_holiday_v3)
+        self.enable_qcm_ff = bool(enable_qcm_ff)
+        self.qcm_ff_warm_gain = float(qcm_ff_warm_gain)
+        self.qcm_ff_cold_gain = float(qcm_ff_cold_gain)
+        self.l1_decomp_cold_safe = bool(l1_decomp_cold_safe)
         fp = building_meta_data.get("floor_plan") if building_meta_data else None
         zm = building_meta_data.get("zone_map") if building_meta_data else None
         room_names = [z.room_id for z in parser.zones]
@@ -82,8 +94,21 @@ class CalibratedObserverV3(CalibratedObserverV2):
         self._q_occ_ema = np.zeros(n_z, dtype=np.float64)
         self._q_unocc_ema = np.zeros(n_z, dtype=np.float64)
         self._q_res = np.zeros(n_z, dtype=np.float64)
+        self._last_q_cm_used = np.zeros(n_z, dtype=np.float64)
         self._prev_cm_now = False
         self._last_t_out_step = 290.0
+
+        self._qcm_ff_prev_cm: bool | None = None
+        self._qcm_ff_step = np.zeros(n_z, dtype=np.float64)
+        self._qcm_ff_applied = np.zeros(n_z, dtype=np.float64)
+        self._qcm_ff_pending_dq = np.zeros(n_z, dtype=np.float64)
+        self._qcm_ff_has_pending = False
+        self._qcm_ff_before_on = np.zeros(n_z, dtype=np.float64)
+        self._qcm_ff_before_off = np.zeros(n_z, dtype=np.float64)
+        self._qcm_ff_tout_on = 290.0
+        self._qcm_ff_tout_off = 290.0
+        self._qcm_ff_steps_on = -1
+        self._qcm_ff_steps_off = -1
 
         self._g_wall_est = np.zeros(n_z, dtype=np.float64)
         self._ema_h6_dec = 0.25
@@ -373,6 +398,94 @@ class CalibratedObserverV3(CalibratedObserverV2):
             and (self._ema_h6_graph < 0.97 * self._ema_h6_dec)
         )
 
+    def _apply_qcm_feedforward(
+        self, st2: ObserverStateV2, cm_now: bool
+    ) -> None:
+        """Apply 1-step-delay-aligned cm_now internal-gain step feed-forward.
+
+        Args:
+            st2: Mutated in-place V2 observer state for the current step.
+            cm_now: True when inside the scheduled occupied comfort window.
+        """
+        if self._qcm_ff_has_pending:
+            self.q_load = np.clip(
+                self.q_load + self._qcm_ff_pending_dq, -30000.0, 30000.0
+            )
+            self._qcm_ff_has_pending = False
+            self._qcm_ff_pending_dq[:] = 0.0
+            st2.q_load = self.q_load
+            st2.t_free_next = (
+                st2.alpha * st2.t_air_now
+                + st2.g_mass * st2.t_mass_now
+                + self.q_load
+            ) / np.maximum(st2.alpha + st2.g_mass, 1e-6)
+
+        prev_cm = self._qcm_ff_prev_cm
+        if prev_cm is not None:
+            if self._qcm_ff_steps_on >= 0:
+                self._qcm_ff_steps_on += 1
+                if self._qcm_ff_steps_on == 12:
+                    if (not st2.is_holiday) and (
+                        abs(st2.t_out - self._qcm_ff_tout_on) < 5.0
+                    ):
+                        d_on = np.clip(
+                            self.q_load - self._qcm_ff_before_on, 0.0, 4000.0
+                        )
+                        w = 0.50 if float(np.max(self._qcm_ff_step)) < 1.0 else 0.30
+                        self._qcm_ff_step = (1.0 - w) * self._qcm_ff_step + w * d_on
+                    self._qcm_ff_steps_on = -1
+            if self._qcm_ff_steps_off >= 0:
+                self._qcm_ff_steps_off += 1
+                if self._qcm_ff_steps_off == 12:
+                    if (not st2.is_holiday) and (
+                        abs(st2.t_out - self._qcm_ff_tout_off) < 5.0
+                    ):
+                        d_off = np.clip(
+                            self._qcm_ff_before_off - self.q_load, 0.0, 4000.0
+                        )
+                        w = 0.50 if float(np.max(self._qcm_ff_step)) < 1.0 else 0.30
+                        self._qcm_ff_step = (
+                            (1.0 - w) * self._qcm_ff_step + w * d_off
+                        )
+                    self._qcm_ff_steps_off = -1
+
+            if (not prev_cm) and cm_now:
+                self._qcm_ff_before_on = self.q_load.copy()
+                self._qcm_ff_tout_on = float(st2.t_out)
+                self._qcm_ff_steps_on = 0
+                c_lo, _ = self.p.comfort_temp_window
+                is_warm = (st2.t_air_now > (c_lo + 0.6)) | (st2.t_out > 288.15)
+                g_vec = np.where(
+                    is_warm, self.qcm_ff_warm_gain, self.qcm_ff_cold_gain
+                )
+                dq = g_vec * self._qcm_ff_step
+                self._qcm_ff_applied = dq.copy()
+                self._qcm_ff_pending_dq = dq.copy()
+                self._qcm_ff_has_pending = True
+                q_eff = np.clip(self.q_load + dq, -30000.0, 30000.0)
+                st2.q_load = q_eff
+                st2.t_free_next = (
+                    st2.alpha * st2.t_air_now
+                    + st2.g_mass * st2.t_mass_now
+                    + q_eff
+                ) / np.maximum(st2.alpha + st2.g_mass, 1e-6)
+            elif prev_cm and (not cm_now):
+                self._qcm_ff_before_off = self.q_load.copy()
+                self._qcm_ff_tout_off = float(st2.t_out)
+                self._qcm_ff_steps_off = 0
+                dq_off = -self._qcm_ff_applied
+                self._qcm_ff_applied[:] = 0.0
+                self._qcm_ff_pending_dq = dq_off.copy()
+                self._qcm_ff_has_pending = True
+                q_eff = np.clip(self.q_load + dq_off, -30000.0, 30000.0)
+                st2.q_load = q_eff
+                st2.t_free_next = (
+                    st2.alpha * st2.t_air_now
+                    + st2.g_mass * st2.t_mass_now
+                    + q_eff
+                ) / np.maximum(st2.alpha + st2.g_mass, 1e-6)
+        self._qcm_ff_prev_cm = bool(cm_now)
+
     def update(
         self,
         s_obs: np.ndarray,
@@ -384,6 +497,8 @@ class CalibratedObserverV3(CalibratedObserverV2):
         """Assimilate delayed observation and produce V3 nowcast state."""
         if not self.enable_explicit_load_decomp:
             st2 = super().update(s_obs, cont_hour, dow, cm_now, num_occ)
+            if self.enable_qcm_ff and self.n_zones > 0:
+                self._apply_qcm_feedforward(st2, bool(cm_now))
             return self._wrap_v2_state(st2)
 
         y_obs, q_max = self._read_zones_obs(s_obs)
@@ -481,9 +596,12 @@ class CalibratedObserverV3(CalibratedObserverV2):
                 n_ahus=self.n_ahus,
             )
 
-            q_cm_prev = (
-                self._q_occ_ema if self._prev_cm_now else self._q_unocc_ema
-            )
+            if self.l1_decomp_cold_safe:
+                q_cm_prev = self._last_q_cm_used
+            else:
+                q_cm_prev = (
+                    self._q_occ_ema if self._prev_cm_now else self._q_unocc_ema
+                )
             q_load_step = (
                 self.ua_est * (self._last_t_out_step - self.t_air_prev)
                 + q_cm_prev
@@ -629,7 +747,19 @@ class CalibratedObserverV3(CalibratedObserverV2):
                 cm_now=self._prev_cm_now,
             )
 
-            q_cm_now = self._q_occ_ema if cm_now else self._q_unocc_ema
+            if self.l1_decomp_cold_safe:
+                c_lo, _ = self.p.comfort_temp_window
+                warm_mask = (y_obs > (c_lo + 0.6)) | (t_out > 283.15)
+                q_occ_eff = np.where(
+                    warm_mask,
+                    np.maximum(0.0, self._q_occ_ema),
+                    np.minimum(0.0, self._q_occ_ema),
+                )
+                q_cm_now = q_occ_eff if cm_now else self._q_unocc_ema
+                self._last_q_cm_used = q_cm_now.copy()
+            else:
+                q_cm_now = self._q_occ_ema if cm_now else self._q_unocc_ema
+                self._last_q_cm_used = q_cm_now.copy()
             self.q_load = np.clip(
                 self.ua_est * (t_out - y_obs) + q_cm_now + self._q_res,
                 -30000.0,

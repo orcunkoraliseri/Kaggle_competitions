@@ -348,17 +348,25 @@ def test_7_manifest_and_sweep_smoke() -> None:
         m2 = json.loads(mpath_v2.read_text(encoding="utf-8"))
         assert int(m2["n_total"]) == 290, f"Expected 290 tasks, got {m2['n_total']}"
         assert_manifest_safe(m2["scenarios"])
+    mpath_3c = REPO_ROOT / "reports" / "sweeps" / "v3_stage3c_stack" / "manifest.json"
+    if mpath_3c.exists():
+        m3 = json.loads(mpath_3c.read_text(encoding="utf-8"))
+        assert int(m3["n_total"]) == 464, f"Expected 464 tasks, got {m3['n_total']}"
+        assert_manifest_safe(m3["scenarios"])
+        r3c = run_task(mpath_3c, 2 * 29, steps=10)
+        assert r3c["config_id"] == "v7c_02_qcm_ff85"
     print(
-        f"[7/8] Stage 3B manifest (319 tasks, 0 holdouts) & 10-step sweep smoke PASS"
+        f"[7/8] Stage 3B/3C manifests (0 holdouts) & 10-step sweep smoke PASS"
     )
 
 
 def test_8_pep8_and_compile() -> None:
-    """Verify <=88 char lines and py_compile across all new Stage 3B Python files."""
+    """Verify <=88 char lines and py_compile across all new Stage 3B/3C Python files."""
     files = [
         *sorted((SRC_DIR / "sb_ctrl_v3").glob("*.py")),
         SCRIPTS_DIR / "build_v3_stage3b_manifest.py",
         SCRIPTS_DIR / "build_v3_stage3b_v2_manifest.py",
+        SCRIPTS_DIR / "build_v3_stage3c_stack_manifest.py",
         SCRIPTS_DIR / "run_sweep_task.py",
         SCRIPTS_DIR / "test_v3_core.py",
     ]

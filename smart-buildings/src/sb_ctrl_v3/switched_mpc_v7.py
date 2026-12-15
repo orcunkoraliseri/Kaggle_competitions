@@ -44,11 +44,17 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         *,
         enable_l1_pontryagin_preheat: bool = False,
         enable_l1_obs_decomp: bool = False,
+        enable_l1_qcm_ff: bool = False,
+        qcm_ff_warm_gain: float = 0.85,
+        qcm_ff_cold_gain: float = 0.0,
+        l1_decomp_cold_safe: bool = False,
         enable_l1_pontryagin_wake: bool = False,
         enable_l2_eod_coast: bool = False,
         enable_l3_200pa_duty_cycle: bool = False,
         enable_l4_outlier_p_and_admm: bool = False,
         enable_l5_safe_holiday: bool = False,
+        cold_lock_t_out_k: float = 0.0,
+        l5_polar_standby_k: float = 238.15,
         precond_safety_lead_steps: float = 1.0,
         eod_coast_horizon_h: float = 1.00,
         pulse_200pa_depth_k: float = 0.25,
@@ -63,11 +69,17 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             action_spec: Gym space specification for continuous & discrete actions.
             enable_l1_pontryagin_preheat: Enable both L1 obs decomp and wakeup.
             enable_l1_obs_decomp: Enable zero-bias ObserverV3 explicit load decomp.
+            enable_l1_qcm_ff: Enable transition-measured internal-gain feed-forward.
+            qcm_ff_warm_gain: Warm/cooling gain for cm_now internal-gain step.
+            qcm_ff_cold_gain: Cold-heating gain for cm_now internal-gain step.
+            l1_decomp_cold_safe: Gate positive q_cm jump off during cold heating.
             enable_l1_pontryagin_wake: Enable bounded Pontryagin Bang-On wakeup.
             enable_l2_eod_coast: Enable clean ALL-OFF EoD coast-down check.
             enable_l3_200pa_duty_cycle: Enable 200 Pa regime-gated duty-cycling.
             enable_l4_outlier_p_and_admm: Enable soft outlier P_static & ADMM relax.
             enable_l5_safe_holiday: Enable 1/V Two-Stage holiday & holiday freeze guard.
+            cold_lock_t_out_k: OAT threshold (K) below which arrival lock >= 0.25 h.
+            l5_polar_standby_k: OAT threshold (K) below which L5 holiday stays standby.
             precond_safety_lead_steps: Safety lead steps before Bang-On preheat.
             eod_coast_horizon_h: Pre-departure coast-down window in hours.
             pulse_200pa_depth_k: Deadband step depth (K) for 200 Pa duty cycles.
@@ -82,6 +94,10 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         self.enable_l1_obs_decomp = bool(
             enable_l1_obs_decomp or enable_l1_pontryagin_preheat
         )
+        self.enable_l1_qcm_ff = bool(enable_l1_qcm_ff)
+        self.qcm_ff_warm_gain = float(qcm_ff_warm_gain)
+        self.qcm_ff_cold_gain = float(qcm_ff_cold_gain)
+        self.l1_decomp_cold_safe = bool(l1_decomp_cold_safe)
         self.enable_l1_pontryagin_wake = bool(
             enable_l1_pontryagin_wake or enable_l1_pontryagin_preheat
         )
@@ -89,6 +105,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         self.enable_l3_200pa_duty_cycle = bool(enable_l3_200pa_duty_cycle)
         self.enable_l4_outlier_p_and_admm = bool(enable_l4_outlier_p_and_admm)
         self.enable_l5_safe_holiday = bool(enable_l5_safe_holiday)
+        self.cold_lock_t_out_k = float(cold_lock_t_out_k)
+        self.l5_polar_standby_k = float(l5_polar_standby_k)
 
         self.precond_safety_lead_steps = float(precond_safety_lead_steps)
         self.eod_coast_horizon_h = float(eod_coast_horizon_h)
@@ -102,6 +120,10 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             default_tau_h=default_tau_h,
             enable_explicit_load_decomp=self.enable_l1_obs_decomp,
             enable_safe_holiday_v3=self.enable_l5_safe_holiday,
+            enable_qcm_ff=self.enable_l1_qcm_ff,
+            qcm_ff_warm_gain=self.qcm_ff_warm_gain,
+            qcm_ff_cold_gain=self.qcm_ff_cold_gain,
+            l1_decomp_cold_safe=self.l1_decomp_cold_safe,
         )
         self._ahu_zone_idx = self.observer.ahu_zone_indices
         self._z_ahu_idx = self.observer.z_ahu_idx
@@ -110,11 +132,13 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         """Return True if any V3 modular lever L1..L5 is active."""
         return (
             self.enable_l1_obs_decomp
+            or self.enable_l1_qcm_ff
             or self.enable_l1_pontryagin_wake
             or self.enable_l2_eod_coast
             or self.enable_l3_200pa_duty_cycle
             or self.enable_l4_outlier_p_and_admm
             or self.enable_l5_safe_holiday
+            or (self.cold_lock_t_out_k > 0.0)
         )
 
     def _compute_pontryagin_wakeup_k(
@@ -991,7 +1015,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
 
         if self.enable_l5_safe_holiday:
             full_shutoff = cm_now and (
-                st.all_departed_full or (st.is_holiday_full and t_out >= 263.15)
+                st.all_departed_full
+                or (st.is_holiday_full and t_out >= self.l5_polar_standby_k)
             )
             warm_standby = (
                 cm_now
@@ -1171,6 +1196,8 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             margin_v = np.zeros(self.n_zones, dtype=np.float64)
 
             lock_h = self.precond_arrival_lock_h
+            if self.cold_lock_t_out_k > 0.0 and t_out < self.cold_lock_t_out_k:
+                lock_h = max(lock_h, 0.25)
             h_to_eff = max(0.0, h_to - lock_h)
             span_k = np.maximum(t_req_k - lock_h, 0.10)
             ramp_lin_k = 1.0 - np.clip(h_to_eff / span_k, 0.0, 1.0)

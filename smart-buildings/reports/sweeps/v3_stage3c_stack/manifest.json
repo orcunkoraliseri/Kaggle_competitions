@@ -1,0 +1,471 @@
+{
+  "sweep_id": "v3_stage3c_stack",
+  "anchor_config_id": "v7c_00_v2_anchor",
+  "expected_code_hash": "2e740845abcfd609",
+  "n_configs": 16,
+  "n_scenarios": 29,
+  "n_total": 464,
+  "configs": [
+    {
+      "config_id": "v7c_00_v2_anchor",
+      "policy": "v7_graph_switched_mpc",
+      "description": "V7 parity anchor (all V3 flags False)",
+      "policy_kwargs": {}
+    },
+    {
+      "config_id": "v7c_01_L5_238K",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L5 1/V Two-Stage holiday with polar standby <238.15K (-35C)",
+      "policy_kwargs": {
+        "enable_l5_safe_holiday": true
+      }
+    },
+    {
+      "config_id": "v7c_02_qcm_ff85",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Pure V2 EMA + 1-step-aligned Q_int step FF (warm=0.85, cold=0)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true
+      }
+    },
+    {
+      "config_id": "v7c_03_qcm_ff100",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Pure V2 EMA + 1-step-aligned Q_int step FF (warm=1.00, cold=0)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "qcm_ff_warm_gain": 1.0
+      }
+    },
+    {
+      "config_id": "v7c_04_decomp_coldsafe",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L1 explicit obs decomp with cold-heating solar-bleed gate",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true
+      }
+    },
+    {
+      "config_id": "v7c_05_decomp_cl268_lock1",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L1 cold-safe decomp + lock=5m + cold_lock <268.15K (-5C)",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 268.15
+      }
+    },
+    {
+      "config_id": "v7c_06_decomp_cl273_lock1",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L1 cold-safe decomp + lock=5m + cold_lock <273.15K (0C)",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15
+      }
+    },
+    {
+      "config_id": "v7c_07_qcm_cl273_lock1",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L1 Q_int FF + lock=5m + cold_lock <273.15K (0C)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15
+      }
+    },
+    {
+      "config_id": "v7c_08_qcm_cl273_lock0",
+      "policy": "v7_graph_switched_mpc",
+      "description": "L1 Q_int FF + lock=0m + cold_lock <273.15K (0C)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.0,
+        "cold_lock_t_out_k": 273.15
+      }
+    },
+    {
+      "config_id": "v7c_09_stack_decomp_L5",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack A: L1 cold-safe decomp + lock=5m/273K + L5(238K)",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l5_safe_holiday": true
+      }
+    },
+    {
+      "config_id": "v7c_10_stack_qcm_L5",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack B: L1 Q_int FF + lock=5m/273K + L5(238K)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l5_safe_holiday": true
+      }
+    },
+    {
+      "config_id": "v7c_11_stack_qcm_L4_L5",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack B + L4 soft outlier P/ADMM",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l4_outlier_p_and_admm": true,
+        "enable_l5_safe_holiday": true
+      }
+    },
+    {
+      "config_id": "v7c_12_stack_decomp_L4_L5",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack A + L4 soft outlier P/ADMM",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l4_outlier_p_and_admm": true,
+        "enable_l5_safe_holiday": true
+      }
+    },
+    {
+      "config_id": "v7c_13_stack_qcm_mfloor08",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack B + tighter margin_floor_k=0.08K (hot cooling unlock)",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l5_safe_holiday": true,
+        "margin_floor_k": 0.08
+      }
+    },
+    {
+      "config_id": "v7c_14_stack_decomp_mfloor08",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack A + tighter margin_floor_k=0.08K (hot cooling unlock)",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "enable_l5_safe_holiday": true,
+        "margin_floor_k": 0.08
+      }
+    },
+    {
+      "config_id": "v7c_15_stack_decomp_lock0_buf25",
+      "policy": "v7_graph_switched_mpc",
+      "description": "Stack A + lock=0m/273K + precond_buffer_h=0.25 + mfloor=0.08K",
+      "policy_kwargs": {
+        "enable_l1_obs_decomp": true,
+        "l1_decomp_cold_safe": true,
+        "precond_arrival_lock_h": 0.0,
+        "cold_lock_t_out_k": 273.15,
+        "precond_buffer_h": 0.25,
+        "enable_l5_safe_holiday": true,
+        "margin_floor_k": 0.08
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "building_train_2/atlanta_3",
+      "tier": "tune",
+      "building": "building_train_2",
+      "weather": "atlanta_3",
+      "station": "atlanta",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_2/atlanta_3",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_2/denver_8",
+      "tier": "tune",
+      "building": "building_train_2",
+      "weather": "denver_8",
+      "station": "denver",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_2/denver_8",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_2/fairbanks_2",
+      "tier": "tune",
+      "building": "building_train_2",
+      "weather": "fairbanks_2",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_2/fairbanks_2",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_2/phoenix_6",
+      "tier": "tune",
+      "building": "building_train_2",
+      "weather": "phoenix_6",
+      "station": "phoenix",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_2/phoenix_6",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_2/singapore_1",
+      "tier": "tune",
+      "building": "building_train_2",
+      "weather": "singapore_1",
+      "station": "singapore",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_2/singapore_1",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_5/atlanta_6",
+      "tier": "tune",
+      "building": "building_train_5",
+      "weather": "atlanta_6",
+      "station": "atlanta",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_5/atlanta_6",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_5/denver_3",
+      "tier": "tune",
+      "building": "building_train_5",
+      "weather": "denver_3",
+      "station": "denver",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_5/denver_3",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_5/fairbanks_5",
+      "tier": "tune",
+      "building": "building_train_5",
+      "weather": "fairbanks_5",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_5/fairbanks_5",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_5/phoenix_1",
+      "tier": "tune",
+      "building": "building_train_5",
+      "weather": "phoenix_1",
+      "station": "phoenix",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_5/phoenix_1",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_5/singapore_4",
+      "tier": "tune",
+      "building": "building_train_5",
+      "weather": "singapore_4",
+      "station": "singapore",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_5/singapore_4",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_8/atlanta_1",
+      "tier": "tune",
+      "building": "building_train_8",
+      "weather": "atlanta_1",
+      "station": "atlanta",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_8/atlanta_1",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_8/denver_6",
+      "tier": "tune",
+      "building": "building_train_8",
+      "weather": "denver_6",
+      "station": "denver",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_8/denver_6",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_8/fairbanks_8",
+      "tier": "tune",
+      "building": "building_train_8",
+      "weather": "fairbanks_8",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_8/fairbanks_8",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_8/phoenix_4",
+      "tier": "tune",
+      "building": "building_train_8",
+      "weather": "phoenix_4",
+      "station": "phoenix",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_8/phoenix_4",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "building_train_8/singapore_7",
+      "tier": "tune",
+      "building": "building_train_8",
+      "weather": "singapore_7",
+      "station": "singapore",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_8/singapore_7",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_shift/b8_fairbanks_m18k",
+      "tier": "train_proc",
+      "building": "proc_shift",
+      "weather": "b8_fairbanks_m18k",
+      "station": "fairbanks_m18k",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_shift/b8_fairbanks_m18k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "tier": "train_proc",
+      "building": "proc_shift",
+      "weather": "b2_fairbanks_m15k",
+      "station": "fairbanks_m15k",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_shift/b2_fairbanks_m15k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_shift/b5_fairbanks_m15k",
+      "tier": "train_proc",
+      "building": "proc_shift",
+      "weather": "b5_fairbanks_m15k",
+      "station": "fairbanks_m15k",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_shift/b5_fairbanks_m15k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_shift/b8_phoenix_p8k",
+      "tier": "train_proc",
+      "building": "proc_shift",
+      "weather": "b8_phoenix_p8k",
+      "station": "phoenix_p8k",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/generated/train_proc/proc_shift/b8_phoenix_p8k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_heavy/fairbanks_cold",
+      "tier": "train_proc",
+      "building": "proc_heavy",
+      "weather": "fairbanks_cold",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_heavy/fairbanks_cold",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_heavy/fairbanks_m15k",
+      "tier": "train_proc",
+      "building": "proc_heavy",
+      "weather": "fairbanks_m15k",
+      "station": "fairbanks_m15k",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_heavy/fairbanks_m15k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_curtain/fairbanks_cold",
+      "tier": "train_proc",
+      "building": "proc_curtain",
+      "weather": "fairbanks_cold",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_curtain/fairbanks_cold",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "proc_tight/fairbanks_cold",
+      "tier": "train_proc",
+      "building": "proc_tight",
+      "weather": "fairbanks_cold",
+      "station": "fairbanks",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/train_proc/proc_tight/fairbanks_cold",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_fairbanks",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_ashp_fairbanks",
+      "station": "fairbanks_ashp",
+      "regime": "ashp_ood",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_ashp_fairbanks",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_atlanta",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_ashp_atlanta",
+      "station": "atlanta_ashp",
+      "regime": "ashp_ood",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_ashp_atlanta",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_hot_riyadh_p10k",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_hot_riyadh_p10k",
+      "station": "phoenix_p10k",
+      "regime": "hot_cooling",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_hot_riyadh_p10k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_shift_sched_0820",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_shift_sched_0820",
+      "station": "denver_0820",
+      "regime": "mild_shoulder",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_shift_sched_0820",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_cold_heavy_m15k",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_cold_heavy_m15k",
+      "station": "fairbanks_m15k",
+      "regime": "cold_boiler",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_cold_heavy_m15k",
+      "is_locked": false
+    },
+    {
+      "scenario_id": "v2_stress/v2_light_steel_minn",
+      "tier": "v2_stress",
+      "building": "v2_stress",
+      "weather": "v2_light_steel_minn",
+      "station": "minneapolis",
+      "regime": "ashp_ood",
+      "scenario_dir": "data/generated/v2_stress/v2_stress/v2_light_steel_minn",
+      "is_locked": false
+    }
+  ]
+}
