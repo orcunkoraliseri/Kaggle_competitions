@@ -1,7 +1,7 @@
 # Version 3 (`v7`) Implementation Plan — Smart Buildings Competition (NeurIPS 2026)
 
 **Date:** 2026-12-15  
-**Status:** **Stage 3C Stack Sweep (`v3_stage3c_stack`, `1792918`/`1792919`, `464` Tasks) LIVE on Speed `ps` | `v3_stage3b_v2` (`290/290`) COMPLETE** (`src/sb_ctrl_v3/`, `code_hash = 2e740845abcfd609`, `8/8 PASS`; Locked V2 Slot A `code_hash = 2992711848bcfa11`, Kaggle ref `59272988`, Public LB **`0.01013`**; Locked V1 Slot A `code_hash = 153a43253d69995a`, Kaggle ref `59216721`, Public LB **`0.01032`**)  
+**Status:** **Stage 3C Stack Sweep (`v3_stage3c_stack`, `1792918`/`1792919`, `257/464` = `55.4%` at 19:53 UTC) LIVE on Speed `ps` | Early Preview First Clean `PASS` (`v7c_03_qcm_ff100`: `J_rel = -1.38%`, `tune15 = -2.25%`, `hot = -2.62%`, `0` tail regressions)** (`src/sb_ctrl_v3/`, `code_hash = 2e740845abcfd609`, `8/8 PASS`; Locked V2 Slot A `code_hash = 2992711848bcfa11`, Kaggle ref `59272988`, Public LB **`0.01013`**; Locked V1 Slot A `code_hash = 153a43253d69995a`, Kaggle ref `59216721`, Public LB **`0.01032`**)  
 **Workspace:** `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/`  
 **Target:** Deliver a realistic **`-2%` to `-4%` climate-balanced LB improvement** over V2 (`0.01013 -> ~0.0092–0.0099`, preserving Top-10% `0.00919` upside without overfitting LB noise), retire dominated V1 (`59216721`), finalize a clean 2-slot portfolio (`v7` + Locked V2 `59272988`), and preserve `$15,000` OpenReview Paper Track compatibility (due **Jan 15, 2027**).
 
