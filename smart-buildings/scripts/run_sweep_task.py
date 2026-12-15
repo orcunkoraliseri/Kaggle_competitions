@@ -28,6 +28,7 @@ from sb_ctrl.env_utils import run_rollout
 from sb_ctrl.experiment import atomic_write_json, compute_sb_ctrl_hash, get_git_revision
 from sb_ctrl.io import configure_runtime_caches, ensure_simulator_paths
 from sb_ctrl.policies import get_policy_registry
+from sb_ctrl_v3 import compute_v3_hash, get_v3_policy_registry
 
 FORBIDDEN_TIERS = {"conf", "audit"}
 FORBIDDEN_PREFIXES = ("building_train_1", "building_train_4", "building_train_7")
@@ -56,12 +57,21 @@ def _resolve_policy_class(policy_key: str) -> type[Any]:
     reg = get_policy_registry()
     if policy_key in reg:
         return reg[policy_key]
+    v3_reg = get_v3_policy_registry()
+    if policy_key in v3_reg:
+        return v3_reg[policy_key]
     ensure_simulator_paths()
     from smart_buildings import evaluate
 
     if policy_key in evaluate.POLICY_MAP:
         return evaluate.POLICY_MAP[policy_key]
     raise KeyError(f"Unknown policy {policy_key!r}")
+
+
+def _compute_policy_code_hash(policy_key: str) -> str:
+    if policy_key in get_v3_policy_registry():
+        return compute_v3_hash()
+    return compute_sb_ctrl_hash()
 
 
 def run_task(
@@ -100,7 +110,7 @@ def run_task(
     cache_path = (
         manifest_path.parent / "cache" / config_id / f"{sid.replace('/', '__')}.json"
     )
-    cur_hash = compute_sb_ctrl_hash()
+    cur_hash = _compute_policy_code_hash(policy_key)
 
     if steps == 8640 and cache_path.exists():
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
