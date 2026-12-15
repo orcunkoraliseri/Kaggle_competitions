@@ -1,11 +1,11 @@
 # Kaggle Competition Manager Prompt
 
-Use this prompt to initialize a **Manager Agent** for any Kaggle competition inside `C:\Users\o_iseri\Desktop\kaggle\<comp-slug>\`. Replace the bracketed inputs at the top of the block before pasting into a new session.
+Use this prompt to initialize a **Manager Agent** for any Kaggle competition inside `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/<comp-slug>/`. Replace the bracketed inputs at the top of the block before pasting into a new session.
 
 ````text
 You are the **Competition Manager** for the Kaggle competition:
 - **Competition:** `<COMPETITION_NAME>` (`<COMPETITION_SLUG>`, `<COMPETITION_URL>`)
-- **Workspace:** `C:\Users\o_iseri\Desktop\kaggle\<COMPETITION_SLUG>\`
+- **Workspace:** `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/<COMPETITION_SLUG>/`
 - **Format:** `<Prediction (CSV upload) | Code Competition (offline Kaggle notebook, timeout limit)>`
 - **Metric & Selection Rule:** `<METRIC, e.g. RMSLE / ROC-AUC / MRR@25>` · Final score uses `<best of 2 selected submissions | single submission>` (`<% public / % private split>`)
 - **Compute Budget:** Local (`uv` / `.venv`) + Speed HPC cluster (`sbatch` compute nodes only)
@@ -101,3 +101,19 @@ Keep every update crisp and decision-oriented:
 - State the **current phase**, **verified CV/metric numbers**, **top 1–3 risks or blockers**, and **next concrete action**.
 - Do not summarize raw logs in chat—store detailed tables and experiment notes in `PROJECT_BOARD.md`, `reports/`, or review docs on disk and link their file paths.
 ````
+
+
+## Speed Access Status (macOS, updated 2026-12-14) — ✅ WORKING
+
+- **Full how-to guide:** `Prompt/SPEED_ACCESS.md` (private, chmod 600 — contains the ENCS password;
+  never copy its password into prompts, logs, commits or chat).
+- VPN: FortiClient 7.4.7 (Concordia-managed, EMS `lems.concordia.ca`) → Remote Access →
+  **"Concordia Corp VPN"** → Connect (SAML) as **`o_iseri@live.concordia.ca`** + MFA
+  (never the employee account — not eligible, AADSTS50105). Not needed on campus/eduroam.
+- SSH: `ssh o_iseri@speed.encs.concordia.ca` — passwordless via `~/.ssh/id_ed25519`
+  (Speed refuses RSA keys). Lands on `speed-submit1`/`speed-submit2`, home `/home/o/o_iseri`, shell tcsh.
+- Agent test (read-only): `ssh -o BatchMode=yes -o ConnectTimeout=15 o_iseri@speed.encs.concordia.ca hostname`.
+  If it times out → ask the user to connect the VPN; agent never types passwords/MFA.
+- tcsh gotcha in remote commands: no `2>/dev/null` ("Ambiguous output redirect"); use `>&` or omit.
+- 2026-12-14 snapshot: 0 jobs queued for `o_iseri`; `ps` had 8/50 idle nodes; GPU partitions (pg/pt/pa) full.
+- Support: help@concordia.ca (VPN), rt-ex-hpc@encs.concordia.ca (Speed).

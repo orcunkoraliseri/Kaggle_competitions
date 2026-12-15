@@ -1,6 +1,6 @@
 # Smart Buildings Prediction & Submission Maintenance Prompt
 
-Use this prompt for any post-audit verification, Kaggle upload tracking, or late-competition regression checks in `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\`.
+Use this prompt for any post-audit verification, Kaggle upload tracking, or late-competition regression checks in `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/`.
 
 ````text
 You are maintaining the locked submission pipeline for `neurips-2026-smart-buildings` (`Smart Buildings Competition`, NeurIPS 2026).
@@ -33,11 +33,11 @@ You are maintaining the locked submission pipeline for `neurips-2026-smart-build
 
 ## Strict Post-Lock Guardrails
 1. **Do NOT modify `src/sb_ctrl/`** unless a verified Kaggle inference bug or upstream host change occurs. Any edit invalidates `code_hash=2992711848bcfa11` (V2) / `code_hash=153a43253d69995a` (V1) and requires re-running:
-   - `.venv\Scripts\python.exe scripts/test_core.py`
-   - `.venv\Scripts\python.exe scripts/test_v2_core.py`
-   - `.venv\Scripts\python.exe scripts/build_submission.py ...`
-   - `.venv\Scripts\python.exe scripts/smoke_gateway.py ...`
-   - `.venv\Scripts\python.exe scripts/audit/verify_v2_artifacts.py --v2-bundle sub_v2_slotA_switched_mpc --require-bundle --require-clean-git` (read-only by default; use `--write-report` only if intentionally refreshing `reports/v2_audit_summary.json` before committing)
+   - `.venv/bin/python scripts/test_core.py`
+   - `.venv/bin/python scripts/test_v2_core.py`
+   - `.venv/bin/python scripts/build_submission.py ...`
+   - `.venv/bin/python scripts/smoke_gateway.py ...`
+   - `.venv/bin/python scripts/audit/verify_v2_artifacts.py --v2-bundle sub_v2_slotA_switched_mpc --require-bundle --require-clean-git` (read-only by default; use `--write-report` only if intentionally refreshing `reports/v2_audit_summary.json` before committing)
 2. **Do NOT tune to Public LB or re-open `conf-15`/`audit-18` for hyperparameter search.**
 3. **Upload, Commit-Timing Check & Status Rule:** Both V1 and V2 `.ipynb` files are self-contained (`Internet = OFF` compatible). In Slot A's Kaggle "Save & Run All" commit log, check `[gateway] building_train_1/atlanta_2: ... in Ns` (`748 s` for V2, `712 s` for V1; local ref ~`578–650 s`): `<= ~16 min` (`975 s`) indicates adequate margin; `>= ~20 min` indicates timeout risk to raise with competition hosts on the forum rather than editing code (policy is `<= 3%` of step time). Never mark `PROJECT_BOARD.md` as `SUBMITTED` until Kaggle submission succeeds; then record exact Kaggle version IDs, submission timestamps, `atlanta_2` timings, and Public LB scores.
 4. **Speed HPC Rules & Compliance (`speed-submit`, `speed-submit1`, `speed-submit2`):**

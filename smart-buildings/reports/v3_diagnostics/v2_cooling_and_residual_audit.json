@@ -1,0 +1,656 @@
+{
+  "split": "tune_fast",
+  "steps": 8640,
+  "wall_total_s": 1073.764336989,
+  "mean_mae": 0.008756627126922411,
+  "scenarios": [
+    {
+      "scenario_id": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "n_ahus": 9,
+      "n_zones": 85,
+      "wall_edges": 202,
+      "mae_vs_zero": 0.010611717920244124,
+      "p_term": -0.0006659664873152686,
+      "c_term": 0.0027873345305954034,
+      "e_term": 0.007158416902333453,
+      "gt5k_pct": 0.1282051282051282,
+      "worst_occ_k": 5.970855712890625,
+      "wall_s": 1062.7430125409999,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_2__fairbanks_2.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 1.2693443064508534,
+        "U_precond": 29.277207055019957,
+        "U_freeze": 0.16361180487045787,
+        "C_empty_off": 0.0,
+        "C_empty_on": 2.5645501690410164,
+        "O_off": 0.0,
+        "O_on_heat": 66.4499432370378,
+        "O_on_cool": 0.0,
+        "O_on_vent": 0.275343427579912
+      },
+      "bucket_steps_pct": {
+        "U_off": 53.00925925925926,
+        "U_precond": 8.310185185185185,
+        "U_freeze": 0.7638888888888888,
+        "C_empty_off": 1.3541666666666667,
+        "C_empty_on": 0.6828703703703703,
+        "O_off": 0.0,
+        "O_on_heat": 33.31018518518518,
+        "O_on_cool": 0.0,
+        "O_on_vent": 2.5694444444444446
+      },
+      "heating_probe": {
+        "n_steps": 2898,
+        "mean_gas_w": 158283.39330860926,
+        "mean_oa_heat_w": 103409.90678086935,
+        "oa_share_of_gas_pct": 65.33212652274162,
+        "min200_oa_share_of_gas_pct": 34.11938619133122,
+        "frac_min_damper_pct": 53.51624702960128,
+        "mean_p_pa": 203.23788055599556,
+        "mean_discharge_c": 30.207990674165007
+      },
+      "cooling_probe": {
+        "n_steps": 0,
+        "mean_ac_w": 0.0,
+        "mean_fan_w": 0.0,
+        "mean_oa_cool_elec_eq_w": 0.0,
+        "oa_cool_share_of_ac_pct": 0.0,
+        "min200_oa_cool_share_of_ac_pct": 0.0,
+        "frac_min_damper_pct": 0.0,
+        "mean_p_pa": 0.0,
+        "mean_sat_c": 0.0,
+        "econ_active_pct": 0.0
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 28046,
+        "frac_0_oob_pct": 74.12821792769023,
+        "frac_1_oob_pct": 13.994865577979034,
+        "frac_le2_oob_pct": 92.05947372174285,
+        "ce_share_0_oob_all_ahus_pct": 16.066898221588684,
+        "ce_share_1_oob_all_ahus_pct": 23.210414208141632
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": 0.00044990788925015934,
+          "rmse_k": 0.10979529894259148,
+          "n": 734230
+        },
+        "perimeter": {
+          "mbe_k": 0.0010109773184553222,
+          "rmse_k": 0.11770914066697803,
+          "n": 388710
+        },
+        "core": {
+          "mbe_k": -0.0001812952186056445,
+          "rmse_k": 0.10014748762397593,
+          "n": 345520
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": 0.023647483407327842,
+            "rmse_k": 0.13581742406601674,
+            "n": 64260
+          },
+          "occ_day": {
+            "mbe_k": 0.010082132704826652,
+            "rmse_k": 0.0693887046268144,
+            "n": 214200
+          },
+          "unocc_precond": {
+            "mbe_k": -0.05233436078237655,
+            "rmse_k": 0.29093475255519646,
+            "n": 66640
+          },
+          "unocc_off": {
+            "mbe_k": 0.00035648128628724463,
+            "rmse_k": 0.05053727526610611,
+            "n": 389130
+          }
+        },
+        "wall_grad_pearson_r": 0.002786872370700624,
+        "wall_grad_slope": 0.00012740454051832656
+      }
+    },
+    {
+      "scenario_id": "building_train_2/phoenix_6",
+      "steps": 8640,
+      "n_ahus": 9,
+      "n_zones": 85,
+      "wall_edges": 202,
+      "mae_vs_zero": 0.007354874700845846,
+      "p_term": -0.00030347304401951336,
+      "c_term": 0.005728806716140643,
+      "e_term": 0.00132259494068569,
+      "gt5k_pct": 0.0,
+      "worst_occ_k": 1.793914794921875,
+      "wall_s": 1073.081026462,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_2__phoenix_6.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 0.007818683882044361,
+        "U_precond": 13.04407098601887,
+        "U_freeze": 0.0,
+        "C_empty_off": 0.0,
+        "C_empty_on": 1.7033167621039529,
+        "O_off": 0.0,
+        "O_on_heat": 0.0,
+        "O_on_cool": 85.24479356799515,
+        "O_on_vent": 0.0
+      },
+      "bucket_steps_pct": {
+        "U_off": 56.31944444444444,
+        "U_precond": 5.763888888888889,
+        "U_freeze": 0.0,
+        "C_empty_off": 1.3888888888888888,
+        "C_empty_on": 0.6481481481481481,
+        "O_off": 0.0,
+        "O_on_heat": 0.0,
+        "O_on_cool": 35.879629629629626,
+        "O_on_vent": 0.0
+      },
+      "heating_probe": {
+        "n_steps": 0,
+        "mean_gas_w": 0.0,
+        "mean_oa_heat_w": 0.0,
+        "oa_share_of_gas_pct": 0.0,
+        "min200_oa_share_of_gas_pct": 0.0,
+        "frac_min_damper_pct": 0.0,
+        "mean_p_pa": 0.0,
+        "mean_discharge_c": 0.0
+      },
+      "cooling_probe": {
+        "n_steps": 3120,
+        "mean_ac_w": 60967.16220703125,
+        "mean_fan_w": 3398.1502718411957,
+        "mean_oa_cool_elec_eq_w": 13557.404090657465,
+        "oa_cool_share_of_ac_pct": 22.237223449271696,
+        "min200_oa_cool_share_of_ac_pct": 10.279883008680127,
+        "frac_min_damper_pct": 16.692684766214235,
+        "mean_p_pa": 200.16899875412642,
+        "mean_sat_c": 11.971688034187661,
+        "econ_active_pct": 0.0
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 28080,
+        "frac_0_oob_pct": 93.83547008547009,
+        "frac_1_oob_pct": 2.3575498575498575,
+        "frac_le2_oob_pct": 96.7094017094017,
+        "ce_share_0_oob_all_ahus_pct": 73.72983639174109,
+        "ce_share_1_oob_all_ahus_pct": 5.296962520457049
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": -5.984549941101169e-05,
+          "rmse_k": 0.05862953683006388,
+          "n": 734230
+        },
+        "perimeter": {
+          "mbe_k": -2.3957739011860233e-05,
+          "rmse_k": 0.07143609501217756,
+          "n": 388710
+        },
+        "core": {
+          "mbe_k": -0.00010021922986005709,
+          "rmse_k": 0.03954134383169901,
+          "n": 345520
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": 0.04825925834404532,
+            "rmse_k": 0.09629122171013392,
+            "n": 64260
+          },
+          "occ_day": {
+            "mbe_k": -0.0009537335617234696,
+            "rmse_k": 0.01732132477930516,
+            "n": 214200
+          },
+          "unocc_precond": {
+            "mbe_k": -0.015486801612365918,
+            "rmse_k": 0.1755130303949031,
+            "n": 42330
+          },
+          "unocc_off": {
+            "mbe_k": -0.005527366149981338,
+            "rmse_k": 0.03679700500801316,
+            "n": 413440
+          }
+        },
+        "wall_grad_pearson_r": 0.043626629733453576,
+        "wall_grad_slope": 0.004115683685055108
+      }
+    },
+    {
+      "scenario_id": "building_train_5/denver_3",
+      "steps": 8640,
+      "n_ahus": 8,
+      "n_zones": 79,
+      "wall_edges": 165,
+      "mae_vs_zero": 0.0036723020581035286,
+      "p_term": -0.00032327326794454677,
+      "c_term": 0.0010217670908502464,
+      "e_term": 0.0023272616993087357,
+      "gt5k_pct": 0.0,
+      "worst_occ_k": 2.320404052734375,
+      "wall_s": 859.8856798639999,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_5__denver_3.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 2.7688932955583563,
+        "U_precond": 13.14563823528893,
+        "U_freeze": 0.0,
+        "C_empty_off": 0.0,
+        "C_empty_on": 0.15305878920294952,
+        "O_off": 0.0,
+        "O_on_heat": 75.95265108895978,
+        "O_on_cool": 6.468754673220697,
+        "O_on_vent": 1.5110039177692898
+      },
+      "bucket_steps_pct": {
+        "U_off": 60.405092592592595,
+        "U_precond": 1.6782407407407407,
+        "U_freeze": 0.0,
+        "C_empty_off": 0.0,
+        "C_empty_on": 0.24305555555555555,
+        "O_off": 0.0,
+        "O_on_heat": 28.10185185185185,
+        "O_on_cool": 5.810185185185185,
+        "O_on_vent": 3.761574074074074
+      },
+      "heating_probe": {
+        "n_steps": 2492,
+        "mean_gas_w": 65561.2155285096,
+        "mean_oa_heat_w": 29284.663316569073,
+        "oa_share_of_gas_pct": 44.66766377117354,
+        "min200_oa_share_of_gas_pct": 28.40688788969687,
+        "frac_min_damper_pct": 66.38099851700721,
+        "mean_p_pa": 200.0212703673501,
+        "mean_discharge_c": 30.399257709346838
+      },
+      "cooling_probe": {
+        "n_steps": 600,
+        "mean_ac_w": 5253.933354441325,
+        "mean_fan_w": 3695.8881758626303,
+        "mean_oa_cool_elec_eq_w": 629.7466077783837,
+        "oa_cool_share_of_ac_pct": 11.986193301177638,
+        "min200_oa_cool_share_of_ac_pct": 4.904388055280794,
+        "frac_min_damper_pct": 67.24882687777207,
+        "mean_p_pa": 200.05531746031744,
+        "mean_sat_c": 21.46199470066831,
+        "econ_active_pct": 17.317063492063486
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 25466,
+        "frac_0_oob_pct": 71.86051990889814,
+        "frac_1_oob_pct": 13.55925547789209,
+        "frac_le2_oob_pct": 90.94478913060551,
+        "ce_share_0_oob_all_ahus_pct": 35.093982862872515,
+        "ce_share_1_oob_all_ahus_pct": 19.960020980343625
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": 0.00021027356981330784,
+          "rmse_k": 0.071796009245799,
+          "n": 682402
+        },
+        "perimeter": {
+          "mbe_k": 0.0002616617329275458,
+          "rmse_k": 0.06901035527343649,
+          "n": 526918
+        },
+        "core": {
+          "mbe_k": 3.612479481505702e-05,
+          "rmse_k": 0.0805227750092017,
+          "n": 155484
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": -0.003665811839945654,
+            "rmse_k": 0.11912256875578268,
+            "n": 59724
+          },
+          "occ_day": {
+            "mbe_k": 0.009690915132142142,
+            "rmse_k": 0.07466319388165703,
+            "n": 199080
+          },
+          "unocc_precond": {
+            "mbe_k": -0.10385573363502025,
+            "rmse_k": 0.32918304966720385,
+            "n": 11455
+          },
+          "unocc_off": {
+            "mbe_k": -0.000915148151978921,
+            "rmse_k": 0.02782046404213463,
+            "n": 412143
+          }
+        },
+        "wall_grad_pearson_r": 0.011531449016580013,
+        "wall_grad_slope": 0.000591117379119928
+      }
+    },
+    {
+      "scenario_id": "building_train_5/singapore_4",
+      "steps": 8640,
+      "n_ahus": 8,
+      "n_zones": 79,
+      "wall_edges": 165,
+      "mae_vs_zero": 0.005637895983889395,
+      "p_term": -0.0003246496514968201,
+      "c_term": 0.00431518773981231,
+      "e_term": 0.0009980585925802646,
+      "gt5k_pct": 0.0,
+      "worst_occ_k": 0.754058837890625,
+      "wall_s": 831.3492382200001,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_5__singapore_4.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 0.030839635209583743,
+        "U_precond": 7.359969317058517,
+        "U_freeze": 0.0,
+        "C_empty_off": 0.0014047968509020568,
+        "C_empty_on": 2.81041459348578,
+        "O_off": 0.0,
+        "O_on_heat": 0.0,
+        "O_on_cool": 89.7973716573952,
+        "O_on_vent": 0.0
+      },
+      "bucket_steps_pct": {
+        "U_off": 59.270833333333336,
+        "U_precond": 2.8125,
+        "U_freeze": 0.0,
+        "C_empty_off": 2.7777777777777777,
+        "C_empty_on": 1.0532407407407407,
+        "O_off": 0.0,
+        "O_on_heat": 0.0,
+        "O_on_cool": 34.085648148148145,
+        "O_on_vent": 0.0
+      },
+      "heating_probe": {
+        "n_steps": 0,
+        "mean_gas_w": 0.0,
+        "mean_oa_heat_w": 0.0,
+        "oa_share_of_gas_pct": 0.0,
+        "min200_oa_share_of_gas_pct": 0.0,
+        "frac_min_damper_pct": 0.0,
+        "mean_p_pa": 0.0,
+        "mean_discharge_c": 0.0
+      },
+      "cooling_probe": {
+        "n_steps": 2965,
+        "mean_ac_w": 45177.007257028614,
+        "mean_fan_w": 2817.2072378843673,
+        "mean_oa_cool_elec_eq_w": 5721.251978438014,
+        "oa_cool_share_of_ac_pct": 12.66407919826939,
+        "min200_oa_cool_share_of_ac_pct": 6.498981242380459,
+        "frac_min_damper_pct": 10.445078451031177,
+        "mean_p_pa": 200.0,
+        "mean_sat_c": 11.966614671162912,
+        "econ_active_pct": 0.10118043844856661
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 23708,
+        "frac_0_oob_pct": 90.64450818289185,
+        "frac_1_oob_pct": 2.990551712502109,
+        "frac_le2_oob_pct": 94.78235194870929,
+        "ce_share_0_oob_all_ahus_pct": 69.46082963223022,
+        "ce_share_1_oob_all_ahus_pct": 9.068225662560558
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": -0.00013127212090542143,
+          "rmse_k": 0.05094450505597792,
+          "n": 682402
+        },
+        "perimeter": {
+          "mbe_k": -0.00012736672337753822,
+          "rmse_k": 0.05369318523521195,
+          "n": 526918
+        },
+        "core": {
+          "mbe_k": -0.000144507079194359,
+          "rmse_k": 0.040257241207580965,
+          "n": 155484
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": 0.05859971460849373,
+            "rmse_k": 0.11701877558276257,
+            "n": 59724
+          },
+          "occ_day": {
+            "mbe_k": -0.004197679190235219,
+            "rmse_k": 0.03319995439945936,
+            "n": 199080
+          },
+          "unocc_precond": {
+            "mbe_k": -0.04744683879926871,
+            "rmse_k": 0.17124705991554054,
+            "n": 19197
+          },
+          "unocc_off": {
+            "mbe_k": -0.004557057909120396,
+            "rmse_k": 0.020554039396895388,
+            "n": 404401
+          }
+        },
+        "wall_grad_pearson_r": -0.0049465886827971366,
+        "wall_grad_slope": -0.0006532501400035145
+      }
+    },
+    {
+      "scenario_id": "building_train_8/atlanta_1",
+      "steps": 8640,
+      "n_ahus": 3,
+      "n_zones": 30,
+      "wall_edges": 58,
+      "mae_vs_zero": 0.004284332792524214,
+      "p_term": -9.807966464213302e-05,
+      "c_term": 0.0012863799193691089,
+      "e_term": 0.0028998732085129715,
+      "gt5k_pct": 0.0,
+      "worst_occ_k": 1.192901611328125,
+      "wall_s": 469.40740821800006,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_8__atlanta_1.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 6.622070819785546,
+        "U_precond": 29.891456914133812,
+        "U_freeze": 0.0,
+        "C_empty_off": 0.0,
+        "C_empty_on": 4.422315078237005,
+        "O_off": 0.0,
+        "O_on_heat": 54.6370171779441,
+        "O_on_cool": 1.4990558462264914,
+        "O_on_vent": 2.928084163673056
+      },
+      "bucket_steps_pct": {
+        "U_off": 59.75694444444444,
+        "U_precond": 2.326388888888889,
+        "U_freeze": 0.0,
+        "C_empty_off": 1.3541666666666667,
+        "C_empty_on": 0.6944444444444444,
+        "O_off": 0.0,
+        "O_on_heat": 22.060185185185187,
+        "O_on_cool": 2.8935185185185186,
+        "O_on_vent": 10.914351851851851
+      },
+      "heating_probe": {
+        "n_steps": 1916,
+        "mean_gas_w": 27700.61068802039,
+        "mean_oa_heat_w": 12669.222838250607,
+        "oa_share_of_gas_pct": 45.73625823971322,
+        "min200_oa_share_of_gas_pct": 29.68438494130103,
+        "frac_min_damper_pct": 74.49025748086298,
+        "mean_p_pa": 200.23136696121972,
+        "mean_discharge_c": 29.644094213866143
+      },
+      "cooling_probe": {
+        "n_steps": 255,
+        "mean_ac_w": 824.9771739884919,
+        "mean_fan_w": 2024.6351361443014,
+        "mean_oa_cool_elec_eq_w": 0.0,
+        "oa_cool_share_of_ac_pct": 0.0,
+        "min200_oa_cool_share_of_ac_pct": 0.0,
+        "frac_min_damper_pct": 49.54248366013076,
+        "mean_p_pa": 200.0,
+        "mean_sat_c": 20.60195993681093,
+        "econ_active_pct": 90.06535947712415
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 9311,
+        "frac_0_oob_pct": 84.12630222317689,
+        "frac_1_oob_pct": 11.685103640854903,
+        "frac_le2_oob_pct": 97.7016432176995,
+        "ce_share_0_oob_all_ahus_pct": 32.72728130282361,
+        "ce_share_1_oob_all_ahus_pct": 10.081949845985317
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": 0.0001691554355153216,
+          "rmse_k": 0.09104376321363337,
+          "n": 259140
+        },
+        "perimeter": {
+          "mbe_k": 0.0002653608038424505,
+          "rmse_k": 0.09413192186511544,
+          "n": 215950
+        },
+        "core": {
+          "mbe_k": -0.00031187140612032283,
+          "rmse_k": 0.0736865479616183,
+          "n": 43190
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": 0.011530300646004557,
+            "rmse_k": 0.11087549661692953,
+            "n": 22680
+          },
+          "occ_day": {
+            "mbe_k": 0.01536430841984341,
+            "rmse_k": 0.07446687700519433,
+            "n": 75600
+          },
+          "unocc_precond": {
+            "mbe_k": -0.1591125894129682,
+            "rmse_k": 0.46350253815295184,
+            "n": 6030
+          },
+          "unocc_off": {
+            "mbe_k": -0.0027111353192011112,
+            "rmse_k": 0.031590139479574855,
+            "n": 154830
+          }
+        },
+        "wall_grad_pearson_r": -0.011061852989428616,
+        "wall_grad_slope": -0.0007531642152018693
+      }
+    },
+    {
+      "scenario_id": "building_train_8/fairbanks_8",
+      "steps": 8640,
+      "n_ahus": 3,
+      "n_zones": 30,
+      "wall_edges": 58,
+      "mae_vs_zero": 0.020978639305927367,
+      "p_term": -0.00034600850330040756,
+      "c_term": 0.0055297367819484595,
+      "e_term": 0.015102894020678501,
+      "gt5k_pct": 0.0,
+      "worst_occ_k": 4.465545654296875,
+      "wall_s": 459.706669244,
+      "trace_path": "/content/sb_stage3a/out/traces/building_train_8__fairbanks_8.npz",
+      "bucket_mae_share_pct": {
+        "U_off": 1.8733272026718137,
+        "U_precond": 30.95315773284725,
+        "U_freeze": 0.4653597594594655,
+        "C_empty_off": 0.0,
+        "C_empty_on": 2.140298831050604,
+        "O_off": 0.0,
+        "O_on_heat": 64.38714795759495,
+        "O_on_cool": 0.0,
+        "O_on_vent": 0.18070851637592503
+      },
+      "bucket_steps_pct": {
+        "U_off": 53.25231481481482,
+        "U_precond": 6.273148148148148,
+        "U_freeze": 2.5578703703703702,
+        "C_empty_off": 1.3541666666666667,
+        "C_empty_on": 0.6944444444444444,
+        "O_off": 0.0,
+        "O_on_heat": 32.673611111111114,
+        "O_on_cool": 0.0,
+        "O_on_vent": 3.1944444444444446
+      },
+      "heating_probe": {
+        "n_steps": 2837,
+        "mean_gas_w": 111826.82820860331,
+        "mean_oa_heat_w": 50426.36985058779,
+        "oa_share_of_gas_pct": 45.09326666810378,
+        "min200_oa_share_of_gas_pct": 18.840121395651998,
+        "frac_min_damper_pct": 44.50945834802027,
+        "mean_p_pa": 209.76898681726672,
+        "mean_discharge_c": 31.59380723946939
+      },
+      "cooling_probe": {
+        "n_steps": 0,
+        "mean_ac_w": 0.0,
+        "mean_fan_w": 0.0,
+        "mean_oa_cool_elec_eq_w": 0.0,
+        "oa_cool_share_of_ac_pct": 0.0,
+        "min200_oa_cool_share_of_ac_pct": 0.0,
+        "frac_min_damper_pct": 0.0,
+        "mean_p_pa": 0.0,
+        "mean_sat_c": 0.0,
+        "econ_active_pct": 0.0
+      },
+      "lone_zone_trigger": {
+        "occ_ahu_on_steps": 9339,
+        "frac_0_oob_pct": 74.90095299282578,
+        "frac_1_oob_pct": 12.763679194774602,
+        "frac_le2_oob_pct": 92.34393404004712,
+        "ce_share_0_oob_all_ahus_pct": 29.424528264456153,
+        "ce_share_1_oob_all_ahus_pct": 14.999963958329444
+      },
+      "observer_residual_k": {
+        "all": {
+          "mbe_k": 0.0005283230282320634,
+          "rmse_k": 0.20088528244853848,
+          "n": 259140
+        },
+        "perimeter": {
+          "mbe_k": 0.0005907664150750043,
+          "rmse_k": 0.20232123245138858,
+          "n": 215950
+        },
+        "core": {
+          "mbe_k": 0.0002161060940173591,
+          "rmse_k": 0.19354579489963045,
+          "n": 43190
+        },
+        "by_regime": {
+          "morning_06_09": {
+            "mbe_k": -0.010535620573246965,
+            "rmse_k": 0.11033084552553177,
+            "n": 22680
+          },
+          "occ_day": {
+            "mbe_k": 0.010688483584988084,
+            "rmse_k": 0.10896556734066906,
+            "n": 75600
+          },
+          "unocc_precond": {
+            "mbe_k": -0.05193365735846065,
+            "rmse_k": 0.6076694277010524,
+            "n": 22890
+          },
+          "unocc_off": {
+            "mbe_k": 0.005483580213433089,
+            "rmse_k": 0.07762885525788445,
+            "n": 137970
+          }
+        },
+        "wall_grad_pearson_r": 0.00042656660161158555,
+        "wall_grad_slope": 3.6623994995782304e-05
+      }
+    }
+  ]
+}

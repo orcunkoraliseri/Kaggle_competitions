@@ -30,28 +30,12 @@ case "$SPLIT" in
     ;;
 esac
 
-if ! SQ_OUT="$(squeue -u "$USER" -t R,PD -h -o "%C")"; then
-  echo "ERROR: squeue query failed; refusing to submit." >&2
-  exit 1
-fi
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/speed/_cpu_cap.sh
+source "${SCRIPT_DIR}/_cpu_cap.sh"
 
-USED_CPUS=0
-for c in $SQ_OUT; do
-  if [[ "$c" =~ ^[0-9]+$ ]]; then
-    USED_CPUS=$((USED_CPUS + c))
-  fi
-done
-
-AVAIL=$((32 - USED_CPUS))
-if [[ "$AVAIL" -lt 1 ]]; then
-  echo "ERROR: $USED_CPUS CPUs running/pending across account (cap 32). Refusing to submit." >&2
-  exit 1
-else
-  CAP="$MAX_CONC"
-  if [[ "$N_SCEN" -lt "$CAP" ]]; then CAP="$N_SCEN"; fi
-  if [[ "$AVAIL" -lt "$CAP" ]]; then CAP="$AVAIL"; fi
-  if [[ "$CAP" -lt 1 ]]; then CAP=1; fi
-fi
+USED_CPUS="$(compute_peak_used_cpus)"
+CAP="$(compute_safe_array_cap "$N_SCEN" "$MAX_CONC" 1 "$USED_CPUS")"
 
 LAST_IDX=$((N_SCEN - 1))
 ARR_JOB_ID="$(sbatch --parsable \
@@ -64,4 +48,4 @@ GATHER_JOB_ID="$(sbatch --parsable \
   --dependency="afterok:${ARR_JOB_ID}" \
   scripts/speed/gather.sbatch "$POLICY" "$SPLIT" "$RUN_ID" "$DECISION" "$NOTES" "$KWARGS_JSON")"
 
-echo "SUBMITTED run_id=$RUN_ID split=$SPLIT cap=$CAP (used_cpus=$USED_CPUS/32) arr_job=$ARR_JOB_ID gather_job=$GATHER_JOB_ID"
+echo "SUBMITTED run_id=$RUN_ID split=$SPLIT cap=$CAP (peak_used_cpus=$USED_CPUS/32, reserve_gather=1) arr_job=$ARR_JOB_ID gather_job=$GATHER_JOB_ID"

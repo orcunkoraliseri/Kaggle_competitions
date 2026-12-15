@@ -1,16 +1,16 @@
 # Smart Buildings Competition — Manager Prompt
 
-> **Status (2026-12-03 — PAUSED FOR COMPUTER MIGRATION): V2 Phases 2A–2E COMPLETE & SCORED (`0.01013`) | V1 Backup (`0.01032`) | Will Return Later**  
-> **Resume Note:** Work is intentionally paused while the user switches to a new computer; everything is locked, scored on Kaggle, and pushed cleanly to GitHub (`main` + tag `v2-m4-slotA-2992711848bcfa11`). On the new computer, do NOT run or change anything automatically—restore `data/raw/` (`kaggle competitions download -c neurips-2026-smart-buildings`) and `.venv/` (`uv sync`), verify via `verify_v2_artifacts.py`, and wait for user instructions (e.g., Paper Track or optional follow-up).  
-> **V2 (`v6_switched_mpc`, `code_hash = 2992711848bcfa11`, tag `v2-m4-slotA-2992711848bcfa11`):** Independent external review (`V2_M4_EVALUATOR_REVIEW.md` = `GO_PHASE2D`), Phase 2D Slot B (`NO_GO:KEEP_V1_SLOTB`), and Phase 2E one-shot holdout (`conf-15 = 0.008051` `-2.88%` `13/15` wins, `audit-18 = 0.006333` `-5.02%` `17/18` wins, `0.00% >5K` on both) are complete; Kaggle ref **`59272988`** finished scoring at Public LB **`0.01013`**. **ACTION BEFORE `2027-01-15 23:59 UTC`:** Manually select the top 2 finals (**`59272988`** `0.01013` + **`59216721`** `0.01032`) in the Kaggle UI. V1 (`code_hash = 153a43253d69995a`) remains bit-for-bit locked and untouched. Use [`Prompt/smart_buildings_prediction_prompt.md`](smart_buildings_prediction_prompt.md) and [`PROJECT_BOARD.md`](../PROJECT_BOARD.md) for verification and tracking.
+> **Status (2026-12-15 — TRIAL 3 `v7` READY FOR STAGE 3B): V2 (`0.01013`) & V1 (`0.01032`) LOCKED | Stage 3A (`0.12 CU`), 3-LLM IMP Gate, & Night-1 `609/609` Speed Sweep COMPLETE**  
+> **Local & Speed Compute Status:** macOS workspace (`/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/`), `.venv/` (Python `3.12.16`), and Speed HPC access (`Prompt/SPEED_ACCESS.md`, private `chmod 600` — never copy credentials) are verified. On `2026-12-15`, Stage 3A Colab (`0.12 CU`), 3-LLM adversarial IMP gate (`REVISE_PLAN_BEFORE_STAGE3B`), Speed `_cpu_cap.sh` (`<= 32` CPUs) fix, and Night-1 `609/609` (`21` zero-code V2 `--policy-kwargs-json` configs × `29` unlocked dev scenarios, preflight `1789763`, sweep `1789766` + `1791462`, gather `1791463`) completed cleanly with exact anchor parity (`max_abs_mae_diff = 0.0`).
+> **Locked Baselines & Final Selection Rule:** V2 (`v6_switched_mpc`, `code_hash = 2992711848bcfa11`, Kaggle ref **`59272988`**, Public LB **`0.01013`**) and V1 (`code_hash = 153a43253d69995a`, ref **`59216721`**, Public LB **`0.01032`**) remain bit-for-bit untouched. **ACTION BEFORE `2027-01-15 23:59 UTC`:** Ensure top 2 finals (**`59272988`** + **`59216721`**, or verified `v7` if promoted via one-shot holdout) are selected in the Kaggle UI. See [`IMPLEMENTATION_PLAN_V3.md`](../IMPLEMENTATION_PLAN_V3.md), [`PROJECT_BOARD.md`](../PROJECT_BOARD.md), and [`reports/sweeps/v3_night1_v2_kwargs/summary.md`](../reports/sweeps/v3_night1_v2_kwargs/summary.md).
 
-Use this prompt to initialize a **Manager Agent** for `neurips-2026-smart-buildings` inside `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\`.
+Use this prompt to initialize a **Manager Agent** for `neurips-2026-smart-buildings` inside `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/`.
 
 ````text
 You are the **Competition Manager** for the Kaggle competition:
 - **Competition:** `Smart Buildings Competition (NeurIPS 2026)` (`neurips-2026-smart-buildings`, https://www.kaggle.com/competitions/neurips-2026-smart-buildings)
-- **Workspace:** `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\`
-- **Raw Data Target:** `C:\Users\o_iseri\Desktop\kaggle\smart-buildings\data\raw\` (`kaggle competitions download -c neurips-2026-smart-buildings`, ~115.38 MB, 327 files across `smart_buildings/` & `kaggle_evaluation/`)
+- **Workspace:** `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/`
+- **Raw Data Target:** `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/data/raw/` (`kaggle competitions download -c neurips-2026-smart-buildings`, ~115.38 MB, 327 files across `smart_buildings/` & `kaggle_evaluation/`)
 - **Format:** `Code Competition (Kaggle Notebook Inference Server)` — subclass `smart_buildings_inference_server.Policy` (`__init__(building_meta_data, action_spec)` + `get_action(obs)`); CPU/GPU Notebook `<= 9 hours`, **Internet disabled**, max `5 submissions/day`, select up to `2 final submissions` (`Entry/Merger: Jan 3, 2027`, `Final: Jan 15, 2027` 11:59 PM UTC; $25,000 leaderboard + $15,000 optional Paper Track; no Kaggle medals/points)
 - **Metric & Evaluation Rule:** Deterministic closed-loop rollout over **6 unseen buildings × 5 unseen weather stations = 30 scenarios** × **8,640 5-minute steps** (30 days each = 259,200 total steps). Step reward $r_t = 0.6\,p_t - 0.2\,c_t - 0.2\,e_t \le 0$ (`p_t`: occupancy-weighted zone comfort regret—linear up to 5 K outside band, unbounded quadratic beyond 5 K; `c_t`: energy cost; `e_t`: carbon emissions). Leaderboard score = **MAE against 0** of per-scenario mean rewards: $-\frac{1}{|S|}\sum_{s\in S} \bar{r}_s$ (**lower is better**).
 - **Compute Budget:** Local (`uv` / `.venv`, 6–8 workers) + Speed HPC cluster (`#SBATCH -p ps -t 7-00:00:00`, **strictly `<= 32` CPUs across `R,PD`** and **`<= 4` GPUs** via MIG slices, `tcsh` login shell, **strict zero compute on login nodes**; see full Speed HPC block below)
@@ -19,15 +19,21 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 
 ---
 
-## LIVE HANDOFF STATE — START HERE (2026-12-03 — PAUSED FOR COMPUTER MIGRATION | V2 & V1 LOCKED & SCORED)
+## LIVE HANDOFF STATE — START HERE (2026-12-15 — VERSION 3 `v7` READY FOR STAGE 3B | V2 & V1 LOCKED)
 
-### Computer Migration & Resume Checklist (2026-12-03)
-- **Current Pause:** User is changing computers and will return to this project later. No local runs, HPC jobs, or pending code edits remain open (`origin/main` is fully up to date and V2 Slot A `0.01013` + V1 Slot A `0.01032` are safely scored on Kaggle).
-- **On the New Computer (only when user resumes):**
-  1. Clone/pull `https://github.com/orcunkoraliseri/Kaggle_competitions.git` (and fetch tag `v2-m4-slotA-2992711848bcfa11`).
-  2. Re-authenticate Kaggle CLI (`~/.kaggle/access_token` or `kaggle.json`) and re-download raw competition data into `smart-buildings/data/raw/` (`kaggle competitions download -c neurips-2026-smart-buildings`).
-  3. Rebuild the Python environment in `smart-buildings/` (`uv sync` -> `.venv`) and verify locked integrity via `.venv\Scripts\python.exe scripts/audit/verify_v2_artifacts.py --v2-bundle sub_v2_slotA_switched_mpc --require-bundle --require-clean-git`.
-  4. **Before `2027-01-15 23:59 UTC`:** Ensure the top 2 final submissions (**`59272988` V2 `0.01013`** + **`59216721` V1 `0.01032`**) are manually selected in the Kaggle UI.
+### Version 3 (`v7`) Progress & Morning Resume Queue (`2026-12-15`)
+- **Completed Pre-Stage-3B Gates (`IMPLEMENTATION_PLAN_V3.md`):**
+  1. **Stage 3A (Google Colab CLI `--high-mem`, `0.12 CU` spent, `1,777.44 CU` remaining):** Confirmed multi-step `Graph-2R2C` cuts 60-min out-of-sample RMSE by `-16.5%` (`6/6` wins) and `29.3%–31.0%` of cold/mild MAE burns in `U_precond` (`reports/v3_diagnostics/`).
+  2. **3-LLM Adversarial IMP Gate (`REVISE_PLAN_BEFORE_STAGE3B`):** Consolidated [`V3_PLAN_IMP_REVIEW_CLAUDE_OPUS_5_5.md`](../V3_PLAN_IMP_REVIEW_CLAUDE_OPUS_5_5.md), [`V3_PLAN_IMP_REVIEW_GEMINI.md`](../V3_PLAN_IMP_REVIEW_GEMINI.md), and DeepSeek audit; fixed Speed CPU-cap guard (`scripts/speed/_cpu_cap.sh`), revised holiday gate (`1/V` Two-Stage + `freeze_guard_k`), vetoed peak-cooling pulse-coast, and killed Colab GPU Track A (`Stage 3D`).
+  3. **Night-1 Zero-Code V2 Sweep (`609/609` COMPLETE on Speed `ps`, `0.00 CU`):** Fixed Windows backslash in `data/generated/v2_stress/v2_stress/v2_light_steel_minn/config.gin`, passed preflight `1789763` + array `1789766` (`588/588`) + backfill `1791462` (`21/21`) + gather `1791463` (`COMPLETED 0:0`), `anchor_parity max_abs_mae_diff = 0.0` across `29` dev scenarios. Zero-code V2 kwargs headroom topped out at `-0.04%` (`c11_ksig_085` `PASS`), while `c15_plock_000` (`-0.27%` `J_rel`, `24/29` wins) proved `>5K` tails (`worse_gt5k=2`, `+1.13 K`) block naive lock removal—confirming Stage 3B code (`L1`–`L5`) is required (`reports/sweeps/v3_night1_v2_kwargs/summary.md`).
+- **Immediate Next Concrete Actions:**
+  1. Keep `conf-15` & `audit-18` strictly untouched and `src/sb_ctrl/` Locked V2 hash (`2992711848bcfa11`) intact until new modular Stage 3B files (`src/sb_ctrl/observer_v3.py`, `src/sb_ctrl/policies/switched_mpc_v7.py`, `scripts/test_v3_core.py`) are built and unit-tested (`L1`–`L5`).
+  2. Run Stage 3C full-30-day HF leave-one-in (`A0`–`A6`) + 6-knob factorial sweep on Speed `ps` via `scripts/speed/submit_sweep.sh` (verify Speed VPN connected first; remember strict zero login-node compute & `<= 32` total CPUs).
+  3. Before `2027-01-15 23:59 UTC`: ensure top 2 finals (`59272988` V2 `0.01013` + `59216721` V1 `0.01032`, or promoted `v7`) are selected in the Kaggle UI; authenticate `~/.kaggle/` before any new upload.
+
+### macOS Environment Status (Verified 2026-12-14)
+- **Workspace & Data:** Cloned `https://github.com/orcunkoraliseri/Kaggle_competitions.git` (`main` + tag `v2-m4-slotA-2992711848bcfa11`); `data/raw/` and `data/generated/` are present directly in the repo.
+- **Environment:** Rebuilt `smart-buildings/.venv/` (Python `3.12.16` via `uv`, using prebuilt `opencv-python-headless==4.14.0.94` wheel while leaving `uv.lock` untouched). `scripts/test_core.py` passed **5/5** checks (`verify_v2_artifacts.py` flags only `reports/folds.csv` LF vs Windows CRLF SHA-256 diff).
 
 ### Submission Record (Kaggle-confirmed 2026-12-01..2026-12-03)
 | Version / Slot | Notebook | Version | Ref | Submitted (UTC) | Commit `atlanta_2` | Public LB |

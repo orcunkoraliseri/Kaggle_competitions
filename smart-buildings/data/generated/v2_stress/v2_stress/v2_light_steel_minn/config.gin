@@ -8,7 +8,7 @@
 ##########################
 
 convection_coefficient = 21.5
-weather_csv_path = 'smart_buildings\weather\csv\minneapolis.csv'
+weather_csv_path = 'smart_buildings/weather/csv/minneapolis.csv'
 
 sim/ReplayWeatherController:
   local_weather_path = %weather_csv_path
