@@ -252,6 +252,14 @@ def evaluate_config_against_anchor(
         ),
         "policy_ms_per_step": pol_ms,
         "projected_259200_h": proj_h,
+        "per_scenario": {
+            sid: [
+                round(float(cand_eps[sid]["mae_vs_zero"]), 6),
+                round(float(cand_eps[sid]["pct_occ_steps_gt5k"]), 4),
+                round(float(cand_eps[sid]["worst_occ_excursion_k"]), 3),
+            ]
+            for sid in sids
+        },
         **boot,
     }
 

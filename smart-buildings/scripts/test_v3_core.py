@@ -136,7 +136,43 @@ def test_2_bit_exact_v2_parity() -> None:
             if d6 or t6:
                 break
     print(
-        f"[2/8] Bit-for-bit V2 parity (cont_diff={max_cont_diff:.1e}, "
+        f"[2/10] Bit-for-bit V2 parity (cont_diff={max_cont_diff:.1e}, "
+        f"disc_diff={max_disc_diff}) PASS"
+    )
+
+
+def test_2b_non_delegate_v7_parity() -> None:
+    """Verify V7 non-delegate path with inert lever matches V6 bit-for-bit."""
+    ensure_simulator_paths()
+    scens = (
+        "data/raw/smart_buildings/training_scenarios/building_train_2/fairbanks_2",
+        "data/raw/smart_buildings/training_scenarios/building_train_2/phoenix_6",
+    )
+    max_cont_diff = 0.0
+    max_disc_diff = 0
+    for rel in scens:
+        env6, meta, spec = load_scenario_env(REPO_ROOT / rel)
+        pol6 = SwitchedMPCV6Policy(meta, spec)
+        pol7 = SwitchedMPCV7Policy(meta, spec, cold_lock_t_out_k=1.0)
+        assert pol7._any_v3_lever_enabled(), "Expected non-delegate V7 path"
+        assert not pol7.observer._graph_matched, "Expected unused graph priors skipped"
+        obs6, _ = env6.reset()
+        for _ in range(288):
+            obs_copy = obs6.copy()
+            a6 = pol6.select_action(obs6)
+            a7 = pol7.select_action(obs_copy)
+            cd = float(
+                np.max(np.abs(a6["continuous_action"] - a7["continuous_action"]))
+            )
+            dd = int(np.max(np.abs(a6["discrete_action"] - a7["discrete_action"])))
+            max_cont_diff = max(max_cont_diff, cd)
+            max_disc_diff = max(max_disc_diff, dd)
+            assert cd == 0.0 and dd == 0, f"Non-delegate diff on {rel}: {cd}, {dd}"
+            obs6, _, d6, t6, _ = env6.step(a6)
+            if d6 or t6:
+                break
+    print(
+        f"[2b/10] Non-delegate V7 parity (cont_diff={max_cont_diff:.1e}, "
         f"disc_diff={max_disc_diff}) PASS"
     )
 
@@ -355,19 +391,28 @@ def test_7_manifest_and_sweep_smoke() -> None:
         assert_manifest_safe(m3["scenarios"])
         r3c = run_task(mpath_3c, 2 * 29, steps=10)
         assert r3c["config_id"] == "v7c_02_qcm_ff85"
+    mpath_3c2 = REPO_ROOT / "reports" / "sweeps" / "v3_stage3c2" / "manifest.json"
+    if mpath_3c2.exists():
+        m32 = json.loads(mpath_3c2.read_text(encoding="utf-8"))
+        assert int(m32["n_total"]) == 377, f"Expected 377 tasks, got {m32['n_total']}"
+        assert_manifest_safe(m32["scenarios"])
+        r32 = run_task(mpath_3c2, 9 * 29, steps=10)
+        assert r32["config_id"] == "d09_stackA"
     print(
-        f"[7/8] Stage 3B/3C manifests (0 holdouts) & 10-step sweep smoke PASS"
+        f"[7/10] Stage 3B/3C/3C-2 manifests (0 holdouts) & 10-step smoke PASS"
     )
 
 
 def test_8_pep8_and_compile() -> None:
-    """Verify <=88 char lines and py_compile across all new Stage 3B/3C Python files."""
+    """Verify <=88 char lines and py_compile across all Stage 3B/3C/3C-2 files."""
     files = [
         *sorted((SRC_DIR / "sb_ctrl_v3").glob("*.py")),
         SCRIPTS_DIR / "build_v3_stage3b_manifest.py",
         SCRIPTS_DIR / "build_v3_stage3b_v2_manifest.py",
         SCRIPTS_DIR / "build_v3_stage3c_stack_manifest.py",
+        SCRIPTS_DIR / "build_v3_stage3c2_manifest.py",
         SCRIPTS_DIR / "run_sweep_task.py",
+        SCRIPTS_DIR / "summarize_sweep.py",
         SCRIPTS_DIR / "test_v3_core.py",
     ]
     bad_lines: list[str] = []
@@ -377,20 +422,112 @@ def test_8_pep8_and_compile() -> None:
             if len(line) > 88:
                 bad_lines.append(f"{p.name}:{lineno} ({len(line)} chars)")
     assert not bad_lines, f"PEP 8 >88 char lines: {bad_lines[:10]}"
-    print(f"[8/8] PEP 8 <=88 chars & py_compile across {len(files)} files PASS")
+    print(f"[8/10] PEP 8 <=88 chars & py_compile across {len(files)} files PASS")
+
+
+def test_9_stage3c2_levers_and_zero_gain() -> None:
+    """Verify L5 cold day-latch, cooling-only margin floor, & zero-gain qcm_ff."""
+    meta, spec, obs = _build_mock_scenario(
+        k_ahus=1, room_ids_per_ahu=[[1, 2, 3, 4]], omit_floor_plan=True
+    )
+    fnames = meta["observation_field_names"]
+    # 1) Cold day-latch blocks Stage-1 & Stage-2 holiday standby on cold day and resets
+    pol_l5 = SwitchedMPCV7Policy(
+        meta,
+        spec,
+        enable_l5_safe_holiday=True,
+        l5_cold_latch_k=253.15,
+    )
+    assert not pol_l5.observer._graph_matched
+    pol_l5.observer._occ_zero = 0.0
+    pol_l5.observer._occ_zero_seen_unocc = True
+    pol_l5.observer._occ_sensor_verified = True
+    pol_l5.observer._workdays_seen = 4
+    pol_l5.observer._latest_first_arrival_seen = 7.0
+    pol_l5.observer._empty_steps_since_arr_start = 150
+
+    obs_cold = obs.copy()
+    for idx_f, fn in enumerate(fnames):
+        if "outside_air_temperature_sensor" in fn:
+            obs_cold[idx_f] = 240.0
+        elif "zone_air_temperature_sensor" in fn:
+            obs_cold[idx_f] = (293.5 - 295.0) / 5.0
+    obs_cold[fnames.index("num_occupants")] = 0.0
+    obs_cold[fnames.index("hod_sin_000")] = float(math.sin(2.0 * math.pi * 12.0 / 24.0))
+    obs_cold[fnames.index("hod_cos_000")] = float(math.cos(2.0 * math.pi * 12.0 / 24.0))
+    obs_cold[fnames.index("dow_sin_000")] = float(math.sin(2.0 * math.pi * 1.0 / 7.0))
+    obs_cold[fnames.index("dow_cos_000")] = float(math.cos(2.0 * math.pi * 1.0 / 7.0))
+    act_latched = validate_policy_action(pol_l5.select_action(obs_cold), spec)
+    assert pol_l5._l5_cold_day, "Expected cold latch active when T_out < 253.15K"
+    assert int(act_latched["discrete_action"][0]) == 1, "Cold-latched holiday must heat"
+    # Even if midday warms to 260K on same dow, day-latch stays True until dow changes
+    for idx_f, fn in enumerate(fnames):
+        if "outside_air_temperature_sensor" in fn:
+            obs_cold[idx_f] = 260.0
+    validate_policy_action(pol_l5.select_action(obs_cold), spec)
+    assert pol_l5._l5_cold_day, "Day-latch should hold through same dow"
+    # Next dow clears latch
+    obs_cold[fnames.index("dow_sin_000")] = float(math.sin(2.0 * math.pi * 2.0 / 7.0))
+    obs_cold[fnames.index("dow_cos_000")] = float(math.cos(2.0 * math.pi * 2.0 / 7.0))
+    validate_policy_action(pol_l5.select_action(obs_cold), spec)
+    assert not pol_l5._l5_cold_day, "Day-latch should clear on next dow"
+    pol_l5.reset()
+    assert pol_l5._l5_dow == -1 and not pol_l5._l5_cold_day
+
+    # 2) Cooling-only margin_floor_cool_k leaves heating identical & relaxes cooling
+    pol_base = SwitchedMPCV7Policy(meta, spec, cold_lock_t_out_k=1.0)
+    pol_cool = SwitchedMPCV7Policy(
+        meta, spec, cold_lock_t_out_k=1.0, margin_floor_cool_k=0.06
+    )
+    obs_h = obs.copy()
+    for idx_f, fn in enumerate(fnames):
+        if "outside_air_temperature_sensor" in fn:
+            obs_h[idx_f] = 268.0
+        elif "zone_air_temperature_sensor" in fn:
+            obs_h[idx_f] = (293.9 - 295.0) / 5.0
+    obs_h[fnames.index("num_occupants")] = 10.0
+    obs_h[fnames.index("hod_sin_000")] = float(math.sin(2.0 * math.pi * 11.0 / 24.0))
+    obs_h[fnames.index("hod_cos_000")] = float(math.cos(2.0 * math.pi * 11.0 / 24.0))
+    ah_base = pol_base.select_action(obs_h)
+    ah_cool = pol_cool.select_action(obs_h)
+    assert float(
+        np.max(np.abs(ah_base["continuous_action"] - ah_cool["continuous_action"]))
+    ) == 0.0
+    assert int(
+        np.max(np.abs(ah_base["discrete_action"] - ah_cool["discrete_action"]))
+    ) == 0
+
+    # 3) Zero-internal-gain building: L1_qcm_ff learns 0.0 W (no positive overshoot)
+    pol_z = SwitchedMPCV7Policy(meta, spec, enable_l1_qcm_ff=True, qcm_ff_warm_gain=1.0)
+    obs_z = pol_z.observer
+    obs_z.q_load = np.zeros(obs_z.n_zones, dtype=np.float64)
+    st_z = obs_z.update(obs_h, 5.9, 1, False, 0.0)
+    obs_z.q_load = np.zeros(obs_z.n_zones, dtype=np.float64)
+    st_z.q_load = obs_z.q_load
+    st_z.is_holiday = False
+    st_z.t_out = 295.0
+    obs_z._apply_qcm_feedforward(st_z, True)
+    for _ in range(12):
+        obs_z._apply_qcm_feedforward(st_z, True)
+    assert float(np.max(np.abs(obs_z._qcm_ff_step))) == 0.0
+    print(
+        "[9/10] Stage 3C-2 cold day-latch, cooling-only margin, & 0-gain qcm_ff PASS"
+    )
 
 
 def main() -> None:
-    """Execute all 8 Stage 3B verification gates."""
+    """Execute all 10 Stage 3B/3C/3C-2 verification gates."""
     test_1_v2_lock_and_v3_isolation()
     test_2_bit_exact_v2_parity()
+    test_2b_non_delegate_v7_parity()
     test_3_omit_floor_plan_and_custom_names()
     test_4_l5_holiday_safety_and_freeze_guard()
     test_5_live_sbsim_all_levers()
     test_6_topology_and_latency_budget()
     test_7_manifest_and_sweep_smoke()
     test_8_pep8_and_compile()
-    print("ALL 8/8 STAGE 3B CORE TESTS PASSED", flush=True)
+    test_9_stage3c2_levers_and_zero_gain()
+    print("ALL 10/10 STAGE 3C-2 CORE TESTS PASSED", flush=True)
 
 
 if __name__ == "__main__":

@@ -44,6 +44,7 @@ from kaggle_evaluation.smart_buildings_inference_server import (
 )
 from sb_ctrl.cv import FOLDS_PATH, load_folds
 from sb_ctrl.policies import get_policy_registry
+from sb_ctrl_v3 import get_v3_policy_registry
 from smart_buildings import evaluate
 from smart_buildings.baselines.pid_plus import PIDWaterResetPolicy
 
@@ -97,11 +98,16 @@ def _cleanup_scratch_dir(tmp_root: pathlib.Path, links: list[pathlib.Path]) -> N
 
 
 def _make_gateway_policy_cls(
-    policy_key: str, tracker: dict[str, Any], policy_kwargs: dict[str, Any] | None = None
+    policy_key: str,
+    tracker: dict[str, Any],
+    policy_kwargs: dict[str, Any] | None = None,
 ) -> type[Policy]:
     reg = get_policy_registry()
+    reg_v3 = get_v3_policy_registry()
     if policy_key in reg:
         inner_cls = reg[policy_key]
+    elif policy_key in reg_v3:
+        inner_cls = reg_v3[policy_key]
     elif policy_key == "pid_water":
         inner_cls = PIDWaterResetPolicy
     elif policy_key in evaluate.POLICY_MAP:

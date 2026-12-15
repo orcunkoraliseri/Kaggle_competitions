@@ -56,6 +56,7 @@ class CalibratedObserverV3(CalibratedObserverV2):
         qcm_ff_warm_gain: float = 0.85,
         qcm_ff_cold_gain: float = 0.0,
         l1_decomp_cold_safe: bool = False,
+        need_graph_priors: bool | None = None,
     ) -> None:
         """Initialize V3 observer with optional explicit decomp & safe holiday gate.
 
@@ -69,6 +70,8 @@ class CalibratedObserverV3(CalibratedObserverV2):
             qcm_ff_warm_gain: Feed-forward gain on warm/cooling cm_now transitions.
             qcm_ff_cold_gain: Feed-forward gain on cold heating cm_now transitions.
             l1_decomp_cold_safe: Gate positive q_cm jump off during cold heating.
+            need_graph_priors: Extract floor-plan wall-adjacency priors when True;
+                defaults to `enable_explicit_load_decomp`.
         """
         self.enable_explicit_load_decomp = bool(enable_explicit_load_decomp)
         self.enable_safe_holiday_v3 = bool(enable_safe_holiday_v3)
@@ -76,15 +79,26 @@ class CalibratedObserverV3(CalibratedObserverV2):
         self.qcm_ff_warm_gain = float(qcm_ff_warm_gain)
         self.qcm_ff_cold_gain = float(qcm_ff_cold_gain)
         self.l1_decomp_cold_safe = bool(l1_decomp_cold_safe)
-        fp = building_meta_data.get("floor_plan") if building_meta_data else None
-        zm = building_meta_data.get("zone_map") if building_meta_data else None
-        room_names = [z.room_id for z in parser.zones]
-        w_norm, has_nbr, graph_ok = extract_wall_adjacency_and_priors(
-            fp, zm, room_names
+        use_graph = (
+            self.enable_explicit_load_decomp
+            if need_graph_priors is None
+            else bool(need_graph_priors)
         )
-        self._w_wall_norm = w_norm
-        self._has_nbr = has_nbr
-        self._graph_matched = graph_ok
+        if use_graph:
+            fp = building_meta_data.get("floor_plan") if building_meta_data else None
+            zm = building_meta_data.get("zone_map") if building_meta_data else None
+            room_names = [z.room_id for z in parser.zones]
+            w_norm, has_nbr, graph_ok = extract_wall_adjacency_and_priors(
+                fp, zm, room_names
+            )
+            self._w_wall_norm = w_norm
+            self._has_nbr = has_nbr
+            self._graph_matched = graph_ok
+        else:
+            n_z = len(parser.zones)
+            self._w_wall_norm = np.zeros((n_z, n_z), dtype=np.float64)
+            self._has_nbr = np.zeros(n_z, dtype=bool)
+            self._graph_matched = False
         super().__init__(parser, default_tau_h=default_tau_h)
 
     def reset(self) -> None:

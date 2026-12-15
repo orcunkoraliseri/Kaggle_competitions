@@ -55,6 +55,9 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         enable_l5_safe_holiday: bool = False,
         cold_lock_t_out_k: float = 0.0,
         l5_polar_standby_k: float = 238.15,
+        l5_cold_latch_k: float = 0.0,
+        l5_cold_stage2_only: bool = False,
+        margin_floor_cool_k: float = -1.0,
         precond_safety_lead_steps: float = 1.0,
         eod_coast_horizon_h: float = 1.00,
         pulse_200pa_depth_k: float = 0.25,
@@ -80,6 +83,9 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             enable_l5_safe_holiday: Enable 1/V Two-Stage holiday & holiday freeze guard.
             cold_lock_t_out_k: OAT threshold (K) below which arrival lock >= 0.25 h.
             l5_polar_standby_k: OAT threshold (K) below which L5 holiday stays standby.
+            l5_cold_latch_k: Daily OAT threshold (K) latching L5 holiday cold guard.
+            l5_cold_stage2_only: Allow Stage-2 warm standby (no shutoff) on cold latch.
+            margin_floor_cool_k: Cooling-only margin floor (K) on zhi_t; <0 disables.
             precond_safety_lead_steps: Safety lead steps before Bang-On preheat.
             eod_coast_horizon_h: Pre-departure coast-down window in hours.
             pulse_200pa_depth_k: Deadband step depth (K) for 200 Pa duty cycles.
@@ -107,6 +113,11 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         self.enable_l5_safe_holiday = bool(enable_l5_safe_holiday)
         self.cold_lock_t_out_k = float(cold_lock_t_out_k)
         self.l5_polar_standby_k = float(l5_polar_standby_k)
+        self.l5_cold_latch_k = float(l5_cold_latch_k)
+        self.l5_cold_stage2_only = bool(l5_cold_stage2_only)
+        self.margin_floor_cool_k = float(margin_floor_cool_k)
+        self._l5_dow: int = -1
+        self._l5_cold_day: bool = False
 
         self.precond_safety_lead_steps = float(precond_safety_lead_steps)
         self.eod_coast_horizon_h = float(eod_coast_horizon_h)
@@ -124,9 +135,18 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             qcm_ff_warm_gain=self.qcm_ff_warm_gain,
             qcm_ff_cold_gain=self.qcm_ff_cold_gain,
             l1_decomp_cold_safe=self.l1_decomp_cold_safe,
+            need_graph_priors=(
+                self.enable_l1_obs_decomp or self.enable_l1_pontryagin_wake
+            ),
         )
         self._ahu_zone_idx = self.observer.ahu_zone_indices
         self._z_ahu_idx = self.observer.z_ahu_idx
+
+    def reset(self) -> None:
+        """Reset V6/V7 policy and day-latched cold holiday state cleanly."""
+        super().reset()
+        self._l5_dow = -1
+        self._l5_cold_day = False
 
     def _any_v3_lever_enabled(self) -> bool:
         """Return True if any V3 modular lever L1..L5 is active."""
@@ -139,6 +159,7 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             or self.enable_l4_outlier_p_and_admm
             or self.enable_l5_safe_holiday
             or (self.cold_lock_t_out_k > 0.0)
+            or (self.margin_floor_cool_k >= 0.0)
         )
 
     def _compute_pontryagin_wakeup_k(
@@ -1014,14 +1035,22 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
         h_to = float(self.p.hours_to_next_comfort(cont_hour, dow, cm_now))
 
         if self.enable_l5_safe_holiday:
+            if dow != self._l5_dow:
+                self._l5_dow = dow
+                self._l5_cold_day = False
+            if t_out < self.l5_cold_latch_k:
+                self._l5_cold_day = True
+            cold = self._l5_cold_day
+            s1 = st.stage1_holiday and (not cold)
+            s2 = st.is_holiday_full and ((not cold) or self.l5_cold_stage2_only)
             full_shutoff = cm_now and (
                 st.all_departed_full
-                or (st.is_holiday_full and t_out >= self.l5_polar_standby_k)
+                or (s2 and (not cold) and t_out >= self.l5_polar_standby_k)
             )
             warm_standby = (
                 cm_now
                 and (not full_shutoff)
-                and (st.stage1_holiday or st.is_holiday_full or st.all_departed)
+                and (s1 or s2 or st.all_departed)
             )
             active_occupied = cm_now and (not full_shutoff) and (not warm_standby)
         elif self.enable_full_unocc_shutoff:
@@ -1278,8 +1307,22 @@ class SwitchedMPCV7Policy(SwitchedMPCV6Policy):
             admm_shift = np.zeros(self.n_zones, dtype=np.float64)
             lambda_m = np.zeros(self.n_zones, dtype=np.float64)
 
+        margin_hi = margin_v
+        if active_occupied and self.margin_floor_cool_k >= 0.0 and self.n_zones > 0:
+            if self.enable_adaptive_margin:
+                base_hi = np.clip(
+                    self.k_sigma_margin * st.sigma_innov,
+                    self.margin_floor_cool_k,
+                    0.22,
+                )
+            else:
+                base_hi = np.full(
+                    self.n_zones, self.margin_floor_cool_k, dtype=np.float64
+                )
+            margin_hi = base_hi * taper_occ
+
         zlo_t = np.minimum(zhi_now - 0.4, zlo_now + margin_v)
-        zhi_t = np.maximum(zlo_t + 0.4, zhi_now - margin_v)
+        zhi_t = np.maximum(zlo_t + 0.4, zhi_now - margin_hi)
         if (
             active_occupied
             and self.enable_admm_mpc
