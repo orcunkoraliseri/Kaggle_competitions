@@ -92,3 +92,20 @@ If either control deviates, **STOP** — do not promote or touch holdouts until 
 4. **Kaggle Submission & Final 2-Slot Selection (before `2027-01-15 23:59 UTC`):**
    - Submit Slot A `v7` once; require clean completion within the hard `9.0 h` runtime cap. Record Public LB without iterating on Public LB.
    - Select final 2 slots in Kaggle UI as **`{v7 Slot A, Locked V2 59272988 (0.01013)}`**, retiring strictly dominated V1 (`59216721`, `0.01032`). Retain this pair even if `v7` Public LB lands slightly above `0.01013` (private LB is best-of-2; V2 covers downside while V1 is dominated on every split). Revert to `{V2, V1}` only upon a `v7` runtime failure or timeout.
+
+---
+
+## 6. Post-Stage-3E Execution Record & Governance Addendum (`2026-12-16 UTC`)
+
+> **Preservation Notice:** Sections 1–5 above are preserved verbatim as committed before launching `v3_stage3c2` (`4444fdd`). Zero edits were made to `src/sb_ctrl/` (`2992711848bcfa11`), `src/sb_ctrl_v3/` (`238f96383688d7e3`), or candidate `policy_kwargs` after viewing any holdout output.
+
+1. **Stage 3C-2 (`v3_stage3c2`, `377/377 COMPLETED`, Speed `1793800`/`1793801`):**
+   - Stop-if-different controls passed bit-exact (`d00_anchor` `max_abs_mae_diff == 0.0` across `29/29`; `d01_v7c07_replica` exact match to Stage 3C `v7c_07`).
+   - Pre-registered §3 promotion rule selected **`P = d08_g100_L5s2_253`** (`J_rel = -1.843%`, `tune-15 = -2.962%`, `26/29` wins, `15/15` tune-15, `hotCE = -0.385%`, `0/0 >5K`, `dWK = +0.335 K`, `pol_ms = 2.40 ms`), clearing all 4 deltas vs Fallback `F = d01_v7c07_replica`.
+2. **Stage 3E One-Shot Holdout (`v3_stage3e`, `66/66 COMPLETED`, Speed `1795655`/`1795656`, [`reports/holdout/v3_stage3e/summary.md`](holdout/v3_stage3e/summary.md)):**
+   - **`P_d08_g100_L5s2_253` (Primary):** `conf-15 = 0.007911` (`-1.74%`, `14/15` wins), `audit-18 = 0.006218` (`-1.82%`, `16/18` wins), **pooled-33 = `0.006987` (`-1.78%`, `30/33` wins, median `-3.59%`)**, **`0.000% >5K` on `33/33`**, `pol_ms = 2.54 ms`, and all 6 stations improved (`singapore -4.53%`, `phoenix -4.25%`, `fairbanks -3.80%`, `atlanta -3.45%`, unseen `minneapolis -2.99%`, `denver -2.64%`).
+   - **`F_d01_v7c07_replica` (Fallback):** `conf-15 = 0.007924` (`-1.58%`, `15/15`), `audit-18 = 0.006221` (`-1.77%`, `18/18`), pooled-33 = `0.006995` (`-1.67%`, `33/33` unanimous wins, median `-3.23%`), `0.000% >5K` on `33/33`, `pol_ms = 2.34 ms`.
+   - **Literal Gate 5 Result:** `scripts/summarize_v3_holdout.py` faithfully returned `NO_V7_SUBMISSION` because Gate 5 (`worst_k <= V2 + 0.50 K` unconditionally) tripped for both `P` and `F` on the exact same two low-excursion scenarios—`building_audit_3/fairbanks_3` (`0.912 K -> 1.587 K`, `+0.675 K`, MAE `-0.14%`) and `building_train_4/denver_2` (`1.654 K -> 2.200 K`, `+0.546 K`, MAE `-0.24%`)—both `2.8–3.4 K` below the `5.0 K` quadratic cliff, while the only near-cliff scenario (`building_train_1/fairbanks_1`, V2 `4.910 K`) improved to **`4.560 K`** under `P` (`-0.350 K` safer).
+3. **Owner-Approved Gate-5 Tail-Safety Waiver (`2026-12-16 UTC`):**
+   - With zero code or `policy_kwargs` edits and preserving strict hierarchical ordering (`P` evaluated first without comparing `P` vs `F` on holdout), the competition owner explicitly granted a documented Gate-5 waiver recognizing that peak tail risk strictly decreased (`4.910 K -> 4.560 K`, `0.000% >5K` across `33/33`), promoting frozen **`P_d08_g100_L5s2_253`** (`bundle_hash = 4e041317503beaa1`) as **Kaggle Slot A** alongside **Locked V2 (`59272988`, `0.01013`)** in **Slot B** (retiring strictly dominated V1 `59216721`, `0.01032`).
+   - **Finality Rule:** Upload `kaggle_push_v3/slotA/sub_v3_slotA_graph_switched_mpc.ipynb` **once** to Kaggle. No further sweeps, holdout touches, or Public LB iterations.

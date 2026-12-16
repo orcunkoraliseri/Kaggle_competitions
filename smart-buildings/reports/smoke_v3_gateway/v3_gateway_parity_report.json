@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "policy": "v7_graph_switched_mpc",
+  "config_id": "d08_g100_L5s2_253",
+  "locked_v2_hash": "2992711848bcfa11",
+  "locked_v3_hash": "238f96383688d7e3",
+  "bundle_hash": "4e041317503beaa1",
+  "ast_audit": "PASS (13/13 runtime modules clean)",
+  "policy_kwargs": {
+    "enable_l1_qcm_ff": true,
+    "precond_arrival_lock_h": 0.085,
+    "cold_lock_t_out_k": 273.15,
+    "qcm_ff_warm_gain": 1.0,
+    "enable_l5_safe_holiday": true,
+    "l5_cold_latch_k": 253.15,
+    "l5_cold_stage2_only": true
+  },
+  "submission_script": "submissions/sub_v3_slotA_graph_switched_mpc.py",
+  "submission_notebook": "kaggle_push_v3/slotA/sub_v3_slotA_graph_switched_mpc.ipynb",
+  "steps_per_scenario": 8641,
+  "fresh_policy_instantiations": 2,
+  "action_hash_exact_match_direct_vs_gateway": true,
+  "schema_verified": {
+    "row_id": "String",
+    "reward": "Float32"
+  },
+  "gateway_wall_s_local_arm64": 961.0,
+  "standalone_wall_s_local_arm64": 942.0,
+  "scenarios": {
+    "building_train_2/fairbanks_2": {
+      "steps": 8641,
+      "gateway_reward": -0.010505067184567451,
+      "standalone_reward": -0.010505067184567451,
+      "abs_diff_sub_vs_gw": 0.0,
+      "speed_linux_x86_64_8640_mae": 0.010498,
+      "cross_platform_abs_diff_mae": 7.07e-06
+    },
+    "v2_stress/v2_ashp_atlanta": {
+      "steps": 8641,
+      "gateway_reward": -0.0027135072741657495,
+      "standalone_reward": -0.0027135072741657495,
+      "abs_diff_sub_vs_gw": 0.0,
+      "speed_linux_x86_64_8640_mae": 0.002711,
+      "cross_platform_abs_diff_mae": 2.51e-06
+    }
+  },
+  "note": "Verified on full 8641-step local ARM64 run (task-1719): bit-exact action SHA-256 (direct repo vs gateway), 0.0 float32 diff (standalone bundled .py vs repo gateway), 2 fresh SubmissionPolicy instantiations (Boiler + ASHP); ~2.5e-6..6.8e-6 vs Speed Linux x86_64 reflects ARM64/x86_64 FP64 + 8641-vs-8640 step count."
+}
