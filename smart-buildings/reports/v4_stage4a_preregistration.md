@@ -128,6 +128,17 @@ Following Stage `4A.0` (`PASS 8/8`, `0.000000%` NMBE), Stage `4A.1` Wave 1 (`88/
 | **`W1c_R7b_ZeroFPImpulsePM`** | `T8` (`8`) | `R2a` + `ZeroFPImpulseTomography` (strict isolated causal PM test) | **KEEP** iff `T8 Δ <= -1.0%` vs `R2a`, `>= 6/8` wins, worst `<= +0.20%`, **`FPR <= 0.5%`**, `0` new `>5K` |
 | **`W1c_R11_SlotA_Full`** | `T8+NF4+TAIL4` (`16`) | Clean Slot A (`W1c_R10_SlotB_TailGuard` + `floor_plan`-gated `ZeroFPImpulsePM`) | `T8 Δ <= -2.0%` vs `R0`, `>= 7/8` wins, `NF4` bit-exact to `R10`, `0` new `>5K`, `< 3.5 ms/step` |
 
+### Wave 1c Final Outcomes (`84/84 COMPLETE`, `2026-12-18 15:31 UTC`) & Stage 4B Scope Freeze
+- **GCE Execution:** `sb-v4-stage4a1-wave1c` completed `84/84` episodes in `46 min` (`~\$0.70`) and auto-deleted cleanly ([`wave1c_summary.md`](v4_stage4a/wave1c_summary.md), [`wave1c_summary.json`](v4_stage4a/wave1c_summary.json)).
+- **KEPT (Promoted to `src/sb_ctrl_v4/`):**
+  - **`W1c_R4_CleanSlotB`** (`R1_TsaEchoFix + R2a_FlowTret + R4_EdgeDrain`, zero tomography): **`8/8` wins on `T8` (`-0.87%` mean, worst `-0.29%`, `atlanta_1 -3.40%`, `v2_ashp_atlanta -4.15%`)**, **`4/4` wins on `NF4` (`-1.26%`, `nofp/atlanta_1 -5.21%`, `nofp/denver_3 -2.67%`)**, and **`3/4` wins on `TAIL4` (`-0.04%`, `proc_curtain -1.15%`)** at `2.90 ms/step`.
+  - **Root-Cause Diagnosis & Fix of 1-Step `0.032%` `>5K` Spike:** Local trace of `fairbanks_8` (`room_5`, step `8351`, `2023-11-20 06:00:00`) proved a latent V2/V3 pre-conditioning handoff cliff (`switched_mpc.py:323-379`): when `t_air_now` barely crossed `zlo_c + 0.05` (`20.90°C`) at `05:55:00`, `def_air > 0.05` snapped `t_req_k -> 0` and shut off AHU 0 for one step, dropping `room_5` `-6.3 K` in 5 minutes. Added surgical 6-line `PrecondArrivalHold` (`h_to <= 0.35 h` checks `t_free_next < zlo_c + 0.05 | t_free_next > zhi_c - 0.05`) in `src/sb_ctrl_v4/switched_mpc_v8.py` (zero overnight gas tax).
+- **KILLED (Failed Pre-Registered Gates):**
+  - `W1c_R2b_SafeCkink` (`+0.00%` exact no-op vs `R2a_FlowTret`).
+  - `W1c_R10_SlotB_TailGuard` (`+0.70%` on `T8`, `+0.97%` `0/4` on `TAIL4`).
+  - **`W1c_R7b_ZeroFPImpulsePM` & `W1c_R11_SlotA_Full` (Tomography KILLED for V4):** Although heating climates achieved `99.2%–100.0%` precision (`-0.25%` to `-0.89%` over `R2a`), unseen constructions & cooling leaked `3.8%–19.8%` FPR (`singapore_4 +5.99%`, `phoenix_6 +2.40%`, `proc_curtain 5.46% FPR +1.20%`, `v2_cold_heavy_m15k 19.77% FPR +2.49%`), failing every pre-registered gate (`T8 Δ = +0.40%` vs `R2a`).
+- **Stage 4B Complete & Stage 4C Live (`2026-12-18 18:55 UTC`):** Implemented modular `src/sb_ctrl_v4/` (`V4_HASH = d5418871dc2730fc`, locked `V2 = 2992711848bcfa11`, `V3 = 238f96383688d7e3`), passed `5/5` tests in `scripts/test_v4_core.py` (`0.63–0.81 ms/step` NoFP, AST-clean, bit-exact V3 fallback), and launched detached GCE Stage 4C (`sb-v4-stage4c-dev29`, `105` episodes across `dev-29 + NoFP-6` for `V3_Anchor`, `V4_PurePhysics`, `V4_Clean_Full`; `STAGE4C_DEPS_OK` + 25s survival verified).
+
 ---
 
 ## 5. Speed HPC Rules & Compliance (Mandatory Block)
