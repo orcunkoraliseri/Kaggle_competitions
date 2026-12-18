@@ -1,0 +1,735 @@
+{
+  "suite": "tier1_8",
+  "v3_code_hash": "238f96383688d7e3",
+  "n_scenarios": 8,
+  "scenarios": [
+    {
+      "scenario_id": "building_train_2/fairbanks_2",
+      "is_ashp": false,
+      "n_ahus": 9,
+      "n_vavs": 85,
+      "n_zones": 85,
+      "mae_vs_zero": 0.010498226146725537,
+      "mean_p_term": -0.0006335113875392251,
+      "mean_c_term": 0.0027628140682547865,
+      "mean_e_term": 0.00710190068928974,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 141277,
+          "mean_t_dis_k_flow_weighted": 305.8524283011604,
+          "t_dis_bins": {
+            "lt_300": 39261,
+            "300_305": 19011,
+            "305_307p5": 9901,
+            "ge_307p5": 73104
+          },
+          "frac_t_dis_lt_305k": 0.4124662896295929,
+          "c_kink_sat_vav_steps": 21031,
+          "c_kink_sat_frac": 0.14886358005903297
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 0.9987179487179487,
+          "occ_ahu_off_frac": 0.0012820512820512775,
+          "oa_total_heat_mj": 94456.98033860857,
+          "oa_excess_lt_rmax_heat_mj": 0.0016652451039869415,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.06034461238357123,
+          "occ_energy_share": 0.6322895453201518,
+          "u_precond_share": 0.29265780025409655,
+          "u_precond_steps": 961,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.014708041885793931,
+          "c_empty_on_weekday_tail_steps": 38,
+          "other_unocc_share": 0.0
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 1053.766177349766,
+          "aborted_u_off_precharge_mj": 2833.9947952243874,
+          "workdays_1900_sampled": 20,
+          "mean_t_tank_1900_k": 320.11716857988534,
+          "total_stranded_1900_above_310k_mj": 1268.692939917632,
+          "mean_stranded_1900_above_310k_mj": 63.4346469958816
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.3917483660130719,
+            "empty_ahu_on_frac": 0.02947530864197531,
+            "z_tot": 61200.0,
+            "ahu_tot": 6480.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.04280637254901961,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 81600.0,
+            "ahu_tot": 8640.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4528334714167357,
+            "empty_ahu_on_frac": 0.015492957746478873,
+            "z_tot": 120700.0,
+            "ahu_tot": 12780.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9488235294117647,
+            "empty_ahu_on_frac": 0.6277777777777778,
+            "z_tot": 1700.0,
+            "ahu_tot": 180.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "building_train_2/phoenix_6",
+      "is_ashp": false,
+      "n_ahus": 9,
+      "n_vavs": 85,
+      "n_zones": 85,
+      "mae_vs_zero": 0.007084231700604035,
+      "mean_p_term": -5.6018704094521806e-05,
+      "mean_c_term": 0.005710333663547807,
+      "mean_e_term": 0.0013178793338656206,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 0,
+          "mean_t_dis_k_flow_weighted": null,
+          "t_dis_bins": {
+            "lt_300": 0,
+            "300_305": 0,
+            "305_307p5": 0,
+            "ge_307p5": 0
+          },
+          "frac_t_dis_lt_305k": 0.0,
+          "c_kink_sat_vav_steps": 0,
+          "c_kink_sat_frac": 0.0
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 1.0,
+          "occ_ahu_off_frac": 0.0,
+          "oa_total_heat_mj": 0.05875999479289102,
+          "oa_excess_lt_rmax_heat_mj": 0.0,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.007907520033505594,
+          "occ_energy_share": 0.8580526523132457,
+          "u_precond_share": 0.12304299406932954,
+          "u_precond_steps": 470,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.010915567706087582,
+          "c_empty_on_weekday_tail_steps": 36,
+          "other_unocc_share": 8.126600541007193e-05
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 206.88340713140286,
+          "aborted_u_off_precharge_mj": 13.658596912550475,
+          "workdays_1900_sampled": 20,
+          "mean_t_tank_1900_k": 318.8720414432165,
+          "total_stranded_1900_above_310k_mj": 1112.5539969793444,
+          "mean_stranded_1900_above_310k_mj": 55.627699848967225
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.3917483660130719,
+            "empty_ahu_on_frac": 0.02947530864197531,
+            "z_tot": 61200.0,
+            "ahu_tot": 6480.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.04280637254901961,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 81600.0,
+            "ahu_tot": 8640.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4528334714167357,
+            "empty_ahu_on_frac": 0.015492957746478873,
+            "z_tot": 120700.0,
+            "ahu_tot": 12780.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9488235294117647,
+            "empty_ahu_on_frac": 0.6277777777777778,
+            "z_tot": 1700.0,
+            "ahu_tot": 180.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "building_train_5/denver_3",
+      "is_ashp": false,
+      "n_ahus": 8,
+      "n_vavs": 79,
+      "n_zones": 79,
+      "mae_vs_zero": 0.0036083738225902045,
+      "mean_p_term": -0.0002866620412764036,
+      "mean_c_term": 0.0010124555863138072,
+      "mean_e_term": 0.002309256196544659,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 103693,
+          "mean_t_dis_k_flow_weighted": 305.3135539150187,
+          "t_dis_bins": {
+            "lt_300": 26623,
+            "300_305": 19051,
+            "305_307p5": 8342,
+            "ge_307p5": 49677
+          },
+          "frac_t_dis_lt_305k": 0.44047332028198627,
+          "c_kink_sat_vav_steps": 10053,
+          "c_kink_sat_frac": 0.09694964944596067
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 0.9720781202319194,
+          "occ_ahu_off_frac": 0.027921879768080582,
+          "oa_total_heat_mj": 25950.226704768396,
+          "oa_excess_lt_rmax_heat_mj": 1302.964644591064,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.07944355417993487,
+          "occ_energy_share": 0.8178343269510301,
+          "u_precond_share": 0.10116983581484112,
+          "u_precond_steps": 268,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.0015522834822707977,
+          "c_empty_on_weekday_tail_steps": 21,
+          "other_unocc_share": 0.0
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 541.9628129518727,
+          "aborted_u_off_precharge_mj": 1931.762039741594,
+          "workdays_1900_sampled": 21,
+          "mean_t_tank_1900_k": 315.9235160835964,
+          "total_stranded_1900_above_310k_mj": 779.9493627271441,
+          "mean_stranded_1900_above_310k_mj": 37.140445844149724
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.38482017279485636,
+            "empty_ahu_on_frac": 0.016865079365079364,
+            "z_tot": 59724.0,
+            "ahu_tot": 6048.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.038464436407474385,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 79632.0,
+            "ahu_tot": 8064.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4235624718776796,
+            "empty_ahu_on_frac": 0.00829979879275654,
+            "z_tot": 117789.0,
+            "ahu_tot": 11928.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9361334867663982,
+            "empty_ahu_on_frac": 0.5,
+            "z_tot": 1738.0,
+            "ahu_tot": 176.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "building_train_5/singapore_4",
+      "is_ashp": false,
+      "n_ahus": 8,
+      "n_vavs": 79,
+      "n_zones": 79,
+      "mae_vs_zero": 0.005304716065947577,
+      "mean_p_term": -1.881936414561222e-05,
+      "mean_c_term": 0.004293131379293251,
+      "mean_e_term": 0.0009927653194600425,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 0,
+          "mean_t_dis_k_flow_weighted": null,
+          "t_dis_bins": {
+            "lt_300": 0,
+            "300_305": 0,
+            "305_307p5": 0,
+            "ge_307p5": 0
+          },
+          "frac_t_dis_lt_305k": 0.0,
+          "c_kink_sat_vav_steps": 0,
+          "c_kink_sat_frac": 0.0
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 1.0,
+          "occ_ahu_off_frac": 0.0,
+          "oa_total_heat_mj": 4.895341179367599,
+          "oa_excess_lt_rmax_heat_mj": 1.5379947101194467,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.0035476666256312687,
+          "occ_energy_share": 0.9262882876798305,
+          "u_precond_share": 0.054593237801854384,
+          "u_precond_steps": 201,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.01522265816508609,
+          "c_empty_on_weekday_tail_steps": 51,
+          "other_unocc_share": 0.00034814915289102673
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 241.23496172885737,
+          "aborted_u_off_precharge_mj": 35.111507125864804,
+          "workdays_1900_sampled": 19,
+          "mean_t_tank_1900_k": 316.9319072427493,
+          "total_stranded_1900_above_310k_mj": 825.7981098287208,
+          "mean_stranded_1900_above_310k_mj": 43.46305841203794
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.383873713820416,
+            "empty_ahu_on_frac": 0.016812865497076022,
+            "z_tot": 54036.0,
+            "ahu_tot": 5472.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.039376526759937816,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 72048.0,
+            "ahu_tot": 7296.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4240553246192679,
+            "empty_ahu_on_frac": 0.0093587842846553,
+            "z_tot": 106571.0,
+            "ahu_tot": 10792.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9348101265822785,
+            "empty_ahu_on_frac": 0.48125,
+            "z_tot": 1580.0,
+            "ahu_tot": 160.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "building_train_8/atlanta_1",
+      "is_ashp": false,
+      "n_ahus": 3,
+      "n_vavs": 30,
+      "n_zones": 30,
+      "mae_vs_zero": 0.004202799503196767,
+      "mean_p_term": -9.492301074094669e-05,
+      "mean_c_term": 0.0012616049875494263,
+      "mean_e_term": 0.002846271513235986,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 35483,
+          "mean_t_dis_k_flow_weighted": 304.9176113331322,
+          "t_dis_bins": {
+            "lt_300": 11327,
+            "300_305": 6939,
+            "305_307p5": 3056,
+            "ge_307p5": 14161
+          },
+          "frac_t_dis_lt_305k": 0.5147817264605585,
+          "c_kink_sat_vav_steps": 2289,
+          "c_kink_sat_frac": 0.06450976523969225
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 0.9979655209337188,
+          "occ_ahu_off_frac": 0.0020344790662811807,
+          "oa_total_heat_mj": 11934.556076100036,
+          "oa_excess_lt_rmax_heat_mj": 1870.7985717749136,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.022585662406390216,
+          "occ_energy_share": 0.6175213844019434,
+          "u_precond_share": 0.32386671792686406,
+          "u_precond_steps": 557,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.03602497913670638,
+          "c_empty_on_weekday_tail_steps": 45,
+          "other_unocc_share": 1.2581100106937473e-06
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 582.9675574334459,
+          "aborted_u_off_precharge_mj": 1944.854643104514,
+          "workdays_1900_sampled": 20,
+          "mean_t_tank_1900_k": 316.41434311004116,
+          "total_stranded_1900_above_310k_mj": 804.3586259991614,
+          "mean_stranded_1900_above_310k_mj": 40.21793129995807
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.39629114510894764,
+            "empty_ahu_on_frac": 0.017153453871117292,
+            "z_tot": 21570.0,
+            "ahu_tot": 2157.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.0290625,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 28800.0,
+            "ahu_tot": 2880.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4388262910798122,
+            "empty_ahu_on_frac": 0.007511737089201878,
+            "z_tot": 42600.0,
+            "ahu_tot": 4260.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9166666666666666,
+            "empty_ahu_on_frac": 0.42857142857142855,
+            "z_tot": 420.0,
+            "ahu_tot": 42.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "building_train_8/fairbanks_8",
+      "is_ashp": false,
+      "n_ahus": 3,
+      "n_vavs": 30,
+      "n_zones": 30,
+      "mae_vs_zero": 0.02083719420957769,
+      "mean_p_term": -0.000329354512244298,
+      "mean_c_term": 0.005494835396507866,
+      "mean_e_term": 0.015013004264531758,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 79198,
+          "mean_t_dis_k_flow_weighted": 306.69749928522174,
+          "t_dis_bins": {
+            "lt_300": 15620,
+            "300_305": 8903,
+            "305_307p5": 4067,
+            "ge_307p5": 50608
+          },
+          "frac_t_dis_lt_305k": 0.3096416576176166,
+          "c_kink_sat_vav_steps": 2906,
+          "c_kink_sat_frac": 0.03669284577893381
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 1.0,
+          "occ_ahu_off_frac": 0.0,
+          "oa_total_heat_mj": 45586.78082716848,
+          "oa_excess_lt_rmax_heat_mj": 0.0002750154166686948,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.01580608737105844,
+          "occ_energy_share": 0.6461843482401859,
+          "u_precond_share": 0.3239951010293464,
+          "u_precond_steps": 941,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.00021856830547759438,
+          "c_empty_on_post19_steps": 12,
+          "c_empty_on_weekday_tail_share": 0.013795893312155649,
+          "c_empty_on_weekday_tail_steps": 45,
+          "other_unocc_share": 0.0
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 1108.2875230979437,
+          "aborted_u_off_precharge_mj": 2807.713640229185,
+          "workdays_1900_sampled": 20,
+          "mean_t_tank_1900_k": 323.0625332701887,
+          "total_stranded_1900_above_310k_mj": 1638.041672081655,
+          "mean_stranded_1900_above_310k_mj": 81.90208360408275
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 0,
+          "max_req_th_kw": 0.0,
+          "unbilled_th_kwh": 0.0,
+          "billed_th_kwh": 0.0
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.39629114510894764,
+            "empty_ahu_on_frac": 0.017153453871117292,
+            "z_tot": 21570.0,
+            "ahu_tot": 2157.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.0290625,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 28800.0,
+            "ahu_tot": 2880.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4388262910798122,
+            "empty_ahu_on_frac": 0.007511737089201878,
+            "z_tot": 42600.0,
+            "ahu_tot": 4260.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9166666666666666,
+            "empty_ahu_on_frac": 0.42857142857142855,
+            "z_tot": 420.0,
+            "ahu_tot": 42.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_atlanta",
+      "is_ashp": true,
+      "n_ahus": 3,
+      "n_vavs": 30,
+      "n_zones": 30,
+      "mae_vs_zero": 0.0027109595392832693,
+      "mean_p_term": -6.909102878297564e-05,
+      "mean_c_term": 0.0021319133466493933,
+      "mean_e_term": 0.0005099551652983801,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 35147,
+          "mean_t_dis_k_flow_weighted": 304.7581512805641,
+          "t_dis_bins": {
+            "lt_300": 11335,
+            "300_305": 7053,
+            "305_307p5": 3156,
+            "ge_307p5": 13603
+          },
+          "frac_t_dis_lt_305k": 0.5231740973625061,
+          "c_kink_sat_vav_steps": 2440,
+          "c_kink_sat_frac": 0.06942271033089595
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 0.9979655209337188,
+          "occ_ahu_off_frac": 0.0020344790662811807,
+          "oa_total_heat_mj": 11705.301386104897,
+          "oa_excess_lt_rmax_heat_mj": 1880.7781309463523,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.02548582071469872,
+          "occ_energy_share": 0.694008796660445,
+          "u_precond_share": 0.24747603561963197,
+          "u_precond_steps": 256,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.0,
+          "c_empty_on_post19_steps": 0,
+          "c_empty_on_weekday_tail_share": 0.033029347539160495,
+          "c_empty_on_weekday_tail_steps": 45,
+          "other_unocc_share": 0.0
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 0.0,
+          "aborted_u_off_precharge_mj": 0.0,
+          "workdays_1900_sampled": 0,
+          "mean_t_tank_1900_k": null,
+          "total_stranded_1900_above_310k_mj": 0.0,
+          "mean_stranded_1900_above_310k_mj": 0.0
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 59,
+          "max_req_th_kw": 344.0483850544795,
+          "unbilled_th_kwh": 285.67857453730795,
+          "billed_th_kwh": 7082.734612327131
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.39629114510894764,
+            "empty_ahu_on_frac": 0.017153453871117292,
+            "z_tot": 21570.0,
+            "ahu_tot": 2157.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.0290625,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 28800.0,
+            "ahu_tot": 2880.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4388262910798122,
+            "empty_ahu_on_frac": 0.007511737089201878,
+            "z_tot": 42600.0,
+            "ahu_tot": 4260.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9166666666666666,
+            "empty_ahu_on_frac": 0.42857142857142855,
+            "z_tot": 420.0,
+            "ahu_tot": 42.0
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_fairbanks",
+      "is_ashp": true,
+      "n_ahus": 3,
+      "n_vavs": 30,
+      "n_zones": 30,
+      "mae_vs_zero": 0.015268560336367214,
+      "mean_p_term": -0.00015076637754677662,
+      "mean_c_term": 0.0122443071084463,
+      "mean_e_term": 0.0028734868365125747,
+      "census": {
+        "vav_heating": {
+          "occ_heat_vav_steps": 79265,
+          "mean_t_dis_k_flow_weighted": 306.62779994865053,
+          "t_dis_bins": {
+            "lt_300": 15707,
+            "300_305": 9724,
+            "305_307p5": 4257,
+            "ge_307p5": 49577
+          },
+          "frac_t_dis_lt_305k": 0.32083517315334636,
+          "c_kink_sat_vav_steps": 3178,
+          "c_kink_sat_frac": 0.040093357724090076
+        },
+        "oa_and_off_leaks": {
+          "occ_ahu_on_frac": 1.0,
+          "occ_ahu_off_frac": 0.0,
+          "oa_total_heat_mj": 44311.61289983327,
+          "oa_excess_lt_rmax_heat_mj": 0.00030052523686762664,
+          "vrh_leak_ahu_off_vav_steps": 0,
+          "vrh_leak_ahu_off_reheat_mj": 0.0
+        },
+        "regret_shares": {
+          "comfort_share": 0.009874302110047388,
+          "occ_energy_share": 0.7486615653186995,
+          "u_precond_share": 0.22572260855741794,
+          "u_precond_steps": 761,
+          "c_empty_on_day0_share": 0.0,
+          "c_empty_on_day0_steps": 0,
+          "c_empty_on_holiday_share": 0.0,
+          "c_empty_on_holiday_steps": 0,
+          "c_empty_on_1855_share": 0.0,
+          "c_empty_on_1855_steps": 0,
+          "c_empty_on_post19_share": 0.00026461756977199155,
+          "c_empty_on_post19_steps": 9,
+          "c_empty_on_weekday_tail_share": 0.01547690553621163,
+          "c_empty_on_weekday_tail_steps": 45,
+          "other_unocc_share": 0.0
+        },
+        "boiler_tank": {
+          "standing_loss_mj": 0.0,
+          "aborted_u_off_precharge_mj": 0.0,
+          "workdays_1900_sampled": 0,
+          "mean_t_tank_1900_k": null,
+          "total_stranded_1900_above_310k_mj": 0.0,
+          "mean_stranded_1900_above_310k_mj": 0.0
+        },
+        "ashp_guard": {
+          "steps_gt_180kw": 755,
+          "max_req_th_kw": 721.7226540335472,
+          "unbilled_th_kwh": 8618.673282491442,
+          "billed_th_kwh": 31102.042010237983
+        },
+        "omniscient_empty_while_occ": {
+          "06_09": {
+            "empty_zone_frac": 0.39629114510894764,
+            "empty_ahu_on_frac": 0.017153453871117292,
+            "z_tot": 21570.0,
+            "ahu_tot": 2157.0
+          },
+          "09_13": {
+            "empty_zone_frac": 0.0290625,
+            "empty_ahu_on_frac": 0.0,
+            "z_tot": 28800.0,
+            "ahu_tot": 2880.0
+          },
+          "13_19": {
+            "empty_zone_frac": 0.4388262910798122,
+            "empty_ahu_on_frac": 0.007511737089201878,
+            "z_tot": 42600.0,
+            "ahu_tot": 4260.0
+          },
+          "other": {
+            "empty_zone_frac": 0.9166666666666666,
+            "empty_ahu_on_frac": 0.42857142857142855,
+            "z_tot": 420.0,
+            "ahu_tot": 42.0
+          }
+        }
+      }
+    }
+  ]
+}

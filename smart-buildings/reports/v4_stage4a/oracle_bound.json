@@ -1,0 +1,860 @@
+{
+  "suite": "tier1_8",
+  "scenarios": [
+    "building_train_2/fairbanks_2",
+    "building_train_2/phoenix_6",
+    "building_train_5/denver_3",
+    "building_train_5/singapore_4",
+    "building_train_8/atlanta_1",
+    "building_train_8/fairbanks_8",
+    "v2_stress/v2_ashp_atlanta",
+    "v2_stress/v2_ashp_fairbanks"
+  ],
+  "rungs": [
+    {
+      "rung_id": "L0_V3",
+      "mean_mae": 0.008689382665536536,
+      "paired_delta_vs_l0_pct": 0.0,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 0.0,
+      "new_gt5k_vs_l0": 0,
+      "max_gt5k_pct": 0.1282051282051282,
+      "max_worst_k": 5.970855712890625,
+      "mean_o_off_pct": 0.0,
+      "mean_pol_ms": 2.8203362621675083,
+      "tot_ashp_gt180_steps": 814
+    },
+    {
+      "rung_id": "L1a_Hygiene_TankDrain",
+      "mean_mae": 0.01237417502847371,
+      "paired_delta_vs_l0_pct": 26.036144278666285,
+      "wins_vs_l0": 6,
+      "worst_delta_vs_l0_pct": 190.45334952524357,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 8.352071956312239,
+      "max_worst_k": 13.809112548828125,
+      "mean_o_off_pct": 0.4225472657196097,
+      "mean_pol_ms": 3.431205065986793,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L1_StartLate_Full",
+      "mean_mae": 0.01211090684400433,
+      "paired_delta_vs_l0_pct": 25.146096597739295,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 160.5372563107667,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 6.8101509797622874,
+      "max_worst_k": 13.778594970703125,
+      "mean_o_off_pct": 0.3650159311177778,
+      "mean_pol_ms": 3.8769717447335745,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L1b_OmniDep",
+      "mean_mae": 0.01154231867872892,
+      "paired_delta_vs_l0_pct": 18.548508189599563,
+      "wins_vs_l0": 2,
+      "worst_delta_vs_l0_pct": 144.3354855581068,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 6.8743976871185355,
+      "max_worst_k": 13.794769287109375,
+      "mean_o_off_pct": 3.4689403403784955,
+      "mean_pol_ms": 3.887954906597519,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L1b_CausalDep",
+      "mean_mae": 0.0121961511927512,
+      "paired_delta_vs_l0_pct": 26.287738194744332,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 161.21212733562044,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 6.778027626084163,
+      "max_worst_k": 13.738372802734375,
+      "mean_o_off_pct": 0.41024129745133586,
+      "mean_pol_ms": 3.7138386250572903,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L2a_HighTdis_200Pa",
+      "mean_mae": 0.012096300224697078,
+      "paired_delta_vs_l0_pct": 25.07218538678976,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 160.1329837021763,
+      "new_gt5k_vs_l0": 2,
+      "max_gt5k_pct": 6.842274333440411,
+      "max_worst_k": 13.7010498046875,
+      "mean_o_off_pct": 0.3659759925617123,
+      "mean_pol_ms": 3.7700619023003616,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L2b_Occupied_AHU_PWM",
+      "mean_mae": 0.012094587929897578,
+      "paired_delta_vs_l0_pct": 25.001969766830943,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 160.1329837021763,
+      "new_gt5k_vs_l0": 2,
+      "max_gt5k_pct": 6.842274333440411,
+      "max_worst_k": 13.7010498046875,
+      "mean_o_off_pct": 0.3651507712082197,
+      "mean_pol_ms": 3.818826649131995,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L3_Econ_ASHP_Arbitrage",
+      "mean_mae": 0.012205536648872754,
+      "paired_delta_vs_l0_pct": 27.463043486654094,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 162.1403064570942,
+      "new_gt5k_vs_l0": 2,
+      "max_gt5k_pct": 6.778027626084163,
+      "max_worst_k": 13.790618896484375,
+      "mean_o_off_pct": 2.23276153425211,
+      "mean_pol_ms": 3.8046639482934923,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L3_NoPWM_LOO",
+      "mean_mae": 0.012204115502542516,
+      "paired_delta_vs_l0_pct": 27.41835623597695,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 162.1403064570942,
+      "new_gt5k_vs_l0": 2,
+      "max_gt5k_pct": 6.778027626084163,
+      "max_worst_k": 13.790618896484375,
+      "mean_o_off_pct": 2.6529016816485105,
+      "mean_pol_ms": 3.6974394593461835,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L4_SoftL1_MicroShed",
+      "mean_mae": 0.012240652370039547,
+      "paired_delta_vs_l0_pct": 27.74191494955846,
+      "wins_vs_l0": 0,
+      "worst_delta_vs_l0_pct": 162.94352868362014,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 6.8101509797622874,
+      "max_worst_k": 13.80621337890625,
+      "mean_o_off_pct": 2.2640247558696287,
+      "mean_pol_ms": 3.856036905367,
+      "tot_ashp_gt180_steps": 0
+    },
+    {
+      "rung_id": "L5_Clairvoyance",
+      "mean_mae": 0.011538366687646046,
+      "paired_delta_vs_l0_pct": 19.79693704073094,
+      "wins_vs_l0": 2,
+      "worst_delta_vs_l0_pct": 146.2029800512719,
+      "new_gt5k_vs_l0": 1,
+      "max_gt5k_pct": 6.8101509797622874,
+      "max_worst_k": 13.704681396484375,
+      "mean_o_off_pct": 5.090093898480079,
+      "mean_pol_ms": 3.3133347233790262,
+      "tot_ashp_gt180_steps": 0
+    }
+  ],
+  "kill_checks": {
+    "L1_StartLate_vs_L1a": {
+      "candidate": "L1_StartLate_Full",
+      "baseline": "L1a_Hygiene_TankDrain",
+      "paired_delta_pct": 1.6289616328177103,
+      "paired_save_pct": -1.6289616328177103,
+      "wins": 2,
+      "n_scenarios": 8,
+      "worst_scen_delta_pct": 6.7801059136127995,
+      "new_gt5k": 0,
+      "threshold_save_pct": 1.5,
+      "verdict": "KILL"
+    },
+    "L1b_CausalDep_vs_L1": {
+      "candidate": "L1b_CausalDep",
+      "baseline": "L1_StartLate_Full",
+      "paired_delta_pct": 1.036243104951176,
+      "paired_save_pct": -1.036243104951176,
+      "wins": 0,
+      "n_scenarios": 8,
+      "worst_scen_delta_pct": 3.4194238091638685,
+      "new_gt5k": 0,
+      "threshold_save_pct": 1.5,
+      "verdict": "KILL"
+    },
+    "L2b_PWM_vs_L2a": {
+      "candidate": "L2b_Occupied_AHU_PWM",
+      "baseline": "L2a_HighTdis_200Pa",
+      "paired_delta_pct": -0.05809862417319317,
+      "paired_save_pct": 0.05809862417319317,
+      "wins": 2,
+      "n_scenarios": 8,
+      "worst_scen_delta_pct": 0.1652716103702101,
+      "new_gt5k": 0,
+      "threshold_save_pct": 2.0,
+      "verdict": "KILL"
+    },
+    "L4_SoftL1_vs_L3": {
+      "candidate": "L4_SoftL1_MicroShed",
+      "baseline": "L3_Econ_ASHP_Arbitrage",
+      "paired_delta_pct": 0.2010916566750648,
+      "paired_save_pct": -0.2010916566750648,
+      "wins": 3,
+      "n_scenarios": 8,
+      "worst_scen_delta_pct": 1.5901475156996803,
+      "new_gt5k": 0,
+      "threshold_save_pct": 0.5,
+      "verdict": "KILL"
+    },
+    "L3_EconASHP_vs_L2b": {
+      "candidate": "L3_Econ_ASHP_Arbitrage",
+      "baseline": "L2b_Occupied_AHU_PWM",
+      "paired_delta_pct": 2.1448193480046145,
+      "paired_save_pct": -2.1448193480046145,
+      "cool_morning_save_pct": -5.183633529892207,
+      "wins": 0,
+      "n_scenarios": 8,
+      "worst_scen_delta_pct": 9.491595829686306,
+      "new_gt5k": 0,
+      "verdict": "KILL"
+    }
+  },
+  "l2_l3_interaction": {
+    "d_l2_alone_pct": -0.05809862417319317,
+    "d_l3_alone_pct": 2.0412969870723856,
+    "d_both_pct": 2.0839407862582315,
+    "overlap_pct": 0.10074242335903905
+  },
+  "per_scenario": {
+    "building_train_2/fairbanks_2": {
+      "L0_V3": {
+        "mae_vs_zero": 0.010498226146725537,
+        "pct_occ_steps_gt5k": 0.1282051282051282,
+        "worst_occ_excursion_k": 5.970855712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.010489109079390681,
+        "pct_occ_steps_gt5k": 0.1282051282051282,
+        "worst_occ_excursion_k": 5.970855712890625,
+        "o_off_pct": 0.114400114400115,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.011200281784367747,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.890472412109375,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.010859950040244825,
+        "pct_occ_steps_gt5k": 0.09615384615384616,
+        "worst_occ_excursion_k": 6.989349365234375,
+        "o_off_pct": 0.7900757900757949,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.011381425905991107,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.890472412109375,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.011195263348942582,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.7799072265625,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.011195263348942582,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.7799072265625,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.011195263348942582,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.7799072265625,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.011195263348942582,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.7799072265625,
+        "o_off_pct": 0.007150007150003024,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.011373284550961829,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.704132080078125,
+        "o_off_pct": 0.07150007150007465,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.01057744923379668,
+        "pct_occ_steps_gt5k": 0.0641025641025641,
+        "worst_occ_excursion_k": 6.8875732421875,
+        "o_off_pct": 1.172043010752688,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "building_train_2/phoenix_6": {
+      "L0_V3": {
+        "mae_vs_zero": 0.007084231700604033,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.12908935546875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.007069372603526445,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.14306640625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.007322077356295127,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.007209181819291038,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.7196044921875,
+        "o_off_pct": 1.6588016588016563,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.007322093679394023,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.007322077356295127,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.007322077356295127,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.007322077356295127,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.007322077356295127,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.3355712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.007309962890478543,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.341156005859375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.007187069440642143,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.381927490234375,
+        "o_off_pct": 1.4121863799283152,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "building_train_5/denver_3": {
+      "L0_V3": {
+        "mae_vs_zero": 0.0036083738225902045,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.31329345703125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.003605867568697679,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.330413818359375,
+        "o_off_pct": 2.8379416282642067,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.0037223269735683837,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.497467041015625,
+        "o_off_pct": 2.3886328725038375,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.003484962239910614,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.092529296875,
+        "o_off_pct": 7.215821812596001,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.0038496091083575095,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.794921875,
+        "o_off_pct": 2.7611367127496123,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.00372245798627449,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.48858642578125,
+        "o_off_pct": 2.3963133640553025,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.0037286101525337598,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.487335205078125,
+        "o_off_pct": 2.4539170506912455,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.004082514758276914,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.424652099609375,
+        "o_off_pct": 5.495391705069119,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.004067127057762708,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.7255859375,
+        "o_off_pct": 6.662826420890933,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.004068828350526553,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.40289306640625,
+        "o_off_pct": 5.499231950844852,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.003891698081061442,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.020477294921875,
+        "o_off_pct": 9.9347158218126,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "building_train_5/singapore_4": {
+      "L0_V3": {
+        "mae_vs_zero": 0.005304716065947577,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.347381591796875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.005295975063032898,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.347381591796875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.005343823446081462,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.45904541015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.005312050799424173,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.1962890625,
+        "o_off_pct": 1.3720027017899317,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.0053787867988801105,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.948638916015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.005343823446081462,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.45904541015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.005343823446081462,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.45904541015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.005343823446081462,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.45904541015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.005343823446081462,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.45904541015625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.005317534516901487,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.440399169921875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.005323802688311264,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.37420654296875,
+        "o_off_pct": 0.8488964346349714,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "building_train_8/atlanta_1": {
+      "L0_V3": {
+        "mae_vs_zero": 0.004202799503196767,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.136749267578125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.0041861136212746584,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 1.32568359375,
+        "o_off_pct": 0.20331728196896215,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.004424094029603404,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.46160888671875,
+        "o_off_pct": 0.23542001070090413,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.004097253790626433,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.90179443359375,
+        "o_off_pct": 7.961476725521665,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.004458052560193824,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.45806884765625,
+        "o_off_pct": 0.23542001070090413,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.004424024427650811,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.460174560546875,
+        "o_off_pct": 0.24612092027822552,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.0044240236226738925,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.460174560546875,
+        "o_off_pct": 0.24612092027822552,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.004462763524750391,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.18865966796875,
+        "o_off_pct": 5.735687533440348,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.004468818872322484,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.18817138671875,
+        "o_off_pct": 6.741573033707871,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.004485303121299046,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.385528564453125,
+        "o_off_pct": 5.76779026217229,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.004066710967478255,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.188751220703125,
+        "o_off_pct": 13.520490480800262,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "building_train_8/fairbanks_8": {
+      "L0_V3": {
+        "mae_vs_zero": 0.02083719420957769,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.490325927734375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.020770621642806738,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.524871826171875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.021946929197050217,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.64453125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.021291033982662678,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.800506591796875,
+        "o_off_pct": 0.2675227394328572,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.022124455045831135,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.671173095703125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.021893656582709035,
+        "pct_occ_steps_gt5k": 0.032123353678124,
+        "worst_occ_excursion_k": 5.887298583984375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.021893656582709035,
+        "pct_occ_steps_gt5k": 0.032123353678124,
+        "worst_occ_excursion_k": 5.887298583984375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.021893656582709035,
+        "pct_occ_steps_gt5k": 0.032123353678124,
+        "worst_occ_excursion_k": 5.887298583984375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.021893656582709035,
+        "pct_occ_steps_gt5k": 0.032123353678124,
+        "worst_occ_excursion_k": 5.887298583984375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.021897409410715447,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.467681884765625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.020820009101240194,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.97125244140625,
+        "o_off_pct": 0.24739163170914846,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "v2_stress/v2_ashp_atlanta": {
+      "L0_V3": {
+        "mae_vs_zero": 0.0027109595392832693,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 0.831756591796875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 59
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.003228295727799209,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 4.213470458984375,
+        "o_off_pct": 0.22471910112359383,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.003147433786543169,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.010345458984375,
+        "o_off_pct": 0.2889245585874778,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.0027776057220762597,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.073333740234375,
+        "o_off_pct": 8.47512038523275,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.003171455175214322,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.010467529296875,
+        "o_off_pct": 0.2782236490101675,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.003150537078264043,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.011871337890625,
+        "o_off_pct": 0.2782236490101675,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.0031306873585856885,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.01190185546875,
+        "o_off_pct": 0.21401819154628354,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.003319143316587172,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.1009521484375,
+        "o_off_pct": 6.6238630283574125,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.003317106498887399,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.094024658203125,
+        "o_off_pct": 7.811663991439277,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.0033252047918018945,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 3.09722900390625,
+        "o_off_pct": 6.7736757624398125,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.002848543429575801,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.1490478515625,
+        "o_off_pct": 13.402172743895878,
+        "ashp_gt180_steps": 0
+      }
+    },
+    "v2_stress/v2_ashp_fairbanks": {
+      "L0_V3": {
+        "mae_vs_zero": 0.015268560336367214,
+        "pct_occ_steps_gt5k": 0.0,
+        "worst_occ_excursion_k": 2.95855712890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 755
+      },
+      "L1a_Hygiene_TankDrain": {
+        "mae_vs_zero": 0.04434804492126137,
+        "pct_occ_steps_gt5k": 8.352071956312239,
+        "worst_occ_excursion_k": 13.809112548828125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1_StartLate_Full": {
+        "mae_vs_zero": 0.039780288178525115,
+        "pct_occ_steps_gt5k": 6.8101509797622874,
+        "worst_occ_excursion_k": 13.778594970703125,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_OmniDep": {
+        "mae_vs_zero": 0.03730651103559534,
+        "pct_occ_steps_gt5k": 6.8743976871185355,
+        "worst_occ_excursion_k": 13.794769287109375,
+        "o_off_pct": 0.010700909577310291,
+        "ashp_gt180_steps": 0
+      },
+      "L1b_CausalDep": {
+        "mae_vs_zero": 0.03988333126814757,
+        "pct_occ_steps_gt5k": 6.778027626084163,
+        "worst_occ_excursion_k": 13.738372802734375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2a_HighTdis_200Pa": {
+        "mae_vs_zero": 0.03971856157135908,
+        "pct_occ_steps_gt5k": 6.842274333440411,
+        "worst_occ_excursion_k": 13.7010498046875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L2b_Occupied_AHU_PWM": {
+        "mae_vs_zero": 0.03971856157135908,
+        "pct_occ_steps_gt5k": 6.842274333440411,
+        "worst_occ_excursion_k": 13.7010498046875,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_Econ_ASHP_Arbitrage": {
+        "mae_vs_zero": 0.040025050857339345,
+        "pct_occ_steps_gt5k": 6.778027626084163,
+        "worst_occ_excursion_k": 13.790618896484375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L3_NoPWM_LOO": {
+        "mae_vs_zero": 0.040025050857339345,
+        "pct_occ_steps_gt5k": 6.778027626084163,
+        "worst_occ_excursion_k": 13.790618896484375,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L4_SoftL1_MicroShed": {
+        "mae_vs_zero": 0.040147691327631574,
+        "pct_occ_steps_gt5k": 6.8101509797622874,
+        "worst_occ_excursion_k": 13.80621337890625,
+        "o_off_pct": 0.0,
+        "ashp_gt180_steps": 0
+      },
+      "L5_Clairvoyance": {
+        "mae_vs_zero": 0.037591650559062585,
+        "pct_occ_steps_gt5k": 6.8101509797622874,
+        "worst_occ_excursion_k": 13.704681396484375,
+        "o_off_pct": 0.18285468430676577,
+        "ashp_gt180_steps": 0
+      }
+    }
+  }
+}

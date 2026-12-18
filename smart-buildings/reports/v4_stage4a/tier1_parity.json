@@ -1,0 +1,363 @@
+{
+  "suite": "tier1_8",
+  "n_scenarios": 8,
+  "n_pass": 8,
+  "all_pass": true,
+  "max_abs_reward_err": 1.7004224750483132e-08,
+  "max_abs_nmbe_elec_pct": 1.0643602772534786e-07,
+  "max_abs_nmbe_gas_pct": 3.5580033559385966e-07,
+  "scenarios": [
+    {
+      "scenario_id": "building_train_2/fairbanks_2",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.010498226146725537,
+      "pct_occ_steps_gt5k": 0.1282051282051282,
+      "worst_occ_excursion_k": 5.97085997570656,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 1.1920928966180355e-08,
+        "max_abs_reward_err": 1.3453871960944497e-08,
+        "elec": {
+          "nmbe_pct": -4.417804032284469e-08,
+          "cv_rmse_pct": 4.186500587081234e-06,
+          "max_abs_err": 0.0009264944092137739,
+          "mean_actual": 1712.7350887523728,
+          "sum_pred": 14798031.160283022,
+          "sum_actual": 14798031.1668205
+        },
+        "gas": {
+          "nmbe_pct": -2.461613042174426e-08,
+          "cv_rmse_pct": 5.2880315256385704e-06,
+          "max_abs_err": 0.060993109829723835,
+          "mean_actual": 77891.55915315064,
+          "sum_pred": 672983070.917559,
+          "sum_actual": 672983071.0832214
+        },
+        "max_abs_fan_w_err": 0.0009550757313263603,
+        "max_abs_ac_w_err": 2.110309566205615e-06,
+        "max_abs_pump_w_err": 0.00048117851292772684,
+        "max_abs_gas_w_err": 0.060993109829723835,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "scenario_id": "building_train_2/phoenix_6",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.007084231700604035,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 2.129102113646127,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 3.3527612630646075e-09,
+        "max_abs_reward_err": 3.295792597168834e-09,
+        "elec": {
+          "nmbe_pct": -3.618866768825014e-08,
+          "cv_rmse_pct": 3.97315017693737e-06,
+          "max_abs_err": 0.007901650562416762,
+          "mean_actual": 27291.17056745953,
+          "sum_pred": 235795713.61751902,
+          "sum_actual": 235795713.70285034
+        },
+        "gas": {
+          "nmbe_pct": -3.5580033559385966e-07,
+          "cv_rmse_pct": 7.103362432276995e-06,
+          "max_abs_err": 3.797190686327667e-06,
+          "mean_actual": 7.246684875861845,
+          "sum_pred": 62611.35710467492,
+          "sum_actual": 62611.35732744634
+        },
+        "max_abs_fan_w_err": 0.0008043195448408369,
+        "max_abs_ac_w_err": 0.007661840063519776,
+        "max_abs_pump_w_err": 0.0,
+        "max_abs_gas_w_err": 3.797190686327667e-06,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 0.0
+      }
+    },
+    {
+      "scenario_id": "building_train_5/denver_3",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.0036083738225902045,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 1.3132828004319776,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 4.470348369256527e-09,
+        "max_abs_reward_err": 5.339911762769489e-09,
+        "elec": {
+          "nmbe_pct": 7.05247764260231e-08,
+          "cv_rmse_pct": 4.4700667198334455e-06,
+          "max_abs_err": 0.0005990839599689934,
+          "mean_actual": 1357.0942905020702,
+          "sum_pred": 11725294.678207126,
+          "sum_actual": 11725294.669937886
+        },
+        "gas": {
+          "nmbe_pct": 8.607736479526099e-08,
+          "cv_rmse_pct": 6.602045927952479e-06,
+          "max_abs_err": 0.023668003850616515,
+          "mean_actual": 22097.65104661297,
+          "sum_pred": 190923705.20707816,
+          "sum_actual": 190923705.04273605
+        },
+        "max_abs_fan_w_err": 0.00024409628804278327,
+        "max_abs_ac_w_err": 0.0004804597519978415,
+        "max_abs_pump_w_err": 8.460854769509751e-05,
+        "max_abs_gas_w_err": 0.023668003850616515,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "scenario_id": "building_train_5/singapore_4",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.005304716065947577,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 0.34738009110873236,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 2.980232234606195e-09,
+        "max_abs_reward_err": 3.251357807987354e-09,
+        "elec": {
+          "nmbe_pct": -5.473871826447213e-08,
+          "cv_rmse_pct": 4.3002502616760255e-06,
+          "max_abs_err": 0.005262689228402451,
+          "mean_actual": 18134.22960566768,
+          "sum_pred": 156679743.70720428,
+          "sum_actual": 156679743.79296875
+        },
+        "gas": {
+          "nmbe_pct": -2.8381645617466394e-08,
+          "cv_rmse_pct": 3.6485317794775954e-06,
+          "max_abs_err": 3.797190686327667e-06,
+          "mean_actual": 20.499599438243443,
+          "sum_pred": 177116.53909615474,
+          "sum_actual": 177116.53914642334
+        },
+        "max_abs_fan_w_err": 0.00048323252485715784,
+        "max_abs_ac_w_err": 0.0055778694222681224,
+        "max_abs_pump_w_err": 0.0,
+        "max_abs_gas_w_err": 3.797190686327667e-06,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 0.0
+      }
+    },
+    {
+      "scenario_id": "building_train_8/atlanta_1",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.004202799503196767,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 1.1367548275241006,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 7.450580596923828e-09,
+        "max_abs_reward_err": 7.143518582219954e-09,
+        "elec": {
+          "nmbe_pct": -1.1975945480103216e-08,
+          "cv_rmse_pct": 4.295951180494453e-06,
+          "max_abs_err": 0.0002186391211580485,
+          "mean_actual": 437.50526087674007,
+          "sum_pred": 3780045.4535223385,
+          "sum_actual": 3780045.453975034
+        },
+        "gas": {
+          "nmbe_pct": -9.71091869414733e-08,
+          "cv_rmse_pct": 8.820775264665887e-06,
+          "max_abs_err": 0.015414451307151467,
+          "mean_actual": 10265.013925287458,
+          "sum_pred": 88689720.22835779,
+          "sum_actual": 88689720.31448364
+        },
+        "max_abs_fan_w_err": 0.0001902880030684173,
+        "max_abs_ac_w_err": 0.00011575316693779314,
+        "max_abs_pump_w_err": 5.1870900506401085e-05,
+        "max_abs_gas_w_err": 0.015414451307151467,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "scenario_id": "building_train_8/fairbanks_8",
+      "is_ashp": false,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.02083719420957769,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 3.490313551646125,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 2.384185793236071e-08,
+        "max_abs_reward_err": 1.7004224750483132e-08,
+        "elec": {
+          "nmbe_pct": 4.299305287179297e-08,
+          "cv_rmse_pct": 5.70703034287748e-06,
+          "max_abs_err": 0.0010175894567510113,
+          "mean_actual": 919.3927132866871,
+          "sum_pred": 7943553.0462121535,
+          "sum_actual": 7943553.042796977
+        },
+        "gas": {
+          "nmbe_pct": 8.164645590641972e-08,
+          "cv_rmse_pct": 5.258934138111466e-06,
+          "max_abs_err": 0.03058111376594752,
+          "mean_actual": 55065.55455338513,
+          "sum_pred": 475766391.72969395,
+          "sum_actual": 475766391.34124756
+        },
+        "max_abs_fan_w_err": 0.0009214218953275122,
+        "max_abs_ac_w_err": 0.0,
+        "max_abs_pump_w_err": 0.00023013577629171778,
+        "max_abs_gas_w_err": 0.03058111376594752,
+        "max_abs_hp_w_err": 0.0,
+        "max_abs_t_water_k_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_atlanta",
+      "is_ashp": true,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.0027109595392832693,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 0.8317706641429936,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 2.980232241545089e-09,
+        "max_abs_reward_err": 3.0859523686421753e-09,
+        "elec": {
+          "nmbe_pct": 1.2796835751232183e-08,
+          "cv_rmse_pct": 6.111555410438218e-06,
+          "max_abs_err": 0.001986873867281247,
+          "mean_actual": 3640.231320728061,
+          "sum_pred": 31451598.615115255,
+          "sum_actual": 31451598.611090444
+        },
+        "gas": {
+          "nmbe_pct": 0.0,
+          "cv_rmse_pct": 0.0,
+          "max_abs_err": 0.0,
+          "mean_actual": 0.0,
+          "sum_pred": 0.0,
+          "sum_actual": 0.0
+        },
+        "max_abs_fan_w_err": 0.00045081549615133554,
+        "max_abs_ac_w_err": 0.00010306083458999638,
+        "max_abs_pump_w_err": 5.425630229183298e-05,
+        "max_abs_gas_w_err": 0.0,
+        "max_abs_hp_w_err": 0.001951803162228316,
+        "max_abs_t_water_k_err": 0.0
+      }
+    },
+    {
+      "scenario_id": "v2_stress/v2_ashp_fairbanks",
+      "is_ashp": true,
+      "num_steps": 8640,
+      "mae_vs_zero": 0.015268560336367214,
+      "pct_occ_steps_gt5k": 0.0,
+      "worst_occ_excursion_k": 2.9585586634599963,
+      "parity": {
+        "tier1_pass": true,
+        "gates": {
+          "episode_score_id_pass": true,
+          "nmbe_elec_pass": true,
+          "nmbe_gas_pass": true,
+          "cvrmse_elec_pass": true,
+          "cvrmse_gas_pass": true,
+          "max_reward_err_pass": true
+        },
+        "episode_score_id_err": 0.0,
+        "max_step_reward_id_err": 8.940696710757479e-09,
+        "max_abs_reward_err": 8.116889299580876e-09,
+        "elec": {
+          "nmbe_pct": 1.0643602772534786e-07,
+          "cv_rmse_pct": 4.449607113495739e-06,
+          "max_abs_err": 0.00393699349660892,
+          "mean_actual": 20198.968985755295,
+          "sum_pred": 174519092.22267693,
+          "sum_actual": 174519092.03692576
+        },
+        "gas": {
+          "nmbe_pct": 0.0,
+          "cv_rmse_pct": 0.0,
+          "max_abs_err": 0.0,
+          "mean_actual": 0.0,
+          "sum_pred": 0.0,
+          "sum_actual": 0.0
+        },
+        "max_abs_fan_w_err": 0.0009677295529399998,
+        "max_abs_ac_w_err": 0.0,
+        "max_abs_pump_w_err": 0.00019596480797190452,
+        "max_abs_gas_w_err": 0.0,
+        "max_abs_hp_w_err": 0.0038958430086495355,
+        "max_abs_t_water_k_err": 0.0
+      }
+    }
+  ]
+}
