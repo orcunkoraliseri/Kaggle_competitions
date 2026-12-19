@@ -1,0 +1,754 @@
+{
+  "holdout_id": "v4_stage4d",
+  "holdout_protocol": "v4_stage4d_preregistered_oneshot",
+  "expected_v2_hash": "2992711848bcfa11",
+  "expected_v3_hash": "238f96383688d7e3",
+  "expected_v4_hash": "d5418871dc2730fc",
+  "total_tasks": 66,
+  "complete_tasks": 66,
+  "v3_reference": {
+    "summary_ref_path": "reports/holdout/v3_stage3e/summary.json",
+    "cache_dir_path": "reports/holdout/v3_stage3e/cache/P_d08_g100_L5s2_253",
+    "config_id": "P_d08_g100_L5s2_253",
+    "v3_code_hash": "238f96383688d7e3",
+    "expected_conf15_mean_approx": 0.007911,
+    "expected_audit18_mean_approx": 0.006218,
+    "expected_pooled33_mean_approx": 0.006987
+  },
+  "gates": {
+    "conf15_min_wins": 9,
+    "audit18_min_wins": 11,
+    "pooled_min_improve_pct": 0.25,
+    "pooled_min_wins": 22,
+    "max_gt5k_pct": 0.0,
+    "cliff_floor_k": 3.5,
+    "max_worst_k_delta_k": 0.5,
+    "max_abs_worst_k": 5.0,
+    "max_policy_ms_per_step": 5.0
+  },
+  "candidates": [
+    {
+      "config_id": "P_V4_Clean_Full",
+      "role": "primary",
+      "policy": "v8_clean_physics_mpc",
+      "policy_kwargs": {
+        "fix_tsa_echo": true,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": true,
+        "enable_precond_arrival_hold": true
+      },
+      "code_hash": "d5418871dc2730fc",
+      "status": "FAIL",
+      "failed_gates": [
+        "g4_zero_gt5k_all33",
+        "g5_cliff_aware_peak_excursion"
+      ],
+      "gates": {
+        "g1_conf15_mean_and_wins": true,
+        "g2_audit18_mean_and_wins": true,
+        "g3_pooled33_improve_and_wins": true,
+        "g4_zero_gt5k_all33": false,
+        "g5_cliff_aware_peak_excursion": false,
+        "g6_policy_ms_le_5ms": true
+      },
+      "conf15_mean_mae": 0.007858972645683743,
+      "v3_conf15_mean_mae": 0.007910792667779562,
+      "conf15_delta_pct": -0.655054736889778,
+      "conf15_wins": 15,
+      "audit18_mean_mae": 0.006172484558777233,
+      "v3_audit18_mean_mae": 0.006217925525847888,
+      "audit18_delta_pct": -0.730805907561249,
+      "audit18_wins": 16,
+      "pooled33_mean_mae": 0.006939070052825646,
+      "v3_pooled33_mean_mae": 0.006987410590362285,
+      "pooled33_delta_pct": -0.6918233430180174,
+      "pooled33_wins": 31,
+      "max_gt5k_pct": 0.10121457489878542,
+      "gt5k_scenarios": [
+        "building_train_1/fairbanks_1"
+      ],
+      "max_worst_k": 5.61956787109375,
+      "worst_wk_scenario": "building_train_1/fairbanks_1",
+      "max_worst_k_delta_k": 1.695343017578125,
+      "worst_dwk_scenario": "building_audit_2/minneapolis_3",
+      "cliff_violations": [
+        "building_train_1/fairbanks_1 (5.620K > 5.000K, V3=4.560K)"
+      ],
+      "mean_policy_ms_per_step": 2.6621120656196675,
+      "station_mean_rel_delta_pct": {
+        "atlanta": -1.1762,
+        "denver": -2.2722,
+        "fairbanks": -2.4158,
+        "minneapolis": -1.3249,
+        "phoenix": -1.7483,
+        "singapore": -0.3509
+      },
+      "per_scenario": {
+        "building_train_1/atlanta_2": [
+          0.00281777,
+          0.00285413,
+          -1.2738,
+          0.0,
+          0.3972,
+          0.5921,
+          -0.1949
+        ],
+        "building_train_1/denver_7": [
+          0.0016002,
+          0.00173639,
+          -7.8436,
+          0.0,
+          0.4078,
+          0.6593,
+          -0.2515
+        ],
+        "building_train_1/fairbanks_1": [
+          0.04399792,
+          0.04403231,
+          -0.0781,
+          0.10121,
+          5.6196,
+          4.5601,
+          1.0595
+        ],
+        "building_train_1/phoenix_5": [
+          0.01444468,
+          0.01446282,
+          -0.1254,
+          0.0,
+          2.2271,
+          2.216,
+          0.0111
+        ],
+        "building_train_1/singapore_8": [
+          0.00624392,
+          0.0062819,
+          -0.6045,
+          0.0,
+          0.5692,
+          0.5692,
+          0.0
+        ],
+        "building_train_4/atlanta_5": [
+          0.00634642,
+          0.00635667,
+          -0.1613,
+          0.0,
+          0.4043,
+          0.5343,
+          -0.13
+        ],
+        "building_train_4/denver_2": [
+          0.00487406,
+          0.00494393,
+          -1.4134,
+          0.0,
+          2.1281,
+          2.2,
+          -0.0718
+        ],
+        "building_train_4/fairbanks_4": [
+          0.00115032,
+          0.00123249,
+          -6.6673,
+          0.0,
+          0.3673,
+          0.8287,
+          -0.4614
+        ],
+        "building_train_4/phoenix_8": [
+          0.00130373,
+          0.00136287,
+          -4.3398,
+          0.0,
+          0.3523,
+          0.8567,
+          -0.5043
+        ],
+        "building_train_4/singapore_3": [
+          0.00662097,
+          0.00664917,
+          -0.4242,
+          0.0,
+          0.3404,
+          0.3389,
+          0.0015
+        ],
+        "building_train_7/atlanta_8": [
+          0.00586991,
+          0.00595702,
+          -1.4623,
+          0.0,
+          1.3765,
+          1.0507,
+          0.3257
+        ],
+        "building_train_7/denver_5": [
+          0.00422981,
+          0.00429221,
+          -1.4537,
+          0.0,
+          0.1494,
+          1.0252,
+          -0.8758
+        ],
+        "building_train_7/fairbanks_7": [
+          0.00726973,
+          0.00734945,
+          -1.0846,
+          0.0,
+          0.6755,
+          0.494,
+          0.1815
+        ],
+        "building_train_7/phoenix_3": [
+          0.00553049,
+          0.00555206,
+          -0.3884,
+          0.0,
+          0.7506,
+          0.6512,
+          0.0995
+        ],
+        "building_train_7/singapore_6": [
+          0.00558466,
+          0.00559846,
+          -0.2466,
+          0.0,
+          0.0491,
+          0.0536,
+          -0.0045
+        ],
+        "building_audit_1/atlanta_4": [
+          0.00425741,
+          0.00426315,
+          -0.1347,
+          0.0,
+          0.4406,
+          0.2879,
+          0.1527
+        ],
+        "building_audit_1/minneapolis_1": [
+          0.01303061,
+          0.01293737,
+          0.7207,
+          0.0,
+          1.477,
+          2.4199,
+          -0.9428
+        ],
+        "building_audit_1/minneapolis_2": [
+          0.00872049,
+          0.00872368,
+          -0.0366,
+          0.0,
+          1.0482,
+          1.9388,
+          -0.8906
+        ],
+        "building_audit_2/denver_1": [
+          0.02130702,
+          0.02129277,
+          0.067,
+          0.0,
+          1.4498,
+          0.5401,
+          0.9097
+        ],
+        "building_audit_2/minneapolis_3": [
+          0.01071067,
+          0.01079274,
+          -0.7604,
+          0.0,
+          2.0658,
+          0.3705,
+          1.6953
+        ],
+        "building_audit_2/minneapolis_4": [
+          0.00355378,
+          0.0036301,
+          -2.1025,
+          0.0,
+          0.8226,
+          0.6312,
+          0.1914
+        ],
+        "building_audit_3/fairbanks_3": [
+          0.01101322,
+          0.01105278,
+          -0.3579,
+          0.0,
+          1.299,
+          1.5873,
+          -0.2883
+        ],
+        "building_audit_3/minneapolis_5": [
+          0.00216714,
+          0.00218986,
+          -1.0374,
+          0.0,
+          0.343,
+          0.3976,
+          -0.0547
+        ],
+        "building_audit_3/phoenix_2": [
+          0.00169694,
+          0.00176074,
+          -3.6232,
+          0.0,
+          0.3193,
+          0.3998,
+          -0.0805
+        ],
+        "building_audit_4/fairbanks_6": [
+          0.00094353,
+          0.00098173,
+          -3.891,
+          0.0,
+          0.2137,
+          0.4848,
+          -0.2711
+        ],
+        "building_audit_4/minneapolis_6": [
+          0.00315915,
+          0.00316953,
+          -0.3273,
+          0.0,
+          0.3058,
+          0.3345,
+          -0.0288
+        ],
+        "building_audit_4/singapore_2": [
+          0.00608256,
+          0.00609216,
+          -0.1577,
+          0.0,
+          0.3699,
+          0.3699,
+          0.0
+        ],
+        "building_audit_5/denver_4": [
+          0.00193713,
+          0.00195113,
+          -0.7174,
+          0.0,
+          0.2745,
+          0.3802,
+          -0.1057
+        ],
+        "building_audit_5/minneapolis_7": [
+          0.00096991,
+          0.00100289,
+          -3.2881,
+          0.0,
+          0.1851,
+          0.3756,
+          -0.1905
+        ],
+        "building_audit_5/phoenix_7": [
+          0.00300336,
+          0.00301133,
+          -0.2647,
+          0.0,
+          0.3703,
+          0.4321,
+          -0.0618
+        ],
+        "building_audit_6/atlanta_7": [
+          0.00277918,
+          0.00286067,
+          -2.8487,
+          0.0,
+          1.8758,
+          0.5458,
+          1.3299
+        ],
+        "building_audit_6/minneapolis_8": [
+          0.01076049,
+          0.01118174,
+          -3.7673,
+          0.0,
+          1.3339,
+          0.6669,
+          0.667
+        ],
+        "building_audit_6/singapore_5": [
+          0.00501213,
+          0.00502829,
+          -0.3215,
+          0.0,
+          0.381,
+          0.381,
+          0.0
+        ]
+      }
+    },
+    {
+      "config_id": "F_V4_PurePhysics",
+      "role": "fallback",
+      "policy": "v8_clean_physics_mpc",
+      "policy_kwargs": {
+        "fix_tsa_echo": true,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": false,
+        "enable_precond_arrival_hold": true
+      },
+      "code_hash": "d5418871dc2730fc",
+      "status": "FAIL",
+      "failed_gates": [
+        "g3_pooled33_improve_and_wins",
+        "g4_zero_gt5k_all33",
+        "g5_cliff_aware_peak_excursion"
+      ],
+      "gates": {
+        "g1_conf15_mean_and_wins": true,
+        "g2_audit18_mean_and_wins": true,
+        "g3_pooled33_improve_and_wins": false,
+        "g4_zero_gt5k_all33": false,
+        "g5_cliff_aware_peak_excursion": false,
+        "g6_policy_ms_le_5ms": true
+      },
+      "conf15_mean_mae": 0.007863871526432815,
+      "v3_conf15_mean_mae": 0.007910792667779562,
+      "conf15_delta_pct": -0.5931281897685856,
+      "conf15_wins": 9,
+      "audit18_mean_mae": 0.006166832481475057,
+      "v3_audit18_mean_mae": 0.006217925525847888,
+      "audit18_delta_pct": -0.8217056341449845,
+      "audit18_wins": 12,
+      "pooled33_mean_mae": 0.006938213865546765,
+      "v3_pooled33_mean_mae": 0.006987410590362285,
+      "pooled33_delta_pct": -0.7040766272326616,
+      "pooled33_wins": 21,
+      "max_gt5k_pct": 0.10121457489878542,
+      "gt5k_scenarios": [
+        "building_train_1/fairbanks_1"
+      ],
+      "max_worst_k": 5.63018798828125,
+      "worst_wk_scenario": "building_train_1/fairbanks_1",
+      "max_worst_k_delta_k": 1.278564453125,
+      "worst_dwk_scenario": "building_audit_6/atlanta_7",
+      "cliff_violations": [
+        "building_train_1/fairbanks_1 (5.630K > 5.000K, V3=4.560K)"
+      ],
+      "mean_policy_ms_per_step": 2.598128158236553,
+      "station_mean_rel_delta_pct": {
+        "atlanta": -0.9456,
+        "denver": -2.1471,
+        "fairbanks": -2.136,
+        "minneapolis": -1.1207,
+        "phoenix": -1.3232,
+        "singapore": 0.0668
+      },
+      "per_scenario": {
+        "building_train_1/atlanta_2": [
+          0.00282501,
+          0.00285413,
+          -1.0202,
+          0.0,
+          0.3988,
+          0.5921,
+          -0.1933
+        ],
+        "building_train_1/denver_7": [
+          0.00160722,
+          0.00173639,
+          -7.4394,
+          0.0,
+          0.4001,
+          0.6593,
+          -0.2592
+        ],
+        "building_train_1/fairbanks_1": [
+          0.04380571,
+          0.04403231,
+          -0.5146,
+          0.10121,
+          5.6302,
+          4.5601,
+          1.0701
+        ],
+        "building_train_1/phoenix_5": [
+          0.01447753,
+          0.01446282,
+          0.1018,
+          0.0,
+          2.2516,
+          2.216,
+          0.0356
+        ],
+        "building_train_1/singapore_8": [
+          0.00628851,
+          0.0062819,
+          0.1052,
+          0.0,
+          0.5692,
+          0.5692,
+          0.0
+        ],
+        "building_train_4/atlanta_5": [
+          0.00636868,
+          0.00635667,
+          0.189,
+          0.0,
+          0.4372,
+          0.5343,
+          -0.0971
+        ],
+        "building_train_4/denver_2": [
+          0.00487922,
+          0.00494393,
+          -1.309,
+          0.0,
+          2.03,
+          2.2,
+          -0.17
+        ],
+        "building_train_4/fairbanks_4": [
+          0.00116623,
+          0.00123249,
+          -5.3761,
+          0.0,
+          0.3677,
+          0.8287,
+          -0.461
+        ],
+        "building_train_4/phoenix_8": [
+          0.00130755,
+          0.00136287,
+          -4.0592,
+          0.0,
+          0.3523,
+          0.8567,
+          -0.5043
+        ],
+        "building_train_4/singapore_3": [
+          0.00665497,
+          0.00664917,
+          0.0871,
+          0.0,
+          0.3404,
+          0.3389,
+          0.0015
+        ],
+        "building_train_7/atlanta_8": [
+          0.00586809,
+          0.00595702,
+          -1.4929,
+          0.0,
+          1.0986,
+          1.0507,
+          0.0479
+        ],
+        "building_train_7/denver_5": [
+          0.00425796,
+          0.00429221,
+          -0.798,
+          0.0,
+          0.1544,
+          1.0252,
+          -0.8708
+        ],
+        "building_train_7/fairbanks_7": [
+          0.00729872,
+          0.00734945,
+          -0.6902,
+          0.0,
+          0.6401,
+          0.494,
+          0.1461
+        ],
+        "building_train_7/phoenix_3": [
+          0.00555236,
+          0.00555206,
+          0.0054,
+          0.0,
+          0.6283,
+          0.6512,
+          -0.0229
+        ],
+        "building_train_7/singapore_6": [
+          0.00560032,
+          0.00559846,
+          0.0333,
+          0.0,
+          0.0622,
+          0.0536,
+          0.0086
+        ],
+        "building_audit_1/atlanta_4": [
+          0.00426445,
+          0.00426315,
+          0.0305,
+          0.0,
+          0.2864,
+          0.2879,
+          -0.0015
+        ],
+        "building_audit_1/minneapolis_1": [
+          0.01298009,
+          0.01293737,
+          0.3302,
+          0.0,
+          1.0037,
+          2.4199,
+          -1.4162
+        ],
+        "building_audit_1/minneapolis_2": [
+          0.00870048,
+          0.00872368,
+          -0.2659,
+          0.0,
+          1.0504,
+          1.9388,
+          -0.8885
+        ],
+        "building_audit_2/denver_1": [
+          0.02116377,
+          0.02129277,
+          -0.6058,
+          0.0,
+          0.5833,
+          0.5401,
+          0.0432
+        ],
+        "building_audit_2/minneapolis_3": [
+          0.01066575,
+          0.01079274,
+          -1.1767,
+          0.0,
+          0.4887,
+          0.3705,
+          0.1183
+        ],
+        "building_audit_2/minneapolis_4": [
+          0.0035739,
+          0.0036301,
+          -1.5481,
+          0.0,
+          0.7678,
+          0.6312,
+          0.1366
+        ],
+        "building_audit_3/fairbanks_3": [
+          0.01097693,
+          0.01105278,
+          -0.6863,
+          0.0,
+          1.1243,
+          1.5873,
+          -0.463
+        ],
+        "building_audit_3/minneapolis_5": [
+          0.00218394,
+          0.00218986,
+          -0.2701,
+          0.0,
+          0.3441,
+          0.3976,
+          -0.0536
+        ],
+        "building_audit_3/phoenix_2": [
+          0.00171262,
+          0.00176074,
+          -2.7328,
+          0.0,
+          0.3193,
+          0.3998,
+          -0.0805
+        ],
+        "building_audit_4/fairbanks_6": [
+          0.00094823,
+          0.00098173,
+          -3.4127,
+          0.0,
+          0.2136,
+          0.4848,
+          -0.2712
+        ],
+        "building_audit_4/minneapolis_6": [
+          0.0031717,
+          0.00316953,
+          0.0687,
+          0.0,
+          0.3308,
+          0.3345,
+          -0.0037
+        ],
+        "building_audit_4/singapore_2": [
+          0.00609431,
+          0.00609216,
+          0.0352,
+          0.0,
+          0.3699,
+          0.3699,
+          0.0
+        ],
+        "building_audit_5/denver_4": [
+          0.00193975,
+          0.00195113,
+          -0.5833,
+          0.0,
+          0.2941,
+          0.3802,
+          -0.0862
+        ],
+        "building_audit_5/minneapolis_7": [
+          0.00097446,
+          0.00100289,
+          -2.8346,
+          0.0,
+          0.1903,
+          0.3756,
+          -0.1853
+        ],
+        "building_audit_5/phoenix_7": [
+          0.0030134,
+          0.00301133,
+          0.0686,
+          0.0,
+          0.4304,
+          0.4321,
+          -0.0017
+        ],
+        "building_audit_6/atlanta_7": [
+          0.00279104,
+          0.00286067,
+          -2.4341,
+          0.0,
+          1.8244,
+          0.5458,
+          1.2786
+        ],
+        "building_audit_6/minneapolis_8": [
+          0.01081619,
+          0.01118174,
+          -3.2692,
+          0.0,
+          0.6969,
+          0.6669,
+          0.03
+        ],
+        "building_audit_6/singapore_5": [
+          0.00503198,
+          0.00502829,
+          0.0734,
+          0.0,
+          0.381,
+          0.381,
+          0.0
+        ]
+      }
+    }
+  ],
+  "decision": {
+    "decision_code": "NO_V4_SUBMISSION",
+    "selected_slot_a": null,
+    "selected_policy_kwargs": null,
+    "portfolio": [
+      "Locked_V3_59971136",
+      "Locked_V2_59272988"
+    ],
+    "rationale": "Neither Primary P nor Fallback F passed all 6 holdout gates."
+  }
+}

@@ -101,3 +101,25 @@ Both candidates run `v8_clean_physics_mpc` (`SwitchedMPCV8Policy`, `V4_HASH = d5
 - **Shared Account Quotas & Fair-Share Caps:** Before submitting, check live allocation across **ALL** `$USER` jobs (`squeue -u $USER -t R,PD`) and enforce shared user caps via `scripts/speed/_cpu_cap.sh` (**`<= 32` total CPUs** across `R,PD` via `--array=...%CAP` or `--dependency=afterok`, and **`<= 4` total GPUs** via minimal MIG/GPU slices such as `nvidia_a100_2g.20gb`, never interactive `srun`). Always use `#SBATCH -p ps -t 7-00:00:00`, `sb_`-prefixed `-J`, and `umask 077`; defer and run locally (`--workers 6..8`) whenever shared Speed CPUs are full.
 - **Compute-Node & `tcsh` Shell Hygiene:** Default login shell is `tcsh`—never emit bare `VAR=val cmd`, `2>/dev/null`, or `2>&1` over `ssh speed "..."` (use `#!/bin/bash` `.sbatch` scripts or `bash -c`). Inside `.sbatch` scripts, pin BLAS threads (`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`), request explicit `--mem` without Linux `mmap` page-cache RSS bloat/OOMs, stage temp caches in `$SLURM_TMPDIR` with `trap 'rm -rf ...' EXIT`, and monitor jobs with one lightweight watcher ending on terminal `sacct`.
 - **Prompt Propagation & Code Workflow:** ALWAYS embed this full Speed HPC Rules & Compliance block explicitly in every Manager, Execution, Evaluator, or HPC prompt created or updated. Use **Code workflow**: train/sweep via `sbatch`, sync verified weights/configs back locally, package clean offline Kaggle notebooks, and verify runtime well within Kaggle's `<= 9 hours` wall-clock cap.
+
+---
+
+## 6. Post-Stage-4D Execution Record (`2026-12-19 UTC`)
+
+> **Preservation Notice:** Sections 1–5 above are preserved verbatim as committed before launching `v4_stage4d` (`524aa21`). Zero edits were made to `src/sb_ctrl/` (`2992711848bcfa11`), `src/sb_ctrl_v3/` (`238f96383688d7e3`), `src/sb_ctrl_v4/` (`d5418871dc2730fc`), or candidate `policy_kwargs` after viewing any holdout output.
+
+1. **Stage 4D One-Shot Holdout (`v4_stage4d`, `66/66 COMPLETED 0:0`, Speed `1805099`/`1805100`, [`reports/holdout/v4_stage4d/summary.md`](holdout/v4_stage4d/summary.md)):**
+   - **Pre-Registered Decision:** **`NO_V4_SUBMISSION`** (`selected_slot_a = None`) — retaining locked **`['Locked_V3_59971136', 'Locked_V2_59272988']`**.
+   - **`P_V4_Clean_Full` (Primary, `FAIL`):**
+     - `conf-15 = 0.007859` (`-0.66%`, **`15/15`** wins vs V3 `0.007911`) — Gate 1 `PASS`
+     - `audit-18 = 0.006172` (`-0.73%`, **`16/18`** wins vs V3 `0.006218`) — Gate 2 `PASS`
+     - `pooled-33 = 0.006939` (`-0.69%`, **`31/33`** wins vs V3 `0.006987`) — Gate 3 `PASS`
+     - `max >5K% = 0.101%` (`building_train_1/fairbanks_1`) — **Gate 4 `FAIL`**
+     - `max wK = 5.620 K` (`building_train_1/fairbanks_1 > 5.000 K`, V3 `4.560 K`; `worst_dwk = +1.695 K` on `building_audit_2/minneapolis_3`) — **Gate 5 `FAIL`**
+     - `mean policy_ms_per_step = 2.66 ms` (`<= 5.0 ms`) — Gate 6 `PASS`
+     - All 6 stations improved: `atlanta -1.18%`, `denver -2.27%`, `fairbanks -2.42%`, `minneapolis -1.32%`, `phoenix -1.75%`, `singapore -0.35%`.
+   - **`F_V4_PurePhysics` (Fallback, `FAIL`):**
+     - `conf-15 = 0.007864` (`-0.59%`, `9/15`), `audit-18 = 0.006167` (`-0.82%`, `12/18`), `pooled-33 = 0.006938` (`-0.70%`, `21/33` < `22/33` — **Gate 3 `FAIL`**), `max >5K% = 0.101%` (**Gate 4 `FAIL`**), `max wK = 5.630 K` on `building_train_1/fairbanks_1` (`worst_dwk = +1.279 K` on `building_audit_6/atlanta_7` — **Gate 5 `FAIL`**), `pol_ms = 2.60 ms` (Gate 6 `PASS`).
+     - Stations: `atlanta -0.95%`, `denver -2.15%`, `fairbanks -2.14%`, `minneapolis -1.12%`, `phoenix -1.32%`, `singapore +0.07%`.
+2. **Diagnostic Note (No Holdout Tuning):** Because both `P_V4_Clean_Full` (`enable_edge_hygiene=True`, `5.620 K`) and `F_V4_PurePhysics` (`enable_edge_hygiene=False`, `5.630 K`) hit the exact same `0.101%` `>5K` breach on `building_train_1/fairbanks_1` (mirroring the Stage 4C dev-set extreme-cold jump on `proc_shift/b2_fairbanks_m15k`: `3.173% -> 5.513%` / `6.282%`), the shared V4 physics changes (`fix_tsa_echo`, `enable_flow_tret`, or `enable_precond_arrival_hold`) drive this cold-tail regression rather than `edge_hygiene`. Any follow-up fix (V5) must be diagnosed strictly on **dev** scenarios (`proc_shift/b2_fairbanks_m15k`, `tune_15`), never by tuning on holdout.
+3. **Stage 4E Hold:** Self-contained bundle `submissions/sub_v4_slotA_clean_physics_mpc.{py,ipynb}` (`bundle_hash = 747fe4f2f348e804`) remains staged locally (gateway parity not run, **not** pushed to Kaggle) pending owner decision between (a) honoring `NO_V4_SUBMISSION` and targeting a dev-driven V5 cold-tail fix / paper track, or (b) issuing an explicit documented G4/G5 waiver.
