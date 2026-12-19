@@ -1,0 +1,1896 @@
+{
+  "scenario_id": "proc_shift/b2_fairbanks_m15k",
+  "results": {
+    "V4_OnlyFlowTret": {
+      "config_id": "V4_OnlyFlowTret",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": false,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": false,
+        "enable_precond_arrival_hold": false
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023518097535367134,
+      "occ_steps": 3120,
+      "oob_steps": 2027,
+      "gt5k_steps": 161,
+      "pct_gt5k": 5.160256410256411,
+      "worst_k": 8.212005615234375,
+      "worst_event": {
+        "step": 869,
+        "ts": "seconds: 1676442600\n",
+        "zone": "room_57",
+        "exc_k": 8.212,
+        "t_z": 285.788,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 37,
+        "room_57": 103,
+        "room_84": 21
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 161
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.972,
+          "t_z": 286.028,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.524,
+          "t_z": 286.476,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.244,
+          "t_z": 286.756,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 7.04,
+          "t_z": 286.96,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.887,
+          "t_z": 287.113,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.758,
+          "t_z": 287.242,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.642,
+          "t_z": 287.358,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.534,
+          "t_z": 287.466,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.43,
+          "t_z": 287.57,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.328,
+          "t_z": 287.672,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.23,
+          "t_z": 287.77,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_26",
+          "exc_k": 6.133,
+          "t_z": 287.867,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_57",
+          "exc_k": 7.88,
+          "t_z": 286.12,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_57",
+          "exc_k": 6.34,
+          "t_z": 287.66,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_26",
+          "exc_k": 5.856,
+          "t_z": 288.144,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_26",
+          "exc_k": 5.767,
+          "t_z": 288.233,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_57",
+          "exc_k": 7.623,
+          "t_z": 286.377,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_57",
+          "exc_k": 6.033,
+          "t_z": 287.967,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 8.082,
+          "t_z": 285.918,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_57",
+          "exc_k": 6.205,
+          "t_z": 287.795,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_26",
+          "exc_k": 5.344,
+          "t_z": 288.656,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 7.52,
+          "t_z": 286.48,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_57",
+          "exc_k": 5.825,
+          "t_z": 288.175,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.783,
+          "t_z": 286.217,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.905,
+          "t_z": 288.095,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 871.14
+    },
+    "V4_Clean_Full": {
+      "config_id": "V4_Clean_Full",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": true,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": true,
+        "enable_precond_arrival_hold": true
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023489310818206797,
+      "occ_steps": 3120,
+      "oob_steps": 1526,
+      "gt5k_steps": 196,
+      "pct_gt5k": 6.282051282051282,
+      "worst_k": 8.215545654296875,
+      "worst_event": {
+        "step": 298,
+        "ts": "seconds: 1676271300\n",
+        "zone": "room_57",
+        "exc_k": 8.216,
+        "t_z": 285.784,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 32,
+        "room_57": 136,
+        "room_84": 28
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 196
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 8.004,
+          "t_z": 285.996,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.554,
+          "t_z": 286.446,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.271,
+          "t_z": 286.729,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 7.066,
+          "t_z": 286.934,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.91,
+          "t_z": 287.09,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.78,
+          "t_z": 287.22,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.662,
+          "t_z": 287.338,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.552,
+          "t_z": 287.448,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.446,
+          "t_z": 287.554,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.344,
+          "t_z": 287.656,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.244,
+          "t_z": 287.756,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_57",
+          "exc_k": 8.216,
+          "t_z": 285.784,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_57",
+          "exc_k": 6.647,
+          "t_z": 287.353,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.958,
+          "t_z": 288.042,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_26",
+          "exc_k": 5.867,
+          "t_z": 288.133,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 7.938,
+          "t_z": 286.062,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_57",
+          "exc_k": 6.322,
+          "t_z": 287.678,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_26",
+          "exc_k": 5.603,
+          "t_z": 288.397,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 7.862,
+          "t_z": 286.138,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_57",
+          "exc_k": 6.168,
+          "t_z": 287.832,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_26",
+          "exc_k": 5.355,
+          "t_z": 288.645,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 7.624,
+          "t_z": 286.376,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_57",
+          "exc_k": 5.941,
+          "t_z": 288.059,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.924,
+          "t_z": 286.076,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 6.039,
+          "t_z": 287.961,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 877.04
+    },
+    "V4_PurePhysics": {
+      "config_id": "V4_PurePhysics",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": true,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": false,
+        "enable_precond_arrival_hold": true
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.02358703839468793,
+      "occ_steps": 3120,
+      "oob_steps": 1546,
+      "gt5k_steps": 172,
+      "pct_gt5k": 5.512820512820513,
+      "worst_k": 8.215545654296875,
+      "worst_event": {
+        "step": 298,
+        "ts": "seconds: 1676271300\n",
+        "zone": "room_57",
+        "exc_k": 8.216,
+        "t_z": 285.784,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 33,
+        "room_57": 115,
+        "room_84": 24
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 172
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 8.004,
+          "t_z": 285.996,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.554,
+          "t_z": 286.446,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.271,
+          "t_z": 286.729,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 7.066,
+          "t_z": 286.934,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.91,
+          "t_z": 287.09,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.78,
+          "t_z": 287.22,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.662,
+          "t_z": 287.338,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.552,
+          "t_z": 287.448,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.446,
+          "t_z": 287.554,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.344,
+          "t_z": 287.656,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.244,
+          "t_z": 287.756,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_57",
+          "exc_k": 8.216,
+          "t_z": 285.784,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_57",
+          "exc_k": 6.647,
+          "t_z": 287.353,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.958,
+          "t_z": 288.042,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_26",
+          "exc_k": 5.867,
+          "t_z": 288.133,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 7.938,
+          "t_z": 286.062,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_57",
+          "exc_k": 6.322,
+          "t_z": 287.678,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_26",
+          "exc_k": 5.603,
+          "t_z": 288.397,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 7.862,
+          "t_z": 286.138,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_57",
+          "exc_k": 6.168,
+          "t_z": 287.832,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_26",
+          "exc_k": 5.355,
+          "t_z": 288.645,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 7.624,
+          "t_z": 286.376,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_57",
+          "exc_k": 5.941,
+          "t_z": 288.059,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.924,
+          "t_z": 286.076,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 6.039,
+          "t_z": 287.961,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 877.74
+    },
+    "V4_NoTsa": {
+      "config_id": "V4_NoTsa",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": false,
+        "enable_flow_tret": true,
+        "enable_edge_hygiene": true,
+        "enable_precond_arrival_hold": true
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023502033491420795,
+      "occ_steps": 3120,
+      "oob_steps": 2206,
+      "gt5k_steps": 162,
+      "pct_gt5k": 5.1923076923076925,
+      "worst_k": 8.261932373046875,
+      "worst_event": {
+        "step": 869,
+        "ts": "seconds: 1676442600\n",
+        "zone": "room_57",
+        "exc_k": 8.262,
+        "t_z": 285.738,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 36,
+        "room_57": 105,
+        "room_84": 21
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 162
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.972,
+          "t_z": 286.028,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.524,
+          "t_z": 286.476,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.244,
+          "t_z": 286.756,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 7.04,
+          "t_z": 286.96,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.887,
+          "t_z": 287.113,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.758,
+          "t_z": 287.242,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.642,
+          "t_z": 287.358,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.534,
+          "t_z": 287.466,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.43,
+          "t_z": 287.57,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.328,
+          "t_z": 287.672,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.23,
+          "t_z": 287.77,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_26",
+          "exc_k": 6.133,
+          "t_z": 287.867,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_57",
+          "exc_k": 7.88,
+          "t_z": 286.12,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_57",
+          "exc_k": 6.34,
+          "t_z": 287.66,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_26",
+          "exc_k": 5.856,
+          "t_z": 288.144,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_26",
+          "exc_k": 5.767,
+          "t_z": 288.233,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_57",
+          "exc_k": 7.623,
+          "t_z": 286.377,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_57",
+          "exc_k": 6.033,
+          "t_z": 287.967,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 8.082,
+          "t_z": 285.918,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_57",
+          "exc_k": 6.205,
+          "t_z": 287.795,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_26",
+          "exc_k": 5.344,
+          "t_z": 288.656,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 7.52,
+          "t_z": 286.48,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_57",
+          "exc_k": 5.825,
+          "t_z": 288.175,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.783,
+          "t_z": 286.217,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.905,
+          "t_z": 288.095,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 878.04
+    },
+    "V3_Anchor": {
+      "config_id": "V3_Anchor",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "qcm_ff_warm_gain": 1.0,
+        "enable_l5_safe_holiday": true,
+        "l5_cold_latch_k": 253.15,
+        "l5_cold_stage2_only": true
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023787079339636554,
+      "occ_steps": 3120,
+      "oob_steps": 2127,
+      "gt5k_steps": 99,
+      "pct_gt5k": 3.173076923076923,
+      "worst_k": 8.0552978515625,
+      "worst_event": {
+        "step": 327,
+        "ts": "seconds: 1676280000\n",
+        "zone": "room_57",
+        "exc_k": 8.055,
+        "t_z": 285.945,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 32,
+        "room_57": 47,
+        "room_84": 20
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 99
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.833,
+          "t_z": 286.167,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.389,
+          "t_z": 286.611,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.111,
+          "t_z": 286.889,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 6.91,
+          "t_z": 287.09,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.759,
+          "t_z": 287.241,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.632,
+          "t_z": 287.368,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.519,
+          "t_z": 287.481,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.412,
+          "t_z": 287.588,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.31,
+          "t_z": 287.69,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.211,
+          "t_z": 287.789,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.114,
+          "t_z": 287.886,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_26",
+          "exc_k": 6.019,
+          "t_z": 287.981,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_26",
+          "exc_k": 5.927,
+          "t_z": 288.073,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.837,
+          "t_z": 288.163,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_57",
+          "exc_k": 7.701,
+          "t_z": 286.299,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 6.177,
+          "t_z": 287.823,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_26",
+          "exc_k": 5.574,
+          "t_z": 288.426,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_57",
+          "exc_k": 7.775,
+          "t_z": 286.225,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 6.097,
+          "t_z": 287.903,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_26",
+          "exc_k": 5.326,
+          "t_z": 288.674,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_57",
+          "exc_k": 7.559,
+          "t_z": 286.441,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 5.882,
+          "t_z": 288.118,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_26",
+          "exc_k": 5.089,
+          "t_z": 288.911,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.315,
+          "t_z": 286.685,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.657,
+          "t_z": 288.343,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 879.3
+    },
+    "V4_OnlyEdge": {
+      "config_id": "V4_OnlyEdge",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": false,
+        "enable_flow_tret": false,
+        "enable_edge_hygiene": true,
+        "enable_precond_arrival_hold": false
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023594746037536266,
+      "occ_steps": 3120,
+      "oob_steps": 2246,
+      "gt5k_steps": 102,
+      "pct_gt5k": 3.269230769230769,
+      "worst_k": 8.0552978515625,
+      "worst_event": {
+        "step": 327,
+        "ts": "seconds: 1676280000\n",
+        "zone": "room_57",
+        "exc_k": 8.055,
+        "t_z": 285.945,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 34,
+        "room_57": 47,
+        "room_84": 21
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 102
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.833,
+          "t_z": 286.167,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.389,
+          "t_z": 286.611,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.111,
+          "t_z": 286.889,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 6.91,
+          "t_z": 287.09,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.759,
+          "t_z": 287.241,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.632,
+          "t_z": 287.368,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.519,
+          "t_z": 287.481,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.412,
+          "t_z": 287.588,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.31,
+          "t_z": 287.69,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.211,
+          "t_z": 287.789,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.114,
+          "t_z": 287.886,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_26",
+          "exc_k": 6.019,
+          "t_z": 287.981,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_26",
+          "exc_k": 5.927,
+          "t_z": 288.073,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.837,
+          "t_z": 288.163,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_57",
+          "exc_k": 7.701,
+          "t_z": 286.299,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 6.177,
+          "t_z": 287.823,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_26",
+          "exc_k": 5.574,
+          "t_z": 288.426,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_57",
+          "exc_k": 7.775,
+          "t_z": 286.225,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 6.097,
+          "t_z": 287.903,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_26",
+          "exc_k": 5.326,
+          "t_z": 288.674,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_57",
+          "exc_k": 7.559,
+          "t_z": 286.441,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 5.882,
+          "t_z": 288.118,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_26",
+          "exc_k": 5.089,
+          "t_z": 288.911,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.315,
+          "t_z": 286.685,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.657,
+          "t_z": 288.343,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 880.2
+    },
+    "V4_OnlyArrHold": {
+      "config_id": "V4_OnlyArrHold",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": false,
+        "enable_flow_tret": false,
+        "enable_edge_hygiene": false,
+        "enable_precond_arrival_hold": true
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.02364115989509788,
+      "occ_steps": 3120,
+      "oob_steps": 2153,
+      "gt5k_steps": 101,
+      "pct_gt5k": 3.2371794871794872,
+      "worst_k": 8.0552978515625,
+      "worst_event": {
+        "step": 327,
+        "ts": "seconds: 1676280000\n",
+        "zone": "room_57",
+        "exc_k": 8.055,
+        "t_z": 285.945,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 34,
+        "room_57": 47,
+        "room_84": 20
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 101
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.833,
+          "t_z": 286.167,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.389,
+          "t_z": 286.611,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.111,
+          "t_z": 286.889,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 6.91,
+          "t_z": 287.09,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.759,
+          "t_z": 287.241,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.632,
+          "t_z": 287.368,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.519,
+          "t_z": 287.481,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.412,
+          "t_z": 287.588,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.31,
+          "t_z": 287.69,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.211,
+          "t_z": 287.789,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.114,
+          "t_z": 287.886,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_26",
+          "exc_k": 6.019,
+          "t_z": 287.981,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_26",
+          "exc_k": 5.927,
+          "t_z": 288.073,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.837,
+          "t_z": 288.163,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_57",
+          "exc_k": 7.701,
+          "t_z": 286.299,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 6.177,
+          "t_z": 287.823,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_26",
+          "exc_k": 5.574,
+          "t_z": 288.426,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_57",
+          "exc_k": 7.775,
+          "t_z": 286.225,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 6.097,
+          "t_z": 287.903,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_26",
+          "exc_k": 5.326,
+          "t_z": 288.674,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_57",
+          "exc_k": 7.559,
+          "t_z": 286.441,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 5.882,
+          "t_z": 288.118,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_26",
+          "exc_k": 5.089,
+          "t_z": 288.911,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.315,
+          "t_z": 286.685,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.657,
+          "t_z": 288.343,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 880.81
+    },
+    "V4_OnlyTsa": {
+      "config_id": "V4_OnlyTsa",
+      "scenario_id": "proc_shift/b2_fairbanks_m15k",
+      "kwargs": {
+        "fix_tsa_echo": true,
+        "enable_flow_tret": false,
+        "enable_edge_hygiene": false,
+        "enable_precond_arrival_hold": false
+      },
+      "num_steps": 8640,
+      "mae_vs_zero": 0.023801167537554537,
+      "occ_steps": 3120,
+      "oob_steps": 1598,
+      "gt5k_steps": 127,
+      "pct_gt5k": 4.07051282051282,
+      "worst_k": 8.086151123046875,
+      "worst_event": {
+        "step": 298,
+        "ts": "seconds: 1676271300\n",
+        "zone": "room_57",
+        "exc_k": 8.086,
+        "t_z": 285.914,
+        "t_lo": 294.0
+      },
+      "gt5k_by_zone": {
+        "room_26": 31,
+        "room_57": 71,
+        "room_84": 25
+      },
+      "gt5k_by_day": {
+        "seconds: 1": 127
+      },
+      "gt5k_events_sample": [
+        {
+          "step": 287,
+          "ts": "seconds: 1676268000\n",
+          "zone": "room_26",
+          "exc_k": 7.967,
+          "t_z": 286.033,
+          "t_lo": 294.0
+        },
+        {
+          "step": 288,
+          "ts": "seconds: 1676268300\n",
+          "zone": "room_26",
+          "exc_k": 7.518,
+          "t_z": 286.482,
+          "t_lo": 294.0
+        },
+        {
+          "step": 289,
+          "ts": "seconds: 1676268600\n",
+          "zone": "room_26",
+          "exc_k": 7.236,
+          "t_z": 286.764,
+          "t_lo": 294.0
+        },
+        {
+          "step": 290,
+          "ts": "seconds: 1676268900\n",
+          "zone": "room_26",
+          "exc_k": 7.031,
+          "t_z": 286.969,
+          "t_lo": 294.0
+        },
+        {
+          "step": 291,
+          "ts": "seconds: 1676269200\n",
+          "zone": "room_26",
+          "exc_k": 6.876,
+          "t_z": 287.124,
+          "t_lo": 294.0
+        },
+        {
+          "step": 292,
+          "ts": "seconds: 1676269500\n",
+          "zone": "room_26",
+          "exc_k": 6.746,
+          "t_z": 287.254,
+          "t_lo": 294.0
+        },
+        {
+          "step": 293,
+          "ts": "seconds: 1676269800\n",
+          "zone": "room_26",
+          "exc_k": 6.629,
+          "t_z": 287.371,
+          "t_lo": 294.0
+        },
+        {
+          "step": 294,
+          "ts": "seconds: 1676270100\n",
+          "zone": "room_26",
+          "exc_k": 6.52,
+          "t_z": 287.48,
+          "t_lo": 294.0
+        },
+        {
+          "step": 295,
+          "ts": "seconds: 1676270400\n",
+          "zone": "room_26",
+          "exc_k": 6.415,
+          "t_z": 287.585,
+          "t_lo": 294.0
+        },
+        {
+          "step": 296,
+          "ts": "seconds: 1676270700\n",
+          "zone": "room_26",
+          "exc_k": 6.313,
+          "t_z": 287.687,
+          "t_lo": 294.0
+        },
+        {
+          "step": 297,
+          "ts": "seconds: 1676271000\n",
+          "zone": "room_26",
+          "exc_k": 6.214,
+          "t_z": 287.786,
+          "t_lo": 294.0
+        },
+        {
+          "step": 298,
+          "ts": "seconds: 1676271300\n",
+          "zone": "room_57",
+          "exc_k": 8.086,
+          "t_z": 285.914,
+          "t_lo": 294.0
+        },
+        {
+          "step": 299,
+          "ts": "seconds: 1676271600\n",
+          "zone": "room_57",
+          "exc_k": 6.528,
+          "t_z": 287.472,
+          "t_lo": 294.0
+        },
+        {
+          "step": 300,
+          "ts": "seconds: 1676271900\n",
+          "zone": "room_26",
+          "exc_k": 5.929,
+          "t_z": 288.071,
+          "t_lo": 294.0
+        },
+        {
+          "step": 301,
+          "ts": "seconds: 1676272200\n",
+          "zone": "room_26",
+          "exc_k": 5.838,
+          "t_z": 288.162,
+          "t_lo": 294.0
+        },
+        {
+          "step": 302,
+          "ts": "seconds: 1676272500\n",
+          "zone": "room_57",
+          "exc_k": 7.816,
+          "t_z": 286.184,
+          "t_lo": 294.0
+        },
+        {
+          "step": 303,
+          "ts": "seconds: 1676272800\n",
+          "zone": "room_57",
+          "exc_k": 6.21,
+          "t_z": 287.79,
+          "t_lo": 294.0
+        },
+        {
+          "step": 304,
+          "ts": "seconds: 1676273100\n",
+          "zone": "room_26",
+          "exc_k": 5.576,
+          "t_z": 288.424,
+          "t_lo": 294.0
+        },
+        {
+          "step": 305,
+          "ts": "seconds: 1676273400\n",
+          "zone": "room_57",
+          "exc_k": 7.744,
+          "t_z": 286.256,
+          "t_lo": 294.0
+        },
+        {
+          "step": 306,
+          "ts": "seconds: 1676273700\n",
+          "zone": "room_57",
+          "exc_k": 6.06,
+          "t_z": 287.94,
+          "t_lo": 294.0
+        },
+        {
+          "step": 307,
+          "ts": "seconds: 1676274000\n",
+          "zone": "room_26",
+          "exc_k": 5.329,
+          "t_z": 288.671,
+          "t_lo": 294.0
+        },
+        {
+          "step": 308,
+          "ts": "seconds: 1676274300\n",
+          "zone": "room_57",
+          "exc_k": 7.512,
+          "t_z": 286.488,
+          "t_lo": 294.0
+        },
+        {
+          "step": 309,
+          "ts": "seconds: 1676274600\n",
+          "zone": "room_57",
+          "exc_k": 5.839,
+          "t_z": 288.161,
+          "t_lo": 294.0
+        },
+        {
+          "step": 310,
+          "ts": "seconds: 1676274900\n",
+          "zone": "room_57",
+          "exc_k": 7.811,
+          "t_z": 286.189,
+          "t_lo": 294.0
+        },
+        {
+          "step": 311,
+          "ts": "seconds: 1676275200\n",
+          "zone": "room_57",
+          "exc_k": 5.938,
+          "t_z": 288.062,
+          "t_lo": 294.0
+        }
+      ],
+      "wall_s": 881.14
+    }
+  }
+}
