@@ -9,11 +9,13 @@ from typing import Any
 REPO_ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parents[2]
 REPORTS_DIR: pathlib.Path = REPO_ROOT / "reports"
 
-FORBIDDEN_TIERS: frozenset[str] = frozenset({"conf", "audit"})
+FORBIDDEN_TIERS: frozenset[str] = frozenset({"conf", "audit", "fresh_holdout"})
 FORBIDDEN_PREFIXES: tuple[str, ...] = (
     "building_train_1/",
     "building_train_4/",
     "building_train_7/",
+    "building_fresh_",
+    "fresh_v5_holdout",
 )
 
 EXPECTED_V3_HASH: str = "238f96383688d7e3"

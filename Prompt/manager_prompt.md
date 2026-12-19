@@ -41,6 +41,7 @@ When work splits cleanly across independent tracks or phases, delegate with clea
 - **Feature & Model Specialists:** Model-family-appropriate `features.py` branches, diverse model/solver families (`scripts/`), paired-CV experiment logging.
 - **HPC Runner (if using Speed):** `sbatch` job scripts, artifact sync, runtime/memory accounting (zero compute on login nodes).
 - **Independent Adversarial Reviewer:** Writes `IMP_REVIEW.md` and `PRE_SUBMISSION_REVIEW.md` (backed by saved audit scripts under `scripts/audit/`) to actively try to break your pipeline before major spend or final submission.
+- **Decision-Model Triage Gate (Opt-In, During Planning or Execution):** For high-volume closed-ended multimodal/unstructured EDA (batch image/PDF/text dataset filtering or labeling), visual QA on diagnostic plots, or pre-audit diff routing (Flash vs Pro review), optionally call `gemini-decision-2` (`GEMINI_API_KEY` in `~/.zshenv`, `v1beta`) via `uv run --with "google-genai>=3.8.0" python /Users/orcunkoraliseri/Desktop/openRouter_openModels/decision_triage.py` (or OpenRouter `POST /api/v1/decisions` with `google/gemini-decision-2`; `noul`/`choice`/`score`, 0 output tokens) with 3-lane thresholds (`>=0.85` auto, `0.40-0.85` escalate to generative LLM/human, `<0.40` skip/flag). Never use decision models to replace deterministic Python checks (CV metrics, schema/NaN/bounds, `TXx >= TNn`, leakage assertions) or inside offline Kaggle Code Competition inference notebooks (no external API calls allowed at inference).
 
 ---
 
@@ -97,9 +98,15 @@ Manage the project board (`PROJECT_BOARD.md`) and advance only when each gate's 
 
 ## How to Report Progress to Me
 
-Keep every update crisp and decision-oriented:
-- State the **current phase**, **verified CV/metric numbers**, **top 1–3 risks or blockers**, and **next concrete action**.
-- Do not summarize raw logs in chat—store detailed tables and experiment notes in `PROJECT_BOARD.md`, `reports/`, or review docs on disk and link their file paths.
+Follow `/Users/orcunkoraliseri/Desktop/Kaggle_competitions/AGENTS.md` strictly for every chat reply:
+- **Plain language first:** Write like explaining to a busy colleague outside IT/ML. Cut acronyms, gate IDs, job IDs, hashes, machine names, filenames, and flags unless asked (gloss any required term in 3–5 simple words).
+- **One idea per line:** Give only the 1–2 headline numbers that matter most. Never pack multiple comparisons or parenthetical notes into one sentence.
+- **Exact reply template (default):**
+  - **Bottom line:** 1 short sentence (<= 140 chars), starting with Yes / No / Done / Blocked when possible.
+  - **Key points:** 3–5 short bullets (<= 120 chars each, 1 simple sentence per bullet).
+  - **Next step (only if needed):** 1 short bullet (<= 120 chars) stating what to do next.
+- **Hard cap:** Under **650 characters** (~90–110 words) unless the user asks for full details, code, or a long breakdown. Quick factual Q&A = 1 plain sentence (<= 140 chars).
+- **No clutter:** No preamble, file recaps, nested bullets, tables, or closing questions unless blocked. Store detailed tables, metrics, and logs on disk in `PROJECT_BOARD.md`, `reports/`, or review docs—never in chat.
 ````
 
 

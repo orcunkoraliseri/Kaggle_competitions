@@ -1,0 +1,222 @@
+{
+  "building_train_5/denver_3": {
+    "buckets_gt1k": {
+      "eod_1815_1900|COLD|ahu=1": 26
+    },
+    "off_prev_gt1k": 0,
+    "scenario_id": "building_train_5/denver_3",
+    "top8": [
+      {
+        "ahu": 6,
+        "ahu_on": 1,
+        "exc_k": 2.225,
+        "local_ts": "2023-05-03 23:00",
+        "side": "COLD",
+        "step": 7199,
+        "t_z": 291.78,
+        "window": "eod_1815_1900",
+        "zone": "room_61"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.924,
+        "local_ts": "2023-05-02 23:15",
+        "side": "COLD",
+        "step": 6914,
+        "t_z": 292.08,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 6,
+        "ahu_on": 1,
+        "exc_k": 1.854,
+        "local_ts": "2023-05-01 23:00",
+        "side": "COLD",
+        "step": 6623,
+        "t_z": 292.15,
+        "window": "eod_1815_1900",
+        "zone": "room_61"
+      },
+      {
+        "ahu": 3,
+        "ahu_on": 1,
+        "exc_k": 1.657,
+        "local_ts": "2023-05-04 23:00",
+        "side": "COLD",
+        "step": 7487,
+        "t_z": 292.34,
+        "window": "eod_1815_1900",
+        "zone": "room_39"
+      },
+      {
+        "ahu": 7,
+        "ahu_on": 1,
+        "exc_k": 1.64,
+        "local_ts": "2023-04-26 23:00",
+        "side": "COLD",
+        "step": 5183,
+        "t_z": 292.36,
+        "window": "eod_1815_1900",
+        "zone": "room_76"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.608,
+        "local_ts": "2023-05-02 23:25",
+        "side": "COLD",
+        "step": 6916,
+        "t_z": 292.39,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.55,
+        "local_ts": "2023-05-01 23:25",
+        "side": "COLD",
+        "step": 6628,
+        "t_z": 292.45,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.535,
+        "local_ts": "2023-05-01 23:20",
+        "side": "COLD",
+        "step": 6627,
+        "t_z": 292.47,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      }
+    ],
+    "total_gt1k": 26,
+    "wall_s": 500.9
+  },
+  "building_train_5/phoenix_1": {
+    "buckets_gt1k": {
+      "eod_1815_1900|COLD|ahu=1": 4
+    },
+    "off_prev_gt1k": 0,
+    "scenario_id": "building_train_5/phoenix_1",
+    "top8": [
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.965,
+        "local_ts": "2023-02-12 22:05",
+        "side": "COLD",
+        "step": 4320,
+        "t_z": 292.03,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.524,
+        "local_ts": "2023-02-12 22:10",
+        "side": "COLD",
+        "step": 4321,
+        "t_z": 292.48,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.31,
+        "local_ts": "2023-02-12 22:15",
+        "side": "COLD",
+        "step": 4322,
+        "t_z": 292.69,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      },
+      {
+        "ahu": 5,
+        "ahu_on": 1,
+        "exc_k": 1.122,
+        "local_ts": "2023-02-12 22:20",
+        "side": "COLD",
+        "step": 4323,
+        "t_z": 292.88,
+        "window": "eod_1815_1900",
+        "zone": "room_58"
+      }
+    ],
+    "total_gt1k": 4,
+    "wall_s": 497.3
+  },
+  "building_train_8/atlanta_1": {
+    "buckets_gt1k": {
+      "eod_1815_1900|COLD|ahu=1": 2
+    },
+    "off_prev_gt1k": 0,
+    "scenario_id": "building_train_8/atlanta_1",
+    "top8": [
+      {
+        "ahu": 1,
+        "ahu_on": 1,
+        "exc_k": 1.674,
+        "local_ts": "2023-02-15 22:00",
+        "side": "COLD",
+        "step": 7199,
+        "t_z": 292.33,
+        "window": "eod_1815_1900",
+        "zone": "room_16"
+      },
+      {
+        "ahu": 1,
+        "ahu_on": 1,
+        "exc_k": 1.044,
+        "local_ts": "2023-02-15 22:05",
+        "side": "COLD",
+        "step": 7200,
+        "t_z": 292.96,
+        "window": "eod_1815_1900",
+        "zone": "room_16"
+      }
+    ],
+    "total_gt1k": 2,
+    "wall_s": 224.1
+  },
+  "building_train_8/phoenix_4": {
+    "buckets_gt1k": {
+      "eod_1815_1900|HOT|ahu=1": 2
+    },
+    "off_prev_gt1k": 0,
+    "scenario_id": "building_train_8/phoenix_4",
+    "top8": [
+      {
+        "ahu": 1,
+        "ahu_on": 1,
+        "exc_k": 1.057,
+        "local_ts": "2023-06-19 23:15",
+        "side": "HOT",
+        "step": 4610,
+        "t_z": 298.06,
+        "window": "eod_1815_1900",
+        "zone": "room_12"
+      },
+      {
+        "ahu": 1,
+        "ahu_on": 1,
+        "exc_k": 1.041,
+        "local_ts": "2023-06-19 23:20",
+        "side": "HOT",
+        "step": 4611,
+        "t_z": 298.04,
+        "window": "eod_1815_1900",
+        "zone": "room_12"
+      }
+    ],
+    "total_gt1k": 2,
+    "wall_s": 223.7
+  }
+}

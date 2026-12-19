@@ -7,3 +7,6 @@ catboost_info/
 **/data/raw/*.csv
 **/data/raw/*.zip
 climx/data/
+.DS_Store
+Prompt/SPEED_ACCESS.md
+

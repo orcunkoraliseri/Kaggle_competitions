@@ -1,0 +1,469 @@
+{
+  "bank_id": "fresh_v5-24",
+  "bank_sha256": "e55ec57125d1fe53e95dfab2a5c1bdcba2d44b106940611f2f0b21717aa76c95",
+  "folds_csv_sha256": "a75be91a8d0a766271c7f6d9c6ed2d6ff2ac77b82d39be308c915a0d821bece1",
+  "n_scenarios": 24,
+  "scenarios": [
+    {
+      "building": "building_fresh_1",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "8178be82d585fbb732b042a56e1b879b85938e92ae034ca1f63c49628da6b4ed",
+        "floor_plan.npy": "5ac13f9671bc07327bb3590486e9936d9d0b8414bb0d683fd819845860074732",
+        "zone_map.npy": "71744c6e2009948da1b5354fc030e256b2e24702d19e4d7e95671e86ac632e91"
+      },
+      "n_ahus": 7,
+      "n_zones": 57,
+      "obs_dim": 505,
+      "regime": "cold_arctic",
+      "scenario_id": "building_fresh_1/fbx_nov19",
+      "seed": 10103,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_nov19"
+    },
+    {
+      "building": "building_fresh_1",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "cd8a62fc8855962dce577939bed3e98fd9a729f81df5e33a02d7a41fa33a2532",
+        "floor_plan.npy": "5ac13f9671bc07327bb3590486e9936d9d0b8414bb0d683fd819845860074732",
+        "zone_map.npy": "71744c6e2009948da1b5354fc030e256b2e24702d19e4d7e95671e86ac632e91"
+      },
+      "n_ahus": 7,
+      "n_zones": 57,
+      "obs_dim": 505,
+      "regime": "cold_feasible",
+      "scenario_id": "building_fresh_1/minn_jan22",
+      "seed": 10103,
+      "start_timestamp": "2023-01-22 06:00",
+      "station": "minneapolis",
+      "weather": "minn_jan22"
+    },
+    {
+      "building": "building_fresh_1",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "bbe57123dfe11580b1f7a7abcf77f338669689a2c0f5521976b62a6b6c0c8480",
+        "floor_plan.npy": "5ac13f9671bc07327bb3590486e9936d9d0b8414bb0d683fd819845860074732",
+        "zone_map.npy": "71744c6e2009948da1b5354fc030e256b2e24702d19e4d7e95671e86ac632e91"
+      },
+      "n_ahus": 7,
+      "n_zones": 57,
+      "obs_dim": 505,
+      "regime": "swing_mild",
+      "scenario_id": "building_fresh_1/atl_feb12",
+      "seed": 10103,
+      "start_timestamp": "2023-02-12 06:00",
+      "station": "atlanta",
+      "weather": "atl_feb12"
+    },
+    {
+      "building": "building_fresh_1",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "5911154135aece8d39de21c4d6bb1ef6a56ebd65a1e0a90458fbfec9213e83fa",
+        "floor_plan.npy": "5ac13f9671bc07327bb3590486e9936d9d0b8414bb0d683fd819845860074732",
+        "zone_map.npy": "71744c6e2009948da1b5354fc030e256b2e24702d19e4d7e95671e86ac632e91"
+      },
+      "n_ahus": 7,
+      "n_zones": 57,
+      "obs_dim": 505,
+      "regime": "hot_desert",
+      "scenario_id": "building_fresh_1/phx_jul02",
+      "seed": 10103,
+      "start_timestamp": "2023-07-02 06:00",
+      "station": "phoenix",
+      "weather": "phx_jul02"
+    },
+    {
+      "building": "building_fresh_2",
+      "construction": "heavy_masonry",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "1acd1d9430894d7cfb0f70ea351bce531537419b55e0f6f47bb026dcb1309a9c",
+        "floor_plan.npy": "1d30a15fdcce34d5fa5a3bc6091928752190e526865196a6a636d752d09e18e3",
+        "zone_map.npy": "dfc74b68422de13fcddd4e13035de4cb84bbbc1134f1952869b58a8b214f489d"
+      },
+      "n_ahus": 4,
+      "n_zones": 32,
+      "obs_dim": 310,
+      "regime": "cold_feasible",
+      "scenario_id": "building_fresh_2/fbx_mar05",
+      "seed": 10201,
+      "start_timestamp": "2023-03-05 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_mar05"
+    },
+    {
+      "building": "building_fresh_2",
+      "construction": "heavy_masonry",
+      "delta_k": -6.0,
+      "file_sha256": {
+        "config.gin": "a48634b3bf6737e6443685b705c1e8b6c2b9547003e1b047bc9ec6070289913e",
+        "floor_plan.npy": "1d30a15fdcce34d5fa5a3bc6091928752190e526865196a6a636d752d09e18e3",
+        "zone_map.npy": "dfc74b68422de13fcddd4e13035de4cb84bbbc1134f1952869b58a8b214f489d"
+      },
+      "n_ahus": 4,
+      "n_zones": 32,
+      "obs_dim": 310,
+      "regime": "cold_shifted",
+      "scenario_id": "building_fresh_2/minn_nov19_m6k",
+      "seed": 10201,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "minneapolis_m6k",
+      "weather": "minn_nov19_m6k"
+    },
+    {
+      "building": "building_fresh_2",
+      "construction": "heavy_masonry",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "d831f74e92ba73fccb44309cbd443c7001b2a3ac040d167a34606414629232fa",
+        "floor_plan.npy": "1d30a15fdcce34d5fa5a3bc6091928752190e526865196a6a636d752d09e18e3",
+        "zone_map.npy": "dfc74b68422de13fcddd4e13035de4cb84bbbc1134f1952869b58a8b214f489d"
+      },
+      "n_ahus": 4,
+      "n_zones": 32,
+      "obs_dim": 310,
+      "regime": "swing_cold",
+      "scenario_id": "building_fresh_2/den_feb05",
+      "seed": 10201,
+      "start_timestamp": "2023-02-05 06:00",
+      "station": "denver",
+      "weather": "den_feb05"
+    },
+    {
+      "building": "building_fresh_2",
+      "construction": "heavy_masonry",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "b8c0c65cb790feeecbb8aa7ba404e19de3828ffa5e98c164943c01c0b6391c64",
+        "floor_plan.npy": "1d30a15fdcce34d5fa5a3bc6091928752190e526865196a6a636d752d09e18e3",
+        "zone_map.npy": "dfc74b68422de13fcddd4e13035de4cb84bbbc1134f1952869b58a8b214f489d"
+      },
+      "n_ahus": 4,
+      "n_zones": 32,
+      "obs_dim": 310,
+      "regime": "hot_humid",
+      "scenario_id": "building_fresh_2/sgp_may14",
+      "seed": 10201,
+      "start_timestamp": "2023-05-14 06:00",
+      "station": "singapore",
+      "weather": "sgp_may14"
+    },
+    {
+      "building": "building_fresh_3",
+      "construction": "light_steel_frame",
+      "delta_k": -8.0,
+      "file_sha256": {
+        "config.gin": "44ce01f2fdb9b5693638ee7540495b1518c8f68e37d70b877482ee8abab0c160",
+        "floor_plan.npy": "1f18ab89bcc9034e4773e4818f7dab94265a3411cae19a97b3a057d18ab9b290",
+        "zone_map.npy": "f65973906231e84e8f851370b1d8a645f31d84a2694ef09449dd5fd3dc4a7e47"
+      },
+      "n_ahus": 4,
+      "n_zones": 22,
+      "obs_dim": 250,
+      "regime": "cold_shifted",
+      "scenario_id": "building_fresh_3/minn_jan22_m8k",
+      "seed": 10301,
+      "start_timestamp": "2023-01-22 06:00",
+      "station": "minneapolis_m8k",
+      "weather": "minn_jan22_m8k"
+    },
+    {
+      "building": "building_fresh_3",
+      "construction": "light_steel_frame",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "85e5cc5cf9154de318cbc2ae206b3e1e2a329cbb78b7faa49e0afd0975a7d2bd",
+        "floor_plan.npy": "1f18ab89bcc9034e4773e4818f7dab94265a3411cae19a97b3a057d18ab9b290",
+        "zone_map.npy": "f65973906231e84e8f851370b1d8a645f31d84a2694ef09449dd5fd3dc4a7e47"
+      },
+      "n_ahus": 4,
+      "n_zones": 22,
+      "obs_dim": 250,
+      "regime": "cold_arctic",
+      "scenario_id": "building_fresh_3/fbx_nov19",
+      "seed": 10301,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_nov19"
+    },
+    {
+      "building": "building_fresh_3",
+      "construction": "light_steel_frame",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "3ed7c0b7f2ead762f4347d04b633de7ae3956aa974536abacd09643b39940196",
+        "floor_plan.npy": "1f18ab89bcc9034e4773e4818f7dab94265a3411cae19a97b3a057d18ab9b290",
+        "zone_map.npy": "f65973906231e84e8f851370b1d8a645f31d84a2694ef09449dd5fd3dc4a7e47"
+      },
+      "n_ahus": 4,
+      "n_zones": 22,
+      "obs_dim": 250,
+      "regime": "swing_mild",
+      "scenario_id": "building_fresh_3/phx_feb19",
+      "seed": 10301,
+      "start_timestamp": "2023-02-19 06:00",
+      "station": "phoenix",
+      "weather": "phx_feb19"
+    },
+    {
+      "building": "building_fresh_3",
+      "construction": "light_steel_frame",
+      "delta_k": 5.0,
+      "file_sha256": {
+        "config.gin": "78b4ca625ffd65baa5ba9e3dde980e9627cf8c76eec6d625f143f6790ad62d99",
+        "floor_plan.npy": "1f18ab89bcc9034e4773e4818f7dab94265a3411cae19a97b3a057d18ab9b290",
+        "zone_map.npy": "f65973906231e84e8f851370b1d8a645f31d84a2694ef09449dd5fd3dc4a7e47"
+      },
+      "n_ahus": 4,
+      "n_zones": 22,
+      "obs_dim": 250,
+      "regime": "hot_shifted",
+      "scenario_id": "building_fresh_3/phx_jul02_p5k",
+      "seed": 10301,
+      "start_timestamp": "2023-07-02 06:00",
+      "station": "phoenix_p5k",
+      "weather": "phx_jul02_p5k"
+    },
+    {
+      "building": "building_fresh_4",
+      "construction": "medium_concrete",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "882b3d0488cab8d62374ae42f5247865d6d1326cabe912b37e5e7553d21f67c2",
+        "floor_plan.npy": "0c6ebae306d46d22178d2d729c7341510cbb926598f99cf9e31efd0e8b7968c4",
+        "zone_map.npy": "d2fe38944c307bcc27b7f015491c2f9e1f63d60200032fb22adaaf9bd77a9df5"
+      },
+      "n_ahus": 8,
+      "n_zones": 65,
+      "obs_dim": 568,
+      "regime": "cold_arctic",
+      "scenario_id": "building_fresh_4/fbx_nov19",
+      "seed": 10401,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_nov19"
+    },
+    {
+      "building": "building_fresh_4",
+      "construction": "medium_concrete",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "31026e6414483749160c56514d7d7f3bb456bf48ccf5ea80c3e8ad9674c5bd92",
+        "floor_plan.npy": "0c6ebae306d46d22178d2d729c7341510cbb926598f99cf9e31efd0e8b7968c4",
+        "zone_map.npy": "d2fe38944c307bcc27b7f015491c2f9e1f63d60200032fb22adaaf9bd77a9df5"
+      },
+      "n_ahus": 8,
+      "n_zones": 65,
+      "obs_dim": 568,
+      "regime": "cold_feasible",
+      "scenario_id": "building_fresh_4/minn_jan22",
+      "seed": 10401,
+      "start_timestamp": "2023-01-22 06:00",
+      "station": "minneapolis",
+      "weather": "minn_jan22"
+    },
+    {
+      "building": "building_fresh_4",
+      "construction": "medium_concrete",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "fd85a63b3345022b07c74787db2db50a07bd473f77e2f62c5953f78951e0c673",
+        "floor_plan.npy": "0c6ebae306d46d22178d2d729c7341510cbb926598f99cf9e31efd0e8b7968c4",
+        "zone_map.npy": "d2fe38944c307bcc27b7f015491c2f9e1f63d60200032fb22adaaf9bd77a9df5"
+      },
+      "n_ahus": 8,
+      "n_zones": 65,
+      "obs_dim": 568,
+      "regime": "swing_mild",
+      "scenario_id": "building_fresh_4/den_nov26",
+      "seed": 10401,
+      "start_timestamp": "2023-11-26 06:00",
+      "station": "denver",
+      "weather": "den_nov26"
+    },
+    {
+      "building": "building_fresh_4",
+      "construction": "medium_concrete",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "b0c7f022409734fc9b6fda1714ae9db3746afa8d840c19e82a95d4cbf44a65ea",
+        "floor_plan.npy": "0c6ebae306d46d22178d2d729c7341510cbb926598f99cf9e31efd0e8b7968c4",
+        "zone_map.npy": "d2fe38944c307bcc27b7f015491c2f9e1f63d60200032fb22adaaf9bd77a9df5"
+      },
+      "n_ahus": 8,
+      "n_zones": 65,
+      "obs_dim": 568,
+      "regime": "hot_humid",
+      "scenario_id": "building_fresh_4/atl_jun18",
+      "seed": 10401,
+      "start_timestamp": "2023-06-18 06:00",
+      "station": "atlanta",
+      "weather": "atl_jun18"
+    },
+    {
+      "building": "building_fresh_5",
+      "construction": "curtain_wall",
+      "delta_k": -6.0,
+      "file_sha256": {
+        "config.gin": "5811a11ced2923bfb04d95b20207b9c9a192292e7453af0d8c55d8437c161377",
+        "floor_plan.npy": "bd32c159fdd4d3010e1601b08b02b771cf860eaa8eae35ba1374703ed19d58b6",
+        "zone_map.npy": "18190d75d2c906ad519f3634cf8d33402a300bd2ae0290323cdbf19774573022"
+      },
+      "n_ahus": 8,
+      "n_zones": 70,
+      "obs_dim": 598,
+      "regime": "cold_shifted",
+      "scenario_id": "building_fresh_5/minn_nov19_m6k",
+      "seed": 10501,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "minneapolis_m6k",
+      "weather": "minn_nov19_m6k"
+    },
+    {
+      "building": "building_fresh_5",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "0286afe4864139b663fd5a274594df92fe9485b7e78086704444ec63e3ff4721",
+        "floor_plan.npy": "bd32c159fdd4d3010e1601b08b02b771cf860eaa8eae35ba1374703ed19d58b6",
+        "zone_map.npy": "18190d75d2c906ad519f3634cf8d33402a300bd2ae0290323cdbf19774573022"
+      },
+      "n_ahus": 8,
+      "n_zones": 70,
+      "obs_dim": 598,
+      "regime": "cold_feasible",
+      "scenario_id": "building_fresh_5/fbx_mar05",
+      "seed": 10501,
+      "start_timestamp": "2023-03-05 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_mar05"
+    },
+    {
+      "building": "building_fresh_5",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "1ee1772da56cb908ab727af6daf998ab3268c567ce3e24d7b6aeb3ec266ed83d",
+        "floor_plan.npy": "bd32c159fdd4d3010e1601b08b02b771cf860eaa8eae35ba1374703ed19d58b6",
+        "zone_map.npy": "18190d75d2c906ad519f3634cf8d33402a300bd2ae0290323cdbf19774573022"
+      },
+      "n_ahus": 8,
+      "n_zones": 70,
+      "obs_dim": 598,
+      "regime": "swing_cold",
+      "scenario_id": "building_fresh_5/den_feb05",
+      "seed": 10501,
+      "start_timestamp": "2023-02-05 06:00",
+      "station": "denver",
+      "weather": "den_feb05"
+    },
+    {
+      "building": "building_fresh_5",
+      "construction": "curtain_wall",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "a74d4930be37b2894c8ae8e84a5a4d549d74503595176d560efc54f4484bbc7f",
+        "floor_plan.npy": "bd32c159fdd4d3010e1601b08b02b771cf860eaa8eae35ba1374703ed19d58b6",
+        "zone_map.npy": "18190d75d2c906ad519f3634cf8d33402a300bd2ae0290323cdbf19774573022"
+      },
+      "n_ahus": 8,
+      "n_zones": 70,
+      "obs_dim": 598,
+      "regime": "hot_humid",
+      "scenario_id": "building_fresh_5/sgp_may14",
+      "seed": 10501,
+      "start_timestamp": "2023-05-14 06:00",
+      "station": "singapore",
+      "weather": "sgp_may14"
+    },
+    {
+      "building": "building_fresh_6",
+      "construction": "heavy_masonry",
+      "delta_k": -8.0,
+      "file_sha256": {
+        "config.gin": "12c28b0a27e61e1cde1fb32fbba811b8af3caee96a2d8dbfc30dd040dee37fee",
+        "floor_plan.npy": "665ca804ecddd8264fe4a4a9582a9fd764dac7a3797e79964eb9df07a82dcad8",
+        "zone_map.npy": "1c6833034c63e17f6d87616845b5437ed5f818eadf4c7761218c2f5dd93c99c7"
+      },
+      "n_ahus": 6,
+      "n_zones": 51,
+      "obs_dim": 454,
+      "regime": "cold_shifted",
+      "scenario_id": "building_fresh_6/minn_jan22_m8k",
+      "seed": 10603,
+      "start_timestamp": "2023-01-22 06:00",
+      "station": "minneapolis_m8k",
+      "weather": "minn_jan22_m8k"
+    },
+    {
+      "building": "building_fresh_6",
+      "construction": "heavy_masonry",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "3aefff78673868a7e3079571ab469f09380888382ded712583c028f88a852e6c",
+        "floor_plan.npy": "665ca804ecddd8264fe4a4a9582a9fd764dac7a3797e79964eb9df07a82dcad8",
+        "zone_map.npy": "1c6833034c63e17f6d87616845b5437ed5f818eadf4c7761218c2f5dd93c99c7"
+      },
+      "n_ahus": 6,
+      "n_zones": 51,
+      "obs_dim": 454,
+      "regime": "cold_feasible",
+      "scenario_id": "building_fresh_6/fbx_mar05",
+      "seed": 10603,
+      "start_timestamp": "2023-03-05 06:00",
+      "station": "fairbanks",
+      "weather": "fbx_mar05"
+    },
+    {
+      "building": "building_fresh_6",
+      "construction": "heavy_masonry",
+      "delta_k": 0.0,
+      "file_sha256": {
+        "config.gin": "0a85c38195bab80731b4c516b510998aae48d667d72c66e8ca7462fcbcb372bd",
+        "floor_plan.npy": "665ca804ecddd8264fe4a4a9582a9fd764dac7a3797e79964eb9df07a82dcad8",
+        "zone_map.npy": "1c6833034c63e17f6d87616845b5437ed5f818eadf4c7761218c2f5dd93c99c7"
+      },
+      "n_ahus": 6,
+      "n_zones": 51,
+      "obs_dim": 454,
+      "regime": "swing_mild",
+      "scenario_id": "building_fresh_6/atl_feb12",
+      "seed": 10603,
+      "start_timestamp": "2023-02-12 06:00",
+      "station": "atlanta",
+      "weather": "atl_feb12"
+    },
+    {
+      "building": "building_fresh_6",
+      "construction": "heavy_masonry",
+      "delta_k": 5.0,
+      "file_sha256": {
+        "config.gin": "b77f10954c2b854ec6ec05048e1dd2f0e89121e8c647932ef588cf34248f1865",
+        "floor_plan.npy": "665ca804ecddd8264fe4a4a9582a9fd764dac7a3797e79964eb9df07a82dcad8",
+        "zone_map.npy": "1c6833034c63e17f6d87616845b5437ed5f818eadf4c7761218c2f5dd93c99c7"
+      },
+      "n_ahus": 6,
+      "n_zones": 51,
+      "obs_dim": 454,
+      "regime": "hot_shifted",
+      "scenario_id": "building_fresh_6/phx_jul02_p5k",
+      "seed": 10603,
+      "start_timestamp": "2023-07-02 06:00",
+      "station": "phoenix_p5k",
+      "weather": "phx_jul02_p5k"
+    }
+  ],
+  "weather_sha256": {
+    "data/generated/fresh_v5_holdout/weather/minneapolis_m6k.csv": "d8f567150ccd1a1dfc03a4ee8a05647949191ac08665247d46e6be77fed71277",
+    "data/generated/fresh_v5_holdout/weather/minneapolis_m8k.csv": "2c099004821d00a589c61755509f2f05e5fc1692cc0937014f02a263ee741f52",
+    "data/generated/fresh_v5_holdout/weather/phoenix_p5k.csv": "953d1dfd4481262c64db476df0c244b8ee886bc7c9c31750ad93050ae2ffbb16"
+  }
+}
