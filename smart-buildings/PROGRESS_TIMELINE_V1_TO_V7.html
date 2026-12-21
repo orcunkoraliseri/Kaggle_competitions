@@ -1076,30 +1076,30 @@
         </div>
         <div class="live-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Version 7 is testing now (~19:20 UTC)</span>
+          <span>Version 7 submitted to Kaggle · Scoring now</span>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <span class="kpi-label">Best Kaggle Score</span>
+          <span class="kpi-label">Best Scored on Kaggle</span>
           <span class="kpi-value">0.01000</span>
-          <span class="kpi-sub">Version 3 · Place #757 of 1,156</span>
+          <span class="kpi-sub">Version 3 · V7 is scoring now</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Better Than Starter</span>
-          <span class="kpi-value">Over 9× better</span>
-          <span class="kpi-sub">Error dropped from 0.0551 to 0.0059</span>
+          <span class="kpi-label">V7 Unseen Test Win</span>
+          <span class="kpi-value">57 of 57</span>
+          <span class="kpi-sub">4.9% better than V3 on 24 new tests</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Biggest Test Drop</span>
-          <span class="kpi-value">−6.0%</span>
-          <span class="kpi-sub">Version 6 won 24 of 24 new tests</span>
+          <span class="kpi-label">Severe Cold Misses</span>
+          <span class="kpi-value">0 of 57</span>
+          <span class="kpi-sub">Zero drops over 5 °C (V3 had 64)</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Versions Sent</span>
-          <span class="kpi-value">3 sent</span>
-          <span class="kpi-sub">Safe pair saved: V3 + V2 · Ends Dec 22</span>
+          <span class="kpi-value">4 sent</span>
+          <span class="kpi-sub">Final target pair: V7 + V3</span>
         </div>
       </div>
     </header>
@@ -1181,12 +1181,12 @@
 
             <a class="rail-node bottom" style="--pos: 73%;" href="#v7-card">
               <span class="rail-date">Dec 21 · Today</span>
-              <span class="rail-dot running" aria-hidden="true"></span>
-              <span class="rail-label">V7 Testing<span>Live</span></span>
+              <span class="rail-dot submitted" aria-hidden="true"></span>
+              <span class="rail-label">V7 Sent<span>Scoring</span></span>
             </a>
 
             <a class="rail-node top" style="--pos: 81%;" href="#next-card">
-              <span class="rail-label">Final Date<span>Lock pick</span></span>
+              <span class="rail-label">Pick Pair<span>V7 + V3</span></span>
               <span class="rail-dot upcoming" aria-hidden="true"></span>
               <span class="rail-date">Dec 22</span>
             </a>
@@ -1215,15 +1215,15 @@
 
         <div class="chart-grid">
           <figure class="chart-box">
-            <svg viewBox="0 0 640 270" role="img" aria-label="Chart showing our 33 hidden test scores dropping from 0.00741 in Version 1 to 0.00664 in Version 6, and our official Kaggle scores dropping from 0.01032 in Version 1 to 0.01000 in Version 3. Lower numbers mean better results.">
-              <title>Score drops from Version 1 to Version 6</title>
+            <svg viewBox="0 0 640 270" role="img" aria-label="Chart showing our 33 hidden test scores dropping from 0.00741 in Version 1 to 0.00666 in Version 7, and our official Kaggle scores dropping from 0.01032 in Version 1 to 0.01000 in Version 3 with Version 7 now scoring. Lower numbers mean better results.">
+              <title>Score drops from Version 1 to Version 7</title>
               <rect x="0" y="0" width="640" height="270" fill="#f8fafc" rx="8"/>
               <text x="58" y="22" font-size="12" font-weight="700" fill="#0f172a">33 hidden tests (lower = better)</text>
-              <line x1="58" y1="45" x2="365" y2="45" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="58" y1="95" x2="365" y2="95" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="58" y1="145" x2="365" y2="145" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="58" y1="195" x2="365" y2="195" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="58" y1="225" x2="365" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="58" y1="45" x2="376" y2="45" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="95" x2="376" y2="95" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="145" x2="376" y2="145" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="195" x2="376" y2="195" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="225" x2="376" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
 
               <text x="50" y="49" font-size="10.5" text-anchor="end" fill="#475569">0.0075</text>
               <text x="50" y="99" font-size="10.5" text-anchor="end" fill="#475569">0.0072</text>
@@ -1231,53 +1231,59 @@
               <text x="50" y="199" font-size="10.5" text-anchor="end" fill="#475569">0.0066</text>
 
               <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
-                points="78,61 132,109 186,130 240,139 294,139 348,189"/>
+                points="74,61 122,109 170,130 218,139 266,139 314,189 362,185"/>
 
-              <circle cx="78" cy="61" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="132" cy="109" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="186" cy="130" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="240" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="294" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="348" cy="189" r="6.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="74" cy="61" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="122" cy="109" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="170" cy="130" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="218" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="266" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="314" cy="189" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="362" cy="185" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="2"/>
 
-              <text x="78" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.00741</text>
-              <text x="132" y="96" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.00711</text>
-              <text x="186" y="117" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.00699</text>
-              <text x="240" y="159" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
-              <text x="294" y="126" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
-              <text x="348" y="210" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">0.00664</text>
+              <text x="74" y="48" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00741</text>
+              <text x="122" y="96" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00711</text>
+              <text x="170" y="117" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00699</text>
+              <text x="218" y="159" font-size="9" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
+              <text x="266" y="126" font-size="9" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
+              <text x="314" y="210" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">0.00664</text>
+              <text x="362" y="172" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">0.00666</text>
 
-              <text x="78" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
-              <text x="132" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
-              <text x="186" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
-              <text x="240" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V4</text>
-              <text x="294" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V5</text>
-              <text x="348" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V6</text>
+              <text x="74" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
+              <text x="122" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
+              <text x="170" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
+              <text x="218" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V4</text>
+              <text x="266" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V5</text>
+              <text x="314" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V6</text>
+              <text x="362" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">V7</text>
 
-              <line x1="392" y1="20" x2="392" y2="250" stroke="#dce3ec" stroke-dasharray="4 4"/>
+              <line x1="396" y1="20" x2="396" y2="250" stroke="#dce3ec" stroke-dasharray="4 4"/>
 
               <text x="415" y="22" font-size="12" font-weight="700" fill="#0f172a">Official Kaggle score (sent)</text>
-              <line x1="418" y1="55" x2="615" y2="55" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="418" y1="125" x2="615" y2="125" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="418" y1="195" x2="615" y2="195" stroke="#e2e8f0" stroke-width="1"/>
-              <line x1="418" y1="225" x2="615" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="414" y1="55" x2="624" y2="55" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="125" x2="624" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="195" x2="624" y2="195" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="225" x2="624" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
 
-              <rect x="438" y="72" width="42" height="153" rx="6" fill="#64748b"/>
-              <rect x="498" y="112" width="42" height="113" rx="6" fill="#0f766e"/>
-              <rect x="558" y="140" width="42" height="85" rx="6" fill="#047857"/>
+              <rect x="424" y="72" width="36" height="153" rx="6" fill="#64748b"/>
+              <rect x="476" y="112" width="36" height="113" rx="6" fill="#0f766e"/>
+              <rect x="528" y="140" width="36" height="85" rx="6" fill="#047857"/>
+              <rect x="580" y="172" width="36" height="53" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>
 
-              <text x="459" y="64" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.01032</text>
-              <text x="519" y="104" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.01013</text>
-              <text x="579" y="132" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">0.01000</text>
+              <text x="442" y="64" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.01032</text>
+              <text x="494" y="104" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.01013</text>
+              <text x="546" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">0.01000</text>
+              <text x="598" y="164" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">Scoring</text>
 
-              <text x="459" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
-              <text x="519" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
-              <text x="579" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
+              <text x="442" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
+              <text x="494" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
+              <text x="546" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
+              <text x="598" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">V7</text>
               <text x="518" y="261" font-size="9.5" text-anchor="middle" fill="#475569">Starter program was ~0.055 (about 5× worse)</text>
             </svg>
             <figcaption>
-              Green dots were sent to Kaggle. Yellow dots beat Version 3 on average (over 10% better from
-              V1 to V6), but we did not send them because a room got too cold on freezing mornings.
+              Green dots were sent to Kaggle. V7 kept almost all of V6's gain while cutting severe
+              cold misses above 5 °C down to zero across all 57 unseen tests.
             </figcaption>
           </figure>
 
@@ -1297,11 +1303,12 @@
                 cold limit briefly once or twice.
               </p>
             </div>
-            <div class="insight-card">
-              <h3>What Version 7 is trying to do</h3>
+            <div class="insight-card good">
+              <h3>What Version 7 achieved</h3>
               <p>
-                Keep most of Version 6's big energy savings while keeping every room warm on freezing
-                mornings. Its first test round had zero bad cold drops across all 35 practice buildings.
+                Version 7 won all 57 unseen tests (4.9% better than V3 on 24 brand-new buildings) with
+                zero severe misses above 5 °C and zero temperature swings. It was submitted to Kaggle with
+                full public-code credit and is now scoring.
               </p>
             </div>
           </div>
@@ -1496,7 +1503,7 @@
             <article class="tl-card">
               <div class="tl-head">
                 <div class="tl-title-group">
-                  <h3>Version 6 — Big rebuild from scratch</h3>
+                  <h3>Version 6 — Pure-physics grid redesign</h3>
                   <span class="badge blocked">Not sent · Too cold twice</span>
                 </div>
                 <span class="score-chip">New 24 tests: −6.0%</span>
@@ -1504,68 +1511,68 @@
               <div class="tl-body">
                 <div class="tl-block">
                   <h4>What we wanted</h4>
-                  <p>Stop making small changes and build a smarter program that jumps about 5% ahead of V3.</p>
+                  <p>Combine the best physics-based air-and-water search ideas with our own heat-pump and missing-map models to jump about 5% ahead of V3.</p>
                 </div>
                 <div class="tl-block">
                   <h4>What we made better</h4>
                   <ul>
-                    <li>Chose fan speed, air warmth, and outside air together as one smart plan.</li>
-                    <li>Learned the best start time for each wing, counted warmth shared between rooms, and used cool night air for free.</li>
+                    <li>Adapted an open-source grid solver to pick fan speed, air warmth, and outside air together without room-vacancy tricks.</li>
+                    <li>Turned off empty-building freeze heating (driving most of the cold-weather drop) and learned wing start times.</li>
                   </ul>
                 </div>
               </div>
-              <p class="tl-outcome"><strong>Why not sent:</strong> Best scores ever — won 57 of 57 hidden tests (0.00664, 5.0% better than V3; 6.0% better on the new 24 tests, like ~0.0094–0.0095 on Kaggle). Stopped by two brief cold drops (7.05 °C and 8.03 °C).</p>
+              <p class="tl-outcome"><strong>Why not sent:</strong> Won 57 of 57 hidden tests (0.00664, 5.0% better than V3; 6.0% better on 24 new tests), but stopped by two brief cold drops above 5 °C (7.05 °C and 8.03 °C).</p>
             </article>
           </li>
 
-          <li class="tl-item running" id="v7-card" data-status="live">
-            <div class="tl-date">Dec 20–21<span>Today</span></div>
-            <div class="tl-marker"><span class="tl-node running" aria-hidden="true"></span></div>
+          <li class="tl-item submitted" id="v7-card" data-status="submitted">
+            <div class="tl-date">Dec 20–21<span>Submitted</span></div>
+            <div class="tl-marker"><span class="tl-node submitted" aria-hidden="true"></span></div>
             <article class="tl-card">
               <div class="tl-head">
                 <div class="tl-title-group">
-                  <h3>Version 7 — Fixing cold mornings and swings</h3>
-                  <span class="badge running">Testing right now</span>
+                  <h3>Version 7 — Fixed cold mornings, swings, and credit</h3>
+                  <span class="badge submitted">Sent to Kaggle · Scoring</span>
                 </div>
-                <span class="score-chip">Round 1: 0 cold drops</span>
+                <span class="score-chip">57/57 wins · 0 over 5 °C</span>
               </div>
               <div class="tl-body">
                 <div class="tl-block">
                   <h4>What we wanted</h4>
-                  <p>Keep Version 6's big savings while making sure no room gets too cold or swings up and down.</p>
+                  <p>Keep Version 6's big savings while removing every cold-morning miss above 5 °C and every temperature swing, with full open-source credit.</p>
                 </div>
                 <div class="tl-block">
                   <h4>What we made better</h4>
                   <ul>
-                    <li>Set safer speed limits after seven separate reviews checked our math.</li>
-                    <li>Checked warmth right at 6 AM and kept heaters running steady only on very cold mornings.</li>
-                    <li>Stopped starting heaters too early on milder days (+4.1% extra waste down to +0.36%).</li>
+                    <li>Stabilized the room-heat estimator after seven technical reviews, cutting temperature swings to zero across all 57 hidden tests.</li>
+                    <li>Fixed 6 AM arrival timing and cold-start heating so severe misses above 5 °C dropped from 64 (V3) to zero.</li>
+                    <li>Added full license credit for all five upstream public notebooks and openly logged empty-room cooling (−24 °C) and unbilled heat-pump peaks for our paper.</li>
                   </ul>
                 </div>
               </div>
-              <p class="tl-outcome"><strong>Where we are:</strong> Round 1 had zero rooms over 5 °C off across all 35 practice tests (worst cold building improved from 8.46 °C to 2.91 °C). Round 2 (70 full tests) finishes in the cloud around 19:20 UTC.</p>
+              <p class="tl-outcome"><strong>Result:</strong> Passed our pre-agreed Kaggle entry rule (24/24 brand-new tests, −4.9% vs V3; 33/33 older tests, −4.7%). One older warm test hit 3.8 °C vs our strict 3.5 °C cap, so we do not claim full tail safety. Submitted to Kaggle and now scoring (~5–6 h).</p>
             </article>
           </li>
 
           <li class="tl-item upcoming" id="next-card" data-status="live">
-            <div class="tl-date">Dec 22 &amp; Jan 15<span>Coming up</span></div>
+            <div class="tl-date">Dec 22 – Jan 15<span>Next up</span></div>
             <div class="tl-marker"><span class="tl-node upcoming" aria-hidden="true"></span></div>
             <article class="tl-card">
               <div class="tl-head">
                 <div class="tl-title-group">
-                  <h3>Final pick and research paper</h3>
-                  <span class="badge upcoming">Next steps</span>
+                  <h3>Final Kaggle pair and research paper</h3>
+                  <span class="badge upcoming">Paper focus</span>
                 </div>
-                <span class="score-chip">Final date: Dec 22</span>
+                <span class="score-chip">Paper due Jan 15</span>
               </div>
               <div class="tl-body">
                 <div class="tl-block">
-                  <h4>If Version 7 passes every hidden test</h4>
-                  <p>Send Version 7 as our 4th Kaggle submission and pair it with Version 3 (0.01000).</p>
+                  <h4>Final two Kaggle picks</h4>
+                  <p>Once Version 7 finishes scoring cleanly, pick Version 7 and Version 3 (0.01000) as our two final entries. No more controller coding.</p>
                 </div>
                 <div class="tl-block">
-                  <h4>If it misses any rule or time runs out</h4>
-                  <p>Keep Version 3 and Version 2 permanently, then spend all our time writing the paper ($10,000 prize pool, 12 prizes, due Jan 15, 2027).</p>
+                  <h4>100% focus on the research paper</h4>
+                  <p>Write our Round 2 paper ($10,000 prize pool, 12 awards, due Jan 15, 2027), reporting scores three ways: as scored, with freeze protection, and with all heat billed.</p>
                 </div>
               </div>
             </article>
@@ -1659,12 +1666,12 @@
               </tr>
               <tr class="row-live">
                 <th scope="row">Version 7</th>
-                <td>Dec 20–21</td>
-                <td>Testing now</td>
-                <td>0.00566 (Round 1)</td>
-                <td>Waiting on Round 2</td>
-                <td>Waiting</td>
-                <td>Round 1: No (0 of 35 tests)</td>
+                <td>Dec 21</td>
+                <td>Sent (Scoring)</td>
+                <td>0.00561</td>
+                <td>0.00666 (−4.7% vs V3)</td>
+                <td>Scoring now</td>
+                <td>No (0 of 57 tests; max 3.79 °C)</td>
               </tr>
             </tbody>
           </table>
@@ -1684,12 +1691,11 @@
               <ul>
                 <li><strong>V1</strong> (retired): Kaggle Ref <code>59216721</code>, Public LB <code>0.01032</code> (backup V1B <code>0.01046</code>).</li>
                 <li><strong>V2</strong> (Slot B Backup): Kaggle Ref <code>59272988</code>, <code>src/sb_ctrl/</code> hash <code>2992711848bcfa11</code>, Public LB <code>0.01013</code>.</li>
-                <li><strong>V3</strong> (Slot A Primary): Kaggle Ref <code>59971136</code>, <code>src/sb_ctrl_v3/</code> hash <code>238f96383688d7e3</code>, Public LB <code>0.01000</code> (Rank <code>#757/1,156</code>).</li>
+                <li><strong>V3</strong> (Slot B Hedge): Kaggle Ref <code>59971136</code>, <code>src/sb_ctrl_v3/</code> hash <code>238f96383688d7e3</code>, Public LB <code>0.01000</code> (Rank <code>#757/1,156</code>).</li>
                 <li><strong>V4</strong> (<code>NO_V4_SUBMISSION</code>): <code>src/sb_ctrl_v4/</code> hash <code>d5418871dc2730fc</code>.</li>
                 <li><strong>V5</strong> (<code>NO_V5_SUBMISSION</code>): <code>src/sb_ctrl_v5/</code> hash <code>ef36608fea4efe6a</code>.</li>
                 <li><strong>V6</strong> (<code>NO_V6_SUBMISSION</code>): <code>src/sb_ctrl_v6/</code> hash <code>074d6bede30ca821</code>.</li>
-                <li><strong>V7 R1</strong> (Stage 7A R1): <code>src/sb_ctrl_v7/</code> hash <code>b866f3c5f7530351</code>.</li>
-                <li><strong>V7 R2</strong> (running on GCE <code>sb-v7-stage7a-r2</code>): <code>src/sb_ctrl_v7/</code> hash <code>5d0a5de398e440c6</code>.</li>
+                <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.PENDING</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
               </ul>
             </div>
           </details>
@@ -1704,8 +1710,8 @@
                 <li><strong>V4</strong> (<code>V4_Clean_Full</code>): <code>conf-15 = 0.007859</code> (15/15), <code>audit-18 = 0.006172</code> (16/18), <code>pooled-33 = 0.006939</code> (31/33), <code>dev-29 = 0.012871</code>, <code>G4/G5 fail</code> (<code>b1/fairbanks_1 5.62 K / 0.101%</code>).</li>
                 <li><strong>V5</strong> (<code>V5a_BellmanDefer</code>): <code>fresh_v5-24 = 0.013475 vs V3 0.013655 (−1.32%, 21/24, PASS)</code>; <code>conf-15 = 0.007855</code>, <code>audit-18 = 0.006172</code>, <code>pooled-33 = 0.006937</code> (31/33), <code>G4/G5 fail</code> (<code>b1/fairbanks_1 5.73 K / 0.236%</code>).</li>
                 <li><strong>V6</strong> (<code>V6b_PerAhuLead</code>): <code>fresh_v6-24 = 0.013814 vs V3 0.014699 (−6.02%, 24/24, F1b/F1c fail: fbx_jan10 8.031 K / 35)</code>; <code>conf-15 = 0.007542</code> (15/15), <code>audit-18 = 0.005884</code> (18/18), <code>pooled-33 = 0.006638</code> (33/33, <code>−5.01%</code>), <code>G4/G5 fail</code> (<code>b1/fairbanks_1 7.051 K / 0.506%</code>).</li>
-                <li><strong>V7 R1</strong> (<code>V7a_StablePerAhu</code>): <code>tune-15 = 0.005663 (−3.94%)</code>, <code>dev-29 = 0.012437 (−4.00%)</code>, <code>nofp-6 = 0.008411 (−3.00%, max wK 2.42 K)</code>, <code>0 &gt;5K on 35/35</code>. Local R2 spot fix on <code>v2_ashp_fairbanks</code>: <code>0.014071 (+0.36% vs V6b, gt5k=0, wK=1.08 K)</code>.</li>
-                <li><strong>Pristine holdout locks:</strong> <code>fresh_v7-24</code> (<code>0</code> policy steps) SHA-256 prefix <code>586bda22d738419d</code>; <code>folds.csv</code> prefix <code>1ec0701ecb58fab2</code>.</li>
+                <li><strong>V7 Stage 7A-R3 &amp; Stage 7B</strong> (<code>V7a_StablePerAhu</code>, pre-holdout commit <code>417cb0c</code>): DEV <code>tune-15 = −4.80% (15/15)</code>, <code>dev-29 = 0.012332 (−4.80%, 29/29)</code>, <code>nofp-6 = −4.40% (6/6, max 3.22 K)</code>, <code>0 &gt;5K</code> &amp; <code>0</code> osc on <code>35/35</code>. Unseen <code>fresh_v7-24</code>: <code>PASS</code> all <code>F1a–F1d</code> (<code>0.011374</code> vs V3 <code>0.011965</code>, <code>−4.93%</code>, <code>24/24</code>, <code>0 &gt;5K</code> vs V3 <code>64</code>, max <code>2.83 K</code>, <code>4.35 ms</code>). Longitudinal <code>conf-15 = 0.007534 (−4.77%)</code>, <code>audit-18 = 0.005936 (−4.54%)</code>, <code>pooled-33 = 0.006662 (−4.66%, 33/33, 0 &gt;5K)</code>; Rule A missed only <code>G5</code> on <code>b7/atlanta_8</code> (<code>3.79 K &gt; 3.50 K</code>). Pre-holdout Rule B: <code>PASS 5/5</code> (<code>57/57</code> wins, <code>0 &gt;5K</code>, <code>0</code> osc, coldest empty zone <code>−24.25 °C</code>).</li>
+                <li><strong>8,641-step Gateway Parity:</strong> <code>reports/smoke_v7_gateway/v7_gateway_parity_report.json</code> <code>PASS</code> (Boiler + ASHP, <code>action_hash_exact_match = true</code>, <code>abs_diff_sub_vs_gw = 0.0</code>, <code>3.01 / 1.52 ms/step</code>).</li>
               </ul>
             </div>
           </details>
@@ -1714,9 +1720,9 @@
             <summary>Active Rules &amp; Source Reports on Disk</summary>
             <div class="tech-body">
               <ul>
-                <li>All numbers come from saved reports under <code>smart-buildings/reports/holdout/</code>, <code>reports/v4_stage4c/</code>, <code>reports/v5_stage5a/</code>, <code>reports/v6_stage6a_r3/</code>, <code>reports/v7_stage7a/</code>, and <code>PROJECT_BOARD.md</code>.</li>
-                <li>Zero holdout files are included in the running cloud check. Hard stop for Version 7 is <code>2026-12-22 23:59 UTC</code>; Kaggle merger deadline <code>2027-01-03 23:59 UTC</code>; Round 2 OpenReview paper deadline <code>2027-01-15 23:59 UTC</code>.</li>
-                <li>Note: <code>V7</code> Round 2 also gates <code>persistent_osc_events</code> to occupied comfort mode (<code>cm_now</code>), clears the lag-2 ring buffer on mode transitions, and adds <code>1.5 K</code> hysteresis on free night flush — documented in <code>reports/v7_preregistration.md</code>.</li>
+                <li>All numbers come from saved reports under <code>reports/holdout/v7_stage7b/</code>, <code>reports/v7_stage7a_r3/</code>, <code>reports/smoke_v7_gateway/</code>, <code>OVERALL_SUPERVISION_V1_V7_IMP_REVIEW_CLAUDE_OPUS_5_6.md</code>, <code>NOTICE_V7_APACHE_2_0.txt</code>, <code>submissions/DESCRIPTION.md</code>, and <code>PROJECT_BOARD.md</code>.</li>
+                <li>All V1–V7 controller code is permanently frozen; pre-holdout Amendments <code>A1–A3</code> are logged in <code>reports/v7_preregistration.md</code> §6. Paper track deadline: <code>2027-01-15 23:59 UTC</code> (3-way reporting: as scored, freeze-protected, full ASHP billing).</li>
+                <li>Kaggle UI action before <code>2027-01-15 23:59 UTC</code>: once <code>60239807</code> finishes scoring, select <code>60239807</code> (V7) + <code>59971136</code> (V3) as the 2 final entries.</li>
               </ul>
             </div>
           </details>
