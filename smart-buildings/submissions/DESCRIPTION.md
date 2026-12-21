@@ -59,4 +59,29 @@
 - **Slot B Decision (`reports/v2_slotB_prereg_eval.json`):** **`NO_GO:KEEP_V1_SLOTB`** — all three gentle warm-up kwargs candidates (`S1`, `S2`, `S3`) failed pre-registered comfort/06–09 gates. Locked V1 Slot A (`orcunkoraliseri/sb-final-slota-v4-tight` v2, ref `59216721`, Public LB `0.01032`) stays as the second final backup without re-submission.
 - **Kaggle Submission Record (CLI 2.2.5, 2026-12-02 / Scored 2026-12-03):**
   - **V2 Slot A:** kernel `orcunkoraliseri/sb-v2-slota-switched-mpc` v1, competition submission ref **`59272988`** (`2026-12-02 22:18:48 UTC`), status `SubmissionStatus.COMPLETE`, Public LB **`0.01013`** (improves on V1 Slot A `0.01032` and V1 Slot B `0.01046`).
-  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Three submissions now exist (`59272988`, `59217058`, `59216721`). Manually select the top 2 finals in the Kaggle UI: **`59272988` (V2 Slot A, `0.01013`)** + **`59216721` (V1 Slot A backup, `0.01032`)**.
+
+---
+
+## Version 3 — Graph Switched MPC Submission (`v7_graph_switched_mpc`, `code_hash = 238f96383688d7e3`)
+
+- **Submitted Slot A Bundle:** `submissions/sub_v3_slotA_graph_switched_mpc.{py,ipynb}` / `kaggle_push_v3/slotA/` (`bundle_hash = 4e041317503beaa1`, `d08_g100_L5s2_253`).
+- **One-Shot Holdout (`reports/holdout/v3_stage3e/summary.md`):** `conf-15 = 0.007911` (`-1.74%`), `audit-18 = 0.006218` (`-1.82%`), `pooled-33 = 0.006987` (`-1.78%`, `0.000% >5K`, `max_wk = 4.56 K`).
+- **Kaggle Submission Record (`2026-12-16 14:56:08 UTC`):** kernel `orcunkoraliseri/sb-v3-slota-v7-mpc`, competition submission ref **`59971136`**, `SubmissionStatus.COMPLETE`, Public LB **`0.01000`** (retained as our locked Slot B hedge beside V7).
+
+---
+
+## Version 7 — Stable Pure-Physics Switched MPC (`v11_stable_physics_mpc`, `V7_HASH = ec3490f849fe6378`)
+
+- **Submitted Slot A Bundle (`submissions/sub_v7_slotA_stable_physics_mpc.{py,ipynb}`, copied byte-exact to `kaggle_push_v7/slotA/`):**
+  - Config: `V7a_StablePerAhu` (`V7_HASH = ec3490f849fe6378`, `bundle_hash = 4d400a18c5263a71`, `ipynb_sha256 = a9a5122055157882`, `10` AST-audited zero-simulator-import modules).
+  - **Apache-2.0 Attribution:** Verbatim `NOTICE_V7_APACHE_2_0.txt` (`notice_sha256 = 5118d5af21004de0`) embedded in Cell 0 Markdown, `.py` docstring, and extracted bundle, crediting all 5 upstream Apache-2.0 public Kaggle notebooks (`fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916`, `zhk567/smart-buildings-fused-heat-balance-controller`, `vitorhugobarbedo/round-2-v9`, `nmindui/smartbuildingbynmindui`, `mors1337/sb26-stop-heating`) with Section 4(b) modification summary.
+- **Full `8,641`-Step Boiler + ASHP Gateway Parity (`reports/smoke_v7_gateway/v7_gateway_parity_report.json`):** **`PASS`** (`2` fresh `SubmissionPolicy` instantiations, `action_hash_exact_match = true`, `abs_diff_sub_vs_gw = 0.0`, Boiler `building_train_2/fairbanks_2 = -0.009862` at `3.014 ms/step`, ASHP `v2_stress/v2_ashp_atlanta = -0.002348` at `1.518 ms/step`, `gateway_wall_s = 968.47 s`).
+- **One-Shot Dual Holdout (`reports/holdout/v7_stage7b/summary.md`, Pre-Holdout Commit `417cb0c`):**
+  - Verdict: **`PROMOTE_V7_SLOT_A_RULE_B`** (`tail_safe_claim = False`).
+  - `fresh_v7-24` (`k=1`): **`PASS` ALL `F1a–F1d`** — MAE **`0.011374`** vs V3 `0.011965` (**`-4.93%`**, `24/24` wins, **`0` `>5K` steps** vs V3 `64`, max `2.83 K`, `4.35 ms/step`).
+  - `conf-15 + audit-18`: `pooled-33` **`0.006662`** (**`-4.66%`**, `33/33` wins, **`0` `>5K` steps**, `2.66 ms/step`), failed Rule A ONLY on `G5` (`building_train_7/atlanta_8` `3.79 K > 3.50 K`).
+  - Pre-Holdout Rule B (`57` episodes): **`PASS 5/5`** (`57/57` wins, `0` `>5K` steps vs cap `64`, `0` internal/external P4 oscillations, coldest empty room `-24.25 °C` disclosed under Amendment `A2`).
+- **Kaggle Submission Record (`2026-12-21 22:46:40 UTC`):**
+  - Kernel: `orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc` v1 (`private`, `CPU`, `internet = False`) -> **`KernelWorkerStatus.COMPLETE`** in **`915 s`** (`building_train_1/atlanta_2` mean reward **`-0.002608`**, vs V2 `-0.002929` and V1 `-0.003060`).
+  - Competition Submission Ref: **`60239807`** (`SubmissionStatus.PENDING` — hidden-set scoring ~5–6 h).
+  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Five submissions now exist (`60239807`, `59971136`, `59272988`, `59217058`, `59216721`). Once `60239807` finishes scoring cleanly, manually select the 2 finals in the Kaggle UI: **`60239807` (V7 Slot A)** + **`59971136` (Locked V3 Slot B hedge, `0.01000`)**.

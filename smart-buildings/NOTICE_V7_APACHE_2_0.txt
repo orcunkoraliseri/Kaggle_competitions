@@ -24,14 +24,17 @@ the following public Apache-2.0 Kaggle competition notebooks:
 - Base fused heat-balance controller credited therein:
   `zhk567/smart-buildings-fused-heat-balance-controller`
   https://www.kaggle.com/code/zhk567/smart-buildings-fused-heat-balance-controller
-- Earlier upstream public notebooks noted in competition lineage:
+- Earlier upstream public notebooks credited in competition lineage:
   `vitorhugobarbedo/round-2-v9`
   https://www.kaggle.com/code/vitorhugobarbedo/round-2-v9
   `nmindui/smartbuildingbynmindui`
   https://www.kaggle.com/code/nmindui/smartbuildingbynmindui
+  `mors1337/sb26-stop-heating`
+  https://www.kaggle.com/code/mors1337/sb26-stop-heating
 
-(Prior to publishing any Kaggle submission notebook, confirm the exact current
-upstream author list shown on the Kaggle notebook page for `fhjzwh`'s kernel.)
+(Upstream author list verified directly against `fhjzwh`'s downloaded Kaggle
+notebook `smart-buildings-optsplitv4-public-exact-0-00916.ipynb`, id_no
+153213405, Apache-2.0.)
 
 2. Prominent Summary of Modifications in V6 & V7 (Apache-2.0 Section 4(b))
 --------------------------------------------------------------------------

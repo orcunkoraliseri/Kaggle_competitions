@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "policy": "v11_stable_physics_mpc",
+  "policy_kwargs": {
+    "cliff_knee_k": 3.5,
+    "cliff_quad_w": 60000.0,
+    "cold_base_margin_k": 0.06,
+    "cold_disturbance_rate": 0.5,
+    "cold_lead_max_h": 8.0,
+    "comfort_w_per_k": 30000.0,
+    "enable_cold_preheat_boost": false,
+    "enable_night_flush": true,
+    "enable_osc_damper": true,
+    "enable_polar_freeze_guard": false,
+    "eos_skip_steps": 1,
+    "fine_grid": false,
+    "fp_g_hi_mult": 1.35,
+    "fp_g_lo_mult": 0.75,
+    "nb_kw": 3.0,
+    "nofp_coup_floor": 0.65,
+    "nofp_coupled_slab": true,
+    "nofp_disturbance_rate": 0.4,
+    "nofp_g_hi_mult": 3.0,
+    "nofp_g_lo_mult": 0.55,
+    "per_ahu_lead_scale": true,
+    "phys_floor_scale": 1.0,
+    "sc_cold_floor": 0.5,
+    "use_flow_tret_fixed_point": true,
+    "use_neighbors": true,
+    "warm_disturbance_rate": 0.5
+  },
+  "submission_script": "/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/submissions/sub_v7_slotA_stable_physics_mpc.py",
+  "submission_ipynb": "/Users/orcunkoraliseri/Desktop/Kaggle_competitions/smart-buildings/kaggle_push_v7/slotA/sub_v7_slotA_stable_physics_mpc.ipynb",
+  "notebook_check": {
+    "ipynb_sha256": "a9a5122055157882",
+    "py_sha256": "78aa39323e7d931b",
+    "cells": 3,
+    "notice_verified": true
+  },
+  "steps_requested": 8640,
+  "fresh_policy_instantiations": 2,
+  "gateway_wall_s": 968.47,
+  "standalone_wall_s": 988.65,
+  "scenarios": {
+    "building_train_2/fairbanks_2": {
+      "steps": 8641,
+      "policy_ms_per_step": 3.014,
+      "action_hash": "95b05d8850f81287a0043b5a3005f4a25540adc7caa8e5c73e0c85123948c9e3",
+      "action_hash_exact_match": true,
+      "direct_reward": -0.00986220733743126,
+      "gateway_reward": -0.009862206876277924,
+      "standalone_reward": -0.009862206876277924,
+      "abs_diff_sub_vs_gw": 0.0,
+      "abs_diff_sub_vs_direct": 4.611533360038278e-10,
+      "stage7a_r3_mae": 0.0098553898147575,
+      "abs_diff_mae_vs_stage7a_r3": 6.82e-06
+    },
+    "v2_stress/v2_ashp_atlanta": {
+      "steps": 8641,
+      "policy_ms_per_step": 1.518,
+      "action_hash": "6dafe3afbf89075a99ea7d1cca1d53084ddbe5d3c3d1429a3de22b29e33e5fcd",
+      "action_hash_exact_match": true,
+      "direct_reward": -0.00234791322193775,
+      "gateway_reward": -0.0023479133378714323,
+      "standalone_reward": -0.0023479133378714323,
+      "abs_diff_sub_vs_gw": 0.0,
+      "abs_diff_sub_vs_direct": 1.1593368235904289e-10,
+      "stage7a_r3_mae": 0.0023452423945282473,
+      "abs_diff_mae_vs_stage7a_r3": 2.67e-06
+    }
+  }
+}
