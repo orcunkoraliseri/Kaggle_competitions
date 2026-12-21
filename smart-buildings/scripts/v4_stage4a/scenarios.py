@@ -16,6 +16,8 @@ FORBIDDEN_PREFIXES: tuple[str, ...] = (
     "building_train_7/",
     "building_fresh_",
     "fresh_v5_holdout",
+    "fresh_v6_holdout",
+    "fresh_v7_holdout",
 )
 
 EXPECTED_V3_HASH: str = "238f96383688d7e3"

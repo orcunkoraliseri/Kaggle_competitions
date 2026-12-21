@@ -1,0 +1,214 @@
+[2026-12-19T21:39:25Z] === SB V5 Experiment E2 GCE Worker Boot ===
+[2026-12-19T21:39:25Z] project=project-c9778841-70c2-4f91-a07 vm=sb-v5-e2-bias-dose zone=us-central1-a cpus=32
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: /work/venv
+Activate with: source work/venv/bin/activate
+Using Python 3.12.3 environment at: /work/venv
+Resolved 60 packages in 558ms
+Downloading jedi (4.7MiB)
+Downloading numba (3.7MiB)
+Downloading grpcio (7.0MiB)
+Downloading plotly (9.3MiB)
+Downloading pygments (1.2MiB)
+Downloading matplotlib (9.4MiB)
+Downloading numpy (15.0MiB)
+Downloading llvmlite (56.9MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading fonttools (6.4MiB)
+Downloading pillow (6.8MiB)
+Downloading scikit-learn (9.1MiB)
+Downloading pandas (11.5MiB)
+Downloading scipy (33.7MiB)
+Downloading opencv-python-headless (60.8MiB)
+Downloading holidays (2.0MiB)
+ Downloaded pygments
+ Downloaded kiwisolver
+ Downloaded pydantic-core
+ Downloaded holidays
+ Downloaded numba
+ Downloaded jedi
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded grpcio
+ Downloaded plotly
+ Downloaded scikit-learn
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded llvmlite
+ Downloaded opencv-python-headless
+Prepared 60 packages in 1.10s
+Installed 60 packages in 105ms
+ + absl-py==2.5.1
+ + annotated-types==0.8.0
+ + asttokens==3.0.2
+ + cloudpickle==3.1.3
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + executing==2.3.0
+ + farama-notifications==0.0.6
+ + fonttools==4.69.1
+ + gin-config==0.5.0
+ + grpcio==1.86.1
+ + gymnasium==1.4.0
+ + holidays==0.111
+ + imageio==2.38.2
+ + importlib-resources==7.1.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + joblib==1.6.0
+ + kiwisolver==1.5.1
+ + llvmlite==0.50.0
+ + matplotlib==3.11.2
+ + matplotlib-inline==0.2.2
+ + mediapy==1.2.7
+ + narwhals==2.31.0
+ + numba==0.68.1
+ + numpy==2.5.5
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.46.2
+ + opentelemetry-sdk==1.46.2
+ + opentelemetry-semantic-conventions==0.67b2
+ + packaging==26.4
+ + pandas==3.1.2
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + pillow==13.0.0
+ + plotly==7.2.0
+ + prompt-toolkit==3.0.53
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + pyyaml==6.0.5
+ + scikit-learn==1.10.0
+ + scipy==1.18.1
+ + seaborn==0.13.2
+ + stack-data==0.6.3
+ + threadpoolctl==3.8.0
+ + tqdm==4.70.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+E2_DEPS_OK 2.5.5 ef36608fea4efe6a
+[2026-12-19T21:39:34Z] Launching run_e2_bias_dose.py steps=8640 workers=32
+  [E2  1/96] V5a_Bellman  d=-0.5K building_train_8/fairbanks_8   MAE=0.020565 >5K=  0 wK=1.44K
+  [E2  2/96] V4_CE        d=-1.0K building_train_8/fairbanks_8   MAE=0.020534 >5K=  0 wK=1.19K
+  [E2  3/96] V5a_Bellman  d=-1.0K building_train_8/fairbanks_8   MAE=0.020535 >5K=  0 wK=1.19K
+  [E2  4/96] V5b_Jensen   d=+0.5K building_train_8/fairbanks_8   MAE=0.020750 >5K=  0 wK=1.46K
+  [E2  5/96] V5a_Bellman  d=+0.5K building_train_8/fairbanks_8   MAE=0.020750 >5K=  0 wK=1.46K
+  [E2  6/96] V5b_Jensen   d=-0.5K building_train_8/fairbanks_8   MAE=0.020565 >5K=  0 wK=1.44K
+  [E2  7/96] V5b_Jensen   d=-1.0K building_train_8/fairbanks_8   MAE=0.020535 >5K=  0 wK=1.19K
+  [E2  8/96] V5a_Bellman  d=+0.0K building_train_8/fairbanks_8   MAE=0.020628 >5K=  0 wK=1.47K
+  [E2  9/96] V4_CE        d=+0.0K building_train_8/fairbanks_8   MAE=0.020632 >5K=  0 wK=1.47K
+  [E2 10/96] V4_CE        d=-0.5K building_train_8/fairbanks_8   MAE=0.020565 >5K=  0 wK=1.44K
+  [E2 11/96] V4_CE        d=+0.5K building_train_8/fairbanks_8   MAE=0.020741 >5K=  0 wK=1.46K
+  [E2 12/96] V5b_Jensen   d=+0.0K building_train_8/fairbanks_8   MAE=0.020628 >5K=  0 wK=1.47K
+  [E2 13/96] V5a_Bellman  d=+0.5K building_train_5/denver_3      MAE=0.003645 >5K=  0 wK=2.27K
+  [E2 14/96] V5a_Bellman  d=-0.5K building_train_5/denver_3      MAE=0.003573 >5K=  0 wK=1.98K
+  [E2 15/96] V4_CE        d=-0.5K building_train_5/denver_3      MAE=0.003573 >5K=  0 wK=1.98K
+  [E2 16/96] V5a_Bellman  d=+0.0K building_train_5/denver_3      MAE=0.003587 >5K=  0 wK=2.22K
+  [E2 17/96] V4_CE        d=+0.0K building_train_5/denver_3      MAE=0.003587 >5K=  0 wK=2.22K
+  [E2 18/96] V4_CE        d=+0.5K building_train_5/denver_3      MAE=0.003645 >5K=  0 wK=2.27K
+  [E2 19/96] V4_CE        d=-1.0K building_train_5/denver_3      MAE=0.003592 >5K=  0 wK=1.71K
+  [E2 20/96] V5a_Bellman  d=-1.0K building_train_5/denver_3      MAE=0.003592 >5K=  0 wK=1.71K
+  [E2 21/96] V5b_Jensen   d=+0.0K building_train_2/fairbanks_2   MAE=0.010446 >5K=  4 wK=5.98K
+  [E2 22/96] V4_CE        d=-1.0K building_train_2/fairbanks_2   MAE=0.010442 >5K=  4 wK=5.98K
+  [E2 23/96] V4_CE        d=+0.0K building_train_2/fairbanks_2   MAE=0.010446 >5K=  4 wK=5.98K
+  [E2 24/96] V5b_Jensen   d=+0.5K building_train_2/fairbanks_2   MAE=0.010487 >5K=  4 wK=5.99K
+  [E2 25/96] V5b_Jensen   d=-0.5K building_train_2/fairbanks_2   MAE=0.010429 >5K=  4 wK=5.98K
+  [E2 26/96] V5a_Bellman  d=+0.5K building_train_2/fairbanks_2   MAE=0.010487 >5K=  4 wK=5.99K
+  [E2 27/96] V4_CE        d=-0.5K building_train_2/fairbanks_2   MAE=0.010437 >5K=  4 wK=5.98K
+  [E2 28/96] V5a_Bellman  d=-1.0K building_train_2/fairbanks_2   MAE=0.010432 >5K=  4 wK=5.98K
+  [E2 29/96] V4_CE        d=+0.5K building_train_2/fairbanks_2   MAE=0.010488 >5K=  4 wK=5.99K
+  [E2 30/96] V5a_Bellman  d=+0.0K building_train_2/fairbanks_2   MAE=0.010446 >5K=  4 wK=5.98K
+  [E2 31/96] V5b_Jensen   d=-1.0K building_train_2/fairbanks_2   MAE=0.010432 >5K=  4 wK=5.98K
+  [E2 32/96] V5a_Bellman  d=-0.5K building_train_2/fairbanks_2   MAE=0.010429 >5K=  4 wK=5.98K
+  [E2 33/96] V5b_Jensen   d=-1.0K building_train_5/denver_3      MAE=0.003592 >5K=  0 wK=1.71K
+  [E2 34/96] V5b_Jensen   d=-0.5K building_train_5/denver_3      MAE=0.003573 >5K=  0 wK=1.98K
+  [E2 35/96] V5b_Jensen   d=+0.5K building_train_5/denver_3      MAE=0.003645 >5K=  0 wK=2.27K
+  [E2 36/96] V5b_Jensen   d=+0.0K building_train_5/denver_3      MAE=0.003587 >5K=  0 wK=2.22K
+  [E2 37/96] V4_CE        d=-0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023423 >5K=209 wK=8.22K
+  [E2 38/96] V5a_Bellman  d=+0.0K proc_shift/b2_fairbanks_m15k   MAE=0.023535 >5K= 65 wK=7.46K
+  [E2 39/96] V4_CE        d=+0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023625 >5K=198 wK=8.15K
+  [E2 40/96] V4_CE        d=-1.0K proc_shift/b2_fairbanks_m15k   MAE=0.023402 >5K=214 wK=8.24K
+  [E2 41/96] V4_CE        d=-1.0K proc_shift/b8_fairbanks_m18k   MAE=0.046162 >5K=  0 wK=3.75K
+  [E2 42/96] V4_CE        d=-0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046198 >5K=  0 wK=3.81K
+  [E2 43/96] V4_CE        d=+0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046492 >5K=  0 wK=3.10K
+  [E2 44/96] V4_CE        d=+0.0K proc_shift/b2_fairbanks_m15k   MAE=0.023489 >5K=196 wK=8.22K
+  [E2 45/96] V5a_Bellman  d=+0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023876 >5K= 61 wK=7.47K
+  [E2 46/96] V4_CE        d=+0.0K proc_shift/b8_fairbanks_m18k   MAE=0.046259 >5K=  0 wK=3.25K
+  [E2 47/96] V5a_Bellman  d=-1.0K proc_shift/b2_fairbanks_m15k   MAE=0.023431 >5K= 66 wK=7.31K
+  [E2 48/96] V5a_Bellman  d=-0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023490 >5K= 67 wK=7.25K
+  [E2 49/96] V5a_Bellman  d=-1.0K proc_shift/b8_fairbanks_m18k   MAE=0.046182 >5K=  0 wK=3.68K
+  [E2 50/96] V5a_Bellman  d=-0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046201 >5K=  0 wK=3.73K
+  [E2 51/96] V5a_Bellman  d=+0.0K proc_shift/b8_fairbanks_m18k   MAE=0.046267 >5K=  0 wK=3.26K
+  [E2 52/96] V5a_Bellman  d=+0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046484 >5K=  0 wK=3.11K
+  [E2 53/96] V4_CE        d=-0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006749 >5K=  0 wK=2.29K
+  [E2 54/96] V4_CE        d=-1.0K proc_shift/b5_fairbanks_m15k   MAE=0.006732 >5K=  0 wK=2.36K
+  [E2 55/96] V4_CE        d=+0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006880 >5K=  0 wK=2.52K
+  [E2 56/96] V4_CE        d=+0.0K proc_shift/b5_fairbanks_m15k   MAE=0.006798 >5K=  0 wK=2.49K
+  [E2 57/96] V4_CE        d=-0.5K proc_curtain/fairbanks_cold    MAE=0.034792 >5K=  0 wK=3.77K
+  [E2 58/96] V4_CE        d=+0.5K proc_curtain/fairbanks_cold    MAE=0.035043 >5K=  0 wK=3.80K
+  [E2 59/96] V4_CE        d=-1.0K proc_curtain/fairbanks_cold    MAE=0.034811 >5K=  0 wK=3.78K
+  [E2 60/96] V5a_Bellman  d=-1.0K proc_curtain/fairbanks_cold    MAE=0.034828 >5K=  0 wK=3.78K
+  [E2 61/96] V4_CE        d=+0.0K proc_curtain/fairbanks_cold    MAE=0.034741 >5K=  0 wK=3.80K
+  [E2 62/96] V5a_Bellman  d=-0.5K proc_curtain/fairbanks_cold    MAE=0.034787 >5K=  0 wK=3.77K
+  [E2 63/96] V5a_Bellman  d=+0.0K proc_curtain/fairbanks_cold    MAE=0.034756 >5K=  0 wK=3.80K
+  [E2 64/96] V5a_Bellman  d=+0.5K proc_curtain/fairbanks_cold    MAE=0.035052 >5K=  0 wK=3.80K
+  [E2 65/96] V5b_Jensen   d=-1.0K proc_shift/b8_fairbanks_m18k   MAE=0.046182 >5K=  0 wK=3.68K
+  [E2 66/96] V5b_Jensen   d=-0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046201 >5K=  0 wK=3.73K
+  [E2 67/96] V5b_Jensen   d=+0.5K proc_shift/b8_fairbanks_m18k   MAE=0.046484 >5K=  0 wK=3.11K
+  [E2 68/96] V5b_Jensen   d=+0.0K proc_shift/b8_fairbanks_m18k   MAE=0.046267 >5K=  0 wK=3.26K
+  [E2 69/96] V5b_Jensen   d=-0.5K proc_curtain/fairbanks_cold    MAE=0.034787 >5K=  0 wK=3.77K
+  [E2 70/96] V5b_Jensen   d=-1.0K proc_shift/b2_fairbanks_m15k   MAE=0.023328 >5K= 66 wK=7.31K
+  [E2 71/96] V5b_Jensen   d=+0.0K proc_curtain/fairbanks_cold    MAE=0.034756 >5K=  0 wK=3.80K
+  [E2 72/96] V5b_Jensen   d=-1.0K proc_curtain/fairbanks_cold    MAE=0.034828 >5K=  0 wK=3.78K
+  [E2 73/96] V5a_Bellman  d=-0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006749 >5K=  0 wK=2.29K
+  [E2 74/96] V5a_Bellman  d=+0.0K proc_shift/b5_fairbanks_m15k   MAE=0.006798 >5K=  0 wK=2.49K
+  [E2 75/96] V5a_Bellman  d=-1.0K proc_shift/b5_fairbanks_m15k   MAE=0.006732 >5K=  0 wK=2.36K
+  [E2 76/96] V5b_Jensen   d=+0.5K proc_curtain/fairbanks_cold    MAE=0.035052 >5K=  0 wK=3.80K
+  [E2 77/96] V5a_Bellman  d=+0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006880 >5K=  0 wK=2.52K
+  [E2 78/96] V5b_Jensen   d=+0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006880 >5K=  0 wK=2.52K
+  [E2 79/96] V5b_Jensen   d=+0.0K proc_shift/b2_fairbanks_m15k   MAE=0.023700 >5K= 62 wK=7.46K
+  [E2 80/96] V5b_Jensen   d=-1.0K proc_shift/b5_fairbanks_m15k   MAE=0.006732 >5K=  0 wK=2.36K
+  [E2 81/96] V5b_Jensen   d=+0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023859 >5K= 60 wK=7.47K
+  [E2 82/96] V5b_Jensen   d=-0.5K proc_shift/b2_fairbanks_m15k   MAE=0.023606 >5K= 64 wK=7.25K
+  [E2 83/96] V5b_Jensen   d=+0.0K proc_shift/b5_fairbanks_m15k   MAE=0.006798 >5K=  0 wK=2.49K
+  [E2 84/96] V5b_Jensen   d=-0.5K proc_shift/b5_fairbanks_m15k   MAE=0.006749 >5K=  0 wK=2.29K
+  [E2 85/96] V4_CE        d=+0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.035051 >5K=  0 wK=1.22K
+  [E2 86/96] V4_CE        d=+0.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034762 >5K=  0 wK=1.21K
+  [E2 87/96] V4_CE        d=-1.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034701 >5K=  0 wK=1.20K
+  [E2 88/96] V4_CE        d=-0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.034716 >5K=  0 wK=1.38K
+  [E2 89/96] V5a_Bellman  d=-1.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034701 >5K=  0 wK=1.20K
+  [E2 90/96] V5b_Jensen   d=+0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.035052 >5K=  0 wK=1.22K
+  [E2 91/96] V5a_Bellman  d=-0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.034717 >5K=  0 wK=1.38K
+  [E2 92/96] V5a_Bellman  d=+0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.035052 >5K=  0 wK=1.22K
+  [E2 93/96] V5b_Jensen   d=+0.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034764 >5K=  0 wK=1.27K
+  [E2 94/96] V5b_Jensen   d=-0.5K v2_stress/v2_cold_heavy_m15k   MAE=0.034717 >5K=  0 wK=1.38K
+  [E2 95/96] V5a_Bellman  d=+0.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034764 >5K=  0 wK=1.27K
+  [E2 96/96] V5b_Jensen   d=-1.0K v2_stress/v2_cold_heavy_m15k   MAE=0.034701 >5K=  0 wK=1.20K
+[E2] Saved 96 rows to /work/sb_e2/reports/v5_e2_dose/e2_dose_summary.json
+[2026-12-19T22:27:06Z] run_e2_bias_dose.py exited rc=0
+[2026-12-19T22:27:06Z] === Cleanup & Final GCS Upload (final_rc=0 trap_rc=0) ===

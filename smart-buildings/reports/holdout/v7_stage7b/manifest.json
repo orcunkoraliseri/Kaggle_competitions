@@ -1,0 +1,1597 @@
+{
+  "holdout_id": "v7_stage7b",
+  "holdout_protocol": "v7_stage7b_preregistered_dual_oneshot",
+  "preregistration_doc": "reports/v7_preregistration.md",
+  "attribution_notice_doc": "NOTICE_V7_APACHE_2_0.txt",
+  "winner_config_id": "V7a_StablePerAhu",
+  "expected_v2_hash": "2992711848bcfa11",
+  "expected_v3_hash": "238f96383688d7e3",
+  "expected_v4_hash": "d5418871dc2730fc",
+  "expected_v5_hash": "ef36608fea4efe6a",
+  "expected_v6_hash": "074d6bede30ca821",
+  "expected_v7_hash": "ec3490f849fe6378",
+  "fresh_bank": {
+    "sha_json_path": "reports/fresh_v7_holdout_sha256.json",
+    "folds_csv_path": "reports/fresh_v7_holdout_folds.csv",
+    "expected_bank_sha256": "586bda22d738419d7d333d7905b77d9475aa0d597811376542d773778015c7b9",
+    "expected_folds_csv_sha256": "1ec0701ecb58fab2696bba070b8315f73aeaaf786f0bef6f23653b5db28330f3",
+    "n_scenarios": 24
+  },
+  "v3_reference": {
+    "summary_ref_path": "reports/holdout/v3_stage3e/summary.json",
+    "cache_dir_path": "reports/holdout/v3_stage3e/cache/P_d08_g100_L5s2_253",
+    "config_id": "P_d08_g100_L5s2_253",
+    "v3_code_hash": "238f96383688d7e3",
+    "expected_conf15_mean_approx": 0.007911,
+    "expected_audit18_mean_approx": 0.006218,
+    "expected_pooled33_mean_approx": 0.006987
+  },
+  "gates": {
+    "fresh_min_improve_pct": 2.0,
+    "fresh_min_wins": 18,
+    "fresh_cliff_floor_k": 3.5,
+    "fresh_max_worst_k_delta_k": 0.5,
+    "fresh_max_abs_worst_k": 5.0,
+    "fresh_max_policy_ms_per_step": 5.0,
+    "conf15_min_wins": 9,
+    "audit18_min_wins": 11,
+    "pooled_min_improve_pct": 0.25,
+    "pooled_min_wins": 22,
+    "max_gt5k_pct": 0.0,
+    "cliff_floor_k": 3.5,
+    "max_worst_k_delta_k": 0.5,
+    "max_abs_worst_k": 5.0,
+    "max_policy_ms_per_step": 5.0,
+    "rule_b_max_total_gt5k_steps_floor": 50,
+    "rule_b_max_episode_delta_pct": 0.5,
+    "rule_b_max_abs_worst_k": 10.0,
+    "rule_b_max_persistent_osc_events": 0
+  },
+  "configs": {
+    "V7a_StablePerAhu": {
+      "config_id": "V7a_StablePerAhu",
+      "role": "v7_winner",
+      "source_stage7a_config_id": "V7a_StablePerAhu",
+      "policy": "v11_stable_physics_mpc",
+      "policy_kwargs": {
+        "use_neighbors": true,
+        "nb_kw": 3.0,
+        "nofp_coupled_slab": true,
+        "cold_disturbance_rate": 0.5,
+        "warm_disturbance_rate": 0.5,
+        "nofp_disturbance_rate": 0.4,
+        "fp_g_lo_mult": 0.75,
+        "fp_g_hi_mult": 1.35,
+        "nofp_g_lo_mult": 0.55,
+        "nofp_g_hi_mult": 3.0,
+        "nofp_coup_floor": 0.65,
+        "enable_osc_damper": true,
+        "cold_lead_max_h": 8.0,
+        "sc_cold_floor": 0.5,
+        "phys_floor_scale": 1.0,
+        "fine_grid": false,
+        "comfort_w_per_k": 30000.0,
+        "cliff_knee_k": 3.5,
+        "cliff_quad_w": 60000.0,
+        "enable_night_flush": true,
+        "enable_polar_freeze_guard": false,
+        "cold_base_margin_k": 0.06,
+        "eos_skip_steps": 1,
+        "per_ahu_lead_scale": true,
+        "use_flow_tret_fixed_point": true,
+        "enable_cold_preheat_boost": false
+      },
+      "expected_code_hash": "ec3490f849fe6378",
+      "description": "Single Stage 7A Round 3 winner V7a_StablePerAhu (two-sided Schur-stable observer, Kelvin log-gain NLMS + bilateral P2/P4 damper, 06:05 arrival alignment, gated heating-only preheat latch, C^0 cold-start floor, P4a non-shutoff guard, BLAS-free FlowTretFP)."
+    },
+    "V3_Anchor": {
+      "config_id": "V3_Anchor",
+      "role": "v3_anchor",
+      "source_stage3e_config_id": "P_d08_g100_L5s2_253",
+      "policy": "v7_graph_switched_mpc",
+      "policy_kwargs": {
+        "enable_l1_qcm_ff": true,
+        "precond_arrival_lock_h": 0.085,
+        "cold_lock_t_out_k": 273.15,
+        "qcm_ff_warm_gain": 1.0,
+        "enable_l5_safe_holiday": true,
+        "l5_cold_latch_k": 253.15,
+        "l5_cold_stage2_only": true
+      },
+      "expected_code_hash": "238f96383688d7e3",
+      "description": "Locked V3 Slot A primary anchor (Kaggle ref 59971136, Public LB 0.01000)."
+    }
+  },
+  "fresh_scenarios": [
+    {
+      "scenario_id": "building_fresh_v7_1/den_sep08_swing",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_1",
+      "weather": "den_sep08_swing",
+      "station": "denver",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/den_sep08_swing"
+    },
+    {
+      "scenario_id": "building_fresh_v7_1/fbx_apr06_m14k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_1",
+      "weather": "fbx_apr06_m14k",
+      "station": "fairbanks_m14k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_apr06_m14k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_1/fbx_oct06_snap",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_1",
+      "weather": "fbx_oct06_snap",
+      "station": "fairbanks",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_oct06_snap"
+    },
+    {
+      "scenario_id": "building_fresh_v7_1/phx_jun01_hot",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_1",
+      "weather": "phx_jun01_hot",
+      "station": "phoenix",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/phx_jun01_hot"
+    },
+    {
+      "scenario_id": "building_fresh_v7_2/atl_oct10_swing",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_2",
+      "weather": "atl_oct10_swing",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/atl_oct10_swing"
+    },
+    {
+      "scenario_id": "building_fresh_v7_2/fbx_oct19_m10k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_2",
+      "weather": "fbx_oct19_m10k",
+      "station": "fairbanks_m10k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/fbx_oct19_m10k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_2/minn_mar13_m12k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_2",
+      "weather": "minn_mar13_m12k",
+      "station": "minneapolis_m12k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/minn_mar13_m12k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_2/sgp_apr12_humid",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_2",
+      "weather": "sgp_apr12_humid",
+      "station": "singapore",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/sgp_apr12_humid"
+    },
+    {
+      "scenario_id": "building_fresh_v7_3/atl_jan01_mix",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_3",
+      "weather": "atl_jan01_mix",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/atl_jan01_mix"
+    },
+    {
+      "scenario_id": "building_fresh_v7_3/fbx_apr06_m14k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_3",
+      "weather": "fbx_apr06_m14k",
+      "station": "fairbanks_m14k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_apr06_m14k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_3/fbx_oct06_snap",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_3",
+      "weather": "fbx_oct06_snap",
+      "station": "fairbanks",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_oct06_snap"
+    },
+    {
+      "scenario_id": "building_fresh_v7_3/phx_jun01_p5k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_3",
+      "weather": "phx_jun01_p5k",
+      "station": "phoenix_p5k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/phx_jun01_p5k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_4/den_mar08_m8k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_4",
+      "weather": "den_mar08_m8k",
+      "station": "denver_m8k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_mar08_m8k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_4/den_sep08_swing",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_4",
+      "weather": "den_sep08_swing",
+      "station": "denver",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_sep08_swing"
+    },
+    {
+      "scenario_id": "building_fresh_v7_4/fbx_oct19_m10k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_4",
+      "weather": "fbx_oct19_m10k",
+      "station": "fairbanks_m10k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/fbx_oct19_m10k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_4/sgp_jan01_humid",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_4",
+      "weather": "sgp_jan01_humid",
+      "station": "singapore",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/sgp_jan01_humid"
+    },
+    {
+      "scenario_id": "building_fresh_v7_5/atl_jan01_mix",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_5",
+      "weather": "atl_jan01_mix",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/atl_jan01_mix"
+    },
+    {
+      "scenario_id": "building_fresh_v7_5/fbx_oct06_snap",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_5",
+      "weather": "fbx_oct06_snap",
+      "station": "fairbanks",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/fbx_oct06_snap"
+    },
+    {
+      "scenario_id": "building_fresh_v7_5/minn_mar13_m12k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_5",
+      "weather": "minn_mar13_m12k",
+      "station": "minneapolis_m12k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/minn_mar13_m12k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_5/phx_jun01_hot",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_5",
+      "weather": "phx_jun01_hot",
+      "station": "phoenix",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/phx_jun01_hot"
+    },
+    {
+      "scenario_id": "building_fresh_v7_6/atl_oct10_swing",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_6",
+      "weather": "atl_oct10_swing",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/atl_oct10_swing"
+    },
+    {
+      "scenario_id": "building_fresh_v7_6/den_mar08_m8k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_6",
+      "weather": "den_mar08_m8k",
+      "station": "denver_m8k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/den_mar08_m8k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_6/fbx_oct19_m10k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_6",
+      "weather": "fbx_oct19_m10k",
+      "station": "fairbanks_m10k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/fbx_oct19_m10k"
+    },
+    {
+      "scenario_id": "building_fresh_v7_6/phx_jun01_p5k",
+      "tier": "fresh_holdout",
+      "bank": "fresh_v7_24",
+      "building": "building_fresh_v7_6",
+      "weather": "phx_jun01_p5k",
+      "station": "phoenix_p5k",
+      "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/phx_jun01_p5k"
+    }
+  ],
+  "longitudinal_scenarios": [
+    {
+      "scenario_id": "building_train_1/atlanta_2",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_1",
+      "weather": "atlanta_2",
+      "station": "atlanta",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/atlanta_2"
+    },
+    {
+      "scenario_id": "building_train_1/denver_7",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_1",
+      "weather": "denver_7",
+      "station": "denver",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/denver_7"
+    },
+    {
+      "scenario_id": "building_train_1/fairbanks_1",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_1",
+      "weather": "fairbanks_1",
+      "station": "fairbanks",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/fairbanks_1"
+    },
+    {
+      "scenario_id": "building_train_1/phoenix_5",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_1",
+      "weather": "phoenix_5",
+      "station": "phoenix",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/phoenix_5"
+    },
+    {
+      "scenario_id": "building_train_1/singapore_8",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_1",
+      "weather": "singapore_8",
+      "station": "singapore",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/singapore_8"
+    },
+    {
+      "scenario_id": "building_train_4/atlanta_5",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_4",
+      "weather": "atlanta_5",
+      "station": "atlanta",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/atlanta_5"
+    },
+    {
+      "scenario_id": "building_train_4/denver_2",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_4",
+      "weather": "denver_2",
+      "station": "denver",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/denver_2"
+    },
+    {
+      "scenario_id": "building_train_4/fairbanks_4",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_4",
+      "weather": "fairbanks_4",
+      "station": "fairbanks",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/fairbanks_4"
+    },
+    {
+      "scenario_id": "building_train_4/phoenix_8",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_4",
+      "weather": "phoenix_8",
+      "station": "phoenix",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/phoenix_8"
+    },
+    {
+      "scenario_id": "building_train_4/singapore_3",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_4",
+      "weather": "singapore_3",
+      "station": "singapore",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/singapore_3"
+    },
+    {
+      "scenario_id": "building_train_7/atlanta_8",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_7",
+      "weather": "atlanta_8",
+      "station": "atlanta",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/atlanta_8"
+    },
+    {
+      "scenario_id": "building_train_7/denver_5",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_7",
+      "weather": "denver_5",
+      "station": "denver",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/denver_5"
+    },
+    {
+      "scenario_id": "building_train_7/fairbanks_7",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_7",
+      "weather": "fairbanks_7",
+      "station": "fairbanks",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/fairbanks_7"
+    },
+    {
+      "scenario_id": "building_train_7/phoenix_3",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_7",
+      "weather": "phoenix_3",
+      "station": "phoenix",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/phoenix_3"
+    },
+    {
+      "scenario_id": "building_train_7/singapore_6",
+      "tier": "conf",
+      "bank": "longitudinal_33",
+      "building": "building_train_7",
+      "weather": "singapore_6",
+      "station": "singapore",
+      "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/singapore_6"
+    },
+    {
+      "scenario_id": "building_audit_1/atlanta_4",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_1",
+      "weather": "atlanta_4",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_1/atlanta_4"
+    },
+    {
+      "scenario_id": "building_audit_1/minneapolis_1",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_1",
+      "weather": "minneapolis_1",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_1/minneapolis_1"
+    },
+    {
+      "scenario_id": "building_audit_1/minneapolis_2",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_1",
+      "weather": "minneapolis_2",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_1/minneapolis_2"
+    },
+    {
+      "scenario_id": "building_audit_2/denver_1",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_2",
+      "weather": "denver_1",
+      "station": "denver",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_2/denver_1"
+    },
+    {
+      "scenario_id": "building_audit_2/minneapolis_3",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_2",
+      "weather": "minneapolis_3",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_2/minneapolis_3"
+    },
+    {
+      "scenario_id": "building_audit_2/minneapolis_4",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_2",
+      "weather": "minneapolis_4",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_2/minneapolis_4"
+    },
+    {
+      "scenario_id": "building_audit_3/fairbanks_3",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_3",
+      "weather": "fairbanks_3",
+      "station": "fairbanks",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_3/fairbanks_3"
+    },
+    {
+      "scenario_id": "building_audit_3/minneapolis_5",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_3",
+      "weather": "minneapolis_5",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_3/minneapolis_5"
+    },
+    {
+      "scenario_id": "building_audit_3/phoenix_2",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_3",
+      "weather": "phoenix_2",
+      "station": "phoenix",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_3/phoenix_2"
+    },
+    {
+      "scenario_id": "building_audit_4/fairbanks_6",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_4",
+      "weather": "fairbanks_6",
+      "station": "fairbanks",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_4/fairbanks_6"
+    },
+    {
+      "scenario_id": "building_audit_4/minneapolis_6",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_4",
+      "weather": "minneapolis_6",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_4/minneapolis_6"
+    },
+    {
+      "scenario_id": "building_audit_4/singapore_2",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_4",
+      "weather": "singapore_2",
+      "station": "singapore",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_4/singapore_2"
+    },
+    {
+      "scenario_id": "building_audit_5/denver_4",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_5",
+      "weather": "denver_4",
+      "station": "denver",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_5/denver_4"
+    },
+    {
+      "scenario_id": "building_audit_5/minneapolis_7",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_5",
+      "weather": "minneapolis_7",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_5/minneapolis_7"
+    },
+    {
+      "scenario_id": "building_audit_5/phoenix_7",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_5",
+      "weather": "phoenix_7",
+      "station": "phoenix",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_5/phoenix_7"
+    },
+    {
+      "scenario_id": "building_audit_6/atlanta_7",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_6",
+      "weather": "atlanta_7",
+      "station": "atlanta",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_6/atlanta_7"
+    },
+    {
+      "scenario_id": "building_audit_6/minneapolis_8",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_6",
+      "weather": "minneapolis_8",
+      "station": "minneapolis",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_6/minneapolis_8"
+    },
+    {
+      "scenario_id": "building_audit_6/singapore_5",
+      "tier": "audit",
+      "bank": "longitudinal_33",
+      "building": "building_audit_6",
+      "weather": "singapore_5",
+      "station": "singapore",
+      "scenario_dir": "data/generated/audit_scenarios/building_audit_6/singapore_5"
+    }
+  ],
+  "tasks": [
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/den_sep08_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "den_sep08_swing",
+        "station": "denver",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/den_sep08_swing"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/fbx_apr06_m14k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "fbx_apr06_m14k",
+        "station": "fairbanks_m14k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_apr06_m14k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/phx_jun01_hot",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "phx_jun01_hot",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/phx_jun01_hot"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/atl_oct10_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "atl_oct10_swing",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/atl_oct10_swing"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/minn_mar13_m12k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "minn_mar13_m12k",
+        "station": "minneapolis_m12k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/minn_mar13_m12k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/sgp_apr12_humid",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "sgp_apr12_humid",
+        "station": "singapore",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/sgp_apr12_humid"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/atl_jan01_mix",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "atl_jan01_mix",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/atl_jan01_mix"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/fbx_apr06_m14k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "fbx_apr06_m14k",
+        "station": "fairbanks_m14k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_apr06_m14k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/phx_jun01_p5k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "phx_jun01_p5k",
+        "station": "phoenix_p5k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/phx_jun01_p5k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/den_mar08_m8k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "den_mar08_m8k",
+        "station": "denver_m8k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_mar08_m8k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/den_sep08_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "den_sep08_swing",
+        "station": "denver",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_sep08_swing"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/sgp_jan01_humid",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "sgp_jan01_humid",
+        "station": "singapore",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/sgp_jan01_humid"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/atl_jan01_mix",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "atl_jan01_mix",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/atl_jan01_mix"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/minn_mar13_m12k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "minn_mar13_m12k",
+        "station": "minneapolis_m12k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/minn_mar13_m12k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/phx_jun01_hot",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "phx_jun01_hot",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/phx_jun01_hot"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/atl_oct10_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "atl_oct10_swing",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/atl_oct10_swing"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/den_mar08_m8k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "den_mar08_m8k",
+        "station": "denver_m8k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/den_mar08_m8k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/phx_jun01_p5k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "phx_jun01_p5k",
+        "station": "phoenix_p5k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/phx_jun01_p5k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/den_sep08_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "den_sep08_swing",
+        "station": "denver",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/den_sep08_swing"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/fbx_apr06_m14k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "fbx_apr06_m14k",
+        "station": "fairbanks_m14k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_apr06_m14k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_1/phx_jun01_hot",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_1",
+        "weather": "phx_jun01_hot",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_1/phx_jun01_hot"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/atl_oct10_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "atl_oct10_swing",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/atl_oct10_swing"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/minn_mar13_m12k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "minn_mar13_m12k",
+        "station": "minneapolis_m12k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/minn_mar13_m12k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_2/sgp_apr12_humid",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_2",
+        "weather": "sgp_apr12_humid",
+        "station": "singapore",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_2/sgp_apr12_humid"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/atl_jan01_mix",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "atl_jan01_mix",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/atl_jan01_mix"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/fbx_apr06_m14k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "fbx_apr06_m14k",
+        "station": "fairbanks_m14k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_apr06_m14k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_3/phx_jun01_p5k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_3",
+        "weather": "phx_jun01_p5k",
+        "station": "phoenix_p5k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_3/phx_jun01_p5k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/den_mar08_m8k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "den_mar08_m8k",
+        "station": "denver_m8k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_mar08_m8k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/den_sep08_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "den_sep08_swing",
+        "station": "denver",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/den_sep08_swing"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_4/sgp_jan01_humid",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_4",
+        "weather": "sgp_jan01_humid",
+        "station": "singapore",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_4/sgp_jan01_humid"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/atl_jan01_mix",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "atl_jan01_mix",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/atl_jan01_mix"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/fbx_oct06_snap",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "fbx_oct06_snap",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/fbx_oct06_snap"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/minn_mar13_m12k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "minn_mar13_m12k",
+        "station": "minneapolis_m12k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/minn_mar13_m12k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_5/phx_jun01_hot",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_5",
+        "weather": "phx_jun01_hot",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_5/phx_jun01_hot"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/atl_oct10_swing",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "atl_oct10_swing",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/atl_oct10_swing"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/den_mar08_m8k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "den_mar08_m8k",
+        "station": "denver_m8k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/den_mar08_m8k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/fbx_oct19_m10k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "fbx_oct19_m10k",
+        "station": "fairbanks_m10k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/fbx_oct19_m10k"
+      }
+    },
+    {
+      "config_id": "V3_Anchor",
+      "scenario": {
+        "scenario_id": "building_fresh_v7_6/phx_jun01_p5k",
+        "tier": "fresh_holdout",
+        "bank": "fresh_v7_24",
+        "building": "building_fresh_v7_6",
+        "weather": "phx_jun01_p5k",
+        "station": "phoenix_p5k",
+        "scenario_dir": "data/generated/fresh_v7_holdout/building_fresh_v7_6/phx_jun01_p5k"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_1/atlanta_2",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_1",
+        "weather": "atlanta_2",
+        "station": "atlanta",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/atlanta_2"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_1/denver_7",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_1",
+        "weather": "denver_7",
+        "station": "denver",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/denver_7"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_1/fairbanks_1",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_1",
+        "weather": "fairbanks_1",
+        "station": "fairbanks",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/fairbanks_1"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_1/phoenix_5",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_1",
+        "weather": "phoenix_5",
+        "station": "phoenix",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/phoenix_5"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_1/singapore_8",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_1",
+        "weather": "singapore_8",
+        "station": "singapore",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_1/singapore_8"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_4/atlanta_5",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_4",
+        "weather": "atlanta_5",
+        "station": "atlanta",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/atlanta_5"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_4/denver_2",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_4",
+        "weather": "denver_2",
+        "station": "denver",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/denver_2"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_4/fairbanks_4",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_4",
+        "weather": "fairbanks_4",
+        "station": "fairbanks",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/fairbanks_4"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_4/phoenix_8",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_4",
+        "weather": "phoenix_8",
+        "station": "phoenix",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/phoenix_8"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_4/singapore_3",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_4",
+        "weather": "singapore_3",
+        "station": "singapore",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_4/singapore_3"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_7/atlanta_8",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_7",
+        "weather": "atlanta_8",
+        "station": "atlanta",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/atlanta_8"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_7/denver_5",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_7",
+        "weather": "denver_5",
+        "station": "denver",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/denver_5"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_7/fairbanks_7",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_7",
+        "weather": "fairbanks_7",
+        "station": "fairbanks",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/fairbanks_7"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_7/phoenix_3",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_7",
+        "weather": "phoenix_3",
+        "station": "phoenix",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/phoenix_3"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_train_7/singapore_6",
+        "tier": "conf",
+        "bank": "longitudinal_33",
+        "building": "building_train_7",
+        "weather": "singapore_6",
+        "station": "singapore",
+        "scenario_dir": "data/raw/smart_buildings/training_scenarios/building_train_7/singapore_6"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_1/atlanta_4",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_1",
+        "weather": "atlanta_4",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_1/atlanta_4"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_1/minneapolis_1",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_1",
+        "weather": "minneapolis_1",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_1/minneapolis_1"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_1/minneapolis_2",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_1",
+        "weather": "minneapolis_2",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_1/minneapolis_2"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_2/denver_1",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_2",
+        "weather": "denver_1",
+        "station": "denver",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_2/denver_1"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_2/minneapolis_3",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_2",
+        "weather": "minneapolis_3",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_2/minneapolis_3"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_2/minneapolis_4",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_2",
+        "weather": "minneapolis_4",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_2/minneapolis_4"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_3/fairbanks_3",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_3",
+        "weather": "fairbanks_3",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_3/fairbanks_3"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_3/minneapolis_5",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_3",
+        "weather": "minneapolis_5",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_3/minneapolis_5"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_3/phoenix_2",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_3",
+        "weather": "phoenix_2",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_3/phoenix_2"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_4/fairbanks_6",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_4",
+        "weather": "fairbanks_6",
+        "station": "fairbanks",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_4/fairbanks_6"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_4/minneapolis_6",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_4",
+        "weather": "minneapolis_6",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_4/minneapolis_6"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_4/singapore_2",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_4",
+        "weather": "singapore_2",
+        "station": "singapore",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_4/singapore_2"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_5/denver_4",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_5",
+        "weather": "denver_4",
+        "station": "denver",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_5/denver_4"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_5/minneapolis_7",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_5",
+        "weather": "minneapolis_7",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_5/minneapolis_7"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_5/phoenix_7",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_5",
+        "weather": "phoenix_7",
+        "station": "phoenix",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_5/phoenix_7"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_6/atlanta_7",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_6",
+        "weather": "atlanta_7",
+        "station": "atlanta",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_6/atlanta_7"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_6/minneapolis_8",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_6",
+        "weather": "minneapolis_8",
+        "station": "minneapolis",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_6/minneapolis_8"
+      }
+    },
+    {
+      "config_id": "V7a_StablePerAhu",
+      "scenario": {
+        "scenario_id": "building_audit_6/singapore_5",
+        "tier": "audit",
+        "bank": "longitudinal_33",
+        "building": "building_audit_6",
+        "weather": "singapore_5",
+        "station": "singapore",
+        "scenario_dir": "data/generated/audit_scenarios/building_audit_6/singapore_5"
+      }
+    }
+  ],
+  "n_tasks": 81
+}

@@ -1,0 +1,84 @@
+NOTICE — Third-Party Apache-2.0 Attribution for Smart Buildings V6 & V7
+=======================================================================
+
+This file provides third-party license attribution and a summary of prominent
+modifications pursuant to Section 4 of the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0) for the locked controller
+packages `src/sb_ctrl_v6/` (`V6_HASH = 074d6bede30ca821`) and `src/sb_ctrl_v7/`
+(`V7_HASH = ec3490f849fe6378`). This notice is maintained outside
+`src/sb_ctrl_v7/` to preserve its pre-registered cryptographic fingerprint, and
+must be reproduced verbatim in any Kaggle submission notebook and companion
+paper artifact derived from V7.
+
+1. Upstream Sources & Lineage (Apache License, Version 2.0)
+-----------------------------------------------------------
+The core single-step `(P, SAT, Rec)` plant grid solver (`STD_PRESSURES`,
+`STD_SETPOINTS`, `STD_RECIRCS`, analytical VAV damper/reheat equations in
+`plant_solver_v6.py` / `plant_solver_v7.py`), baseline 2-state observer thermal
+constants, and weekday/Monday self-tuning morning lead framework derive from
+the following public Apache-2.0 Kaggle competition notebooks:
+
+- Primary extracted reference:
+  `fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916`
+  https://www.kaggle.com/code/fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916
+- Base fused heat-balance controller credited therein:
+  `zhk567/smart-buildings-fused-heat-balance-controller`
+  https://www.kaggle.com/code/zhk567/smart-buildings-fused-heat-balance-controller
+- Earlier upstream public notebooks noted in competition lineage:
+  `vitorhugobarbedo/round-2-v9`
+  https://www.kaggle.com/code/vitorhugobarbedo/round-2-v9
+  `nmindui/smartbuildingbynmindui`
+  https://www.kaggle.com/code/nmindui/smartbuildingbynmindui
+
+(Prior to publishing any Kaggle submission notebook, confirm the exact current
+upstream author list shown on the Kaggle notebook page for `fhjzwh`'s kernel.)
+
+2. Prominent Summary of Modifications in V6 & V7 (Apache-2.0 Section 4(b))
+--------------------------------------------------------------------------
+Relative to `fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916`:
+
+1. Removed all probabilistic / thermal occupancy-vacancy release logic
+   (`ExactDPMixin`, `_move_posterior_dp`, vacant-zone temperature release). V6
+   and V7 condition all zones using pure building physics without occupancy
+   tomography.
+2. Refactored into modular, zero-simulator-import packages (`observer_v7.py`,
+   `lead_tuner_v7.py`, `plant_solver_v7.py`, `switched_mpc_v11.py`) with
+   automated AST isolation and unit-test verification.
+3. Added automatic online Boiler vs. Air-Source Heat Pump (ASHP) plant
+   detection and ASHP-aware demand-following water-temperature control.
+4. Added missing-floor-plan ("blind" / `NoFP`) coupled-slab physics,
+   `120 m^2` area fallback, and slow-EMA slab coupling floor (`coup_floor=0.65`).
+5. Diagnosed and repaired a Period-4 Nyquist observer instability inherited
+   from the public notebook's gain/disturbance update:
+   - Two-sided Schur-stable gain bounds (`[0.75, 1.35] * gain0`, `gamma=0.50`
+     with floor plan; `[0.55, 3.00] * gain0`, `gamma=0.40` in blind mode)
+     unified across regime transitions;
+   - Dimensionless Kelvin log-gain NLMS with exact `(1 + g * G)` Jacobian and
+     Huber `+/-1.5 K` clipping;
+   - Bilateral Period-2 / Period-4 oscillation damper (`nofp_osc_p4_mult=1.15`
+     in blind mode only; `1.06` with floor plan).
+6. Repaired morning arrival alignment and cold-start robustness:
+   - Exact `06:05` first-scored-arrival observation alignment (`st.t_air_obs`);
+   - Heating-only preheat hysteresis latch (`t_out < 268.15 K`, `gap > 3.0 K`);
+   - Smooth `C^0` area/capacity-aware cold-start floor (`cold_lead_max_h=8.0`);
+   - 84-hour holiday-Tuesday Monday-lead classification (`unocc_off_hours >= 36`);
+   - 6 AM `atan2` clock-wraparound snapping.
+7. Hardened plant dispatch and numerical reproducibility:
+   - `P4a` non-shutoff safety guard during active heating deficit;
+   - `1.5 K` night-flush hysteresis;
+   - `FlowTret` 1-step return-air fixed-point refinement;
+   - BLAS-free vector reductions and deterministic tie-breaking verified to
+     `|dMAE| <= 1.82e-11` and `|dwK| = 0.0` between macOS ARM64 and Linux x86_64.
+
+3. License Terms
+----------------
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+derived portions except in compliance with the License. You may obtain a copy
+of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.

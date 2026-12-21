@@ -1,0 +1,227 @@
+[
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "V6b_Base",
+    "steps": 1440,
+    "mae": 0.033311,
+    "gt5k": 26,
+    "worst_k": 8.456,
+    "wall_s": 123.4
+  },
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "A1_GainFloor",
+    "steps": 1440,
+    "mae": 0.033287,
+    "gt5k": 26,
+    "worst_k": 8.411,
+    "wall_s": 123.4
+  },
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "A2_Latch",
+    "steps": 1440,
+    "mae": 0.033351,
+    "gt5k": 18,
+    "worst_k": 7.712,
+    "wall_s": 122.9
+  },
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "A3_ColdLead",
+    "steps": 1440,
+    "mae": 0.033396,
+    "gt5k": 0,
+    "worst_k": 3.026,
+    "wall_s": 123.0
+  },
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "A4_FullStack",
+    "steps": 1440,
+    "mae": 0.033828,
+    "gt5k": 0,
+    "worst_k": 2.638,
+    "wall_s": 120.1
+  },
+  {
+    "scenario_id": "proc_shift/b2_fairbanks_m15k",
+    "cfg": "A4_V6aBase",
+    "steps": 1440,
+    "mae": 0.03436,
+    "gt5k": 0,
+    "worst_k": 2.64,
+    "wall_s": 117.6
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "V6b_Base",
+    "steps": 1440,
+    "mae": 0.017437,
+    "gt5k": 0,
+    "worst_k": 4.588,
+    "wall_s": 118.1
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "A1_GainFloor",
+    "steps": 1440,
+    "mae": 0.017432,
+    "gt5k": 0,
+    "worst_k": 4.588,
+    "wall_s": 119.1
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "A2_Latch",
+    "steps": 1440,
+    "mae": 0.017393,
+    "gt5k": 0,
+    "worst_k": 4.025,
+    "wall_s": 117.8
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "A3_ColdLead",
+    "steps": 1440,
+    "mae": 0.017366,
+    "gt5k": 0,
+    "worst_k": 2.033,
+    "wall_s": 118.9
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "A4_FullStack",
+    "steps": 1440,
+    "mae": 0.017517,
+    "gt5k": 0,
+    "worst_k": 1.665,
+    "wall_s": 118.9
+  },
+  {
+    "scenario_id": "building_train_2/fairbanks_2",
+    "cfg": "A4_V6aBase",
+    "steps": 1440,
+    "mae": 0.017724,
+    "gt5k": 0,
+    "worst_k": 1.668,
+    "wall_s": 117.1
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "V6b_Base",
+    "steps": 2600,
+    "mae": 0.042077,
+    "gt5k": 0,
+    "worst_k": 4.282,
+    "wall_s": 70.9
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "A1_GainFloor",
+    "steps": 2600,
+    "mae": 0.042108,
+    "gt5k": 0,
+    "worst_k": 4.251,
+    "wall_s": 71.3
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "A2_Latch",
+    "steps": 2600,
+    "mae": 0.042088,
+    "gt5k": 0,
+    "worst_k": 3.431,
+    "wall_s": 71.3
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "A3_ColdLead",
+    "steps": 2600,
+    "mae": 0.042004,
+    "gt5k": 0,
+    "worst_k": 0.19,
+    "wall_s": 71.2
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "A4_FullStack",
+    "steps": 2600,
+    "mae": 0.042657,
+    "gt5k": 0,
+    "worst_k": 0.114,
+    "wall_s": 66.3
+  },
+  {
+    "scenario_id": "proc_shift/b8_fairbanks_m18k",
+    "cfg": "A4_V6aBase",
+    "steps": 2600,
+    "mae": 0.042655,
+    "gt5k": 0,
+    "worst_k": 0.115,
+    "wall_s": 65.9
+  },
+  {
+    "scenario_id": "v2_stress/v2_cold_heavy_m15k",
+    "cfg": "V6b_Base",
+    "steps": 4660,
+    "mae": 0.034043,
+    "gt5k": 0,
+    "worst_k": 4.321,
+    "wall_s": 135.6
+  },
+  {
+    "scenario_id": "v2_stress/v2_cold_heavy_m15k",
+    "cfg": "A1_GainFloor",
+    "steps": 4660,
+    "mae": 0.033949,
+    "gt5k": 0,
+    "worst_k": 1.755,
+    "wall_s": 134.8
+  },
+  {
+    "scenario_id": "v2_stress/v2_cold_heavy_m15k",
+    "cfg": "A4_FullStack",
+    "steps": 4660,
+    "mae": 0.03428,
+    "gt5k": 0,
+    "worst_k": 0.165,
+    "wall_s": 133.3
+  },
+  {
+    "scenario_id": "v2_stress/v2_cold_heavy_m15k",
+    "cfg": "A4_V6aBase",
+    "steps": 4660,
+    "mae": 0.034281,
+    "gt5k": 0,
+    "worst_k": 0.165,
+    "wall_s": 134.7
+  },
+  {
+    "scenario_id": "building_train_8/atlanta_1",
+    "cfg": "V6b_Base",
+    "steps": 1440,
+    "mae": 0.002559,
+    "gt5k": 0,
+    "worst_k": 0.035,
+    "wall_s": 38.4
+  },
+  {
+    "scenario_id": "building_train_8/atlanta_1",
+    "cfg": "A4_FullStack",
+    "steps": 1440,
+    "mae": 0.002566,
+    "gt5k": 0,
+    "worst_k": 0.035,
+    "wall_s": 37.9
+  },
+  {
+    "scenario_id": "building_train_8/atlanta_1",
+    "cfg": "A4_V6aBase",
+    "steps": 1440,
+    "mae": 0.002566,
+    "gt5k": 0,
+    "worst_k": 0.035,
+    "wall_s": 37.2
+  }
+]
