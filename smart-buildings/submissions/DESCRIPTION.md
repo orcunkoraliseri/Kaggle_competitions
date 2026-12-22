@@ -81,7 +81,7 @@
   - `fresh_v7-24` (`k=1`): **`PASS` ALL `F1a–F1d`** — MAE **`0.011374`** vs V3 `0.011965` (**`-4.93%`**, `24/24` wins, **`0` `>5K` steps** vs V3 `64`, max `2.83 K`, `4.35 ms/step`).
   - `conf-15 + audit-18`: `pooled-33` **`0.006662`** (**`-4.66%`**, `33/33` wins, **`0` `>5K` steps**, `2.66 ms/step`), failed Rule A ONLY on `G5` (`building_train_7/atlanta_8` `3.79 K > 3.50 K`).
   - Pre-Holdout Rule B (`57` episodes): **`PASS 5/5`** (`57/57` wins, `0` `>5K` steps vs cap `64`, `0` internal/external P4 oscillations, coldest empty room `-24.25 °C` disclosed under Amendment `A2`).
-- **Kaggle Submission Record (`2026-12-21 22:46:40 UTC`):**
+- **Kaggle Submission Record (`2026-12-21 22:46:40 UTC`, Scored `2026-12-22 UTC`):**
   - Kernel: `orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc` v1 (`private`, `CPU`, `internet = False`) -> **`KernelWorkerStatus.COMPLETE`** in **`915 s`** (`building_train_1/atlanta_2` mean reward **`-0.002608`**, vs V2 `-0.002929` and V1 `-0.003060`).
-  - Competition Submission Ref: **`60239807`** (`SubmissionStatus.PENDING` — hidden-set scoring ~5–6 h).
-  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Five submissions now exist (`60239807`, `59971136`, `59272988`, `59217058`, `59216721`). Once `60239807` finishes scoring cleanly, manually select the 2 finals in the Kaggle UI: **`60239807` (V7 Slot A)** + **`59971136` (Locked V3 Slot B hedge, `0.01000`)**.
+  - Competition Submission Ref: **`60239807`** (`SubmissionStatus.COMPLETE`), Public LB **`0.00948`** (`-5.20%` vs V3 `0.01000`, `-6.42%` vs V2 `0.01013`, `-8.14%` vs V1 `0.01032`, Rank **`#581 / 1,327`**, Top `43.8%`).
+  - **FINAL SELECTION RULE BEFORE `2027-01-15 23:59 UTC`:** Five submissions exist (`60239807`, `59971136`, `59272988`, `59217058`, `59216721`). `60239807` is scored and ready; manually select the 2 finals in the Kaggle UI: **`60239807` (V7 Slot A, `0.00948`)** + **`59971136` (Locked V3 Slot B hedge, `0.01000`)** unless a verified V8 submission supersedes Slot A.
