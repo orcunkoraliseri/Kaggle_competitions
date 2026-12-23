@@ -1076,7 +1076,7 @@
         </div>
         <div class="live-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Version 7 live at 0.00948 (#601 / 1,358) · Version 9 running on cluster</span>
+          <span>Version 7 live at 0.00948 (#601 / 1,358) · Version 9 passed first 50 tests, now on final 24 unseen tests</span>
         </div>
       </div>
 
@@ -1087,9 +1087,9 @@
           <span class="kpi-sub">Version 7 · 5.2% better than V3</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Version 9 Cluster Check</span>
-          <span class="kpi-value">12 of 105</span>
-          <span class="kpi-sub">12 active, 0 errors · stop Dec 26</span>
+          <span class="kpi-label">Version 9 Progress</span>
+          <span class="kpi-value">6 of 6 passed</span>
+          <span class="kpi-sub">−1.8% gain, 0 worse · final 24 running</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Severe Cold Misses (V7)</span>
@@ -1125,7 +1125,7 @@
         <div class="deadline-strip">
           <div class="deadline-row">
             <strong>Time used before the January 15 final deadline</strong>
-            <span>Day 24 of 47 · Version 9 testing now (coding stops Dec 26), 23 days left</span>
+            <span>Day 24 of 47 · Version 9 on final 24 unseen tests (coding stops Dec 26), 23 days left</span>
           </div>
           <div class="progress-track" role="img" aria-label="Day 24 of 47 completed, with 23 days left until the January 15 final deadline.">
             <span class="progress-fill-done"></span>
@@ -1194,7 +1194,7 @@
             <a class="rail-node bottom" style="--pos: 85%;" href="#v9-card">
               <span class="rail-date">Dec 23</span>
               <span class="rail-dot live" aria-hidden="true"></span>
-              <span class="rail-label">V9 Testing<span>5 small fixes</span></span>
+              <span class="rail-label">V9 Final Test<span>6/6 first pass</span></span>
             </a>
 
             <a class="rail-node top" style="--pos: 94%;" href="#next-card">
@@ -1311,11 +1311,11 @@
               </p>
             </div>
             <div class="insight-card good">
-              <h3>Version 7 stays safe while Version 9 tests</h3>
+              <h3>Version 7 stays safe while Version 9 takes final test</h3>
               <p>
-                Version 7 stays live at 0.00948 (#601 of 1,358). Version 9 applies five targeted
-                fixes on top of Version 7 and is running 50 pre-holdout scenarios on the cluster
-                now — uploaded only if it passes every check before December 26.
+                Version 7 stays live at 0.00948 (#601 of 1,358). Version 9 passed all 6 pre-holdout
+                checks across 50 scenarios (1.8% better on the 30-building mix, zero regressions)
+                and is now running its one-shot test on 24 unseen buildings before December 26.
               </p>
             </div>
           </div>
@@ -1591,15 +1591,15 @@
           </li>
 
           <li class="tl-item live" id="v9-card" data-status="live">
-            <div class="tl-date">Dec 23<span>Testing now</span></div>
+            <div class="tl-date">Dec 23<span>Final test</span></div>
             <div class="tl-marker"><span class="tl-node live" aria-hidden="true"></span></div>
             <article class="tl-card">
               <div class="tl-head">
                 <div class="tl-title-group">
                   <h3>Version 9 — Safe bounded empty-room saver</h3>
-                  <span class="badge live">Running on cluster</span>
+                  <span class="badge live">Passed 50 · final 24 running</span>
                 </div>
-                <span class="score-chip">50 tests running</span>
+                <span class="score-chip">−1.8% (0 worse)</span>
               </div>
               <div class="tl-body">
                 <div class="tl-block">
@@ -1611,15 +1611,15 @@
                   </ul>
                 </div>
                 <div class="tl-block">
-                  <h4>Progress right now</h4>
+                  <h4>First 50 scenarios passed (6 of 6)</h4>
                   <ul>
-                    <li>Rules locked before coding; all 8 local unit tests and the 3-machine cluster consistency check passed to the last digit.</li>
-                    <li>All 50 pre-holdout scenarios are running cleanly on matched cluster machines now (12 active, 12 of 105 runs already saved, 0 errors).</li>
-                    <li>If all 6 checks pass, we open the untouched 24-scenario unseen test bank once; if any check fails, Version 7 stays and we start the paper.</li>
+                    <li>Beat Version 7 by 1.8% on the 30-building mix (2.6% with one person per room, 0.9% with two) with zero regressions across all 50 scenarios (40 wins, 10 exact ties).</li>
+                    <li>Zero severe cold misses above 5 °C, worst wrong shutoff capped at 3.1 °C, and matched Version 7 run time within 1%. Overnight swings rose 21% (same night-cooling toggle left untouched; zero worse during work hours).</li>
+                    <li>Final one-shot test on the 24 unseen buildings is now running on matched cluster machines.</li>
                   </ul>
                 </div>
               </div>
-              <p class="tl-outcome"><strong>Next gate:</strong> Must pass all 6 pre-holdout checks, then all 4 unseen-bank checks before December 26, and verify Kaggle's final-entry rule before any upload.</p>
+              <p class="tl-outcome"><strong>Next gate:</strong> Must pass all 4 unseen-building checks, plus verify Kaggle's final-entry rule and license credit before December 26; otherwise Version 7 stays live.</p>
             </article>
           </li>
 
@@ -1754,11 +1754,11 @@
               <tr>
                 <td><strong>Version 9</strong></td>
                 <td>Dec 23</td>
-                <td><span class="badge live">Testing now</span></td>
-                <td>Running 50 scenarios (paired)</td>
-                <td>Sealed (0 steps)</td>
-                <td>Only if all checks pass</td>
-                <td>Capped at 3 °C (testing)</td>
+                <td><span class="badge live">Final 24 running</span></td>
+                <td>0.00551 (−1.8% on 30-mix, 0 worse)</td>
+                <td>24 unseen running now</td>
+                <td>Only if final 24 pass</td>
+                <td>No (0 of 50 tests; max wrong 3.1 °C)</td>
               </tr>
             </tbody>
           </table>
@@ -1784,7 +1784,7 @@
                 <li><strong>V6</strong> (<code>NO_V6_SUBMISSION</code>): <code>src/sb_ctrl_v6/</code> hash <code>074d6bede30ca821</code>.</li>
                 <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.COMPLETE</code>, Public LB <code>0.00948</code>, live Rank <code>#601 / 1,358</code>, initial <code>#581 / 1,327</code>, <code>−5.20%</code> vs V3 <code>0.01000</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
                 <li><strong>V8</strong> (Stopped at Stage 8A, <code>VERDICT: FAIL</code>): <code>src/sb_ctrl_v8/</code> hash <code>d86d73ab834ead80</code>, Speed HPC array <code>1830538</code> (<code>100/100 COMPLETED 0:0</code> at <code>2026-12-23 14:28:58 UTC</code>, synced to <code>reports/v8_stage8a/</code>, zero active <code>sb_*</code> jobs). Untouched holdout bank <code>fresh_v8-24</code> (<code>bank_sha256 = 7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9</code>) stayed sealed at <code>0</code> controller steps.</li>
-                <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A RUNNING): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>, <code>c2/b5/singapore_4</code> 864 steps): bit-for-bit identical <code>0.004406694517928</code> across all 3 nodes (<code>rel=0</code>). Stage 9A Speed HPC array <code>1834680</code> (<code>0-49%12</code>, 50 paired tasks / 105 episodes incl. 5 <code>V9_off</code> same-code checks, <code>--constraint=speed1</code>; <code>17:20 UTC</code> check: <code>12</code> R / <code>38</code> PD, <code>12/105</code> episodes saved [<code>V7a: 12</code>], <code>0</code> errors); <code>fresh_v8-24</code> still sealed at <code>0</code> steps.</li>
+                <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A <code>6/6 PASS</code>, Stage 9B RUNNING): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>): bit-for-bit <code>0.0</code> diff. Stage 9A Speed array <code>1834680</code> completed <code>50/50 0:0</code> (<code>105/105</code> episodes synced to <code>reports/v9_stage9a/</code>, pre-holdout commit <code>ac6618d</code>) -> <strong><code>VERDICT: PASS</code> (<code>6/6</code>)</strong>. One-shot Stage 9B holdout on <code>fresh_v8-24</code> (<code>24</code> paired tasks / <code>48</code> episodes, <code>--open-holdout</code>, <code>--constraint=speed1</code>) launched as Speed array <code>1835265</code> (<code>0-23%12</code>).</li>
               </ul>
             </div>
           </details>
@@ -1802,6 +1802,7 @@
                 <li><strong>V7 Stage 7A-R3 &amp; Stage 7B</strong> (<code>V7a_StablePerAhu</code>, pre-holdout commit <code>417cb0c</code>): DEV <code>tune-15 = −4.80% (15/15)</code>, <code>dev-29 = 0.012332 (−4.80%, 29/29)</code>, <code>nofp-6 = −4.40% (6/6, max 3.22 K)</code>, <code>0 &gt;5K</code> &amp; <code>0</code> osc on <code>35/35</code>. Unseen <code>fresh_v7-24</code>: <code>PASS</code> all <code>F1a–F1d</code> (<code>0.011374</code> vs V3 <code>0.011965</code>, <code>−4.93%</code>, <code>24/24</code>, <code>0 &gt;5K</code> vs V3 <code>64</code>, max <code>2.83 K</code>, <code>4.35 ms</code>). Longitudinal <code>conf-15 = 0.007534 (−4.77%)</code>, <code>audit-18 = 0.005936 (−4.54%)</code>, <code>pooled-33 = 0.006662 (−4.66%, 33/33, 0 &gt;5K)</code>; Rule A missed only <code>G5</code> on <code>b7/atlanta_8</code> (<code>3.79 K &gt; 3.50 K</code>). Pre-holdout Rule B: <code>PASS 5/5</code> (<code>57/57</code> wins, <code>0 &gt;5K</code>, <code>0</code> osc, coldest empty zone <code>−24.25 °C</code>).</li>
                 <li><strong>8,641-step Gateway Parity (V7):</strong> <code>reports/smoke_v7_gateway/v7_gateway_parity_report.json</code> <code>PASS</code> (Boiler + ASHP, <code>action_hash_exact_match = true</code>, <code>abs_diff_sub_vs_gw = 0.0</code>, <code>3.01 / 1.52 ms/step</code>).</li>
                 <li><strong>V8 Diagnostic &amp; Stage 8A (<code>reports/v8_diag/</code>, <code>reports/v8_stage8a/summary.md</code>):</strong> Diagnostic <code>1828101/1828102</code> (<code>180/180 0:0</code>) selected <code>V8_DetWait</code> (<code>−2.04%</code> on <code>balanced-30</code>, night cooling dropped by Rule 5). Stage 8A <code>1830538</code> (<code>100/100 0:0</code>) verdict <code>FAIL</code>: <code>A1</code> PASS (<code>balanced-30 −2.04%</code> [<code>1-occ −2.77%</code> <code>15/15</code>, <code>2-occ −1.31%</code> <code>13/15</code>], <code>nofp6 −0.91%</code> <code>6/6</code>, <code>stress14 −0.75%</code> <code>12/14</code>); <code>A2</code> PASS (<code>2/30</code> worse, max <code>+1.63%</code>); <code>equivalence</code> FAIL (<code>prototype_max_diff = 1.4238e-5 &gt; 1e-9</code>; <code>V7a</code> also drifted up to <code>5.854e-9</code>); <code>A3</code> FAIL (<code>3/50</code> scenarios &gt; <code>1.0%</code> wrong release: <code>v2_light_steel_minn 1.295%</code>, <code>proc_curtain/fairbanks_cold 1.190%</code>, <code>c2/b5/singapore_4 1.106%</code>); <code>A4</code> FAIL (<code>v2_light_steel_minn</code> <code>4</code> steps <code>&gt;5 K</code>, peak <code>5.18 K</code> vs V7 <code>0 / 1.77 K</code>); <code>A5</code> <code>MISSING EVIDENCE</code> (swings PASS <code>4.80 K</code> vs V7 <code>4.80 K</code>, mandatory disclosure: all-hours room-steps <code>&gt;1.5 K</code> <code>1,268</code> vs V7 <code>1,029</code> [<code>+23.2%</code>]; Mac-vs-Linux <code>0.0</code> on <code>3/3</code>; <code>26/50</code> cluster runs <code>&gt;10 ms/step</code>, max <code>38.26 ms</code>, un-retimed after hard fails).</li>
+                <li><strong>V9 Stage 9A (<code>reports/v9_stage9a/summary.md</code>, Speed <code>1834680</code> <code>50/50 0:0</code>, <code>105/105</code> episodes):</strong> <strong><code>VERDICT: PASS</code> (<code>6/6</code>)</strong> — <code>9A1_same_code</code> PASS (<code>0.0</code> diff on <code>5/5</code> episodes); <code>9A2_benefit</code> PASS (<code>balanced-30 = 0.005505 vs 0.005604 [−1.76%, 24 wins, 6 ties, 0 worse]</code>, <code>one_person = −2.64% [15/15]</code>, <code>two_person = −0.88% [9 wins, 6 ties, 0 worse]</code>; <code>nofp6 = −0.62% [4 wins, 2 ties]</code>; <code>stress14 = −0.48% [12 wins, 2 ties]</code>); <code>9A3_no_harm</code> PASS (worst across all <code>50</code> scenarios <code>+0.000000%</code>); <code>9A4_tail</code> PASS (<code>0/0 &gt;5 K</code> across all <code>50</code>, max wrong release <code>3.08 K &lt;= 3.5 K</code> on <code>v2_light_steel_minn</code>); <code>9A5_cost_of_mistakes</code> PASS (giveback <code>13.6%</code> <code>balanced-30</code>, <code>19.7%</code> <code>stress-14</code>); <code>9A6_clean_run</code> PASS (<code>0</code> errors, <code>0</code> swallowed sensor errors, single <code>Xeon Gold 6130</code> CPU, <code>0</code> node mismatches, wall ratio <code>1.0094×</code>, mean policy <code>7.492 ms</code> vs V7 <code>5.168 ms</code>, max cluster <code>11.252 ms</code>). <strong>Mandatory swings disclosure:</strong> all-hours 20-min room-steps <code>&gt;1.5 K</code> <code>1,246</code> vs V7 <code>1,029</code> (<code>+21.09%</code>), working-hours worse = <code>0</code>, largest swing <code>4.80/4.80 K</code>. Watch spike share: <code>c1/b8/fairbanks_8 = 5.67%</code>, <code>c2/b8/fairbanks_8 = 5.28%</code>. Stage 9B (<code>fresh_v8-24</code>, array <code>1835265</code>) running now.</li>
               </ul>
             </div>
           </details>
@@ -1810,7 +1811,7 @@
             <summary>Active Rules &amp; Source Reports on Disk</summary>
             <div class="tech-body">
               <ul>
-                <li>All numbers come from saved reports under <code>reports/v8_stage8a/</code>, <code>reports/v8_diag/</code>, <code>reports/holdout/v7_stage7b/</code>, <code>reports/v7_stage7a_r3/</code>, <code>reports/smoke_v7_gateway/</code>, <code>archive/reviews/</code>, <code>NOTICE_V7_APACHE_2_0.txt</code>, <code>submissions/DESCRIPTION.md</code>, and <code>PROJECT_BOARD.md</code>.</li>
+                <li>All numbers come from saved reports under <code>reports/v9_stage9a/</code>, <code>reports/holdout/v9_stage9b/</code>, <code>reports/v8_stage8a/</code>, <code>reports/v8_diag/</code>, <code>reports/holdout/v7_stage7b/</code>, <code>reports/v7_stage7a_r3/</code>, <code>reports/smoke_v7_gateway/</code>, <code>archive/reviews/</code>, <code>NOTICE_V9_APACHE_2_0.txt</code>, <code>NOTICE_V7_APACHE_2_0.txt</code>, <code>submissions/DESCRIPTION.md</code>, and <code>PROJECT_BOARD.md</code>.</li>
                 <li>Workspace cleanup (<code>2026-12-23</code>): <code>48</code> loose root files archived under <code>archive/boards/</code> (<code>4</code>), <code>archive/plans/</code> (<code>7</code>), and <code>archive/reviews/</code> (<code>37</code>), leaving <code>PROGRESS_TIMELINE_V1_TO_V8.html</code> as the sole HTML board at root.</li>
                 <li>All V1–V8 controller code is frozen; pre-holdout Amendments <code>A1–A3</code> are logged in <code>reports/v7_preregistration.md</code> §6. Paper track deadline: <code>2027-01-15 17:59:59 UTC</code> (Kaggle API; verify OpenReview time separately; 3-way reporting: as scored, freeze-protected, full ASHP billing).</li>
                 <li>Kaggle UI action before <code>2027-01-15</code>: verify Rules page (best-of-2 vs latest valid) and lock <code>60239807</code> (V7, <code>0.00948</code>) + <code>59971136</code> (V3, <code>0.01000</code>).</li>
