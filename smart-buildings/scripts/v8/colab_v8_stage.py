@@ -29,7 +29,8 @@ PACKAGES = (
     "numpy", "pandas", "scipy", "numba", "gin-config", "gymnasium", "protobuf",
     "grpcio", "holidays", "pytz", "opencv-python-headless", "pyyaml", "matplotlib",
     "absl-py", "pydantic", "opentelemetry-api", "opentelemetry-sdk", "polars",
-    "pyarrow", "seaborn", "plotly", "pillow", "tqdm", "imageio",
+    "pyarrow", "seaborn", "plotly", "pillow", "tqdm", "imageio", "scikit-learn",
+    "setuptools",
 )
 # Raw files that describe holdout buildings must never leave this machine.
 RAW_SKIP = ("training_scenarios", "evaluation_scenarios", "buildings", "__pycache__")
