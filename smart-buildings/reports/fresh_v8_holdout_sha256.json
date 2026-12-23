@@ -1,0 +1,618 @@
+{
+  "bank_id": "fresh_v8-24",
+  "bank_sha256": "7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9",
+  "building_configs": [
+    {
+      "ahu": {
+        "num_ahus": 4
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.7668549121352889,
+        "composite_style": "architectural",
+        "height": 325,
+        "max_room_size": 72,
+        "min_room_size": 57,
+        "num_floors": 3,
+        "shape_ratio": 0.3268019356134973,
+        "width": 415
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.1901,
+        "exterior_cv_density": 937.6566,
+        "exterior_cv_heat_capacity": 971.5994,
+        "interior_mass_cv_density": 11.4137,
+        "interior_wall_cv_conductivity": 0.5406,
+        "interior_wall_cv_density": 157.2414
+      },
+      "name": "building_fresh_v8_1",
+      "seed": 81001,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 1,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    },
+    {
+      "ahu": {
+        "num_ahus": 7
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.798307612558686,
+        "composite_style": "architectural",
+        "height": 387,
+        "max_room_size": 70,
+        "min_room_size": 56,
+        "num_floors": 2,
+        "shape_ratio": 0.350993243019757,
+        "width": 444
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.1572,
+        "exterior_cv_density": 1691.4804,
+        "exterior_cv_heat_capacity": 991.6437,
+        "interior_mass_cv_density": 15.7528,
+        "interior_wall_cv_conductivity": 0.4639,
+        "interior_wall_cv_density": 139.7163
+      },
+      "name": "building_fresh_v8_2",
+      "seed": 81004,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 1,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    },
+    {
+      "ahu": {
+        "num_ahus": 4
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.8375293859617827,
+        "composite_style": "architectural",
+        "height": 420,
+        "max_room_size": 57,
+        "min_room_size": 44,
+        "num_floors": 3,
+        "shape_ratio": 0.2907036413502245,
+        "width": 528
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.3243,
+        "exterior_cv_density": 372.452,
+        "exterior_cv_heat_capacity": 936.6272,
+        "interior_mass_cv_density": 17.5854,
+        "interior_wall_cv_conductivity": 0.5063,
+        "interior_wall_cv_density": 482.9782
+      },
+      "name": "building_fresh_v8_3",
+      "seed": 81008,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 1,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    },
+    {
+      "ahu": {
+        "num_ahus": 4
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.7888865438969389,
+        "composite_style": "architectural",
+        "height": 352,
+        "max_room_size": 67,
+        "min_room_size": 56,
+        "num_floors": 2,
+        "shape_ratio": 0.2921748517198004,
+        "width": 557
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.2362,
+        "exterior_cv_density": 2260.0945,
+        "exterior_cv_heat_capacity": 872.2651,
+        "interior_mass_cv_density": 22.6724,
+        "interior_wall_cv_conductivity": 0.5568,
+        "interior_wall_cv_density": 255.2804
+      },
+      "name": "building_fresh_v8_4",
+      "seed": 81005,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 2,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    },
+    {
+      "ahu": {
+        "num_ahus": 6
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.7356699320367192,
+        "composite_style": "architectural",
+        "height": 474,
+        "max_room_size": 48,
+        "min_room_size": 36,
+        "num_floors": 2,
+        "shape_ratio": 0.3839460420754881,
+        "width": 653
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.379,
+        "exterior_cv_density": 572.6752,
+        "exterior_cv_heat_capacity": 862.0999,
+        "interior_mass_cv_density": 32.5829,
+        "interior_wall_cv_conductivity": 0.4911,
+        "interior_wall_cv_density": 359.3065
+      },
+      "name": "building_fresh_v8_5",
+      "seed": 81007,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 2,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    },
+    {
+      "ahu": {
+        "num_ahus": 4
+      },
+      "floor_plan": {
+        "building_shape": "composite",
+        "composite_coverage": 0.7640926878426167,
+        "composite_style": "architectural",
+        "height": 366,
+        "max_room_size": 65,
+        "min_room_size": 49,
+        "num_floors": 4,
+        "shape_ratio": 0.39726469260074704,
+        "width": 475
+      },
+      "materials": {
+        "exterior_cv_conductivity": 0.5045,
+        "exterior_cv_density": 896.3348,
+        "exterior_cv_heat_capacity": 906.681,
+        "interior_mass_cv_density": 26.8299,
+        "interior_wall_cv_conductivity": 0.5764,
+        "interior_wall_cv_density": 692.243
+      },
+      "name": "building_fresh_v8_6",
+      "seed": 81011,
+      "simulation": {
+        "num_days_in_episode": 30,
+        "occupants_per_zone": 2,
+        "start_timestamp": "2023-07-10 06:00"
+      }
+    }
+  ],
+  "first_seed": 81001,
+  "folds_csv_sha256": "da5f0146d619e76157d9ef96d9498bc1349f377c2909d58bbc959a4277b98712",
+  "n_scenarios": 24,
+  "scenarios": [
+    {
+      "building": "building_fresh_v8_1",
+      "file_sha256": {
+        "config.gin": "19d6e13ff43d3c6a119c05d58506345c5e7e2b3bbe52b94cecacedb01723c484",
+        "config.yaml": "ad0dabe2ac837570ce19945504a215b7622249f4fcc7731c0d1e1bed44a41b33",
+        "floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+        "zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68"
+      },
+      "n_ahus": 4,
+      "n_zones": 26,
+      "obs_dim": 274,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_1/fairbanks_0108",
+      "seed": 81001,
+      "start_timestamp": "2023-01-08 06:00",
+      "station": "fairbanks"
+    },
+    {
+      "building": "building_fresh_v8_1",
+      "file_sha256": {
+        "config.gin": "8fc957054404cc25e0eff7691adfe1c9888b23ef9c6cdf0f82acda3e716bbcbd",
+        "config.yaml": "44a38331164f4966e45c6c09461369939ef95908674992830d808f75676dd2f7",
+        "floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+        "zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68"
+      },
+      "n_ahus": 4,
+      "n_zones": 26,
+      "obs_dim": 274,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_1/denver_0917",
+      "seed": 81001,
+      "start_timestamp": "2023-09-17 06:00",
+      "station": "denver"
+    },
+    {
+      "building": "building_fresh_v8_1",
+      "file_sha256": {
+        "config.gin": "9f098332a8003fb948f1644a5e47bfdcfd89182ccfa7c9e0486de565335f5ce9",
+        "config.yaml": "73b55ea75b44d5b9e262a6b5b0416f8af6a08ae2b64f021fa6a6cc16254a3ba0",
+        "floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+        "zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68"
+      },
+      "n_ahus": 4,
+      "n_zones": 26,
+      "obs_dim": 274,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_1/atlanta_0604",
+      "seed": 81001,
+      "start_timestamp": "2023-06-04 06:00",
+      "station": "atlanta"
+    },
+    {
+      "building": "building_fresh_v8_1",
+      "file_sha256": {
+        "config.gin": "719ed097f4b93e5969b13c6e7ebd5db105fdb1c69c005e7ca6078a29d9391a2d",
+        "config.yaml": "3434e2472d2d425fa1fa28b56fe649da689f39fa22384f539fff1f7e05ca9327",
+        "floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+        "zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68"
+      },
+      "n_ahus": 4,
+      "n_zones": 26,
+      "obs_dim": 274,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_1/singapore_0326",
+      "seed": 81001,
+      "start_timestamp": "2023-03-26 06:00",
+      "station": "singapore"
+    },
+    {
+      "building": "building_fresh_v8_2",
+      "file_sha256": {
+        "config.gin": "8e9ea8eb50759725c9a8fe2944f3245aae49f7e20310940d9db02d9bc6e1ac7c",
+        "config.yaml": "45869308db49a58ee0bed6bf10fee338e503bff9d68e930d432cbf00accbbef0",
+        "floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+        "zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954"
+      },
+      "n_ahus": 7,
+      "n_zones": 27,
+      "obs_dim": 325,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_2/fairbanks_0820",
+      "seed": 81004,
+      "start_timestamp": "2023-08-20 06:00",
+      "station": "fairbanks"
+    },
+    {
+      "building": "building_fresh_v8_2",
+      "file_sha256": {
+        "config.gin": "c42a694104af2515659bf682ea52a1c05bc12355f35f608bf7460a2109ad47f1",
+        "config.yaml": "ccdffcd4c13bfc21245ccc2334380a86542f75ccc560f41222e2ec88b89a7a6a",
+        "floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+        "zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954"
+      },
+      "n_ahus": 7,
+      "n_zones": 27,
+      "obs_dim": 325,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_2/phoenix_1015",
+      "seed": 81004,
+      "start_timestamp": "2023-10-15 06:00",
+      "station": "phoenix"
+    },
+    {
+      "building": "building_fresh_v8_2",
+      "file_sha256": {
+        "config.gin": "e924b80c5ec1b7665ca55eb7b02e5bdc22f5f474447d0592f36c58186e6668d2",
+        "config.yaml": "ce4c19bae816038dc5518d330b50043ad46571fd6cf84b9fbcb5edec8a47d66a",
+        "floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+        "zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954"
+      },
+      "n_ahus": 7,
+      "n_zones": 27,
+      "obs_dim": 325,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_2/atlanta_1119",
+      "seed": 81004,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "atlanta"
+    },
+    {
+      "building": "building_fresh_v8_2",
+      "file_sha256": {
+        "config.gin": "63e0dc766deed88f08a8facf99d4fafb29a49eba8edc38503a242cfd5d907a05",
+        "config.yaml": "2f468a97000d4d1493b7ac26c51843f92caa74170098a2c537acf86210928aaa",
+        "floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+        "zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954"
+      },
+      "n_ahus": 7,
+      "n_zones": 27,
+      "obs_dim": 325,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_2/minneapolis_0423",
+      "seed": 81004,
+      "start_timestamp": "2023-04-23 06:00",
+      "station": "minneapolis"
+    },
+    {
+      "building": "building_fresh_v8_3",
+      "file_sha256": {
+        "config.gin": "2d40c23bdf8fedf144d382b7d45652483a9925e6ce2e2557eb19c36d01ea8860",
+        "config.yaml": "d33c04bdc19a890fb9ad29bf7148966214a92ee1e5720bdfd0a8ea273abffbe9",
+        "floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+        "zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5"
+      },
+      "n_ahus": 9,
+      "n_zones": 83,
+      "obs_dim": 691,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_3/denver_0212",
+      "seed": 81008,
+      "start_timestamp": "2023-02-12 06:00",
+      "station": "denver"
+    },
+    {
+      "building": "building_fresh_v8_3",
+      "file_sha256": {
+        "config.gin": "1a1ae22ce54caefa253f172098029d7be771e9507a8841269447921f057132fd",
+        "config.yaml": "6ad4e9db35cb96723bd6633d07387c2953eaae8f3651c2d52d58d81f5e8af606",
+        "floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+        "zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5"
+      },
+      "n_ahus": 9,
+      "n_zones": 83,
+      "obs_dim": 691,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_3/phoenix_0319",
+      "seed": 81008,
+      "start_timestamp": "2023-03-19 06:00",
+      "station": "phoenix"
+    },
+    {
+      "building": "building_fresh_v8_3",
+      "file_sha256": {
+        "config.gin": "c43a5c6bc62d01d85c15ac35ae3712ba848e38f7d3d4038250f5fe8591ee04ab",
+        "config.yaml": "3616d8040df88fd0d3a8d7c9ccc00dbc6d902e999583e2ad0af8e0e71875d9df",
+        "floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+        "zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5"
+      },
+      "n_ahus": 9,
+      "n_zones": 83,
+      "obs_dim": 691,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_3/minneapolis_1008",
+      "seed": 81008,
+      "start_timestamp": "2023-10-08 06:00",
+      "station": "minneapolis"
+    },
+    {
+      "building": "building_fresh_v8_3",
+      "file_sha256": {
+        "config.gin": "0d8fcf8b4f632297a22e036209e945626c2623ddcc485ea77b9ba27c59e7e43a",
+        "config.yaml": "379e97baa413f577c6ea872570efb815534e172997cb602c284c0d6fc8dd836b",
+        "floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+        "zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5"
+      },
+      "n_ahus": 9,
+      "n_zones": 83,
+      "obs_dim": 691,
+      "people_per_room": 1,
+      "scenario_id": "building_fresh_v8_3/singapore_0813",
+      "seed": 81008,
+      "start_timestamp": "2023-08-13 06:00",
+      "station": "singapore"
+    },
+    {
+      "building": "building_fresh_v8_4",
+      "file_sha256": {
+        "config.gin": "6811939993c63d8db33550eeb0fc90906bb85ee5739a1959ddbc833054d51874",
+        "config.yaml": "8ab64daaf149e645e74c2fe2668e399e2f0a859738780e1b9319511b56a3f69b",
+        "floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+        "zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a"
+      },
+      "n_ahus": 4,
+      "n_zones": 30,
+      "obs_dim": 298,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_4/fairbanks_0108",
+      "seed": 81005,
+      "start_timestamp": "2023-01-08 06:00",
+      "station": "fairbanks"
+    },
+    {
+      "building": "building_fresh_v8_4",
+      "file_sha256": {
+        "config.gin": "b81fbce07dcf9538df679140d256e2b563e10ae8a11230a1798e924fed5016ad",
+        "config.yaml": "4cc8651297dd9a318b30a308531c0d04f096bf52c1ac02a62c3e00c33d9a5568",
+        "floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+        "zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a"
+      },
+      "n_ahus": 4,
+      "n_zones": 30,
+      "obs_dim": 298,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_4/denver_0917",
+      "seed": 81005,
+      "start_timestamp": "2023-09-17 06:00",
+      "station": "denver"
+    },
+    {
+      "building": "building_fresh_v8_4",
+      "file_sha256": {
+        "config.gin": "1a8326df3512600fd506696006dfa8988958f571aecacb1fea94fc6508bc7938",
+        "config.yaml": "c88580c6c3bea9944dadc6bcba7af5de18f76680c993042b5dbc667a480c50ee",
+        "floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+        "zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a"
+      },
+      "n_ahus": 4,
+      "n_zones": 30,
+      "obs_dim": 298,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_4/atlanta_0604",
+      "seed": 81005,
+      "start_timestamp": "2023-06-04 06:00",
+      "station": "atlanta"
+    },
+    {
+      "building": "building_fresh_v8_4",
+      "file_sha256": {
+        "config.gin": "a126f8f9e3031743fa226a82d5298ad88213d8c38beb66d6f99cbc8aa17fef9e",
+        "config.yaml": "520ee39ccedcc916a1464a8a2e7500d0d21d2e3ddc80b1b98f244799c92d4b0a",
+        "floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+        "zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a"
+      },
+      "n_ahus": 4,
+      "n_zones": 30,
+      "obs_dim": 298,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_4/singapore_0326",
+      "seed": 81005,
+      "start_timestamp": "2023-03-26 06:00",
+      "station": "singapore"
+    },
+    {
+      "building": "building_fresh_v8_5",
+      "file_sha256": {
+        "config.gin": "72769cba381203035d7c935a8b50e9630404ba71b9591b01e904022619150fd9",
+        "config.yaml": "90914907e761e688f4066224ec4e9adad0c5bfd89df52c0ce4a2485316e9007d",
+        "floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+        "zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7"
+      },
+      "n_ahus": 10,
+      "n_zones": 94,
+      "obs_dim": 772,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_5/fairbanks_0820",
+      "seed": 81007,
+      "start_timestamp": "2023-08-20 06:00",
+      "station": "fairbanks"
+    },
+    {
+      "building": "building_fresh_v8_5",
+      "file_sha256": {
+        "config.gin": "421d1755aaaf7d25560629014d8538b116db919370f7db8a53e47e61804d29e7",
+        "config.yaml": "1c8d39d67f64020bcffe9379ab263bcf35da1fca51bc123b5f26ca8ace8c24d5",
+        "floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+        "zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7"
+      },
+      "n_ahus": 10,
+      "n_zones": 94,
+      "obs_dim": 772,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_5/phoenix_1015",
+      "seed": 81007,
+      "start_timestamp": "2023-10-15 06:00",
+      "station": "phoenix"
+    },
+    {
+      "building": "building_fresh_v8_5",
+      "file_sha256": {
+        "config.gin": "ddaf17284ee8156e33c257f8f5ae66ebb406dcc86ec3005569211745127acf67",
+        "config.yaml": "29e14f00629bab075c7715c976334ac83fb3b631eb8a03e6fa1c9f8b0e37ed26",
+        "floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+        "zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7"
+      },
+      "n_ahus": 10,
+      "n_zones": 94,
+      "obs_dim": 772,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_5/atlanta_1119",
+      "seed": 81007,
+      "start_timestamp": "2023-11-19 06:00",
+      "station": "atlanta"
+    },
+    {
+      "building": "building_fresh_v8_5",
+      "file_sha256": {
+        "config.gin": "18a2dbd94b3e9946b39039e8a4d791cf368ba2c5a7ec0465ff0aca0a4f3b0155",
+        "config.yaml": "2946956a7c82b39c54fc9e714508c90213ccab8095a0f3bd71e249dbd6c71d7d",
+        "floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+        "zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7"
+      },
+      "n_ahus": 10,
+      "n_zones": 94,
+      "obs_dim": 772,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_5/minneapolis_0423",
+      "seed": 81007,
+      "start_timestamp": "2023-04-23 06:00",
+      "station": "minneapolis"
+    },
+    {
+      "building": "building_fresh_v8_6",
+      "file_sha256": {
+        "config.gin": "e3dbc0d98e65100bcd60c6a93fd723573e279ff47c2fb3bf15a3e02d00e52f3a",
+        "config.yaml": "f93e0ecf89d637e2fd8a87a4b282a2273eaf74221cfcc655a37b94d5fbf86650",
+        "floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+        "zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59"
+      },
+      "n_ahus": 7,
+      "n_zones": 63,
+      "obs_dim": 541,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_6/denver_0212",
+      "seed": 81011,
+      "start_timestamp": "2023-02-12 06:00",
+      "station": "denver"
+    },
+    {
+      "building": "building_fresh_v8_6",
+      "file_sha256": {
+        "config.gin": "c548c43e8f4e48c82820cb7d898fae5b56330203e8de3826cc4d898b2b656e9b",
+        "config.yaml": "698c375662fc5cc56d761ca911ad43956a7cd0b520ce4d074d2e828b2e70967a",
+        "floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+        "zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59"
+      },
+      "n_ahus": 7,
+      "n_zones": 63,
+      "obs_dim": 541,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_6/phoenix_0319",
+      "seed": 81011,
+      "start_timestamp": "2023-03-19 06:00",
+      "station": "phoenix"
+    },
+    {
+      "building": "building_fresh_v8_6",
+      "file_sha256": {
+        "config.gin": "57c91c68882a802e4d6b3714b9baa65f63923a9ca5bd66cf15d80d1e875a4479",
+        "config.yaml": "9b5fa154e287a34dbdc626c4ef520b346cd43f97c9b278015ecc0bbf63453e4d",
+        "floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+        "zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59"
+      },
+      "n_ahus": 7,
+      "n_zones": 63,
+      "obs_dim": 541,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_6/minneapolis_1008",
+      "seed": 81011,
+      "start_timestamp": "2023-10-08 06:00",
+      "station": "minneapolis"
+    },
+    {
+      "building": "building_fresh_v8_6",
+      "file_sha256": {
+        "config.gin": "6da74c5bcb6be095d388bad8f6f8ce11c9552039156f976221b9aa6292f58e9f",
+        "config.yaml": "e963ee0f4274e204c64742694dc1f3f54ec31a0f7891508fb7b5e37504fba15a",
+        "floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+        "zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59"
+      },
+      "n_ahus": 7,
+      "n_zones": 63,
+      "obs_dim": 541,
+      "people_per_room": 2,
+      "scenario_id": "building_fresh_v8_6/singapore_0813",
+      "seed": 81011,
+      "start_timestamp": "2023-08-13 06:00",
+      "station": "singapore"
+    }
+  ],
+  "seeds_rejected_by_organisers_check": [
+    81002,
+    81003,
+    81006,
+    81009
+  ],
+  "window_audit": {
+    "all_scenarios_checked": 135,
+    "dev_scenarios_checked": 29,
+    "windows": 12,
+    "windows_overlapping_dev": 0,
+    "windows_partly_overlapping_older_holdout_banks": 12
+  }
+}
