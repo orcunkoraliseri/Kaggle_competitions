@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scenario_id": "building_train_8/atlanta_1",
+  "steps": 8641,
+  "abs_diff": 5.2291577318230864e-11,
+  "abs_diff_sub_vs_gw": 0.0,
+  "abs_diff_sub_vs_direct": 5.2291577318230864e-11,
+  "policy": "v13_bounded_release_mpc",
+  "v9_hash": "472ff455d94cce8a",
+  "submission_script": "/nfs/speed-scratch/o_iseri/smart-buildings/submissions/sub_v9_slotA_bounded_release_mpc.py",
+  "submission_ipynb": "/nfs/speed-scratch/o_iseri/smart-buildings/kaggle_push_v9/slotA/sub_v9_slotA_bounded_release_mpc.ipynb",
+  "notebook_check": {
+    "ipynb_sha256": "4ab227cdcd392bb7",
+    "py_sha256": "0abbc42f19d85e9e",
+    "cells": 3,
+    "notice_and_license_verified": true
+  },
+  "fresh_policy_instantiations": 1,
+  "action_hash": "b32d05e1ea7323d12cc91f1f8161a81d26525a71d558cc0a1cfa791621bbaa50",
+  "action_hash_exact_match": true,
+  "direct_reward": -0.0038694180025275297,
+  "gateway_reward": -0.003869418054819107,
+  "standalone_reward": -0.003869418054819107,
+  "policy_ms_per_step": 5.436,
+  "gateway_wall_s": 789.54,
+  "standalone_wall_s": 790.99,
+  "sensor_failures": 0,
+  "swallowed_sensor_errors": 0,
+  "node": "speed-21",
+  "platform": "Linux-x86_64"
+}
