@@ -1088,8 +1088,8 @@
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Version 9 Cluster Check</span>
-          <span class="kpi-value">Running</span>
-          <span class="kpi-sub">50 scenarios · hard stop Dec 26</span>
+          <span class="kpi-value">12 of 105</span>
+          <span class="kpi-sub">12 active, 0 errors · stop Dec 26</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Severe Cold Misses (V7)</span>
@@ -1614,7 +1614,7 @@
                   <h4>Progress right now</h4>
                   <ul>
                     <li>Rules locked before coding; all 8 local unit tests and the 3-machine cluster consistency check passed to the last digit.</li>
-                    <li>All 50 pre-holdout scenarios are running on matched cluster machines now (paired with Version 7 on the same machine).</li>
+                    <li>All 50 pre-holdout scenarios are running cleanly on matched cluster machines now (12 active, 12 of 105 runs already saved, 0 errors).</li>
                     <li>If all 6 checks pass, we open the untouched 24-scenario unseen test bank once; if any check fails, Version 7 stays and we start the paper.</li>
                   </ul>
                 </div>
@@ -1784,7 +1784,7 @@
                 <li><strong>V6</strong> (<code>NO_V6_SUBMISSION</code>): <code>src/sb_ctrl_v6/</code> hash <code>074d6bede30ca821</code>.</li>
                 <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.COMPLETE</code>, Public LB <code>0.00948</code>, live Rank <code>#601 / 1,358</code>, initial <code>#581 / 1,327</code>, <code>−5.20%</code> vs V3 <code>0.01000</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
                 <li><strong>V8</strong> (Stopped at Stage 8A, <code>VERDICT: FAIL</code>): <code>src/sb_ctrl_v8/</code> hash <code>d86d73ab834ead80</code>, Speed HPC array <code>1830538</code> (<code>100/100 COMPLETED 0:0</code> at <code>2026-12-23 14:28:58 UTC</code>, synced to <code>reports/v8_stage8a/</code>, zero active <code>sb_*</code> jobs). Untouched holdout bank <code>fresh_v8-24</code> (<code>bank_sha256 = 7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9</code>) stayed sealed at <code>0</code> controller steps.</li>
-                <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A RUNNING): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>, <code>c2/b5/singapore_4</code> 864 steps): bit-for-bit identical <code>0.004406694517928</code> across all 3 nodes (<code>rel=0</code>). Stage 9A Speed HPC array <code>1834680</code> (<code>0-49%12</code>, 50 paired tasks / 105 episodes incl. 5 <code>V9_off</code> same-code checks, <code>--constraint=speed1</code>); <code>fresh_v8-24</code> still sealed at <code>0</code> steps.</li>
+                <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A RUNNING): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>, <code>c2/b5/singapore_4</code> 864 steps): bit-for-bit identical <code>0.004406694517928</code> across all 3 nodes (<code>rel=0</code>). Stage 9A Speed HPC array <code>1834680</code> (<code>0-49%12</code>, 50 paired tasks / 105 episodes incl. 5 <code>V9_off</code> same-code checks, <code>--constraint=speed1</code>; <code>17:20 UTC</code> check: <code>12</code> R / <code>38</code> PD, <code>12/105</code> episodes saved [<code>V7a: 12</code>], <code>0</code> errors); <code>fresh_v8-24</code> still sealed at <code>0</code> steps.</li>
               </ul>
             </div>
           </details>
