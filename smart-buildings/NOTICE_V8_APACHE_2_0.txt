@@ -1,0 +1,48 @@
+NOTICE - Third-Party Apache-2.0 Attribution for Smart Buildings V8
+==================================================================
+
+V8 (`src/sb_ctrl_v8/`) runs on top of the frozen V7 package. Everything in
+NOTICE_V7_APACHE_2_0.txt still applies to the V7 part, with one exception: that
+notice says the occupancy-release logic was removed. That is true for V7 and
+NOT true for V8, which puts it back as described here.
+
+1. What V8 is adapted from
+--------------------------
+The empty-room detector in `src/sb_ctrl_v8/release_sensor_v8.py` is adapted from:
+
+- fhjzwh, "Smart Buildings OptSplitV4 Public Exact 0.00916"
+  https://www.kaggle.com/code/fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916
+  including its exact Poisson-binomial dynamic programme for room occupancy.
+- which builds on zhk567, "Smart Buildings Fused Heat Balance Controller"
+  https://www.kaggle.com/code/zhk567/smart-buildings-fused-heat-balance-controller
+- and credits vitorhugobarbedo/round-2-v9, nmindui/smartbuildingbynmindui and
+  https://www.kaggle.com/datasets/mors1337/sb26-stop-heating
+
+All are published under the Apache License, Version 2.0.
+
+V8 is NOT a clean-room implementation. The detector's own logic is used as
+published.
+
+2. Changes made (Apache-2.0 Section 4(b))
+-----------------------------------------
+In `release_sensor_v8.py`:
+  - two notebook cells joined into one importable module, header added;
+  - `ReleaseSensorV8` added: `OptSplitV4` with the settings from the source
+    notebook's last cell. No control or detection line was changed.
+
+In `switched_mpc_v12.py` (new file; `read_release_depths` follows the source's
+release rule):
+  - the public controller never acts; its actions are discarded;
+  - its record of the last action is overwritten with what V7 applied;
+  - its release flags only widen V7's temperature targets, only in occupied
+    mode and only from 13:00;
+  - the head-count it learns also sets how long V7 waits before calling an
+    unvisited building empty;
+  - any detector fault returns the building to plain V7.
+
+3. License
+----------
+Licensed under the Apache License, Version 2.0. The full text must be included
+in every distributed copy, including the Kaggle notebook. Distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied.
