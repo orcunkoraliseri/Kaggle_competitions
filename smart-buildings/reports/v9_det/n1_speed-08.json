@@ -1,0 +1,17 @@
+{
+  "tag": "n1_speed-08",
+  "node": "speed-08",
+  "cpu_model": "Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz",
+  "openblas_coretype": "SkylakeX",
+  "steps": 864,
+  "v9_hash": "472ff455d94cce8a",
+  "mae_v7": 0.004406694517927934,
+  "mae_v9": 0.004406694517927934,
+  "ms_v7": 4.157186209879539,
+  "ms_v9": 6.553916358825518,
+  "wall_v7": 99.31,
+  "wall_v9": 96.63,
+  "swallowed_errors": 0,
+  "sensor_failures": 0,
+  "releases_v9": 0
+}

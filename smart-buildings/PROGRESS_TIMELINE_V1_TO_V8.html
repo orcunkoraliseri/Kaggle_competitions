@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Buildings Progress Timeline | V1 to V8</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dce3ec;
+      --border-strong: #c2cddb;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #92400e;
+      --amber-dot: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --slate-dot: #64748b;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --spine: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-block: 20px 36px;
+      padding-inline: 18px;
+      min-block-size: 100dvb;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 100;
+      background: var(--text);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-inline-size: 1220px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(1.38rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-block-end: 6px;
+    }
+
+    .hero-copy p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      max-inline-size: 62ch;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #dbeafe;
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      inline-size: 9px;
+      block-size: 9px;
+      border-radius: 50%;
+      background: #60a5fa;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .live-dot {
+        animation: pulse-ring 1.8s ease-in-out infinite;
+      }
+      @keyframes pulse-ring {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7); }
+        50% { box-shadow: 0 0 0 6px rgba(96, 165, 250, 0); }
+      }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .jump-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-inline-end: 4px;
+    }
+
+    .jump-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 32px;
+      padding-inline: 11px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .jump-nav a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-block-end: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .deadline-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .deadline-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .progress-track {
+      inline-size: 100%;
+      block-size: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: clip;
+      display: flex;
+    }
+
+    .progress-fill-done {
+      inline-size: 52%;
+      background: linear-gradient(90deg, var(--green) 0%, var(--accent) 100%);
+    }
+
+    .progress-fill-live {
+      inline-size: 0%;
+      background: #60a5fa;
+    }
+
+    .rail-scroll {
+      overflow-x: auto;
+      padding-block: 8px 6px;
+      scrollbar-gutter: stable;
+    }
+
+    .date-rail {
+      position: relative;
+      min-inline-size: 860px;
+      block-size: 146px;
+      margin-block: 6px 2px;
+    }
+
+    .date-rail-track {
+      position: absolute;
+      inset-inline: 36px;
+      inset-block-start: 68px;
+      block-size: 4px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--green) 0%,
+        var(--green) 42%,
+        var(--accent) 80%,
+        var(--spine) 80%,
+        var(--spine) 100%
+      );
+    }
+
+    .rail-node {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: var(--pos, 0%);
+      transform: translateX(-50%);
+      block-size: 146px;
+      inline-size: 92px;
+      text-decoration: none;
+      color: var(--text);
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .rail-node:hover .rail-dot {
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .rail-dot {
+      position: absolute;
+      inset-block-start: 70px;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+      inline-size: 16px;
+      block-size: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--slate-dot);
+      background: var(--slate-dot);
+      transition: transform 0.15s ease;
+      z-index: 2;
+    }
+
+    .rail-dot.submitted {
+      background: var(--green);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+
+    .rail-dot.blocked {
+      background: var(--amber-dot);
+      box-shadow: 0 0 0 2px var(--amber-dot);
+    }
+
+    .rail-dot.running {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px #93c5fd;
+    }
+
+    .rail-dot.upcoming {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--slate-dot);
+    }
+
+    .rail-node .rail-label,
+    .rail-node .rail-date {
+      position: absolute;
+      inset-inline: 0;
+    }
+
+    .rail-node.top .rail-label {
+      inset-block-end: 90px;
+    }
+
+    .rail-node.top .rail-date {
+      inset-block-start: 88px;
+    }
+
+    .rail-node.bottom .rail-date {
+      inset-block-end: 90px;
+    }
+
+    .rail-node.bottom .rail-label {
+      inset-block-start: 88px;
+    }
+
+    .rail-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .rail-label span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-date {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-block-start: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      inline-size: 11px;
+      block-size: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.submitted { background: var(--green); }
+    .legend-swatch.blocked { background: var(--amber-dot); }
+    .legend-swatch.running { background: var(--accent); }
+    .legend-swatch.upcoming {
+      background: var(--surface);
+      border: 2px solid var(--slate-dot);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    figure.chart-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    figure.chart-box svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    figure.chart-box figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .insight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      flex: 1 1 auto;
+    }
+
+    .insight-card.good { border-inline-start-color: var(--green); }
+    .insight-card.warn { border-inline-start-color: var(--amber-dot); }
+
+    .insight-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-block-end: 4px;
+      color: var(--text);
+    }
+
+    .insight-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-end: 16px;
+    }
+
+    .filter-btn {
+      min-block-size: 34px;
+      padding-inline: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    ol.timeline {
+      list-style: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-inline-start: 0;
+    }
+
+    ol.timeline::before {
+      content: "";
+      position: absolute;
+      inset-block: 18px;
+      inset-inline-start: 118px;
+      inline-size: 3px;
+      background: linear-gradient(
+        180deg,
+        var(--slate-dot) 0%,
+        var(--green) 14%,
+        var(--green) 36%,
+        var(--amber-dot) 60%,
+        var(--accent) 84%,
+        var(--spine) 100%
+      );
+      border-radius: 999px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 102px 34px 1fr;
+      gap: 0 10px;
+      align-items: start;
+      position: relative;
+    }
+
+    .tl-item[hidden] {
+      display: none;
+    }
+
+    .tl-date {
+      text-align: end;
+      padding-block-start: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .tl-date span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tl-marker {
+      display: flex;
+      justify-content: center;
+      padding-block-start: 17px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-node {
+      inline-size: 16px;
+      block-size: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--slate-dot);
+      background: var(--slate-dot);
+    }
+
+    .tl-node.submitted {
+      background: var(--green);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+
+    .tl-node.blocked {
+      background: var(--amber-dot);
+      box-shadow: 0 0 0 2px var(--amber-dot);
+    }
+
+    .tl-node.running {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px #93c5fd;
+    }
+
+    .tl-node.upcoming {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--slate-dot);
+    }
+
+    .tl-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tl-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .tl-item.submitted .tl-card {
+      border-inline-start: 4px solid var(--green);
+    }
+
+    .tl-item.blocked .tl-card {
+      border-inline-start: 4px solid var(--amber-dot);
+    }
+
+    .tl-item.running .tl-card {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .tl-item.upcoming .tl-card {
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-block-end: 10px;
+    }
+
+    .tl-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-title-group h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge.submitted {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .badge.blocked {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .badge.running {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #93c5fd;
+    }
+
+    .badge.start {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .badge.upcoming {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .score-chip {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tl-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px;
+    }
+
+    .tl-block h4 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-block-end: 3px;
+    }
+
+    .tl-block p,
+    .tl-block ul {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .tl-block ul {
+      padding-inline-start: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tl-outcome {
+      margin-block-start: 10px;
+      padding-block-start: 9px;
+      border-block-start: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .tl-outcome strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      ol.timeline::before {
+        inset-inline-start: 11px;
+      }
+
+      .tl-item {
+        grid-template-columns: 24px 1fr;
+        gap: 4px 10px;
+      }
+
+      .tl-date {
+        grid-column: 2;
+        text-align: start;
+        padding-block-start: 2px;
+      }
+
+      .tl-marker {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        padding-block-start: 6px;
+      }
+
+      .tl-card {
+        grid-column: 2;
+      }
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(540px, 80vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      text-align: start;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-block-end: 1px solid var(--border);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+      text-align: start;
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      z-index: 1;
+      font-weight: 700;
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    tbody tr.row-best th,
+    tbody tr.row-best td {
+      background: var(--green-soft);
+    }
+
+    tbody tr.row-live th,
+    tbody tr.row-live td {
+      background: var(--accent-soft);
+    }
+
+    @container (width < 700px) {
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: clip;
+      }
+
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: #f1f5f9;
+        z-index: 2;
+        border-block-end: 1px solid var(--border);
+      }
+
+      table {
+        --label-2: "Date";
+        --label-3: "What happened";
+        --label-4: "15 daily tests";
+        --label-5: "33 hidden tests";
+        --label-6: "Official Kaggle score";
+        --label-7: "Too cold? (over 5 °C off)";
+      }
+
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); }
+      td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--muted); }
+      td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 700; color: var(--muted); }
+
+      tbody td {
+        padding-block: 7px;
+      }
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.tech-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: clip;
+    }
+
+    details.tech-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      min-block-size: 44px;
+    }
+
+    details.tech-panel > summary:hover {
+      background: #eef2f6;
+    }
+
+    details.tech-panel > summary::before {
+      content: "";
+      inline-size: 10px;
+      block-size: 10px;
+      flex-shrink: 0;
+      border-inline-end: 2px solid currentColor;
+      border-block-end: 2px solid currentColor;
+      rotate: -45deg;
+      transform: translateY(-1px);
+    }
+
+    details.tech-panel[open] > summary::before {
+      rotate: 45deg;
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.tech-panel > summary::before {
+        transition: rotate 0.2s ease;
+      }
+    }
+
+    details.tech-panel::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details.tech-panel:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.tech-panel::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.24s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .tech-body {
+      padding: 0 16px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tech-body ul {
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tech-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-block: 6px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>Our Progress From Version 1 to Version 9</h1>
+          <p>
+            One simple page showing when we built each version, what we tried to do, what we made
+            better, and the score we got. A smaller number is always better.
+          </p>
+        </div>
+        <div class="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Version 7 live at 0.00948 (#601 / 1,358) · Version 9 running on cluster</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Best Scored on Kaggle</span>
+          <span class="kpi-value">0.00948</span>
+          <span class="kpi-sub">Version 7 · 5.2% better than V3</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Version 9 Cluster Check</span>
+          <span class="kpi-value">Running</span>
+          <span class="kpi-sub">50 scenarios · hard stop Dec 26</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Severe Cold Misses (V7)</span>
+          <span class="kpi-value">0 of 57</span>
+          <span class="kpi-sub">Zero drops over 5 °C (V3 had 64)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Versions Sent &amp; Next</span>
+          <span class="kpi-value">4 sent</span>
+          <span class="kpi-sub">V7 stays live unless V9 passes all</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="jump-nav" aria-label="Jump to section">
+      <span class="jump-label">Go to</span>
+      <ul>
+        <li><a href="#real-line">Time line</a></li>
+        <li><a href="#scores-chart">Score chart</a></li>
+        <li><a href="#version-story">Every version</a></li>
+        <li><a href="#compare-table">Score table</a></li>
+        <li><a href="#tech-appendix">Extra details</a></li>
+      </ul>
+    </nav>
+
+    <main id="content" tabindex="-1">
+      <section class="card" id="real-line" aria-labelledby="real-line-heading">
+        <div class="section-header">
+          <h2 id="real-line-heading">Real Dates Line (Nov 30 to Jan 15)</h2>
+          <span class="section-note">Gaps show real days between versions. Click any dot to jump down to that version.</span>
+        </div>
+
+        <div class="deadline-strip">
+          <div class="deadline-row">
+            <strong>Time used before the January 15 final deadline</strong>
+            <span>Day 24 of 47 · Version 9 testing now (coding stops Dec 26), 23 days left</span>
+          </div>
+          <div class="progress-track" role="img" aria-label="Day 24 of 47 completed, with 23 days left until the January 15 final deadline.">
+            <span class="progress-fill-done"></span>
+            <span class="progress-fill-live"></span>
+          </div>
+        </div>
+
+        <div class="rail-scroll">
+          <div class="date-rail" aria-label="Real date line">
+            <div class="date-rail-track" aria-hidden="true"></div>
+
+            <a class="rail-node top" style="--pos: 5%;" href="#v0-card">
+              <span class="rail-label">Start<span>0.0551</span></span>
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span class="rail-date">Nov 30</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 11%;" href="#v1-card">
+              <span class="rail-date">Dec 1</span>
+              <span class="rail-dot submitted" aria-hidden="true"></span>
+              <span class="rail-label">V1 Sent<span>0.01032</span></span>
+            </a>
+
+            <a class="rail-node top" style="--pos: 18%;" href="#v2-card">
+              <span class="rail-label">V2 Sent<span>0.01013</span></span>
+              <span class="rail-dot submitted" aria-hidden="true"></span>
+              <span class="rail-date">Dec 2–3</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 45%;" href="#v3-card">
+              <span class="rail-date">Dec 15–16</span>
+              <span class="rail-dot submitted" aria-hidden="true"></span>
+              <span class="rail-label">V3 Sent<span>0.01000</span></span>
+            </a>
+
+            <a class="rail-node top" style="--pos: 52%;" href="#v4-card">
+              <span class="rail-label">V4 Stopped<span>−0.7%</span></span>
+              <span class="rail-dot blocked" aria-hidden="true"></span>
+              <span class="rail-date">Dec 17–18</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 59%;" href="#v5-card">
+              <span class="rail-date">Dec 19</span>
+              <span class="rail-dot blocked" aria-hidden="true"></span>
+              <span class="rail-label">V5 Stopped<span>−0.7%</span></span>
+            </a>
+
+            <a class="rail-node top" style="--pos: 65%;" href="#v6-card">
+              <span class="rail-label">V6 Stopped<span>−5.0%</span></span>
+              <span class="rail-dot blocked" aria-hidden="true"></span>
+              <span class="rail-date">Dec 20</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 72%;" href="#v7-card">
+              <span class="rail-date">Dec 21–22</span>
+              <span class="rail-dot submitted" aria-hidden="true"></span>
+              <span class="rail-label">V7 Best<span>0.00948</span></span>
+            </a>
+
+            <a class="rail-node top" style="--pos: 78%;" href="#v8-card">
+              <span class="rail-label">V8 Stopped<span>−2.0% (Fail)</span></span>
+              <span class="rail-dot blocked" aria-hidden="true"></span>
+              <span class="rail-date">Dec 22–23</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 85%;" href="#v9-card">
+              <span class="rail-date">Dec 23</span>
+              <span class="rail-dot live" aria-hidden="true"></span>
+              <span class="rail-label">V9 Testing<span>5 small fixes</span></span>
+            </a>
+
+            <a class="rail-node top" style="--pos: 94%;" href="#next-card">
+              <span class="rail-label">Paper Due<span>$10k prize</span></span>
+              <span class="rail-dot upcoming" aria-hidden="true"></span>
+              <span class="rail-date">Jan 15</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Dot color guide">
+          <span class="legend-item"><span class="legend-swatch submitted" aria-hidden="true"></span>Sent to Kaggle</span>
+          <span class="legend-item"><span class="legend-swatch blocked" aria-hidden="true"></span>Not sent (safety check failed)</span>
+          <span class="legend-item"><span class="legend-swatch upcoming" aria-hidden="true"></span>Coming up</span>
+        </div>
+      </section>
+
+      <section class="card" id="scores-chart" aria-labelledby="scores-chart-heading">
+        <div class="section-header">
+          <h2 id="scores-chart-heading">How Our Score Went Down (Lower Is Better)</h2>
+          <span class="section-note">Every new version scored better than the one before it.</span>
+        </div>
+
+        <div class="chart-grid">
+          <figure class="chart-box">
+            <svg viewBox="0 0 640 270" role="img" aria-label="Chart showing our 33 hidden test scores dropping from 0.00741 in Version 1 to 0.00666 in Version 7, and our official Kaggle scores dropping from 0.01032 in Version 1 to 0.00948 in Version 7. Lower numbers mean better results.">
+              <title>Score drops from Version 1 to Version 7</title>
+              <rect x="0" y="0" width="640" height="270" fill="#f8fafc" rx="8"/>
+              <text x="58" y="22" font-size="12" font-weight="700" fill="#0f172a">33 hidden tests (lower = better)</text>
+              <line x1="58" y1="45" x2="376" y2="45" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="95" x2="376" y2="95" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="145" x2="376" y2="145" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="195" x2="376" y2="195" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="58" y1="225" x2="376" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <text x="50" y="49" font-size="10.5" text-anchor="end" fill="#475569">0.0075</text>
+              <text x="50" y="99" font-size="10.5" text-anchor="end" fill="#475569">0.0072</text>
+              <text x="50" y="149" font-size="10.5" text-anchor="end" fill="#475569">0.0069</text>
+              <text x="50" y="199" font-size="10.5" text-anchor="end" fill="#475569">0.0066</text>
+
+              <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+                points="74,61 122,109 170,130 218,139 266,139 314,189 362,185"/>
+
+              <circle cx="74" cy="61" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="122" cy="109" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="170" cy="130" r="6" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="218" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="266" cy="139" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="314" cy="189" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="362" cy="185" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+
+              <text x="74" y="48" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00741</text>
+              <text x="122" y="96" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00711</text>
+              <text x="170" y="117" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">0.00699</text>
+              <text x="218" y="159" font-size="9" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
+              <text x="266" y="126" font-size="9" font-weight="700" text-anchor="middle" fill="#475569">0.00694</text>
+              <text x="314" y="210" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">0.00664</text>
+              <text x="362" y="172" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">0.00666</text>
+
+              <text x="74" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
+              <text x="122" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
+              <text x="170" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
+              <text x="218" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V4</text>
+              <text x="266" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V5</text>
+              <text x="314" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V6</text>
+              <text x="362" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">V7</text>
+
+              <line x1="396" y1="20" x2="396" y2="250" stroke="#dce3ec" stroke-dasharray="4 4"/>
+
+              <text x="415" y="22" font-size="12" font-weight="700" fill="#0f172a">Official Kaggle score (sent)</text>
+              <line x1="414" y1="55" x2="624" y2="55" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="125" x2="624" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="195" x2="624" y2="195" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="414" y1="225" x2="624" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <rect x="424" y="72" width="36" height="153" rx="6" fill="#64748b"/>
+              <rect x="476" y="112" width="36" height="113" rx="6" fill="#0f766e"/>
+              <rect x="528" y="140" width="36" height="85" rx="6" fill="#047857"/>
+              <rect x="580" y="186" width="36" height="39" rx="6" fill="#047857"/>
+
+              <text x="442" y="64" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.01032</text>
+              <text x="494" y="104" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.01013</text>
+              <text x="546" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0.01000</text>
+              <text x="598" y="178" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">0.00948</text>
+
+              <text x="442" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V1</text>
+              <text x="494" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V2</text>
+              <text x="546" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">V3</text>
+              <text x="598" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">V7</text>
+              <text x="518" y="261" font-size="9.5" text-anchor="middle" fill="#475569">Starter program was ~0.055 (about 5× worse)</text>
+            </svg>
+            <figcaption>
+              Green dots were sent to Kaggle. V7 kept almost all of V6's gain with zero severe
+              cold misses above 5 °C across all 57 unseen tests. Version 8 cut main 30-test scores
+              by 2.0% (0.00549 vs V7's 0.00560) but stopped on safety checks before opening the
+              hidden tests.
+            </figcaption>
+          </figure>
+
+          <div class="insight-stack">
+            <div class="insight-card good">
+              <h3>Every sent version got better</h3>
+              <p>
+                We never went backwards on overall score. Each sent version beat the one before
+                (0.01032 → 0.01013 → 0.01000 → 0.00948), placing V7 at #601 of 1,358 teams.
+              </p>
+            </div>
+            <div class="insight-card warn">
+              <h3>Why V4, V5, V6, and V8 were not sent</h3>
+              <p>
+                V4–V6 all had brief cold drops above 5 °C. Version 8 finished all 100 cluster tests
+                on Dec 23 with a 2.0% main gain, then failed wrong-room limits in 3 cases, one
+                5.2 °C cold stress miss, and prototype match (with 23% more overnight swings).
+              </p>
+            </div>
+            <div class="insight-card good">
+              <h3>Version 7 stays safe while Version 9 tests</h3>
+              <p>
+                Version 7 stays live at 0.00948 (#601 of 1,358). Version 9 applies five targeted
+                fixes on top of Version 7 and is running 50 pre-holdout scenarios on the cluster
+                now — uploaded only if it passes every check before December 26.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="version-story" aria-labelledby="story-heading">
+        <div class="section-header">
+          <h2 id="story-heading">Every Version Step by Step</h2>
+          <span class="section-note">Use the buttons to show only the versions you want to see.</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter versions">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Show all (11)</button>
+          <button type="button" class="filter-btn" data-filter="submitted" aria-pressed="false">Sent (4)</button>
+          <button type="button" class="filter-btn" data-filter="blocked" aria-pressed="false">Not sent (4)</button>
+          <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Now &amp; next (2)</button>
+        </div>
+
+        <ol class="timeline" id="timeline-list">
+          <li class="tl-item baseline" id="v0-card" data-status="start">
+            <div class="tl-date">Nov 30<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Start — Basic starter program</h3>
+                  <span class="badge start">Starting point</span>
+                </div>
+                <span class="score-chip">Score: 0.0551</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>See how well the free starter program works before we build our own.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we found</h4>
+                  <ul>
+                    <li>Wasted energy heating or cooling empty buildings (14% of total use).</li>
+                    <li>Left rooms more than 5 °C too cold or hot almost 15% of the time.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> 0.0551 on 15 daily tests (0.0606 on 15 hidden tests). Very easy to beat.</p>
+            </article>
+          </li>
+
+          <li class="tl-item submitted" id="v1-card" data-status="submitted">
+            <div class="tl-date">Dec 1<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node submitted" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 1 — First smart program</h3>
+                  <span class="badge submitted">Sent #1 (replaced later)</span>
+                </div>
+                <span class="score-chip">Kaggle: 0.01032</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Think ahead about room warmth and daily schedules instead of only reacting late.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Learned how fast rooms and walls warm up, and stopped reacting one step late.</li>
+                    <li>Noticed when nobody was inside and warmed rooms up before people arrived.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> Cut starter error almost 9 times (0.0551 → 0.00635). Scored 0.00741 on 33 hidden tests.</p>
+            </article>
+          </li>
+
+          <li class="tl-item submitted" id="v2-card" data-status="submitted">
+            <div class="tl-date">Dec 2–3<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node submitted" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 2 — Better weather planning</h3>
+                  <span class="badge submitted">Sent #2 · Saved backup</span>
+                </div>
+                <span class="score-chip">Kaggle: 0.01013</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Use less energy when empty and keep rooms comfortable on freezing mornings.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Used a 24-hour weather guess and planned 12 hours ahead.</li>
+                    <li>Turned heaters off while resting and noticed electric heaters vs gas heaters.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> 0.00711 on 33 hidden tests (3.9% better than V1) · Zero rooms over 5 °C off · Saved as our backup pick.</p>
+            </article>
+          </li>
+
+          <li class="tl-item submitted" id="v3-card" data-status="submitted">
+            <div class="tl-date">Dec 15–16<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node submitted" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 3 — Smarter holidays and tighter control</h3>
+                  <span class="badge submitted">Sent #3 · Best so far</span>
+                </div>
+                <span class="score-chip">Kaggle: 0.01000</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Save more energy on holidays and mild mornings while keeping freezing days safe.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Kept rooms closer to the comfort range instead of over-heating or over-cooling.</li>
+                    <li>Added extra cold-day safety when buildings were closed for holidays.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> 0.00699 on 33 hidden tests (5.6% better than V1, 1.8% better than V2) · Zero rooms over 5 °C off · Place #757 of 1,156.</p>
+            </article>
+          </li>
+
+          <li class="tl-item blocked" id="v4-card" data-status="blocked">
+            <div class="tl-date">Dec 17–18<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node blocked" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 4 — Fixed wrong sensor readings</h3>
+                  <span class="badge blocked">Not sent · Too cold once</span>
+                </div>
+                <span class="score-chip">33 tests: −0.7% vs V3</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Fix bugs we found in how our program read temperatures and handled hot water.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Fixed a wrong air reading that confused buildings with no floor plan.</li>
+                    <li>Measured returning room air better and used leftover warm water before closing.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Why not sent:</strong> Beat V3 on 31 of 33 hidden tests (0.00694), but one very cold morning turned off briefly and hit 5.62 °C too cold (limit is 5.00 °C).</p>
+            </article>
+          </li>
+
+          <li class="tl-item blocked" id="v5-card" data-status="blocked">
+            <div class="tl-date">Dec 19<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node blocked" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 5 — Stopping freezing-morning shutoffs</h3>
+                  <span class="badge blocked">Not sent · Too cold once</span>
+                </div>
+                <span class="score-chip">New 24 tests: −1.3%</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Keep Version 4's fixes and stop heaters from turning off briefly on freezing mornings.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Looked several steps ahead before shutting a heater off (cut cold drops by 3 times).</li>
+                    <li>Made 24 brand-new hidden tests — Version 5 passed every single rule on them.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Why not sent:</strong> Won 31 of 33 older hidden tests (0.00694), but that same very cold building still reached 5.73 °C too cold (limit is 5.00 °C).</p>
+            </article>
+          </li>
+
+          <li class="tl-item blocked" id="v6-card" data-status="blocked">
+            <div class="tl-date">Dec 20<span>2026</span></div>
+            <div class="tl-marker"><span class="tl-node blocked" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 6 — Pure-physics grid redesign</h3>
+                  <span class="badge blocked">Not sent · Too cold twice</span>
+                </div>
+                <span class="score-chip">New 24 tests: −6.0%</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Combine the best physics-based air-and-water search ideas with our own heat-pump and missing-map models to jump about 5% ahead of V3.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Adapted an open-source grid solver to pick fan speed, air warmth, and outside air together without room-vacancy tricks.</li>
+                    <li>Turned off empty-building freeze heating (driving most of the cold-weather drop) and learned wing start times.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Why not sent:</strong> Won 57 of 57 hidden tests (0.00664, 5.0% better than V3; 6.0% better on 24 new tests), but stopped by two brief cold drops above 5 °C (7.05 °C and 8.03 °C).</p>
+            </article>
+          </li>
+
+          <li class="tl-item submitted" id="v7-card" data-status="submitted">
+            <div class="tl-date">Dec 20–21<span>Submitted</span></div>
+            <div class="tl-marker"><span class="tl-node submitted" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 7 — Fixed cold mornings, swings, and credit</h3>
+                  <span class="badge submitted">Scored on Kaggle · 0.00948</span>
+                </div>
+                <span class="score-chip">Kaggle: 0.00948 (#601)</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Keep Version 6's big savings while removing every cold-morning miss above 5 °C and every temperature swing, with full open-source credit.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What we made better</h4>
+                  <ul>
+                    <li>Stabilized the room-heat estimator after seven technical reviews, cutting temperature swings to zero across all 57 hidden tests.</li>
+                    <li>Fixed 6 AM arrival timing and cold-start heating so severe misses above 5 °C dropped from 64 (V3) to zero.</li>
+                    <li>Added full license credit for all five upstream public notebooks and openly logged empty-room cooling (−24 °C) and unbilled heat-pump peaks for our paper.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> Passed our pre-agreed Kaggle entry rule (24/24 brand-new tests, −4.9% vs V3; 33/33 older tests, −4.7%). One older warm test hit 3.8 °C vs our strict 3.5 °C cap, so we do not claim full tail safety. Official Kaggle score: 0.00948 (−5.2% vs V3, live place #601 of 1,358).</p>
+            </article>
+          </li>
+
+          <li class="tl-item blocked" id="v8-card" data-status="blocked">
+            <div class="tl-date">Dec 22–23<span>Stopped</span></div>
+            <div class="tl-marker"><span class="tl-node blocked" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 8 — Afternoon empty-room saver</h3>
+                  <span class="badge blocked">Not sent · Safety failed</span>
+                </div>
+                <span class="score-chip">Main 30: −2.0% (Stopped)</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we wanted</h4>
+                  <p>Close the gap in lightly staffed offices by running an afternoon empty-room detector beside Version 7 without hurting comfort or stability.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>What happened in testing</h4>
+                  <ul>
+                    <li>Ran 180 diagnostic tests on the university cluster (dropped night cooling after it hurt hot buildings) and 100 full pre-holdout tests across 50 scenarios — all finished cleanly.</li>
+                    <li>Main 30-scenario score improved 2.0% (28 of 30 wins; 2.8% in one-person offices), and missing-map tests improved 0.9% (6 of 6 wins).</li>
+                    <li>Failed three pre-set rules: wrong empty-room shutoffs topped 1% in 3 scenarios (worst 1.3%), one cold stress test crossed 5 °C (4 bad steps, peak 5.2 °C vs V7's 0 / 1.8 °C), and final packaged scores drifted slightly from the prototype. Overnight swings above 1.5 °C also rose 23% over Version 7.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Result:</strong> Stopped under our pre-set rules before opening the fresh 24-scenario unseen test bank (0 steps run). Version 7 stays live and Version 8 coding ends.</p>
+            </article>
+          </li>
+
+          <li class="tl-item live" id="v9-card" data-status="live">
+            <div class="tl-date">Dec 23<span>Testing now</span></div>
+            <div class="tl-marker"><span class="tl-node live" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 9 — Safe bounded empty-room saver</h3>
+                  <span class="badge live">Running on cluster</span>
+                </div>
+                <span class="score-chip">50 tests running</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>Five targeted fixes</h4>
+                  <ul>
+                    <li>Cap empty-room temperature drift at 3 °C so wrong shutoffs cannot trigger severe cold misses.</li>
+                    <li>Turn off empty-room shutoffs in warm cooling weather when rooms hold two people.</li>
+                    <li>Skip wasted work inside the detector, log and fall back on any hidden detector error, and stop empty cold rooms from turning fans back on.</li>
+                  </ul>
+                </div>
+                <div class="tl-block">
+                  <h4>Progress right now</h4>
+                  <ul>
+                    <li>Rules locked before coding; all 8 local unit tests and the 3-machine cluster consistency check passed to the last digit.</li>
+                    <li>All 50 pre-holdout scenarios are running on matched cluster machines now (paired with Version 7 on the same machine).</li>
+                    <li>If all 6 checks pass, we open the untouched 24-scenario unseen test bank once; if any check fails, Version 7 stays and we start the paper.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>Next gate:</strong> Must pass all 6 pre-holdout checks, then all 4 unseen-bank checks before December 26, and verify Kaggle's final-entry rule before any upload.</p>
+            </article>
+          </li>
+
+          <li class="tl-item upcoming" id="next-card" data-status="live">
+            <div class="tl-date">Dec 23 – Jan 15<span>Next up</span></div>
+            <div class="tl-marker"><span class="tl-node upcoming" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Final Kaggle pair and research paper</h3>
+                  <span class="badge upcoming">Paper focus</span>
+                </div>
+                <span class="score-chip">Paper due Jan 15</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>Lock our two Kaggle entries</h4>
+                  <p>Version 7 (0.00948, #601 of 1,358) and Version 3 (0.01000) stay our final pair. Before January 15, verify on Kaggle's Rules page whether best-of-2 selected entries or latest submission counts.</p>
+                </div>
+                <div class="tl-block">
+                  <h4>Focus on the $10,000 research paper</h4>
+                  <p>Use the remaining three weeks for our Round 2 paper ($10,000 prize pool, 12 awards, no minimum leaderboard rank), reporting scores three ways: as scored, with freeze protection, and with all heat billed.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card" id="compare-table" aria-labelledby="compare-caption-heading">
+        <div class="section-header">
+          <h2 id="compare-caption-heading">All Versions Side by Side</h2>
+          <span class="section-note">Smaller number is always better.</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-table-caption" class="table-wrapper">
+          <table>
+            <caption id="compare-table-caption">Dates, status, daily test score, 33 hidden test score, official Kaggle score, and cold-morning safety for every version.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Date</th>
+                <th scope="col">What happened</th>
+                <th scope="col">15 daily tests</th>
+                <th scope="col">33 hidden tests</th>
+                <th scope="col">Official Kaggle score</th>
+                <th scope="col">Too cold? (over 5 °C off)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Start</th>
+                <td>Nov 30</td>
+                <td>Starter program</td>
+                <td>0.05512</td>
+                <td>Not run (15 tests: 0.06062)</td>
+                <td>—</td>
+                <td>Yes (almost 15% of steps)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 1</th>
+                <td>Dec 1</td>
+                <td>Sent (replaced)</td>
+                <td>0.00635</td>
+                <td>0.00741</td>
+                <td>0.01032</td>
+                <td>A little (0.21%)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 2</th>
+                <td>Dec 2–3</td>
+                <td>Sent (backup)</td>
+                <td>0.00608</td>
+                <td>0.00711 (−3.9% vs V1)</td>
+                <td>0.01013</td>
+                <td>No (worst 4.91 °C)</td>
+              </tr>
+              <tr class="row-best">
+                <th scope="row">Version 3</th>
+                <td>Dec 15–16</td>
+                <td>Sent (best)</td>
+                <td>0.00590</td>
+                <td>0.00699 (−5.6% vs V1)</td>
+                <td>0.01000 (#757)</td>
+                <td>No (worst 4.56 °C)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 4</th>
+                <td>Dec 17–18</td>
+                <td>Not sent</td>
+                <td>0.00583</td>
+                <td>0.00694 (−0.7% vs V3)</td>
+                <td>Not sent</td>
+                <td>Yes once (5.62 °C)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 5</th>
+                <td>Dec 19</td>
+                <td>Not sent</td>
+                <td>0.00583</td>
+                <td>0.00694 (−0.7% vs V3)</td>
+                <td>Not sent</td>
+                <td>No on new 24; yes once on old (5.73 °C)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 6</th>
+                <td>Dec 20</td>
+                <td>Not sent</td>
+                <td>0.00561</td>
+                <td>0.00664 (−5.0% vs V3)</td>
+                <td>Not sent</td>
+                <td>Yes twice (7.05 °C, 8.03 °C)</td>
+              </tr>
+              <tr class="row-live">
+                <th scope="row">Version 7</th>
+                <td>Dec 21–22</td>
+                <td>Sent &amp; live best</td>
+                <td>0.00561</td>
+                <td>0.00666 (−4.7% vs V3)</td>
+                <td>0.00948 (#601)</td>
+                <td>No (0 of 57 tests; max 3.79 °C)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 8</th>
+                <td>Dec 22–23</td>
+                <td>Not sent (stopped)</td>
+                <td>0.00549 (−2.0% on 30-mix)</td>
+                <td>Not opened (0 steps)</td>
+                <td>Not sent</td>
+                <td>Yes on 1 stress case (5.18 °C, 4 steps)</td>
+              </tr>
+              <tr>
+                <td><strong>Version 9</strong></td>
+                <td>Dec 23</td>
+                <td><span class="badge live">Testing now</span></td>
+                <td>Running 50 scenarios (paired)</td>
+                <td>Sealed (0 steps)</td>
+                <td>Only if all checks pass</td>
+                <td>Capped at 3 °C (testing)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="tech-appendix" aria-labelledby="tech-heading">
+        <div class="section-header">
+          <h2 id="tech-heading">Extra Technical Details (Closed by Default)</h2>
+          <span class="section-note">Open these only if you want exact ID numbers, file hashes, or full test numbers.</span>
+        </div>
+
+        <div class="accordion">
+          <details class="tech-panel">
+            <summary>Exact Kaggle Submission IDs &amp; Controller Hashes</summary>
+            <div class="tech-body">
+              <ul>
+                <li><strong>V1</strong> (retired): Kaggle Ref <code>59216721</code>, Public LB <code>0.01032</code> (backup V1B <code>0.01046</code>).</li>
+                <li><strong>V2</strong> (Slot B Backup): Kaggle Ref <code>59272988</code>, <code>src/sb_ctrl/</code> hash <code>2992711848bcfa11</code>, Public LB <code>0.01013</code>.</li>
+                <li><strong>V3</strong> (Slot B Hedge): Kaggle Ref <code>59971136</code>, <code>src/sb_ctrl_v3/</code> hash <code>238f96383688d7e3</code>, Public LB <code>0.01000</code> (Rank <code>#757/1,156</code>).</li>
+                <li><strong>V4</strong> (<code>NO_V4_SUBMISSION</code>): <code>src/sb_ctrl_v4/</code> hash <code>d5418871dc2730fc</code>.</li>
+                <li><strong>V5</strong> (<code>NO_V5_SUBMISSION</code>): <code>src/sb_ctrl_v5/</code> hash <code>ef36608fea4efe6a</code>.</li>
+                <li><strong>V6</strong> (<code>NO_V6_SUBMISSION</code>): <code>src/sb_ctrl_v6/</code> hash <code>074d6bede30ca821</code>.</li>
+                <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.COMPLETE</code>, Public LB <code>0.00948</code>, live Rank <code>#601 / 1,358</code>, initial <code>#581 / 1,327</code>, <code>−5.20%</code> vs V3 <code>0.01000</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
+                <li><strong>V8</strong> (Stopped at Stage 8A, <code>VERDICT: FAIL</code>): <code>src/sb_ctrl_v8/</code> hash <code>d86d73ab834ead80</code>, Speed HPC array <code>1830538</code> (<code>100/100 COMPLETED 0:0</code> at <code>2026-12-23 14:28:58 UTC</code>, synced to <code>reports/v8_stage8a/</code>, zero active <code>sb_*</code> jobs). Untouched holdout bank <code>fresh_v8-24</code> (<code>bank_sha256 = 7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9</code>) stayed sealed at <code>0</code> controller steps.</li>
+                <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A RUNNING): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>, <code>c2/b5/singapore_4</code> 864 steps): bit-for-bit identical <code>0.004406694517928</code> across all 3 nodes (<code>rel=0</code>). Stage 9A Speed HPC array <code>1834680</code> (<code>0-49%12</code>, 50 paired tasks / 105 episodes incl. 5 <code>V9_off</code> same-code checks, <code>--constraint=speed1</code>); <code>fresh_v8-24</code> still sealed at <code>0</code> steps.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="tech-panel">
+            <summary>Exact Split Breakdown (conf-15, audit-18, dev-29, fresh banks)</summary>
+            <div class="tech-body">
+              <ul>
+                <li><strong>V1</strong> (<code>supervisory_v4_tight</code>): <code>conf-15 = 0.008289</code>, <code>audit-18 = 0.006668</code>, <code>pooled-33 = 0.007405</code>, <code>tune-15 = 0.006347</code>.</li>
+                <li><strong>V2</strong> (<code>v6_switched_mpc</code>): <code>conf-15 = 0.008051</code>, <code>audit-18 = 0.006333</code>, <code>pooled-33 = 0.007114</code>, <code>tune-15 = 0.006076</code>, <code>pol_ms = 1.27</code>.</li>
+                <li><strong>V3</strong> (<code>d08_g100_L5s2_253</code>): <code>conf-15 = 0.007911</code> (14/15), <code>audit-18 = 0.006218</code> (16/18), <code>pooled-33 = 0.006988</code> (30/33), <code>dev-29 = 0.012954</code>, <code>pol_ms = 2.54</code>.</li>
+                <li><strong>V4</strong> (<code>V4_Clean_Full</code>): <code>conf-15 = 0.007859</code> (15/15), <code>audit-18 = 0.006172</code> (16/18), <code>pooled-33 = 0.006939</code> (31/33), <code>dev-29 = 0.012871</code>, <code>G4/G5 fail</code> (<code>b1/fairbanks_1 5.62 K / 0.101%</code>).</li>
+                <li><strong>V5</strong> (<code>V5a_BellmanDefer</code>): <code>fresh_v5-24 = 0.013475 vs V3 0.013655 (−1.32%, 21/24, PASS)</code>; <code>conf-15 = 0.007855</code>, <code>audit-18 = 0.006172</code>, <code>pooled-33 = 0.006937</code> (31/33), <code>G4/G5 fail</code> (<code>b1/fairbanks_1 5.73 K / 0.236%</code>).</li>
+                <li><strong>V6</strong> (<code>V6b_PerAhuLead</code>): <code>fresh_v6-24 = 0.013814 vs V3 0.014699 (−6.02%, 24/24, F1b/F1c fail: fbx_jan10 8.031 K / 35)</code>; <code>conf-15 = 0.007542</code> (15/15), <code>audit-18 = 0.005884</code> (18/18), <code>pooled-33 = 0.006638</code> (33/33, <code>−5.01%</code>), <code>G4/G5 fail</code> (<code>b1/fairbanks_1 7.051 K / 0.506%</code>).</li>
+                <li><strong>V7 Stage 7A-R3 &amp; Stage 7B</strong> (<code>V7a_StablePerAhu</code>, pre-holdout commit <code>417cb0c</code>): DEV <code>tune-15 = −4.80% (15/15)</code>, <code>dev-29 = 0.012332 (−4.80%, 29/29)</code>, <code>nofp-6 = −4.40% (6/6, max 3.22 K)</code>, <code>0 &gt;5K</code> &amp; <code>0</code> osc on <code>35/35</code>. Unseen <code>fresh_v7-24</code>: <code>PASS</code> all <code>F1a–F1d</code> (<code>0.011374</code> vs V3 <code>0.011965</code>, <code>−4.93%</code>, <code>24/24</code>, <code>0 &gt;5K</code> vs V3 <code>64</code>, max <code>2.83 K</code>, <code>4.35 ms</code>). Longitudinal <code>conf-15 = 0.007534 (−4.77%)</code>, <code>audit-18 = 0.005936 (−4.54%)</code>, <code>pooled-33 = 0.006662 (−4.66%, 33/33, 0 &gt;5K)</code>; Rule A missed only <code>G5</code> on <code>b7/atlanta_8</code> (<code>3.79 K &gt; 3.50 K</code>). Pre-holdout Rule B: <code>PASS 5/5</code> (<code>57/57</code> wins, <code>0 &gt;5K</code>, <code>0</code> osc, coldest empty zone <code>−24.25 °C</code>).</li>
+                <li><strong>8,641-step Gateway Parity (V7):</strong> <code>reports/smoke_v7_gateway/v7_gateway_parity_report.json</code> <code>PASS</code> (Boiler + ASHP, <code>action_hash_exact_match = true</code>, <code>abs_diff_sub_vs_gw = 0.0</code>, <code>3.01 / 1.52 ms/step</code>).</li>
+                <li><strong>V8 Diagnostic &amp; Stage 8A (<code>reports/v8_diag/</code>, <code>reports/v8_stage8a/summary.md</code>):</strong> Diagnostic <code>1828101/1828102</code> (<code>180/180 0:0</code>) selected <code>V8_DetWait</code> (<code>−2.04%</code> on <code>balanced-30</code>, night cooling dropped by Rule 5). Stage 8A <code>1830538</code> (<code>100/100 0:0</code>) verdict <code>FAIL</code>: <code>A1</code> PASS (<code>balanced-30 −2.04%</code> [<code>1-occ −2.77%</code> <code>15/15</code>, <code>2-occ −1.31%</code> <code>13/15</code>], <code>nofp6 −0.91%</code> <code>6/6</code>, <code>stress14 −0.75%</code> <code>12/14</code>); <code>A2</code> PASS (<code>2/30</code> worse, max <code>+1.63%</code>); <code>equivalence</code> FAIL (<code>prototype_max_diff = 1.4238e-5 &gt; 1e-9</code>; <code>V7a</code> also drifted up to <code>5.854e-9</code>); <code>A3</code> FAIL (<code>3/50</code> scenarios &gt; <code>1.0%</code> wrong release: <code>v2_light_steel_minn 1.295%</code>, <code>proc_curtain/fairbanks_cold 1.190%</code>, <code>c2/b5/singapore_4 1.106%</code>); <code>A4</code> FAIL (<code>v2_light_steel_minn</code> <code>4</code> steps <code>&gt;5 K</code>, peak <code>5.18 K</code> vs V7 <code>0 / 1.77 K</code>); <code>A5</code> <code>MISSING EVIDENCE</code> (swings PASS <code>4.80 K</code> vs V7 <code>4.80 K</code>, mandatory disclosure: all-hours room-steps <code>&gt;1.5 K</code> <code>1,268</code> vs V7 <code>1,029</code> [<code>+23.2%</code>]; Mac-vs-Linux <code>0.0</code> on <code>3/3</code>; <code>26/50</code> cluster runs <code>&gt;10 ms/step</code>, max <code>38.26 ms</code>, un-retimed after hard fails).</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="tech-panel">
+            <summary>Active Rules &amp; Source Reports on Disk</summary>
+            <div class="tech-body">
+              <ul>
+                <li>All numbers come from saved reports under <code>reports/v8_stage8a/</code>, <code>reports/v8_diag/</code>, <code>reports/holdout/v7_stage7b/</code>, <code>reports/v7_stage7a_r3/</code>, <code>reports/smoke_v7_gateway/</code>, <code>archive/reviews/</code>, <code>NOTICE_V7_APACHE_2_0.txt</code>, <code>submissions/DESCRIPTION.md</code>, and <code>PROJECT_BOARD.md</code>.</li>
+                <li>Workspace cleanup (<code>2026-12-23</code>): <code>48</code> loose root files archived under <code>archive/boards/</code> (<code>4</code>), <code>archive/plans/</code> (<code>7</code>), and <code>archive/reviews/</code> (<code>37</code>), leaving <code>PROGRESS_TIMELINE_V1_TO_V8.html</code> as the sole HTML board at root.</li>
+                <li>All V1–V8 controller code is frozen; pre-holdout Amendments <code>A1–A3</code> are logged in <code>reports/v7_preregistration.md</code> §6. Paper track deadline: <code>2027-01-15 17:59:59 UTC</code> (Kaggle API; verify OpenReview time separately; 3-way reporting: as scored, freeze-protected, full ASHP billing).</li>
+                <li>Kaggle UI action before <code>2027-01-15</code>: verify Rules page (best-of-2 vs latest valid) and lock <code>60239807</code> (V7, <code>0.00948</code>) + <code>59971136</code> (V3, <code>0.01000</code>).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Updated 2026-12-23 UTC · Smart Buildings Competition (NeurIPS 2026) · All numbers match our saved reports.
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('#timeline-list > .tl-item');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const mode = button.dataset.filter;
+        for (const btn of buttons) {
+          btn.setAttribute('aria-pressed', String(btn === button));
+        }
+        for (const item of items) {
+          const status = item.dataset.status;
+          item.hidden = mode !== 'all' && status !== mode;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

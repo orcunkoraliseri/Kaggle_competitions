@@ -324,12 +324,29 @@
 
 ---
 
-## Version 8 — Package & Stage 8A (`2026-12-23`, RUNNING ON SPEED, NO RESULTS YET)
+## Version 8 — Package & Stage 8A (`2026-12-23`, COMPLETE & SYNCED — VERDICT: `FAIL`)
 
-- **State (`2026-12-23 09:15 UTC`):** Speed array `1830538`, `100` tasks, `8` at a time. No gate has been judged.
+- **State (`2026-12-23 15:04 UTC`):** **COMPLETE & SYNCED locally** (`reports/v8_stage8a/cache/` `100/100` JSON files, `summary.md`, `summary.json`). Speed array `1830538` finished **`100/100 COMPLETED 0:0`** (last task ended `2026-12-23 14:28:58 UTC` / `09:28:58 EST`; zero `sb_*` jobs remain on Speed; only non-empty `.err` was matplotlib font-cache notice). Zero holdout contact (`fresh_v8-24` untouched, `0` controller steps).
+- **Verdict (`reports/v8_stage8a/summary.md`, `V8_HASH=d86d73ab834ead80`):** **`FAIL`** — under pre-registered rules (`reports/v8_preregistration.md`, no waivers / no repair round), **Stage 8B does not open, V7 (`60239807`, `0.00948`) stays, and V8 coding ends**:
+  - **`equivalence`: `FAIL`** (`prototype_max_diff = 1.4238e-5 > 1e-9`; `c2/building_train_5/singapore_4` moved from `+1.36%` / `0.9993%` wrong releases in `v8_diag` to `+1.63%` / `1.1055%` in Stage 8A; `V7a` itself also drifted up to `5.854e-9` across heterogeneous Speed runs).
+  - **`A1` Benefit: `PASS`** (`balanced-30`: `-2.04%` pooled [`0.005490` vs `0.005604`], `-2.77%` one-person `15/15`, `-1.31%` two-person `13/15`; `nofp6`: `-0.91%` `6/6`; `stress14`: `-0.75%` `12/14`).
+  - **`A2` No harm: `PASS`** (`2/30` worse on `balanced-30`, worst `+1.63%` `c2/building_train_5/singapore_4 <= +5.0%`).
+  - **`A3` Right rooms: `FAIL`** (afternoon comfort share `0.457% <= 1.0%` passed, but **3/50 scenarios exceeded the `1.0%` wrong-release cap**: `v2_stress/v2_light_steel_minn` `1.295%`, `proc_curtain/fairbanks_cold` `1.190%`, `c2/building_train_5/singapore_4` `1.106%`).
+  - **`A4` Tail: `FAIL`** (`balanced-30` `0/0` and `nofp6` `0/0` passed, but **`stress14` failed `0` vs `4` steps `>5 K`**: `v2_stress/v2_light_steel_minn` peaked at `5.18 K` with `4` steps `>5 K` vs V7 `1.77 K` / `0` steps; `proc_curtain/fairbanks_cold` `3.92 K` vs `0.73 K`; `proc_heavy/fairbanks_m15k` `3.97 K` vs `1.80 K`).
+  - **`A5` Stable and fast: `MISSING EVIDENCE`** (swings `PASS`: largest 20-min all-hours swing matched V7 at `4.80 K`, `0` work-hours regressions; Mac vs Linux parity `PASS`: `0.0` on `3/3`; **speed unverified**: `26/50` episodes exceeded `10 ms/step` on shared Speed nodes, slowest `38.26 ms/step` on `nofp/building_train_2/phoenix_6`, no Mac re-timing needed after hard fails).
+  - **Required disclosures:** All-hours 20-min swings `>1.5 K` across the 50 scenarios were **`1,268` room-steps vs V7 `1,029` (`+23.2%`)**; Fairbanks watch spikes `c1/b8/fairbanks_8 = 5.85%`, `c2/b8/fairbanks_8 = 5.27%`; `0` sensor failures.
 - **Locked before the run:** [`reports/v8_preregistration.md`](reports/v8_preregistration.md) (`08:27 UTC`), `fresh_v8-24` (`bank_sha256=7d058f81...`, `0` controller steps), `V8_HASH=d86d73ab834ead80`, task list `reports/v8_stage8a/manifest.json`.
-- **`fresh_v8-24`:** `6` generator buildings (`3` one-person, `3` two-person). No overlap with development windows; all partly overlap older holdout months (disclosed in the pre-registration).
-- **Checks passed:** package tests `6/6`; `5` short smoke runs; Mac vs Speed `3/3` identical (`diff = 0.0`).
-- **Not run yet:** notebook build, gateway parity (`B5`), Stage 8B.
-- **Known weak point:** more night swings above `1.5 K` than V7 on `balanced-30` (`1,000` vs `818` room-steps, `+22%`). `A5` compares swings with V7, a definition the manager wrote before the run.
-- **Where it ran:** Mac run stopped by the owner, Colab refused new sessions, Google Cloud VM deleted at `0/100`. None gave results. Owner rule: batches run on Speed, not the Mac, not Google Cloud.
+- **Not run (halted by Stage 8A `FAIL`):** Mac re-timing (`retimed.json`), Stage 8B (`fresh_v8-24` + `pooled-33`), notebook build, gateway parity (`B5`).
+- **Earlier failed compute attempts (no results from any):** Mac run stopped by the owner, Colab refused new sessions, Google Cloud VM deleted at `0/100`. Owner rule: batches run on Speed, not the Mac, not Google Cloud.
+
+---
+
+## Version 9 — Bounded Release Package & Stage 9A (`2026-12-23`, RUNNING on Speed `1834680`)
+
+- **Trigger & Decision (`2026-12-23 16:30 UTC`):** Following Claude Opus 5.6's forensic audit ([`archive/reviews/V9_POST_V8_FAIL_IMP_REVIEW_CLAUDE_OPUS_5_6.md`](archive/reviews/V9_POST_V8_FAIL_IMP_REVIEW_CLAUDE_OPUS_5_6.md)), the owner authorized **one final time-boxed V9 shot** (hard stop **`2026-12-26 23:59 UTC`**, zero waivers, no repair round, no V10; V7 `60239807` stays unless V9 passes every locked Stage 9A & Stage 9B gate and Kaggle's final-entry rule is verified).
+- **Pre-Registration & Attribution Locked BEFORE Coding (`16:37 UTC`):** [`reports/v9_preregistration.md`](reports/v9_preregistration.md) and [`NOTICE_V9_APACHE_2_0.txt`](NOTICE_V9_APACHE_2_0.txt), with `fresh_v8-24` (`bank_sha256=7d058f81...`) sealed at `0` controller steps.
+- **Package Built & Verified (`src/sb_ctrl_v9/`, `V9_HASH = 472ff455d94cce8a`):** Frozen `V7` (`ec3490f849fe6378`, `tests/test_sb_ctrl_v7.py` PASS) and frozen `V8` (`d86d73ab834ead80`, `tests/test_v8_package.py` 6/6 PASS) remain bit-for-bit untouched. Implements Opus's exact 3 edits + 2 repairs: (1) `3.0 K` release depth cap (heating & cooling); (2) suppress releases in V7's warm cooling regime when learned `people_per_room >= 2`; (3) skip discarded `_dispatch_core` plant search via `SensorOptColdV4`/`SensorOptWarmV4`; (4) detect/log all internally swallowed detector errors (`:679`, `:1558`, `:2698`, `sense_dead`, `wb_dead`, `t_dead`, branch switches, step-counter aborts) and immediately fall back to plain V7; (5) widen `zlo_c` via `_read_comfort_bands` (preserving `zhi_c` for night-flush memory). Local verification: `tests/test_v9_package.py` **`8/8 PASS`**, AST bundle audit **`PASS` (`13` files)**.
+- **3-Node `speed1` Determinism & Drift Verification (`PASS`):**
+  - Manifest drift check (`1834623` on `speed-15`): `DRIFT_CHECK_PASS v9_hash=472ff455d94cce8a`.
+  - 3-day cooling check (`c2/building_train_5/singapore_4`, `864` steps, `OPENBLAS_CORETYPE=SkylakeX`, 1-thread BLAS/OMP/Numba) on 3 distinct `speed1` (`Intel Xeon Gold 6130`) nodes (`1834620` `speed-07`, `1834621` `speed-08`, `1834647` `speed-11`), synced to `reports/v9_det/`: **bit-for-bit identical `0.004406694517928`** across all 3 nodes on both `V7a` and `V9` (`max |diff| = 0.0`, `rel = 0`, wall time V9 `~0.98×` V7).
+- **Stage 9A Active on Speed HPC:** Array **`1834680`** (`0-49%12`, `--constraint=speed1`, `OPENBLAS_CORETYPE=SkylakeX`, `50` paired tasks / `105` full episodes including `5` `V9_off` same-code bit-exact checks; `12` runnable `10J` CPUs + `12` `sb_v9stage` CPUs = `24 <= 32`). Locked manifest: `reports/v9_stage9a/manifest.json`. Zero holdout contact (`fresh_v8-24` stays sealed at `0` steps unless Stage 9A passes `6/6`).

@@ -1,0 +1,58 @@
+NOTICE - Third-Party Apache-2.0 Attribution for Smart Buildings V9
+==================================================================
+
+V9 (`src/sb_ctrl_v9/`) runs on top of the frozen V7 package. Everything in
+NOTICE_V7_APACHE_2_0.txt still applies to the V7 part, with one exception: that
+notice says the occupancy-release logic was removed. That is true for V7 and
+NOT true for V9, which adapts the empty-room detector as described here.
+
+1. What V9 is adapted from
+--------------------------
+The empty-room detector in `src/sb_ctrl_v9/release_sensor_v9.py` is adapted from:
+
+- fhjzwh, "Smart Buildings OptSplitV4 Public Exact 0.00916"
+  https://www.kaggle.com/code/fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916
+  including its exact Poisson-binomial dynamic programme for room occupancy.
+- which builds on zhk567, "Smart Buildings Fused Heat Balance Controller"
+  https://www.kaggle.com/code/zhk567/smart-buildings-fused-heat-balance-controller
+- and credits vitorhugobarbedo/round-2-v9, nmindui/smartbuildingbynmindui and
+  https://www.kaggle.com/datasets/mors1337/sb26-stop-heating
+
+All are published under the Apache License, Version 2.0.
+
+V9 is NOT a clean-room implementation. The detector's own logic is used as
+published, wrapped by sensor-only subclasses and bounded release rules.
+
+2. Changes made (Apache-2.0 Section 4(b))
+-----------------------------------------
+In `release_sensor_v9.py`:
+  - two notebook cells joined into one importable module, header added;
+  - `SensorOptColdV4`, `SensorOptWarmV4`, and `ReleaseSensorV9` added:
+    `OptSplitV4` with the settings from the source notebook's last cell,
+    overriding `_dispatch_core` to return its inert "off" plan so the unused
+    plant grid search is skipped, and adding error-inspection helpers to detect
+    internally caught exceptions or fallbacks. No occupancy-detection line of
+    the upstream notebook body was changed.
+
+In `switched_mpc_v13.py` (new file; `read_release_depths` follows the source's
+release rule):
+  - the public controller never acts; its actions are skipped/discarded;
+  - its record of the last action is overwritten with what V7 applied;
+  - its release flags only widen V7's temperature targets in occupied mode from
+    13:00, capped at 3.0 K for both heating and cooling;
+  - releases are suppressed in V7's warm cooling regime when learned occupancy
+    capacity is >= 2 people per room;
+  - widened lower comfort bounds are passed through `_read_comfort_bands` so
+    released cold rooms do not falsely trigger V7's must-run or boiler cold-gap
+    checks;
+  - the head-count it learns also sets how long V7 waits before calling an
+    unvisited building empty;
+  - any raised or internally swallowed detector fault is logged and immediately
+    returns the building to plain V7 for that step and the rest of the episode.
+
+3. License
+----------
+Licensed under the Apache License, Version 2.0. The full text must be included
+in every distributed copy, including the Kaggle notebook. Distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied.
