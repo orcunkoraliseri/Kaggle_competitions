@@ -1,0 +1,503 @@
+{
+  "protocol": "v9_stage9b_holdout",
+  "stage": "9b",
+  "steps": 8640,
+  "v7_hash": "ec3490f849fe6378",
+  "v9_hash": "472ff455d94cce8a",
+  "simulator_hash": "ae56f298b71dca1d",
+  "same_code_ids": [],
+  "n_tasks": 24,
+  "files_sha256": {
+    "reports/v9_preregistration.md": "b25b5146ba47c1daa8df029db439a247d2819725daa79c98da43225b44789af8",
+    "src/sb_ctrl/io.py": "81631afaa3c8cff162e15e4d17c809bba43e83c55f37966706b27579067d3b31",
+    "scripts/v4_stage4a/scenarios.py": "e08c1fe6a5a65b32297f963057e5781c3d862d7415518569d6123a843914340d",
+    "scripts/v5/e1_public_ref/optsplitv4_extracted.py": "a41c752c05780bd85a9971f50835f2c91e6687b3eeed59506c6d6d880494352f",
+    "scripts/v8/build_balanced30.py": "2cbb43b03bf5ed7acf2e83ca8cf60875b4b20e686f4da9135b7ecabc3b404149",
+    "scripts/v8/run_v8_diag_task.py": "e64610a57644a5121c8bf76c5bb017845753376a3946f95888b72f17b376ebd1",
+    "scripts/v9/build_v9_stage_manifest.py": "4fca9726b5321c473cbe40d56507b1d6fcc63bef2eb470fefad2813543e6a051",
+    "scripts/v9/run_v9_stage_task.py": "3e6111107340b1c2ec11dc88a6a3f147b6bccee51e1b69364821d6b23abd4fad",
+    "scripts/v9/summarize_v9_stage.py": "76dd88d3b6aabd3bc6ab5b4d97a1e2f2602d6eaff89a0547bf495b71f7d038a1",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/denver_0212/config.gin": "2d40c23bdf8fedf144d382b7d45652483a9925e6ce2e2557eb19c36d01ea8860",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/denver_0212/floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/denver_0212/zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/minneapolis_1008/config.gin": "c43a5c6bc62d01d85c15ac35ae3712ba848e38f7d3d4038250f5fe8591ee04ab",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/minneapolis_1008/floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/minneapolis_1008/zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/phoenix_0319/config.gin": "1a1ae22ce54caefa253f172098029d7be771e9507a8841269447921f057132fd",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/phoenix_0319/floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/phoenix_0319/zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/singapore_0813/config.gin": "0d8fcf8b4f632297a22e036209e945626c2623ddcc485ea77b9ba27c59e7e43a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/singapore_0813/floor_plan.npy": "229017f4a64832ba31d7550f2b8bf857b7744da287c4b27659a16033908b6c19",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_3/singapore_0813/zone_map.npy": "18c0a01a7a9ab902c30f770164686219a66be87361304c148236cfeb401411b5",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/denver_0212/config.gin": "e3dbc0d98e65100bcd60c6a93fd723573e279ff47c2fb3bf15a3e02d00e52f3a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/denver_0212/floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/denver_0212/zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/minneapolis_1008/config.gin": "57c91c68882a802e4d6b3714b9baa65f63923a9ca5bd66cf15d80d1e875a4479",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/minneapolis_1008/floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/minneapolis_1008/zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/phoenix_0319/config.gin": "c548c43e8f4e48c82820cb7d898fae5b56330203e8de3826cc4d898b2b656e9b",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/phoenix_0319/floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/phoenix_0319/zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/singapore_0813/config.gin": "6da74c5bcb6be095d388bad8f6f8ce11c9552039156f976221b9aa6292f58e9f",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/singapore_0813/floor_plan.npy": "528e2cd5d021f1e4be249e643096e20fdb1958866162d6ec4c8253357ffc1981",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_6/singapore_0813/zone_map.npy": "764bbe84eb6bdd817f21403cd7d5895e7ec7512440cc303978471204e1e0ba59",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/atlanta_1119/config.gin": "ddaf17284ee8156e33c257f8f5ae66ebb406dcc86ec3005569211745127acf67",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/atlanta_1119/floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/atlanta_1119/zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/fairbanks_0820/config.gin": "72769cba381203035d7c935a8b50e9630404ba71b9591b01e904022619150fd9",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/fairbanks_0820/floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/fairbanks_0820/zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/minneapolis_0423/config.gin": "18a2dbd94b3e9946b39039e8a4d791cf368ba2c5a7ec0465ff0aca0a4f3b0155",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/minneapolis_0423/floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/minneapolis_0423/zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/phoenix_1015/config.gin": "421d1755aaaf7d25560629014d8538b116db919370f7db8a53e47e61804d29e7",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/phoenix_1015/floor_plan.npy": "05675a5808e2bde0f05bc7ef9174b2154b84a55ed57acd17ae4c486d65323b4f",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_5/phoenix_1015/zone_map.npy": "172525d00c981ebe9d2bc604709ddfc23131d6f7d1908ef88e244dd1c81986a7",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/atlanta_0604/config.gin": "9f098332a8003fb948f1644a5e47bfdcfd89182ccfa7c9e0486de565335f5ce9",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/atlanta_0604/floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/atlanta_0604/zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/denver_0917/config.gin": "8fc957054404cc25e0eff7691adfe1c9888b23ef9c6cdf0f82acda3e716bbcbd",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/denver_0917/floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/denver_0917/zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/fairbanks_0108/config.gin": "19d6e13ff43d3c6a119c05d58506345c5e7e2b3bbe52b94cecacedb01723c484",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/fairbanks_0108/floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/fairbanks_0108/zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/singapore_0326/config.gin": "719ed097f4b93e5969b13c6e7ebd5db105fdb1c69c005e7ca6078a29d9391a2d",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/singapore_0326/floor_plan.npy": "f0c94efdf5ac7a3288e9152d7a47852a027e008fc17284ed1abbbbc844a6ac1c",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_1/singapore_0326/zone_map.npy": "09bd213fc4ab900d73b3cbeb46b995c3f135630710cf57a0581a54c71c33dc68",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/atlanta_0604/config.gin": "1a8326df3512600fd506696006dfa8988958f571aecacb1fea94fc6508bc7938",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/atlanta_0604/floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/atlanta_0604/zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/denver_0917/config.gin": "b81fbce07dcf9538df679140d256e2b563e10ae8a11230a1798e924fed5016ad",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/denver_0917/floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/denver_0917/zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/fairbanks_0108/config.gin": "6811939993c63d8db33550eeb0fc90906bb85ee5739a1959ddbc833054d51874",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/fairbanks_0108/floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/fairbanks_0108/zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/singapore_0326/config.gin": "a126f8f9e3031743fa226a82d5298ad88213d8c38beb66d6f99cbc8aa17fef9e",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/singapore_0326/floor_plan.npy": "96a342e0125be8d79ee2d696e57916862e1901be2b55a6968dbe003b1c7248b3",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_4/singapore_0326/zone_map.npy": "4c8537bc1e5e4ea52f74d8a6fa02f20f4b9ab3b8bb0a780364b2ec063a16c56a",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/atlanta_1119/config.gin": "e924b80c5ec1b7665ca55eb7b02e5bdc22f5f474447d0592f36c58186e6668d2",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/atlanta_1119/floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/atlanta_1119/zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/fairbanks_0820/config.gin": "8e9ea8eb50759725c9a8fe2944f3245aae49f7e20310940d9db02d9bc6e1ac7c",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/fairbanks_0820/floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/fairbanks_0820/zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/minneapolis_0423/config.gin": "63e0dc766deed88f08a8facf99d4fafb29a49eba8edc38503a242cfd5d907a05",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/minneapolis_0423/floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/minneapolis_0423/zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/phoenix_1015/config.gin": "c42a694104af2515659bf682ea52a1c05bc12355f35f608bf7460a2109ad47f1",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/phoenix_1015/floor_plan.npy": "060f878695ae9879b2bcc8cc074c45ae17d7e8c8616be42352465a3a0607dd7d",
+    "data/generated/fresh_v8_holdout/building_fresh_v8_2/phoenix_1015/zone_map.npy": "862e2ace40a74f5cf808f0cbc53fc4b0904acad9fab33de35f424ca44800c954"
+  },
+  "tasks": [
+    {
+      "task_index": 0,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_3/denver_0212",
+        "building": "building_fresh_v8_3",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_3/denver_0212",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 1,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_3/minneapolis_1008",
+        "building": "building_fresh_v8_3",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_3/minneapolis_1008",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 2,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_3/phoenix_0319",
+        "building": "building_fresh_v8_3",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_3/phoenix_0319",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 3,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_3/singapore_0813",
+        "building": "building_fresh_v8_3",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_3/singapore_0813",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 4,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_6/denver_0212",
+        "building": "building_fresh_v8_6",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_6/denver_0212",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 5,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_6/minneapolis_1008",
+        "building": "building_fresh_v8_6",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_6/minneapolis_1008",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 6,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_6/phoenix_0319",
+        "building": "building_fresh_v8_6",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_6/phoenix_0319",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 7,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_6/singapore_0813",
+        "building": "building_fresh_v8_6",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_6/singapore_0813",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 8,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_5/atlanta_1119",
+        "building": "building_fresh_v8_5",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_5/atlanta_1119",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 9,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_5/fairbanks_0820",
+        "building": "building_fresh_v8_5",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_5/fairbanks_0820",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 10,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_5/minneapolis_0423",
+        "building": "building_fresh_v8_5",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_5/minneapolis_0423",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 11,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_5/phoenix_1015",
+        "building": "building_fresh_v8_5",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_5/phoenix_1015",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 12,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_1/atlanta_0604",
+        "building": "building_fresh_v8_1",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_1/atlanta_0604",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 13,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_1/denver_0917",
+        "building": "building_fresh_v8_1",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_1/denver_0917",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 14,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_1/fairbanks_0108",
+        "building": "building_fresh_v8_1",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_1/fairbanks_0108",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 15,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_1/singapore_0326",
+        "building": "building_fresh_v8_1",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_1/singapore_0326",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 16,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_4/atlanta_0604",
+        "building": "building_fresh_v8_4",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_4/atlanta_0604",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 17,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_4/denver_0917",
+        "building": "building_fresh_v8_4",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_4/denver_0917",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 18,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_4/fairbanks_0108",
+        "building": "building_fresh_v8_4",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_4/fairbanks_0108",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 19,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_4/singapore_0326",
+        "building": "building_fresh_v8_4",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_4/singapore_0326",
+        "group": "fresh24",
+        "people_per_room": 2,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 20,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_2/atlanta_1119",
+        "building": "building_fresh_v8_2",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_2/atlanta_1119",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 21,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_2/fairbanks_0820",
+        "building": "building_fresh_v8_2",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_2/fairbanks_0820",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 22,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_2/minneapolis_0423",
+        "building": "building_fresh_v8_2",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_2/minneapolis_0423",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    },
+    {
+      "task_index": 23,
+      "arms": [
+        "V7a",
+        "V9"
+      ],
+      "scenario": {
+        "scenario_id": "building_fresh_v8_2/phoenix_1015",
+        "building": "building_fresh_v8_2",
+        "tier": "fresh_holdout",
+        "is_locked": true,
+        "scenario_dir": "data/generated/fresh_v8_holdout/building_fresh_v8_2/phoenix_1015",
+        "group": "fresh24",
+        "people_per_room": 1,
+        "strip_floor_plan": false
+      }
+    }
+  ]
+}
