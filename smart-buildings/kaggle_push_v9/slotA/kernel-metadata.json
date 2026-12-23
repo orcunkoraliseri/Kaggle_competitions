@@ -1,0 +1,17 @@
+{
+  "id": "orcunkoraliseri/sb-v9-slota-v13-bounded-release-mpc",
+  "title": "SB v9 SlotA v13 Bounded Release MPC",
+  "code_file": "sub_v9_slotA_bounded_release_mpc.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "neurips-2026-smart-buildings"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
