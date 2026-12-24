@@ -1,0 +1,43 @@
+NOTICE - Third-Party Apache-2.0 Attribution for Smart Buildings V10
+===================================================================
+
+V10 (`src/sb_ctrl_v10/`) runs on top of the frozen V9 and V7 packages. Everything
+in NOTICE_V9_APACHE_2_0.txt and NOTICE_V7_APACHE_2_0.txt still applies, except where
+section 2 below says V10 behaves differently.
+
+1. What V10 is adapted from
+---------------------------
+The empty-room detector is the one described in NOTICE_V9_APACHE_2_0.txt, adapted from:
+
+- fhjzwh, "Smart Buildings OptSplitV4 Public Exact 0.00916"
+  https://www.kaggle.com/code/fhjzwh/smart-buildings-optsplitv4-public-exact-0-00916
+  including its exact Poisson-binomial dynamic programme for room occupancy.
+- which builds on zhk567, "Smart Buildings Fused Heat Balance Controller"
+  https://www.kaggle.com/code/zhk567/smart-buildings-fused-heat-balance-controller
+- and credits vitorhugobarbedo/round-2-v9, nmindui/smartbuildingbynmindui and
+  https://www.kaggle.com/datasets/mors1337/sb26-stop-heating
+
+All are published under the Apache License, Version 2.0.
+
+V10 is NOT a clean-room implementation.
+
+2. Changes made (Apache-2.0 Section 4(b))
+-----------------------------------------
+Planned at lock time. Only fixes that survive Step 1 of
+reports/v10_preregistration.md are shipped, and this list is cut to match.
+
+In `release_sensor_v10.py` (adapted from `release_sensor_v9.py`):
+  - in rooms for two or more people, the detector's departure evidence is compared
+    with the number of people expected in the room instead of a fixed 0.5.
+
+Original to this repository, not adapted from the notebook:
+  - V9's block on hot-weather releases in two-person rooms is removed;
+  - `lead_tuner_v10.py`: earlier morning heating before extreme cold;
+  - `plant_solver_v10.py`: deep night cooling only when it is predicted to pay.
+
+3. License
+----------
+Licensed under the Apache License, Version 2.0. The full text must be included
+in every distributed copy, including the Kaggle notebook. Distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied.
