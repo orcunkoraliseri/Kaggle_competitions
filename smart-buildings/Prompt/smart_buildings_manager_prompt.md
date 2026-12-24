@@ -29,7 +29,14 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 - **Step 0 done (commit `509a2e4`):** rules locked; `fresh_v10-24` built, `bank_sha256 = 17cc73ac…`, zero controller steps, **not copied to Speed yet**; `NOTICE_V10_APACHE_2_0.txt` written.
 - **Step 1 code (commit `2a6656a`, `step1_hash = d95cab784cccf3fe`):** `scripts/v10/` holds Fix A, B, C as switches on V9; `tests/test_v10_candidate.py` `9/9`. Nothing has run in the simulator yet.
 - **Step 1 jobs:** trial `1845850` (6 tasks, 1,200 steps) waits for the owner's `1828115` to end (about `21:20 UTC` at its `10:14` pace); full batch `1845851` (98 episodes, 28 at a time) runs only if the trial succeeds.
-- **When it ends:** copy `reports/v10_step1/` back, run `.venv/bin/python scripts/v10/summarize_v10_step1.py`, obey its keep/drop verdicts. If the 5 V9 repeats are not exact, rerun V9 beside every fix. All dropped: V9 alone goes to Stage 10B.
+- **NEXT SESSION, START HERE (written `2026-12-24 11:10 UTC`):** the owner may close the session that queued Step 1. The Speed jobs keep running, but nothing collects the results automatically, so do it by hand:
+  1. Check the queue (login node, `squeue` only): `ssh o_iseri@speed.encs.concordia.ca 'squeue -u o_iseri -t R,PD -o "%i %j %T %M %r"'`. Rough finish guess: `01:00 UTC` on `2026-12-25`. It moves with the owner's `1828115`.
+  2. If `1845850` or `1845851` is still listed as running or waiting on `Dependency`, leave it. If `1845851` shows `DependencyNeverSatisfied`, the trial failed: read `logs/v10_step1_1845850_*.err` on Speed, fix the cause, rebuild the manifest, commit, cancel only `1845851`, resubmit both.
+  3. When both are gone, confirm with `sacct -X -j 1845850,1845851 -o JobID,State,ExitCode`. Resubmit unchanged only the tasks the cluster killed.
+  4. From `smart-buildings/`: `rsync -a o_iseri@speed.encs.concordia.ca:/speed-scratch/o_iseri/smart-buildings/reports/v10_step1/ reports/v10_step1/`, then `.venv/bin/python scripts/v10/summarize_v10_step1.py`. It writes `reports/v10_step1/summary.json`.
+  5. Read in this order: `missing` and `faults` (should be empty), `saved_v9_usable` (must be true, else rerun V9 beside every fix), `cold_check`, then `fix_a`, `fix_b`, `fix_c`. Obey `keep`; no repairs, no waivers.
+  6. Record the verdicts here, in `PROJECT_BOARD.md` and on the timeline page, commit, then follow "Next actions" below. All dropped: `--stage 10b --v9-only`.
+- **Standing owner rules:** ask before any simulation on the Mac, even a short one; never touch the owner's other jobs; at most 32 CPUs in total; no upload without explicit approval; short plain chat replies.
 - **Stage 10A/10B tools ready, not run:** `scripts/v10/{build_v10_stage_manifest,run_v10_stage_task,summarize_v10_stage}.py`, `scripts/speed/eval_v10_stage_array.sbatch`, `tests/test_v10_stage_gates.py` (`4/4`, reproduces V9's `-1.76%` and `-1.62%`). They expect `src/sb_ctrl_v10/` to export `SwitchedMPCV14Policy(meta, spec, enable_fixes=...)`, `compute_v10_hash()` and, if Fix B survives, `signal_log_target`. If V10 is dropped or closed: `--stage 10b --v9-only`. Do not edit the Step 1 files while `1845851` is queued; its tasks check their fingerprints.
 - **Speed address that works from the Mac:** `o_iseri@speed.encs.concordia.ca` (there is no `~/.ssh/config`; the `speed-submit` names are not trusted hosts).
 - **Background from the planning session (still valid unless marked):**
@@ -54,7 +61,7 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
   3. Stage 10A on 74 scenarios. If it fails, V10 is closed and V9 alone goes to 10B.
   4. Copy `data/generated/fresh_v10_holdout/` to Speed only for Stage 10B, then open it once.
   5. Notebook and gateway check for the candidate, sign-offs 4–6, then stop coding by the hard stop.
-- **Cluster capacity (`2026-12-24 10:27 UTC`):** the owner's other project (`1828115`) holds all 32 CPUs, `1580/4301` steps after `6h13m`. Its 4-CPU follow-up (`1828116`) then runs beside V10's 28. Do not stop those jobs.
+- **Cluster capacity (`2026-12-24 11:10 UTC`):** the owner's other project (`1828115`) holds all 32 CPUs, `1760/4301` steps after `6h55m`, so about 10 more hours at that pace. Its 4-CPU follow-up (`1828116`) then runs beside V10's 28. Do not stop those jobs.
 - **Docs in step (`2026-12-24 10:30 UTC`):** `PROJECT_BOARD.md` and `PROGRESS_TIMELINE_V1_TO_V8.html` show V10. Update both after Step 1.
 
 ### V9 Stage 9A (`6/6 PASS`), Gateway Parity (`PASS`) & Stage 9B (`VERDICT: FAIL`, `2026-12-24 02:27 UTC`)

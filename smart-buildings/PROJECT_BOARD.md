@@ -381,5 +381,6 @@
 - **Fixes, each a switch on V9:** A, predicted earlier heating below `-5 C`; B, both departures needed in two-person rooms; C, deep night cooling only when it pays.
 - **Step 1 (`98` episodes):** `2` cold-check, `5` V9 repeats, `10` Fix A, `27` Fix B, `54` Fix C. Compared with saved V9 runs, valid only if the `5` repeats match exactly.
 - **Jobs:** trial `1845850` waits for `1828115`; full batch `1845851` runs only if the trial succeeds. Expected start about `21:20 UTC` on `2026-12-24`, an estimate from that project's pace.
+- **Collecting results:** by hand in the next session; steps are in the manager prompt under "NEXT SESSION, START HERE". Rough finish guess `01:00 UTC` on `2026-12-25`.
 - **Stage 10A/10B tools:** written, not run. The gate script reproduces V9's saved `-1.76%` and `-1.62%`.
 - **Decision order on `fresh_v10-24`:** V10 if it passes and beats V9, else V9 if it passes, else V7 stays and coding ends.
