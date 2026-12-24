@@ -1,6 +1,6 @@
 # Version 10 Implementation Plan
 
-*Written 24 December 2026. Status: PROPOSED. Nothing is built, locked or launched yet.*
+*Written 24 December 2026. Status: STARTED on 24 December 2026 on the owner's go-ahead. The binding rules are in `reports/v10_preregistration.md`; live state is in the manager prompt.*
 
 *Basis: saved results from the V8 and V9 stages and the V7 holdout, plus a read of the V7 and V9 code. No new simulation was run for this plan. Targets marked "estimate" are judgement, not results.*
 
@@ -234,16 +234,16 @@ Fix A pays only if the hidden weather includes deep cold. We do not know that.
 All simulation runs go to Speed, at most 32 processors across all your projects. Building the code takes me minutes per step. The cluster runs set the calendar. Run times below use measured averages (20 minutes per balanced-30 episode, 53 for `fresh_v8-24`, longest 92) and exclude queue waits.
 
 ### Step 0: lock (24 December)
-- [ ] Owner sign-offs 1 to 3 (section 9)
-- [ ] Write `reports/v10_preregistration.md` from sections 4 to 6
-- [ ] Build and fingerprint `fresh_v10-24` with zero controller steps
-- [ ] Write `NOTICE_V10_APACHE_2_0.txt`
-- [ ] Commit
+- [x] Owner sign-offs 1 to 3 (section 9)
+- [x] Write `reports/v10_preregistration.md` from sections 4 to 6
+- [x] Build and fingerprint `fresh_v10-24` with zero controller steps
+- [x] Write `NOTICE_V10_APACHE_2_0.txt`
+- [x] Commit
 
 ### Step 1: prove or kill each fix (24 to 25 December)
 - [ ] **Cold check first.** Replay V7 on `building_fresh_v8_4/fairbanks_0108` with hourly logging. Record start time, whether the 8-hour cap was hit, and whether heating ran at full power
 - [ ] If heating was already at full power from the earliest possible start, the building cannot be fixed. Drop Fix A
-- [ ] Build A, B and C as separate switches in `scripts/v10/v10_candidate.py`
+- [x] Build A, B and C as separate switches in `scripts/v10/v10_candidate.py`
 - [ ] Run each fix alone on the scenarios it can affect: roughly 80 episodes, 50 processor-hours, 3 to 5 hours of running
 - [ ] Apply the drop rules by script
 

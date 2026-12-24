@@ -1068,7 +1068,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="hero-copy">
-          <h1>Our Progress From Version 1 to Version 9</h1>
+          <h1>Our Progress From Version 1 to Version 10</h1>
           <p>
             One simple page showing when we built each version, what we tried to do, what we made
             better, and the score we got. A smaller number is always better.
@@ -1076,7 +1076,7 @@
         </div>
         <div class="live-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Version 7 stays live at 0.00948 (#601 / 1,358) · Version 9 beat V7 on 22 of 24 unseen tests (0 worse) but tripped a pre-set cold-peak rule</span>
+          <span>Version 7 stays live at 0.00948 · Version 10 is ready to test and waiting for the cluster</span>
         </div>
       </div>
 
@@ -1092,14 +1092,14 @@
           <span class="kpi-sub">22 wins, 2 ties · held on cold-peak rule</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Severe Cold Misses (V7)</span>
-          <span class="kpi-value">0 of 57</span>
-          <span class="kpi-sub">Zero drops over 5 °C (V3 had 64)</span>
+          <span class="kpi-label">Tests With Severe Cold (V7)</span>
+          <span class="kpi-value">2 of 24</span>
+          <span class="kpi-sub">Newest unseen tests · none in the 57 before</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Versions Sent &amp; Next</span>
-          <span class="kpi-value">4 sent</span>
-          <span class="kpi-sub">V7 stays live unless V9 passes all</span>
+          <span class="kpi-label">Version 10 Test Runs</span>
+          <span class="kpi-value">0 of 98</span>
+          <span class="kpi-sub">Waiting for free computers</span>
         </div>
       </div>
     </header>
@@ -1125,7 +1125,7 @@
         <div class="deadline-strip">
           <div class="deadline-row">
             <strong>Time used before the January 15 final deadline</strong>
-            <span>Day 24 of 47 · Version 9 on final 24 unseen tests (coding stops Dec 26), 23 days left</span>
+            <span>Day 24 of 47 · Version 10 waiting to be tested (coding stops Dec 28)</span>
           </div>
           <div class="progress-track" role="img" aria-label="Day 24 of 47 completed, with 23 days left until the January 15 final deadline.">
             <span class="progress-fill-done"></span>
@@ -1155,52 +1155,58 @@
               <span class="rail-date">Dec 2–3</span>
             </a>
 
-            <a class="rail-node bottom" style="--pos: 45%;" href="#v3-card">
+            <a class="rail-node bottom" style="--pos: 42%;" href="#v3-card">
               <span class="rail-date">Dec 15–16</span>
               <span class="rail-dot submitted" aria-hidden="true"></span>
               <span class="rail-label">V3 Sent<span>0.01000</span></span>
             </a>
 
-            <a class="rail-node top" style="--pos: 52%;" href="#v4-card">
+            <a class="rail-node top" style="--pos: 49%;" href="#v4-card">
               <span class="rail-label">V4 Stopped<span>−0.7%</span></span>
               <span class="rail-dot blocked" aria-hidden="true"></span>
               <span class="rail-date">Dec 17–18</span>
             </a>
 
-            <a class="rail-node bottom" style="--pos: 59%;" href="#v5-card">
+            <a class="rail-node bottom" style="--pos: 55%;" href="#v5-card">
               <span class="rail-date">Dec 19</span>
               <span class="rail-dot blocked" aria-hidden="true"></span>
               <span class="rail-label">V5 Stopped<span>−0.7%</span></span>
             </a>
 
-            <a class="rail-node top" style="--pos: 65%;" href="#v6-card">
+            <a class="rail-node top" style="--pos: 61%;" href="#v6-card">
               <span class="rail-label">V6 Stopped<span>−5.0%</span></span>
               <span class="rail-dot blocked" aria-hidden="true"></span>
               <span class="rail-date">Dec 20</span>
             </a>
 
-            <a class="rail-node bottom" style="--pos: 72%;" href="#v7-card">
+            <a class="rail-node bottom" style="--pos: 68%;" href="#v7-card">
               <span class="rail-date">Dec 21–22</span>
               <span class="rail-dot submitted" aria-hidden="true"></span>
               <span class="rail-label">V7 Best<span>0.00948</span></span>
             </a>
 
-            <a class="rail-node top" style="--pos: 78%;" href="#v8-card">
-              <span class="rail-label">V8 Stopped<span>−2.0% (Fail)</span></span>
+            <a class="rail-node top" style="--pos: 75%;" href="#v8-card">
+              <span class="rail-label">V8 Stopped<span>−2.0%</span></span>
               <span class="rail-dot blocked" aria-hidden="true"></span>
               <span class="rail-date">Dec 22–23</span>
             </a>
 
-            <a class="rail-node bottom" style="--pos: 85%;" href="#v9-card">
+            <a class="rail-node bottom" style="--pos: 82%;" href="#v9-card">
               <span class="rail-date">Dec 23–24</span>
               <span class="rail-dot blocked" aria-hidden="true"></span>
-              <span class="rail-label">V9 Final Test<span>Held on peak rule</span></span>
+              <span class="rail-label">V9 Held<span>−1.6%</span></span>
             </a>
 
-            <a class="rail-node top" style="--pos: 94%;" href="#next-card">
-              <span class="rail-label">Paper Due<span>$10k prize</span></span>
-              <span class="rail-dot upcoming" aria-hidden="true"></span>
+            <a class="rail-node top" style="--pos: 89%;" href="#v10-card">
+              <span class="rail-label">V10 Waiting<span>No result</span></span>
+              <span class="rail-dot running" aria-hidden="true"></span>
+              <span class="rail-date">Dec 24–28</span>
+            </a>
+
+            <a class="rail-node bottom" style="--pos: 96%;" href="#next-card">
               <span class="rail-date">Jan 15</span>
+              <span class="rail-dot upcoming" aria-hidden="true"></span>
+              <span class="rail-label">Paper Due<span>$10k prize</span></span>
             </a>
           </div>
         </div>
@@ -1208,6 +1214,7 @@
         <div class="legend" aria-label="Dot color guide">
           <span class="legend-item"><span class="legend-swatch submitted" aria-hidden="true"></span>Sent to Kaggle</span>
           <span class="legend-item"><span class="legend-swatch blocked" aria-hidden="true"></span>Not sent (safety check failed)</span>
+          <span class="legend-item"><span class="legend-swatch running" aria-hidden="true"></span>Working on it now</span>
           <span class="legend-item"><span class="legend-swatch upcoming" aria-hidden="true"></span>Coming up</span>
         </div>
       </section>
@@ -1303,11 +1310,12 @@
               </p>
             </div>
             <div class="insight-card warn">
-              <h3>Why V4, V5, V6, and V8 were not sent</h3>
+              <h3>Why V4, V5, V6, V8, and V9 were not sent</h3>
               <p>
                 V4–V6 all had brief cold drops above 5 °C. Version 8 finished all 100 cluster tests
                 on Dec 23 with a 2.0% main gain, then failed wrong-room limits in 3 cases, one
                 5.2 °C cold stress miss, and prototype match (with 23% more overnight swings).
+                Version 9 was held on one fixed cold rule.
               </p>
             </div>
             <div class="insight-card good">
@@ -1316,7 +1324,7 @@
                 Version 9 beat or tied Version 7 across all 74 tests (62 wins, 12 ties, zero losses),
                 including 1.6% better on 24 unseen buildings. Two freezing unseen buildings already
                 crossed our fixed cold-peak rule even under Version 7, so under our strict no-exception
-                rule Version 7 stays live unless you grant a formal exception.
+                rule Version 7 stays live. Version 9 gets a second test on new buildings, not an exception.
               </p>
             </div>
           </div>
@@ -1330,9 +1338,9 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter versions">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Show all (11)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Show all (12)</button>
           <button type="button" class="filter-btn" data-filter="submitted" aria-pressed="false">Sent (4)</button>
-          <button type="button" class="filter-btn" data-filter="blocked" aria-pressed="false">Not sent (4)</button>
+          <button type="button" class="filter-btn" data-filter="blocked" aria-pressed="false">Not sent (5)</button>
           <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Now &amp; next (2)</button>
         </div>
 
@@ -1620,12 +1628,46 @@
                   </ul>
                 </div>
               </div>
-              <p class="tl-outcome"><strong>Result:</strong> Officially failed the strict no-exception rule on the fixed cold-peak check, so Version 7 stays live by default and nothing was uploaded. Sending Version 9 would require an explicit owner rule exception, laptop speed check on 6 buildings, Kaggle rule confirmation, and updated license credit before December 26.</p>
+              <p class="tl-outcome"><strong>Result:</strong> Officially failed the strict no-exception rule on the fixed cold-peak check, so Version 7 stays live by default and nothing was uploaded. You chose a second test on new buildings instead of an exception.</p>
+            </article>
+          </li>
+
+          <li class="tl-item running" id="v10-card" data-status="live">
+            <div class="tl-date">Dec 24–28<span>In the queue</span></div>
+            <div class="tl-marker"><span class="tl-node running" aria-hidden="true"></span></div>
+            <article class="tl-card">
+              <div class="tl-head">
+                <div class="tl-title-group">
+                  <h3>Version 10 — Three small fixes on top of Version 9</h3>
+                  <span class="badge running">Waiting for the cluster</span>
+                </div>
+                <span class="score-chip">No results yet</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-block">
+                  <h4>What we are trying</h4>
+                  <ul>
+                    <li>Start morning heating earlier before extreme cold.</li>
+                    <li>Call a two-person room empty only after both people leave.</li>
+                    <li>Cool deeply at night only when it saves more than it costs.</li>
+                  </ul>
+                </div>
+                <div class="tl-block">
+                  <h4>What happens next</h4>
+                  <ul>
+                    <li><strong>Done:</strong> rules locked, six new unseen buildings sealed, code written.</li>
+                    <li><strong>Waiting:</strong> 98 test runs. They start when your other project frees the computers.</li>
+                    <li><strong>Then:</strong> each fix is kept or dropped by the locked rules.</li>
+                    <li><strong>Last:</strong> Versions 7, 9 and 10 meet once on the sealed buildings.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="tl-outcome"><strong>What it means:</strong> The best version that passes becomes our candidate. If none passes, Version 7 stays. Nothing is sent without your approval.</p>
             </article>
           </li>
 
           <li class="tl-item upcoming" id="next-card" data-status="live">
-            <div class="tl-date">Dec 23 – Jan 15<span>Next up</span></div>
+            <div class="tl-date">Dec 29 – Jan 15<span>Next up</span></div>
             <div class="tl-marker"><span class="tl-node upcoming" aria-hidden="true"></span></div>
             <article class="tl-card">
               <div class="tl-head">
@@ -1638,11 +1680,11 @@
               <div class="tl-body">
                 <div class="tl-block">
                   <h4>Lock our two Kaggle entries</h4>
-                  <p>Version 7 (0.00948, #601 of 1,358) and Version 3 (0.01000) stay our final pair. Before January 15, verify on Kaggle's Rules page whether best-of-2 selected entries or latest submission counts.</p>
+                  <p>Version 7 (0.00948) and Version 3 (0.01000) are our pair today. Version 9 or 10 could replace one if it passes. Before January 15, verify on Kaggle's Rules page whether best-of-2 selected entries or latest submission counts.</p>
                 </div>
                 <div class="tl-block">
                   <h4>Focus on the $10,000 research paper</h4>
-                  <p>Use the remaining three weeks for our Round 2 paper ($10,000 prize pool, 12 awards, no minimum leaderboard rank), reporting scores three ways: as scored, with freeze protection, and with all heat billed.</p>
+                  <p>From December 29 all time goes to our Round 2 paper ($10,000 prize pool, 12 awards, no minimum leaderboard rank), reporting scores three ways: as scored, with freeze protection, and with all heat billed.</p>
                 </div>
               </div>
             </article>
@@ -1741,7 +1783,7 @@
                 <td>0.00561</td>
                 <td>0.00666 (−4.7% vs V3)</td>
                 <td>0.00948 (#601)</td>
-                <td>No (0 of 57 tests; max 3.79 °C)</td>
+                <td>No in 57 tests; yes in 2 of 24 newer winter tests (13.7 °C)</td>
               </tr>
               <tr>
                 <th scope="row">Version 8</th>
@@ -1760,6 +1802,15 @@
                 <td>0.01045 (−1.6% vs V7, 22W/2T/0L)</td>
                 <td>Not sent (V7 stays)</td>
                 <td>Matched V7 on 2 winter buildings (307 vs 308 steps; max wrong 2.8 °C)</td>
+              </tr>
+              <tr>
+                <th scope="row">Version 10</th>
+                <td>Dec 24–28</td>
+                <td><span class="badge running">Waiting to be tested</span></td>
+                <td>No result yet</td>
+                <td>Sealed, not opened</td>
+                <td>Not sent</td>
+                <td>No result yet</td>
               </tr>
             </tbody>
           </table>
@@ -1786,6 +1837,7 @@
                 <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.COMPLETE</code>, Public LB <code>0.00948</code>, live Rank <code>#601 / 1,358</code>, initial <code>#581 / 1,327</code>, <code>−5.20%</code> vs V3 <code>0.01000</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
                 <li><strong>V8</strong> (Stopped at Stage 8A, <code>VERDICT: FAIL</code>): <code>src/sb_ctrl_v8/</code> hash <code>d86d73ab834ead80</code>, Speed HPC array <code>1830538</code> (<code>100/100 COMPLETED 0:0</code> at <code>2026-12-23 14:28:58 UTC</code>, synced to <code>reports/v8_stage8a/</code>, zero active <code>sb_*</code> jobs). Untouched holdout bank <code>fresh_v8-24</code> (<code>bank_sha256 = 7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9</code>) stayed sealed at <code>0</code> controller steps.</li>
                 <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A <code>6/6 PASS</code>, Gateway Parity <code>PASS</code>, Stage 9B <code>VERDICT: FAIL</code> on absolute <code>B3_tail</code> — held under zero-waiver lock): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). Submission bundle <code>bundle_hash = feb820a29483e593</code> (<code>submissions/sub_v9_slotA_bounded_release_mpc.{py,ipynb}</code>, <code>kaggle_push_v9/slotA/</code>) passed full <code>8,641</code>-step gateway parity (Speed <code>1835291</code> on <code>speed-21</code>, <code>building_train_8/atlanta_1</code>, <code>abs_diff_sub_vs_gw = 0.0</code>, <code>abs_diff = 5.23e-11 &lt;= 1e-9</code>, <code>action_hash_exact_match = true</code>, <code>5.436 ms/step</code>, <code>notice_and_license_verified = true</code>). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>): bit-for-bit <code>0.0</code> diff. Stage 9A Speed array <code>1834680</code> completed <code>50/50 0:0</code> (<code>105/105</code> episodes -> <code>6/6 PASS</code>, commit <code>ac6618d</code>). Stage 9B Speed array <code>1835265</code> completed <code>24/24 0:0</code> (<code>48/48</code> episodes on <code>fresh_v8-24</code>, <code>0</code> `.err` logs, <code>0</code> node mismatches -> <code>reports/holdout/v9_stage9b/summary.md</code>): <strong><code>VERDICT: FAIL</code></strong> (<code>B1_benefit</code> PASS, <code>B2_no_harm</code> PASS, <code>B3_tail</code> FAIL, <code>B5_clean_run</code> <code>MISSING EVIDENCE</code> pending optional 6-episode Mac speed re-timing).</li>
+                <li><strong>V10</strong> (Step 0 locked, Step 1 queued): rules <code>reports/v10_preregistration.md</code> (commit <code>509a2e4</code>), Step 1 code <code>scripts/v10/</code> (<code>step1_hash = d95cab784cccf3fe</code>, commit <code>2a6656a</code>), Stage 10A/10B tools (commit <code>c14162a</code>), unit tests <code>13/13</code>. Unseen bank <code>fresh_v10-24</code> (<code>bank_sha256 = 17cc73ace17fe614908adbebca4f154d59838b69d74c3ce7ff6d36a9aaa0092f</code>) at <code>0</code> controller steps. Speed trial <code>1845850</code> (<code>6</code> short runs, waits for <code>1828115</code>) and full batch <code>1845851</code> (<code>98</code> episodes, waits for the trial). <code>src/sb_ctrl_v10/</code> does not exist yet.</li>
               </ul>
             </div>
           </details>
