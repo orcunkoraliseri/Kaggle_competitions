@@ -1076,7 +1076,7 @@
         </div>
         <div class="live-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Version 7 stays live at 0.00948 · Version 10 is ready to test and waiting for the cluster</span>
+          <span>Version 7 stays live at 0.00948 · V10 fixes dropped · Version 9 second unseen test is running now</span>
         </div>
       </div>
 
@@ -1097,9 +1097,9 @@
           <span class="kpi-sub">Newest unseen tests · none in the 57 before</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Version 10 Test Runs</span>
-          <span class="kpi-value">0 of 98</span>
-          <span class="kpi-sub">Waiting for free computers</span>
+          <span class="kpi-label">Current Cluster Run</span>
+          <span class="kpi-value">24 of 24 live</span>
+          <span class="kpi-sub">V9 vs V7 on 6 new unseen buildings</span>
         </div>
       </div>
     </header>
@@ -1125,9 +1125,9 @@
         <div class="deadline-strip">
           <div class="deadline-row">
             <strong>Time used before the January 15 final deadline</strong>
-            <span>Day 24 of 47 · Version 10 waiting to be tested (coding stops Dec 28)</span>
+            <span>Day 25 of 47 · V10 fixes dropped; Version 9 unseen test running (coding stops Dec 28)</span>
           </div>
-          <div class="progress-track" role="img" aria-label="Day 24 of 47 completed, with 23 days left until the January 15 final deadline.">
+          <div class="progress-track" role="img" aria-label="Day 25 of 47 completed, with 22 days left until the January 15 final deadline.">
             <span class="progress-fill-done"></span>
             <span class="progress-fill-live"></span>
           </div>
@@ -1198,9 +1198,9 @@
             </a>
 
             <a class="rail-node top" style="--pos: 89%;" href="#v10-card">
-              <span class="rail-label">V10 Waiting<span>No result</span></span>
+              <span class="rail-label">V10 Dropped<span>V9 testing</span></span>
               <span class="rail-dot running" aria-hidden="true"></span>
-              <span class="rail-date">Dec 24–28</span>
+              <span class="rail-date">Dec 25</span>
             </a>
 
             <a class="rail-node bottom" style="--pos: 96%;" href="#next-card">
@@ -1633,36 +1633,36 @@
           </li>
 
           <li class="tl-item running" id="v10-card" data-status="live">
-            <div class="tl-date">Dec 24–28<span>In the queue</span></div>
+            <div class="tl-date">Dec 24–25<span>Running now</span></div>
             <div class="tl-marker"><span class="tl-node running" aria-hidden="true"></span></div>
             <article class="tl-card">
               <div class="tl-head">
                 <div class="tl-title-group">
-                  <h3>Version 10 — Three small fixes on top of Version 9</h3>
-                  <span class="badge running">Waiting for the cluster</span>
+                  <h3>Version 10 fixes dropped — Version 9 second unseen test running</h3>
+                  <span class="badge running">Running on cluster</span>
                 </div>
-                <span class="score-chip">No results yet</span>
+                <span class="score-chip">24 paired tests live</span>
               </div>
               <div class="tl-body">
                 <div class="tl-block">
-                  <h4>What we are trying</h4>
+                  <h4>What the 98 fix tests showed</h4>
                   <ul>
-                    <li>Start morning heating earlier before extreme cold.</li>
-                    <li>Call a two-person room empty only after both people leave.</li>
-                    <li>Cool deeply at night only when it saves more than it costs.</li>
+                    <li><strong>Earlier cold heating (dropped):</strong> cut cold peaks, but extra fuel cost made scores worse.</li>
+                    <li><strong>Two-person room releases (dropped):</strong> helped overall in hot weather, but hurt one building too much.</li>
+                    <li><strong>Selective night cooling (dropped):</strong> slightly worse overall and hurt several buildings.</li>
                   </ul>
                 </div>
                 <div class="tl-block">
-                  <h4>What happens next</h4>
+                  <h4>What is running now</h4>
                   <ul>
-                    <li><strong>Done:</strong> rules locked, six new unseen buildings sealed, code written.</li>
-                    <li><strong>Waiting:</strong> 98 test runs. They start when your other project frees the computers.</li>
-                    <li><strong>Then:</strong> each fix is kept or dropped by the locked rules.</li>
-                    <li><strong>Last:</strong> Versions 7, 9 and 10 meet once on the sealed buildings.</li>
+                    <li><strong>No V10 built:</strong> all three fixes failed their locked rules, so we skipped building V10.</li>
+                    <li><strong>Running now:</strong> Version 9 vs Version 7 across 24 tests on 6 brand-new unseen buildings.</li>
+                    <li><strong>When done:</strong> expected in about 2 to 3 hours, then scored by the locked pass/fail script.</li>
+                    <li><strong>Next step:</strong> if Version 9 passes, review sign-offs before any upload; else Version 7 stays.</li>
                   </ul>
                 </div>
               </div>
-              <p class="tl-outcome"><strong>What it means:</strong> The best version that passes becomes our candidate. If none passes, Version 7 stays. Nothing is sent without your approval.</p>
+              <p class="tl-outcome"><strong>What it means:</strong> All three extra fixes were cleanly ruled out, and Version 9 is getting its clean, pre-agreed second test right now. Nothing is sent to Kaggle without your approval.</p>
             </article>
           </li>
 
@@ -1804,13 +1804,13 @@
                 <td>Matched V7 on 2 winter buildings (307 vs 308 steps; max wrong 2.8 °C)</td>
               </tr>
               <tr>
-                <th scope="row">Version 10</th>
-                <td>Dec 24–28</td>
-                <td><span class="badge running">Waiting to be tested</span></td>
-                <td>No result yet</td>
-                <td>Sealed, not opened</td>
+                <th scope="row">Version 10 / V9 Retest</th>
+                <td>Dec 24–25</td>
+                <td><span class="badge running">V10 dropped · V9 testing</span></td>
+                <td>All 3 fixes dropped (98/98 done)</td>
+                <td>24 new unseen tests running now</td>
                 <td>Not sent</td>
-                <td>No result yet</td>
+                <td>Waiting for unseen test finish</td>
               </tr>
             </tbody>
           </table>
@@ -1837,7 +1837,7 @@
                 <li><strong>V7</strong> (Slot A Submitted, <code>PROMOTE_V7_SLOT_A_RULE_B</code>, <code>tail_safe_claim = False</code>): Kaggle Ref <code>60239807</code> (<code>SubmissionStatus.COMPLETE</code>, Public LB <code>0.00948</code>, live Rank <code>#601 / 1,358</code>, initial <code>#581 / 1,327</code>, <code>−5.20%</code> vs V3 <code>0.01000</code>), kernel <code>orcunkoraliseri/sb-v7-slota-v11-stable-physics-mpc</code> v1 (<code>COMPLETE</code> in <code>915 s</code>, <code>atlanta_2 = -0.002608</code>), <code>src/sb_ctrl_v7/</code> hash <code>ec3490f849fe6378</code>, <code>bundle_hash = 4d400a18c5263a71</code>, Apache-2.0 credit in <code>NOTICE_V7_APACHE_2_0.txt</code> (<code>fhjzwh</code>, <code>zhk567</code>, <code>vitorhugobarbedo</code>, <code>nmindui</code>, <code>mors1337</code>).</li>
                 <li><strong>V8</strong> (Stopped at Stage 8A, <code>VERDICT: FAIL</code>): <code>src/sb_ctrl_v8/</code> hash <code>d86d73ab834ead80</code>, Speed HPC array <code>1830538</code> (<code>100/100 COMPLETED 0:0</code> at <code>2026-12-23 14:28:58 UTC</code>, synced to <code>reports/v8_stage8a/</code>, zero active <code>sb_*</code> jobs). Untouched holdout bank <code>fresh_v8-24</code> (<code>bank_sha256 = 7d058f81828b114e0d4ed1a3623901f9f990194ebd3d14826160f811eb711ac9</code>) stayed sealed at <code>0</code> controller steps.</li>
                 <li><strong>V9</strong> (<code>v13_bounded_release_mpc</code>, Stage 9A <code>6/6 PASS</code>, Gateway Parity <code>PASS</code>, Stage 9B <code>VERDICT: FAIL</code> on absolute <code>B3_tail</code> — held under zero-waiver lock): locked pre-registration <code>reports/v9_preregistration.md</code> (<code>16:37 UTC</code>), <code>src/sb_ctrl_v9/</code> hash <code>472ff455d94cce8a</code> (<code>tests/test_v9_package.py</code> <code>8/8 PASS</code>; AST bundle audit <code>PASS</code>; V7 <code>ec3490f849fe6378</code> &amp; V8 <code>d86d73ab834ead80</code> untouched). Submission bundle <code>bundle_hash = feb820a29483e593</code> (<code>submissions/sub_v9_slotA_bounded_release_mpc.{py,ipynb}</code>, <code>kaggle_push_v9/slotA/</code>) passed full <code>8,641</code>-step gateway parity (Speed <code>1835291</code> on <code>speed-21</code>, <code>building_train_8/atlanta_1</code>, <code>abs_diff_sub_vs_gw = 0.0</code>, <code>abs_diff = 5.23e-11 &lt;= 1e-9</code>, <code>action_hash_exact_match = true</code>, <code>5.436 ms/step</code>, <code>notice_and_license_verified = true</code>). 3-node <code>speed1</code> determinism check (<code>1834620/1834621/1834647</code> on <code>speed-07/08/11</code>, <code>OPENBLAS_CORETYPE=SkylakeX</code>): bit-for-bit <code>0.0</code> diff. Stage 9A Speed array <code>1834680</code> completed <code>50/50 0:0</code> (<code>105/105</code> episodes -> <code>6/6 PASS</code>, commit <code>ac6618d</code>). Stage 9B Speed array <code>1835265</code> completed <code>24/24 0:0</code> (<code>48/48</code> episodes on <code>fresh_v8-24</code>, <code>0</code> `.err` logs, <code>0</code> node mismatches -> <code>reports/holdout/v9_stage9b/summary.md</code>): <strong><code>VERDICT: FAIL</code></strong> (<code>B1_benefit</code> PASS, <code>B2_no_harm</code> PASS, <code>B3_tail</code> FAIL, <code>B5_clean_run</code> <code>MISSING EVIDENCE</code> pending optional 6-episode Mac speed re-timing).</li>
-                <li><strong>V10</strong> (Step 0 locked, Step 1 queued): rules <code>reports/v10_preregistration.md</code> (commit <code>509a2e4</code>), Step 1 code <code>scripts/v10/</code> (<code>step1_hash = d95cab784cccf3fe</code>, commit <code>2a6656a</code>), Stage 10A/10B tools (commit <code>c14162a</code>), unit tests <code>13/13</code>. Unseen bank <code>fresh_v10-24</code> (<code>bank_sha256 = 17cc73ace17fe614908adbebca4f154d59838b69d74c3ce7ff6d36a9aaa0092f</code>) at <code>0</code> controller steps. Speed trial <code>1845850</code> (<code>6</code> short runs, waits for <code>1828115</code>) and full batch <code>1845851</code> (<code>98</code> episodes, waits for the trial). <code>src/sb_ctrl_v10/</code> does not exist yet.</li>
+                <li><strong>V10 Step 1 (DONE — all 3 fixes dropped) &amp; Stage 10B (`--v9-only`, RUNNING):</strong> rules <code>reports/v10_preregistration.md</code> (commit <code>509a2e4</code>), Step 1 code <code>scripts/v10/</code> (<code>step1_hash = d95cab784cccf3fe</code>, commit <code>2a6656a</code>), Stage 10A/10B tools (commit <code>c14162a</code>). Speed trial <code>1845850</code> (<code>6/6 COMPLETED 0:0</code>) and full Step 1 batch <code>1845851</code> (<code>98/98 COMPLETED 0:0</code>, <code>0</code> `.err` logs) synced to <code>reports/v10_step1/summary.json</code>: <code>missing = {}</code>, <code>faults = []</code>, <code>saved_v9_usable = true</code> (<code>0.0</code> diff on <code>5/5</code> repeats). Cold check cut comfort loss <code>6.24%</code> (<code>13.68 -&gt; 10.59 K</code>) but raised total MAE <code>+6.26%</code>. All three fixes failed locked drop rules: Fix A <code>keep=False</code> (target <code>+1.85%</code>, worst <code>+11.40%</code>), Fix B <code>keep=False</code> (hot <code>-1.09%</code>, rest <code>0.0%</code>, worst hot <code>+1.36%</code>), Fix C <code>keep=False</code> (<code>39</code> used, <code>+0.09%</code>, worst <code>+6.88%</code>). No <code>src/sb_ctrl_v10/</code> built; Stage 10A skipped. Unseen bank <code>fresh_v10-24</code> (<code>bank_sha256 = 17cc73ace17fe614908adbebca4f154d59838b69d74c3ce7ff6d36a9aaa0092f</code>) opened once for Stage 10B (<code>--v9-only</code>, <code>reports/holdout/v10_stage10b/manifest.json</code>): Speed array <code>1859735</code> (<code>sb_v10_10b</code>, <code>24/24 RUNNING</code> on <code>speed1</code>, paired <code>V7a</code> + <code>V9</code>, <code>28/32</code> total CPUs incl. <code>1859729</code>).</li>
               </ul>
             </div>
           </details>
@@ -1877,7 +1877,7 @@
     </main>
 
     <footer>
-      Updated 2026-12-24 UTC · Smart Buildings Competition (NeurIPS 2026) · All numbers match our saved reports.
+      Updated 2026-12-25 UTC · Smart Buildings Competition (NeurIPS 2026) · All numbers match our saved reports.
     </footer>
   </div>
 

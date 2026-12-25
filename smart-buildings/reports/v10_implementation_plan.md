@@ -1,6 +1,6 @@
 # Version 10 Implementation Plan
 
-*Written 24 December 2026. Status: STARTED on 24 December 2026 on the owner's go-ahead. The binding rules are in `reports/v10_preregistration.md`; live state is in the manager prompt.*
+*Written 24 December 2026. Status: Step 1 DONE on 25 December 2026 — all three fixes dropped (`reports/v10_step1/summary.json`); Steps 2–3 skipped; Stage 10B (`--v9-only`, Speed `1859735`) running now. The binding rules are in `reports/v10_preregistration.md`; live state is in the manager prompt.*
 
 *Basis: saved results from the V8 and V9 stages and the V7 holdout, plus a read of the V7 and V9 code. No new simulation was run for this plan. Targets marked "estimate" are judgement, not results.*
 
@@ -240,27 +240,27 @@ All simulation runs go to Speed, at most 32 processors across all your projects.
 - [x] Write `NOTICE_V10_APACHE_2_0.txt`
 - [x] Commit
 
-### Step 1: prove or kill each fix (24 to 25 December)
-- [ ] **Cold check first.** Replay V7 on `building_fresh_v8_4/fairbanks_0108` with hourly logging. Record start time, whether the 8-hour cap was hit, and whether heating ran at full power
-- [ ] If heating was already at full power from the earliest possible start, the building cannot be fixed. Drop Fix A
+### Step 1: prove or kill each fix (24 to 25 December) — DONE (all 3 dropped)
+- [x] **Cold check first.** Replay V7 on `building_fresh_v8_4/fairbanks_0108` with hourly logging. Record start time, whether the 8-hour cap was hit, and whether heating ran at full power (`comfort_cut = 6.24%`, peak `13.68 -> 10.59 K`, but total MAE `+6.26%` worse)
+- [x] If heating was already at full power from the earliest possible start, the building cannot be fixed. Drop Fix A (cold check allowed Fix A to be judged, then Fix A failed its own rule: `+1.85%` target, `+11.40%` worst)
 - [x] Build A, B and C as separate switches in `scripts/v10/v10_candidate.py`
-- [ ] Run each fix alone on the scenarios it can affect: roughly 80 episodes, 50 processor-hours, 3 to 5 hours of running
-- [ ] Apply the drop rules by script
+- [x] Run each fix alone on the scenarios it can affect: `1845850` (`6/6`) + `1845851` (`98/98`, `0:0`, `0` faults, `0.0` V9 repeat diff)
+- [x] Apply the drop rules by script (`reports/v10_step1/summary.json`: Fix A, B, C all `keep: false`)
 
-**Stop here if all three are dropped.** V9 goes straight to Stage 10B.
+**Stopped here as all three were dropped.** V9 went straight to Stage 10B (`1859735`, `24/24 RUNNING`).
 
-### Step 2: build the package (25 December)
+### Step 2: build the package (25 December) — SKIPPED (all 3 fixes dropped)
 - [ ] `src/sb_ctrl_v10/` with only the surviving fixes. V7, V8 and V9 packages stay untouched
 - [ ] `tests/test_v10_package.py`: same-code check, each switch, detector fault fallback, two-person departure cases, never starts later than V7
 - [ ] Record the V10 fingerprint and commit
 
-### Step 3: Stage 10A (25 to 26 December)
+### Step 3: Stage 10A (25 to 26 December) — SKIPPED (all 3 fixes dropped)
 - [ ] V10 on 74 scenarios plus the repeat checks: about 40 processor-hours, 2 to 4 hours of running
 - [ ] Summarise by script. Report overnight swings whatever the verdict
 
-### Step 4: Stage 10B (26 to 27 December)
-- [ ] 24 tasks, each running V7, V9 and V10 on one node: about 65 processor-hours, 3 to 5 hours of running
-- [ ] Open the bank once
+### Step 4: Stage 10B (25 December — RUNNING NOW, `1859735`, V7 + V9 only)
+- [ ] 24 tasks, each running V7 and V9 on one node (`1859735`, `24/24 RUNNING` on `speed1`)
+- [x] Open the bank once (`--open-holdout`, `reports/holdout/v10_stage10b/manifest.json`)
 
 ### Step 5: package and decide (27 to 28 December)
 - [ ] Build the notebook and run the full gateway match (about 15 minutes)
