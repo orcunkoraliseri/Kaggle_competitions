@@ -1,6 +1,6 @@
 # Smart Buildings Competition — Manager Prompt
 
-> **NOW (`2026-12-27 13:35 UTC`): Round 2 paper in progress. Read "ROUND 2 PAPER — START HERE" below first.**
+> **NOW (`2026-12-27 22:29 UTC`): Round 2 paper written and reviewed twice; ON HOLD until 2026-12-30. Read "ROUND 2 PAPER — START HERE" below first.**
 >
 > **Previous state (`2026-12-26 19:33 UTC`): CODING COMPLETE — V9 (`60500284`, 6th Kaggle submission, 5th submitted version) IS SCORED `COMPLETE` ON KAGGLE: PUBLIC LB `0.00917` (Rank `#545 / 1,510`, top `36.1%`, tied ranks `536–545`, `-3.27%` vs V7 `60239807 = 0.00948`, `-8.30%` vs V3 `0.01000`, `21,439` total team entries).** Stage 10B (`--v9-only`, `1859735`, `24/24 0:0`, `fresh_v10-24`) gave `V9 -1.21%` (`19W/4T/1L`, `10B1–10B3 PASS`, `10B4 FAIL` ONLY at `18.86 ms > 15.0 ms` on 222-room `building_fresh_v10_6` -> locked script verdict `V7`); owner waived the speed rule and uploaded V9 (`orcunkoraliseri/sb-v9-slota-v13-bounded-release-mpc` v1, `COMPLETE` in `836 s`, Apache-2.0 attributed). Next focus: select final 2 entries `{V9 60500284, V7 60239807}` before `2027-01-15 17:59:59 UTC`, and write the `$10,000` Round 2 paper. See the Version 10 & V9 Submission block below.
 >
@@ -24,23 +24,23 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 
 ---
 
-## LIVE HANDOFF STATE — START HERE (`2026-12-27 13:35 UTC` — **PAPER IN PROGRESS** | **CODING COMPLETE: V9 SCORED `0.00917` (`#545 / 1,510`, `60500284`, `COMPLETE`, `-3.27%` vs V7)** | V7 [`60239807`, `0.00948`] LIVE | PAPER RUNS HANDED TO GEMINI, SUBMISSION NOT CONFIRMED | PAPER DUE [`Jan 15`])
+## LIVE HANDOFF STATE — START HERE (`2026-12-27 22:29 UTC` — **PAPER ON HOLD UNTIL `2026-12-30`** | **CODING COMPLETE: V9 SCORED `0.00917` (`#545 / 1,510`, `60500284`, `COMPLETE`, `-3.27%` vs V7)** | V7 [`60239807`, `0.00948`] LIVE | PAPER WRITTEN, REVIEWED TWICE; AUTHOR DETAILS AND FOUR CONTEST RULES MISSING | PAPER DUE [`Jan 15`])
 
-### ROUND 2 PAPER — START HERE (`2026-12-27 13:35 UTC`, newest block; replaces every older "next session" list below)
-- **Where we are:** coding is finished and the paper is being built in `paper/` from [`paper/plan.md`](../paper/plan.md) (tickets `T01`–`T14c`). Plan fixes and `T01` (paper checker, `9/9` tests) are done and were checked.
-- **Running now:** Gemini (Antigravity) has [`paper_round2_run_T03_prompt.md`](archive/paper_round2_run_T03_prompt.md) and the owner's approval to submit the `T03` runs it describes. `33` runs are planned: `31`, plus `2` V9 freeze-OFF runs. At `13:32 UTC` the script on the Mac had the three requested fixes in it (not reviewed), but `paper/runs/` did not exist. Whether the jobs were submitted is **not confirmed**. Cutoff for these runs: `2026-12-30`.
-- **Check when Gemini reports, against the files, not its message:**
-  1. All `33` runs are there, and each ran the full `8,640` steps.
-  2. The billing check passes (error below `1.0e-6`) and is enforced, not only saved.
-  3. V9 repeats match its saved results; the `2` V9 freeze-OFF runs (`building_train_2/fairbanks_2`, `building_train_8/fairbanks_8`) exist.
-  4. The `T03` Verify step passes and both result tables are written.
-  5. Nothing outside `paper/` changed. Then go to `T05`.
-- **While the owner is out (message written `2026-12-27` for the same Gemini session):** check first that the jobs are not already submitted, finish `T03`, then do `T05` and `T06` only if everything passes. Stop before `T07`; write no paper text. Report goes to `paper/step3_gemini.md`. When the owner says "I'm back", read that report and run the checks above, plus `T05` and `T06`.
-- **What blocks what:** `T02` (is review blind?) blocks `T07`–`T14c`. `T04` (OpenReview search) blocks `T10`–`T11`. `T01` and `T03` block `T05`.
+### ROUND 2 PAPER — START HERE (`2026-12-27 22:29 UTC`, newest block; replaces every older "next session" list below)
+- **Where we are:** the paper is written and has had two full reviews. `T01`–`T14b` in [`paper/plan.md`](../paper/plan.md) are done (`T04`, the OpenReview search, on abstracts only). The owner paused the work until `2026-12-30`. Start nothing new before the owner says so.
+- **State of the files (checked `2026-12-27`):**
+  1. `paper/build/paper.pdf`: `8` main pages (the limit), `18` in total.
+  2. Paper checker: `10` pass, `0` fail, `1` unknown (the open contest rules below). `12/12` unit tests pass.
+  3. `paper/release/sb26_round2_repro.zip`: rebuilt, and its own check passes.
+  4. First review: all `12` findings fixed. Second review ([`paper/review_final_2026-12-27.md`](../paper/review_final_2026-12-27.md)): `7` of `8` fixed by Claude. The eighth would edit `NOTICE_V7_APACHE_2_0.txt`, part of the submitted package, so it was left out on purpose. Do not redo it.
+- **Working split:** the owner asked Claude to finish the rest (`2026-12-27`). No more Gemini prompts are needed for the paper.
+- **Frozen:** no new experiments, claims or figures; only cuts and small corrections.
 - **Owner's own tasks (open):**
-  1. `T02`: blind-review rule, page limit, deadline time zone, and the template saved in `paper/template/`.
-  2. `T04`: search OpenReview for `OptSplit`, `oscillation`, `heat pump`, `180 kW`.
-  3. Select `{V9 60500284, V7 60239807}` as the final 2 entries on Kaggle before `2027-01-15 17:59:59 UTC`.
+  1. Give the author name, affiliation and email to print in the paper.
+  2. Confirm four rules, still `UNKNOWN` in `paper/step0_rules.json`: deadline time zone; judging criteria and whether code is required; policy on AI use and several papers; number of final Kaggle entries. The second review lists web-search hints for some of these; they are not confirmed on the live pages.
+  3. Check that a Round 2 form is open on OpenReview (it showed as expired on `2026-12-27`).
+  4. Select `{V9 60500284, V7 60239807}` as the final 2 entries on Kaggle before `2027-01-15 17:59:59 UTC`.
+- **Next, once those answers are in (`T14c`):** add the author block and rules, rebuild the paper and package, check that the main text is still `8` pages, run `check_paper.py --final` (it fails until then), view every page, and hand the files to the owner, who uploads by hand.
 - **Team:** any team plans are kept in Claude's private notes, not here, because this repository is public. Share no code or data outside an official Kaggle team.
 - **Leaderboard (`2026-12-27 13:20 UTC`):** V9 `0.00917`, rank `577 / 1,540`; first place `0.00761`.
 - **Roles:** Gemini builds. Separate read-only sessions (Opus and Gemini) review. Claude guides: it checks results and gives the owner one next message, as an `.md` path.
@@ -50,7 +50,7 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
   - Commit, push, upload, submit a cluster job or install only when the owner says so. No simulations on the Mac. At most `32` CPUs in total on Speed; never touch the owner's other jobs.
   - If review is blind, stop: the draft must not go to Gemini or any outside reviewer.
   - Simulations take time; writing, figures and tables take hours, not days. Keep replies short.
-- **This GitHub repository is public (checked `2026-12-27`).** Do not push `paper/`, the `paper_round2_*` prompts or `PAPER_ROUND2_TIMELINE.html` until the owner has settled the blind-review rule (`T02`) and says to push them.
+- **This GitHub repository is public (checked `2026-12-27`).** Do not push `paper/`, the `paper_round2_*` prompts or `PAPER_ROUND2_TIMELINE.html` until the owner says to push them (review is not blind, settled `2026-12-27`).
 - **Files:** [`PAPER_ROUND2_TIMELINE.html`](../PAPER_ROUND2_TIMELINE.html) (one-page status). Finished prompts are in `Prompt/archive/`, including the older `paper_round2_continue_prompt.md`, which this block replaces.
 
 ### Version 10 & V9 Submission — Stage 10B Done, V9 Scored `0.00917` (`2026-12-26 19:33 UTC`, history; the paper block above is newest)
