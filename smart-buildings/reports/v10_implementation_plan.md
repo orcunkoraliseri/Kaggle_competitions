@@ -1,6 +1,6 @@
 # Version 10 Implementation Plan
 
-*Written 24 December 2026. Status: Step 1 DONE on 25 December 2026 — all three fixes dropped (`reports/v10_step1/summary.json`); Steps 2–3 skipped; Stage 10B (`--v9-only`, Speed `1859735`) running now. The binding rules are in `reports/v10_preregistration.md`; live state is in the manager prompt.*
+*Written 24 December 2026. Status: DONE on 26 December 2026 — Step 1 dropped all three fixes (`reports/v10_step1/summary.json`); Steps 2–3 skipped; Stage 10B (`--v9-only`, Speed `1859735`, `24/24 0:0`) scored `V9 -1.21%` (`10B1–10B3 PASS`, `10B4 FAIL` at `18.86 ms > 15.0 ms` on 222-room `building_fresh_v10_6`, locked script verdict `V7`); owner waived the speed limit and V9 was submitted to Kaggle as ref `60500284` (6th entry, 5th version, Apache-2.0 attributed) and **scored `0.00917` (`SubmissionStatus.COMPLETE`, Rank `#545 / 1,510`, top `36.1%`, `-3.27%` vs V7 `0.00948`)**. The binding rules are in `reports/v10_preregistration.md`; live state is in the manager prompt.*
 
 *Basis: saved results from the V8 and V9 stages and the V7 holdout, plus a read of the V7 and V9 code. No new simulation was run for this plan. Targets marked "estimate" are judgement, not results.*
 
@@ -247,7 +247,7 @@ All simulation runs go to Speed, at most 32 processors across all your projects.
 - [x] Run each fix alone on the scenarios it can affect: `1845850` (`6/6`) + `1845851` (`98/98`, `0:0`, `0` faults, `0.0` V9 repeat diff)
 - [x] Apply the drop rules by script (`reports/v10_step1/summary.json`: Fix A, B, C all `keep: false`)
 
-**Stopped here as all three were dropped.** V9 went straight to Stage 10B (`1859735`, `24/24 RUNNING`).
+**Stopped here as all three were dropped.** V9 went straight to Stage 10B (`1859735`, completed `2026-12-25` and scored `2026-12-26`).
 
 ### Step 2: build the package (25 December) — SKIPPED (all 3 fixes dropped)
 - [ ] `src/sb_ctrl_v10/` with only the surviving fixes. V7, V8 and V9 packages stay untouched
@@ -258,17 +258,18 @@ All simulation runs go to Speed, at most 32 processors across all your projects.
 - [ ] V10 on 74 scenarios plus the repeat checks: about 40 processor-hours, 2 to 4 hours of running
 - [ ] Summarise by script. Report overnight swings whatever the verdict
 
-### Step 4: Stage 10B (25 December — RUNNING NOW, `1859735`, V7 + V9 only)
-- [ ] 24 tasks, each running V7 and V9 on one node (`1859735`, `24/24 RUNNING` on `speed1`)
+### Step 4: Stage 10B (25–26 December — DONE, `1859735`, V7 + V9 only)
+- [x] 24 tasks, each running V7 and V9 on one node (`1859735`, `24/24 COMPLETED 0:0`, `48/48` JSONs synced)
 - [x] Open the bank once (`--open-holdout`, `reports/holdout/v10_stage10b/manifest.json`)
+- [x] Score with `summarize_v10_stage.py` (`reports/holdout/v10_stage10b/summary.json`: `V9 -1.21%`, `19W/4T/1L`, `10B1–10B3 PASS`, `10B4 FAIL` at `18.86 ms > 15.0 ms` on 222-room `building_fresh_v10_6`, locked script verdict `V7`)
 
-### Step 5: package and decide (27 to 28 December)
-- [ ] Build the notebook and run the full gateway match (about 15 minutes)
-- [ ] Complete owner sign-offs 4 to 6
-- [ ] Upload only after explicit approval
-- [ ] Update the project board, timeline and manager prompt
+### Step 5: package and decide (26 December — DONE)
+- [x] Ready V9 bundle verified (`kaggle_push_v9/slotA/`, `bundle_hash = feb820a29483e593`, gateway parity `5.23e-11` PASS, verbatim Apache-2.0 notices + license text)
+- [x] Kaggle Rules verified (up to 2 final submissions selectable); owner granted post-hoc speed-rule waiver and approved upload
+- [x] Pushed `orcunkoraliseri/sb-v9-slota-v13-bounded-release-mpc` v1 (`COMPLETE` in `836 s`) -> submitted ref `60500284` (`2026-12-26 12:51:35 UTC`, 6th entry, 5th version) -> **`COMPLETE` Public LB `0.00917` (`#545 / 1,510`, top `36.1%`, `-3.27%` vs V7 `0.00948`)**
+- [x] Updated the project board, timeline, and manager prompt
 
-**29 December onwards: paper only.** V10 gives it a useful result either way: when predictive warm-up pays, and why a safety rule should be relative to a baseline.
+**26 December onwards: paper only** (plus manually selecting `{V9 60500284, V7 60239807}` as final 2 entries before `2027-01-15 17:59:59 UTC`). V10 gives the paper useful findings: when predictive warm-up does not pay, why a safety rule should be relative to a baseline, and full disclosure of the lock lift and speed-rule waiver.
 
 ### Files to reuse
 
