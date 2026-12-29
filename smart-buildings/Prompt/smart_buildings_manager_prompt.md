@@ -1,6 +1,6 @@
 # Smart Buildings Competition — Manager Prompt
 
-> **NOW (`2026-12-27 22:29 UTC`): Round 2 paper written and reviewed twice; ON HOLD until 2026-12-30. Read "ROUND 2 PAPER — START HERE" below first.**
+> **NOW (`2026-12-29`): no change to code or paper since `2026-12-27`. Round 2 paper written and reviewed twice; ON HOLD until 2026-12-30. Read "ROUND 2 PAPER — START HERE" below first.**
 >
 > **Previous state (`2026-12-26 19:33 UTC`): CODING COMPLETE — V9 (`60500284`, 6th Kaggle submission, 5th submitted version) IS SCORED `COMPLETE` ON KAGGLE: PUBLIC LB `0.00917` (Rank `#545 / 1,510`, top `36.1%`, tied ranks `536–545`, `-3.27%` vs V7 `60239807 = 0.00948`, `-8.30%` vs V3 `0.01000`, `21,439` total team entries).** Stage 10B (`--v9-only`, `1859735`, `24/24 0:0`, `fresh_v10-24`) gave `V9 -1.21%` (`19W/4T/1L`, `10B1–10B3 PASS`, `10B4 FAIL` ONLY at `18.86 ms > 15.0 ms` on 222-room `building_fresh_v10_6` -> locked script verdict `V7`); owner waived the speed rule and uploaded V9 (`orcunkoraliseri/sb-v9-slota-v13-bounded-release-mpc` v1, `COMPLETE` in `836 s`, Apache-2.0 attributed). Next focus: select final 2 entries `{V9 60500284, V7 60239807}` before `2027-01-15 17:59:59 UTC`, and write the `$10,000` Round 2 paper. See the Version 10 & V9 Submission block below.
 >
@@ -41,7 +41,7 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
   3. Check that a Round 2 form is open on OpenReview (it showed as expired on `2026-12-27`).
   4. Select `{V9 60500284, V7 60239807}` as the final 2 entries on Kaggle before `2027-01-15 17:59:59 UTC`.
 - **Next, once those answers are in (`T14c`):** add the author block and rules, rebuild the paper and package, check that the main text is still `8` pages, run `check_paper.py --final` (it fails until then), view every page, and hand the files to the owner, who uploads by hand.
-- **Team:** any team plans are kept in Claude's private notes, not here, because this repository is public. Share no code or data outside an official Kaggle team.
+- **Team (`2026-12-29`):** any team plans are kept in Claude's private notes, not here, because this repository is public. Read those notes and ask the owner for the latest before planning final entries or paper authorship. Kaggle entry/merger deadline: `2027-01-03`. Share no code or data outside an official Kaggle team.
 - **Leaderboard (`2026-12-27 13:20 UTC`):** V9 `0.00917`, rank `577 / 1,540`; first place `0.00761`.
 - **Roles:** Gemini builds. Separate read-only sessions (Opus and Gemini) review. Claude guides: it checks results and gives the owner one next message, as an `.md` path.
 - **Owner rules for the paper:**
