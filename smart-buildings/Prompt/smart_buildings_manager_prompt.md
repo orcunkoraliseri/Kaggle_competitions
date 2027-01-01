@@ -24,23 +24,30 @@ Your job is to own the end-to-end execution of this competition cleanly, reprodu
 
 ---
 
-## LIVE HANDOFF STATE — START HERE (`2026-12-27 22:29 UTC` — **PAPER ON HOLD UNTIL `2026-12-30`** | **CODING COMPLETE: V9 SCORED `0.00917` (`#545 / 1,510`, `60500284`, `COMPLETE`, `-3.27%` vs V7)** | V7 [`60239807`, `0.00948`] LIVE | PAPER WRITTEN, REVIEWED TWICE; AUTHOR DETAILS AND FOUR CONTEST RULES MISSING | PAPER DUE [`Jan 15`])
+## LIVE HANDOFF STATE — START HERE (`2027-01-01 22:16 UTC` — **PAPER REWRITTEN IN PLAIN LANGUAGE; SUBMIT ONCE THE ORGANISERS REPLY AND THE FORM OPENS** | **CODING COMPLETE: V9 SCORED `0.00917` (`#545 / 1,510`, `60500284`, `COMPLETE`, `-3.27%` vs V7)** | V7 [`60239807`, `0.00948`] LIVE | PAPER WRITTEN, REVIEWED TWICE; AUTHOR DETAILS AND FOUR CONTEST RULES MISSING | PAPER DUE [`Jan 15`])
 
-### ROUND 2 PAPER — START HERE (`2026-12-27 22:29 UTC`, newest block; replaces every older "next session" list below)
-- **Where we are:** the paper is written and has had two full reviews. `T01`–`T14b` in [`paper/plan.md`](../paper/plan.md) are done (`T04`, the OpenReview search, on abstracts only). The owner paused the work until `2026-12-30`. Start nothing new before the owner says so.
-- **State of the files (checked `2026-12-27`):**
-  1. `paper/build/paper.pdf`: `8` main pages (the limit), `18` in total.
+### ROUND 2 PAPER — START HERE (`2027-01-01 22:16 UTC`, newest block; replaces every older "next session" list below)
+- **Update `2027-01-01` (read first):**
+  1. The owner plans to submit the paper. It is their own work, separate from any team.
+  2. Deadline not missed: the official site still says `January 15, 2027`, with no time zone. Aim to submit by `2027-01-13`.
+  3. OpenReview: the only form found (`SB26_Challenge/-/Submission`) closed `2026-11-15 03:30 UTC` (Round One). No Round 2 form was found, but only a few guessed names were tried. It may open later or under another name.
+  4. The owner emailed the organisers on `2027-01-01` asking where and when to submit, the time zone, blind review, code, AI use and several papers. No reply seen yet. If none by `2027-01-05`, suggest asking on the Kaggle discussion page.
+  5. **Plain-language rewrite done (`2027-01-01`, owner approved it with "done").** Main text rewritten for a building engineer; six main figures (inputs/outputs, score, progress, swing example, swing counts, empty rooms) and two appendix figures; technical detail moved to Appendix G. Main text is `7` pages (limit `8`), `20` in total. Checker: `10` pass, `0` fail, `1` unknown (contest rules). Package rebuilt and its self-check passes. Decisions: `D10` in `paper/decisions.md`. Previous version: `paper/archive_2027-01-01_before_rewrite/`. Desktop copy `SB26_round2_paper.pdf` equals `paper/build/paper.pdf`.
+  6. **Next session:** check Gmail for the organisers' reply and whether a Round 2 form has opened. When both are there, get author details (name, affiliation, email), do `T14c` below, and hand over the files. The owner submits by hand. Do not print author details until the blind-review answer is known.
+- **Where we are:** the paper is written and has had two full reviews. `T01`–`T14b` in [`paper/plan.md`](../paper/plan.md) are done (`T04`, the OpenReview search, on abstracts only). The pause until `2026-12-30` is over; work restarts from the owner's corrections.
+- **State of the files (checked `2027-01-01`):**
+  1. `paper/build/paper.pdf`: `7` main pages (limit `8`), `20` in total (`2027-01-01`).
   2. Paper checker: `10` pass, `0` fail, `1` unknown (the open contest rules below). `12/12` unit tests pass.
   3. `paper/release/sb26_round2_repro.zip`: rebuilt, and its own check passes.
   4. First review: all `12` findings fixed. Second review ([`paper/review_final_2026-12-27.md`](../paper/review_final_2026-12-27.md)): `7` of `8` fixed by Claude. The eighth would edit `NOTICE_V7_APACHE_2_0.txt`, part of the submitted package, so it was left out on purpose. Do not redo it.
 - **Working split:** the owner asked Claude to finish the rest (`2026-12-27`). No more Gemini prompts are needed for the paper.
-- **Frozen:** no new experiments, claims or figures; only cuts and small corrections.
+- **Frozen:** no new experiments or claims. The owner lifted the freeze once, on `2027-01-01`, for wording and figures only; that work is done. Only corrections now.
 - **Owner's own tasks (open):**
   1. Give the author name, affiliation and email to print in the paper.
   2. Confirm four rules, still `UNKNOWN` in `paper/step0_rules.json`: deadline time zone; judging criteria and whether code is required; policy on AI use and several papers; number of final Kaggle entries. The second review lists web-search hints for some of these; they are not confirmed on the live pages.
-  3. Check that a Round 2 form is open on OpenReview (it showed as expired on `2026-12-27`).
+  3. Find the Round 2 upload form: waiting for the organisers' reply (see the update above).
   4. Select `{V9 60500284, V7 60239807}` as the final 2 entries on Kaggle before `2027-01-15 17:59:59 UTC`.
-- **Next, once those answers are in (`T14c`):** add the author block and rules, rebuild the paper and package, check that the main text is still `8` pages, run `check_paper.py --final` (it fails until then), view every page, and hand the files to the owner, who uploads by hand.
+- **Next, once those answers are in (`T14c`):** add the author block and rules, rebuild the paper and package, check that the main text is within `8` pages, run `check_paper.py --final` (it fails until then), view every page, and hand the files to the owner, who uploads by hand.
 - **Team (`2026-12-29`):** any team plans are kept in Claude's private notes, not here, because this repository is public. Read those notes and ask the owner for the latest before planning final entries or paper authorship. Kaggle entry/merger deadline: `2027-01-03`. Share no code or data outside an official Kaggle team.
 - **Leaderboard (`2026-12-27 13:20 UTC`):** V9 `0.00917`, rank `577 / 1,540`; first place `0.00761`.
 - **Roles:** Gemini builds. Separate read-only sessions (Opus and Gemini) review. Claude guides: it checks results and gives the owner one next message, as an `.md` path.
